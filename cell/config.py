@@ -187,6 +187,10 @@ class AppConfig(BaseModel):
     thresholds: ThresholdsConfig = Field(default_factory=ThresholdsConfig)
 
 
+Config = AppConfig
+
+
+
 def compute_config_hash(config_or_dict: AppConfig | dict[str, Any]) -> str:
     """Compute a deterministic SHA-256 hash of configuration settings."""
     if isinstance(config_or_dict, AppConfig):

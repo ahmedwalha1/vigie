@@ -39,10 +39,33 @@ def show_config(config_file: str | None, as_json: bool) -> None:
 @cli.command("build-cache")
 @click.option("--dept", required=True, help="Département code (e.g., '11', '83').")
 @click.option("--step", default="all", help="Step to build (dem, fuel, osm, all).")
-def build_cache(dept: str, step: str) -> None:
-    """Build local static layers cache for a département."""
-    click.echo(f"Building cache for département {dept} (step: {step})...")
-    raise NotImplementedError("Cache building will be implemented in Phase 2.")
+@click.option("--force", is_flag=True, help="Force rebuilding even if cache is up-to-date.")
+def build_cache(dept: str, step: str, force: bool) -> None:
+    """Build local static layers cache for a département (FR-20)."""
+    cfg = load_config()
+    step_lower = step.lower()
+
+    if step_lower in ("dem", "all"):
+        click.echo(f"Building DEM cache for département {dept}...")
+        from cell.layers.terrain import build_terrain_cache, get_department_bbox_2154
+
+        dem_source = cfg.paths.dem
+        bbox = get_department_bbox_2154(dept, cfg.paths.osm_dir)
+        res = build_terrain_cache(
+            dept_code=dept,
+            dem_source_path=dem_source,
+            bbox_2154=bbox,
+            force=force,
+            config=cfg,
+        )
+        if res.get("skipped"):
+            click.echo(f"[DEM] Cache hit for département {dept} (skipped).")
+        else:
+            click.echo(f"[DEM] Cache built successfully for département {dept}.")
+
+    if step_lower not in ("dem", "all"):
+        raise NotImplementedError(f"Cache step '{step}' is not yet implemented.")
+
 
 
 @cli.command("demo-eta")
