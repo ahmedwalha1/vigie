@@ -205,6 +205,19 @@ def export_schema(output: str) -> None:
     click.echo(f"Exported Situation Object JSON Schema to {out_path}")
 
 
+@cli.command("build")
+@click.argument("incident_id")
+@click.option("--force", is_flag=True, help="Force rebuild even if cache matches.")
+def build_cmd(incident_id: str, force: bool) -> None:
+    """Build Situation Object and orchestrate all analyses for an incident (FR-36)."""
+    from cell.situation.builder import build_situation
+
+    click.echo(f"Building situation for incident {incident_id}...")
+    sit = build_situation(incident_id=incident_id, force=force)
+    findings = sit.all_findings()
+    click.echo(f"Situation built successfully: {len(findings)} total findings.")
+
+
 def main() -> None:
     cli()
 

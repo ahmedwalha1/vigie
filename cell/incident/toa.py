@@ -56,6 +56,26 @@ class ToAGrid:
     nodata: float = -9999.0
     t0: datetime.datetime | None = None
 
+    def save(self, filepath: Path | str) -> Path:
+        """Save ToA raster surface to a GeoTIFF file (F-2)."""
+        target = Path(filepath)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        out_data = np.where(np.isnan(self.data), self.nodata, self.data).astype(np.float32)
+        with rasterio.open(
+            target,
+            "w",
+            driver="GTiff",
+            height=self.height,
+            width=self.width,
+            count=1,
+            dtype=np.float32,
+            crs=self.crs,
+            transform=self.transform,
+            nodata=self.nodata,
+        ) as dst:
+            dst.write(out_data, 1)
+        return target
+
     def row_col(self, x: float, y: float) -> tuple[int, int]:
         """Convert EPSG:2154 (x, y) coordinates to (row, col) grid indices."""
         row, col = rasterio.transform.rowcol(self.transform, x, y)

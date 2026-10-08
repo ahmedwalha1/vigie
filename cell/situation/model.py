@@ -110,6 +110,7 @@ class SituationObject(BaseModel):
     provenance: list[dict[str, Any]] = Field(default_factory=list)
     spread: dict[str, Any] = Field(default_factory=dict)
     weather: dict[str, Any] = Field(default_factory=dict)
+    weather_events: list[Finding] = Field(default_factory=list)
     exposure: list[Finding] = Field(default_factory=list)
     access: AccessAnalysis = Field(default_factory=AccessAnalysis)
     terrain: TerrainAnalysis = Field(default_factory=TerrainAnalysis)
@@ -125,6 +126,7 @@ class SituationObject(BaseModel):
         """Aggregate all findings across all analyses in the Situation Object."""
         findings: list[Finding] = []
         findings.extend(self.exposure)
+        findings.extend(self.weather_events)
         findings.extend(self.access.roads_cut)
         findings.extend(self.access.dead_ends_affected)
         findings.extend(self.access.single_access_zones)
