@@ -491,3 +491,24 @@ def build_road_graph_cache(
         "stats": manifest_data["roadgraph"],
         "skipped": False,
     }
+
+
+def load_road_network(pkl_or_dir: Path | str) -> ig.Graph:
+    """Load cached road igraph.Graph from roads.pkl or department directory."""
+    path = Path(pkl_or_dir)
+    if path.is_dir():
+        pkl_path = path / "graph" / "roads.pkl"
+    else:
+        pkl_path = path
+
+    if not pkl_path.exists():
+        return ig.Graph()
+
+    with open(pkl_path, "rb") as f:
+        data = pickle.load(f)
+        if isinstance(data, tuple) and len(data) >= 1:
+            return data[0]
+        elif isinstance(data, ig.Graph):
+            return data
+    return ig.Graph()
+

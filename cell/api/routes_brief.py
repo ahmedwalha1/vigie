@@ -1,0 +1,188 @@
+"""Brief management, SSE streaming generation, export, and doctrine endpoints (T-32; FR-44..FR-48, FR-63)."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+from collections.abc import AsyncIterator
+from typing import Any
+
+from fastapi import APIRouter, HTTPException, Query, Response
+from fastapi.responses import FileResponse, StreamingResponse
+
+from cell.api.dependencies import app_state, validate_incident_id
+from cell.doctrine.retriever import DoctrinePassage
+from cell.doctrine.triggers import DoctrineReport, TriggerEngine
+from cell.export.docx import export_brief_docx
+from cell.export.markdown import export_brief_markdown
+from cell.llm.brief import (
+    Brief,
+    compute_doctrine_hash,
+    compute_situation_hash,
+    create_edited_brief,
+    list_briefs,
+    save_new_version,
+)
+from cell.llm.prompts import build_brief_messages
+from cell.situation.model import SituationObject
+from cell.situation.render import render_for_llm
+
+router = APIRouter(prefix="/incidents", tags=["briefs"])
+
+
+@router.get("/{incident_id}/doctrine")
+def get_doctrine_report(incident_id: str) -> dict[str, Any]:
+    """Get triggered queries and passages from doctrine.json (05 §6)."""
+    validate_incident_id(incident_id)
+    inc_dir = app_state.store.get_incident_dir(incident_id)
+    doc_file = inc_dir / "cache" / "doctrine.json"
+    if not doc_file.exists():
+        # Fallback to empty report
+        return DoctrineReport().model_dump()
+    with open(doc_file, encoding="utf-8") as f:
+        return json.load(f)
+
+
+@router.get("/{incident_id}/briefs")
+def list_incident_briefs(incident_id: str) -> list[dict[str, Any]]:
+    """List all brief versions for incident (05 §6)."""
+    validate_incident_id(incident_id)
+    inc_dir = app_state.store.get_incident_dir(incident_id)
+    briefs_dir = inc_dir / "briefs"
+    briefs = list_briefs(briefs_dir)
+    return [b.model_dump() for b in briefs]
+
+
+@router.get("/{incident_id}/briefs/{version}")
+def get_brief_version(incident_id: str, version: int) -> dict[str, Any]:
+    """Get a specific brief version."""
+    validate_incident_id(incident_id)
+    inc_dir = app_state.store.get_incident_dir(incident_id)
+    briefs_dir = inc_dir / "briefs"
+    target = briefs_dir / f"{version}.json"
+    if not target.exists():
+        raise HTTPException(status_code=404, detail={"error": {"code": "not_found", "message": "Version introuvable"}})
+    with open(target, encoding="utf-8") as f:
+        return json.load(f)
+
+
+@router.put("/{incident_id}/briefs")
+def update_brief_content(incident_id: str, payload: dict[str, str]) -> dict[str, Any]:
+    """Create a new 'edited' version of the brief (FR-46)."""
+    validate_incident_id(incident_id)
+    markdown = payload.get("markdown", "").strip()
+    if not markdown:
+        raise HTTPException(status_code=422, detail={"error": {"code": "invalid_payload", "message": "Markdown requis"}})
+    inc_dir = app_state.store.get_incident_dir(incident_id)
+    briefs_dir = inc_dir / "briefs"
+    edited = create_edited_brief(briefs_dir, markdown)
+    return edited.model_dump()
+
+
+@router.post("/{incident_id}/brief/generate")
+async def generate_brief_sse(incident_id: str) -> StreamingResponse:
+    """Generate brief via SSE streaming (05 §6, FR-44)."""
+    validate_incident_id(incident_id)
+    inc_dir = app_state.store.get_incident_dir(incident_id)
+    sit_file = inc_dir / "cache" / "situation.json"
+    if not sit_file.exists():
+        raise HTTPException(status_code=404, detail={"error": {"code": "not_built", "message": "Situation non construite"}})
+
+    sit = SituationObject.model_validate_json(sit_file.read_text(encoding="utf-8"))
+
+    # Load or run doctrine triggers
+    doc_file = inc_dir / "cache" / "doctrine.json"
+    if doc_file.exists():
+        doc_report = DoctrineReport.model_validate_json(doc_file.read_text(encoding="utf-8"))
+    else:
+        engine = TriggerEngine(retriever=app_state.retriever, config=app_state.config)
+        doc_report = engine.run(sit)
+        engine.save_report(doc_report, doc_file)
+
+    rendered = render_for_llm(sit)
+    messages = build_brief_messages(rendered, doc_report.passages)
+
+    briefs_dir = inc_dir / "briefs"
+    provider = app_state.llm_provider
+
+    async def sse_event_generator() -> AsyncIterator[str]:
+        # Progress event
+        yield 'event: progress\ndata: {"step": "retrieval", "done": 1, "total": 1}\n\n'
+        await asyncio.sleep(0.05)
+
+        full_content: list[str] = []
+        try:
+            async for token in provider.stream_async(messages):
+                full_content.append(token)
+                chunk_data = json.dumps({"text": token})
+                yield f"event: token\ndata: {chunk_data}\n\n"
+        except Exception as e:
+            err_data = json.dumps({"error": str(e)})
+            yield f"event: error\ndata: {err_data}\n\n"
+            return
+
+        final_text = "".join(full_content)
+        sit_hash = compute_situation_hash(sit)
+        doc_hash = compute_doctrine_hash(doc_report)
+
+        new_brief = Brief(
+            version=1,
+            source="generated",
+            markdown=final_text,
+            model=app_state.config.llm.model,
+            provider=app_state.config.llm.provider,
+            situation_hash=sit_hash,
+            doctrine_hash=doc_hash,
+            outdated=False,
+            rendition_tokens=len(rendered) // 4,
+        )
+        saved = save_new_version(briefs_dir, new_brief)
+
+        done_data = json.dumps({"version": saved.version})
+        yield f"event: done\ndata: {done_data}\n\n"
+
+    return StreamingResponse(sse_event_generator(), media_type="text/event-stream")
+
+
+@router.get("/{incident_id}/briefs/{version}/export")
+def export_brief(
+    incident_id: str,
+    version: int,
+    format: str = Query("md"),
+) -> Response:
+    """Download brief as Markdown or Word (.docx) (05 §6, FR-47, FR-48)."""
+    validate_incident_id(incident_id)
+    inc_dir = app_state.store.get_incident_dir(incident_id)
+    briefs_dir = inc_dir / "briefs"
+    target = briefs_dir / f"{version}.json"
+    if not target.exists():
+        raise HTTPException(status_code=404, detail={"error": {"code": "not_found", "message": "Brief introuvable"}})
+
+    brief = Brief.model_validate_json(target.read_text(encoding="utf-8"))
+
+    # Passages
+    doc_file = inc_dir / "cache" / "doctrine.json"
+    passages: list[DoctrinePassage] = []
+    if doc_file.exists():
+        doc_report = DoctrineReport.model_validate_json(doc_file.read_text(encoding="utf-8"))
+        passages = doc_report.passages
+
+    export_dir = inc_dir / "exports"
+    export_dir.mkdir(parents=True, exist_ok=True)
+
+    if format.lower() == "docx":
+        docx_path = export_dir / f"brief_v{version}.docx"
+        export_brief_docx(brief, passages, docx_path)
+        return FileResponse(
+            docx_path,
+            filename=f"note_situation_v{version}.docx",
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        )
+    else:
+        md_path = export_dir / f"brief_v{version}.md"
+        export_brief_markdown(brief, passages, md_path)
+        return FileResponse(
+            md_path,
+            filename=f"note_situation_v{version}.md",
+            media_type="text/markdown; charset=utf-8",
+        )

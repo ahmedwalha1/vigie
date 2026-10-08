@@ -146,7 +146,7 @@ class IncidentStore:
 
         now = datetime.datetime.now(datetime.UTC)
 
-        ign = validated.ignition or {"lon": 0.0, "lat": 0.0, "ignition_defaulted": True}
+        ign = getattr(validated, "ignition", None) or {"lon": 0.0, "lat": 0.0, "ignition_defaulted": True}
         ignition_model = IgnitionPoint(
             lon=float(ign.get("lon", 0.0)),
             lat=float(ign.get("lat", 0.0)),

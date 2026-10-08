@@ -1,0 +1,40 @@
+"""FastAPI dependencies, state singletons, and validations (T-31)."""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from fastapi import HTTPException
+
+from cell.config import AppConfig, load_config
+from cell.doctrine.retriever import DoctrineRetrieverProtocol, FakeRetriever
+from cell.llm.provider import LLMProvider, get_llm_provider
+from cell.store import IncidentStore
+
+INCIDENT_ID_REGEX = re.compile(r"^[0-9a-f]{32}$")
+
+
+def validate_incident_id(incident_id: str) -> str:
+    """Validate 32-hex incident ID strictly (FR-59, 05 §5)."""
+    if not INCIDENT_ID_REGEX.match(incident_id):
+        raise HTTPException(
+            status_code=400,
+            detail={"error": {"code": "invalid_id", "message": f"Identifiant d'incident invalide : {incident_id}"}},
+        )
+    return incident_id
+
+
+class AppState:
+    """Application-level dependencies and singletons."""
+
+    def __init__(self) -> None:
+        self.config: AppConfig = load_config()
+        self.store: IncidentStore = IncidentStore()
+        # Default to FakeRetriever for safe test/offline operation, switchable via config
+        self.retriever: DoctrineRetrieverProtocol = FakeRetriever()
+        self.llm_provider: LLMProvider = get_llm_provider(self.config.llm)
+        self.background_tasks: dict[str, Any] = {}
+
+
+app_state = AppState()
