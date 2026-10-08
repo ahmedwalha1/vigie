@@ -19,7 +19,7 @@ def test_load_geojson_with_time_attribute():
     assert len(loaded.gdf) == 12
     assert loaded.gdf.crs.to_string() == "EPSG:2154"
     assert "time_min" in loaded.gdf.columns
-    assert loaded.gdf["time_min"].iloc[0] == 0.0
+    assert loaded.gdf["time_min"].iloc[0] == 10.0
     assert loaded.gdf["time_min"].iloc[-1] == 720.0
 
 

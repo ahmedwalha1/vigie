@@ -47,12 +47,12 @@ def generate_circle_fires(fixtures_dir: Path) -> dict[str, Path]:
     paths = {}
 
     # 1. circle_12_cumulative.geojson
-    # 12 steps over 720 min: t_i = i * (720 / 11) for i in 0..11
-    # r(t) = 100 m/min * t, with base radius at t=0 of 200 m
+    # 12 steps over 720 min: step 1 at 10 min, then steps up to 720 min
+    # r(t) = 100 m/min * t, so at 10 min r=1000m, at 720 min r=72000m
     features_12 = []
-    times_12 = np.linspace(0, 720, 12)
+    times_12 = [10.0] + [float(round(t, 2)) for t in np.linspace(70, 720, 11)]
     for idx, t in enumerate(times_12):
-        radius = max(200.0, 100.0 * float(t))
+        radius = 100.0 * float(t)
         poly_2154 = Point(ORIGIN_X, ORIGIN_Y).buffer(radius, quad_segs=32)
         poly_4326 = project_geom_to_4326(poly_2154)
         features_12.append({
@@ -73,9 +73,9 @@ def generate_circle_fires(fixtures_dir: Path) -> dict[str, Path]:
     # 2. circle_235_cumulative.geojson
     # 235 steps over 720 min, only "id" attribute (matching real Rebaute file format)
     features_235 = []
-    times_235 = np.linspace(0, 720, 235)
+    times_235 = np.linspace(10, 720, 235)
     for idx, t in enumerate(times_235):
-        radius = max(200.0, 100.0 * float(t))
+        radius = 100.0 * float(t)
         poly_2154 = Point(ORIGIN_X, ORIGIN_Y).buffer(radius, quad_segs=16)
         poly_4326 = project_geom_to_4326(poly_2154)
         features_235.append({
@@ -94,11 +94,11 @@ def generate_circle_fires(fixtures_dir: Path) -> dict[str, Path]:
     # 3. circle_front.geojson (non-nested rings to trigger "front" semantics)
     features_front = []
     for idx, t in enumerate(times_12):
-        r_outer = max(200.0, 100.0 * float(t))
+        r_outer = 100.0 * float(t)
         if idx == 0:
             poly_2154 = Point(ORIGIN_X, ORIGIN_Y).buffer(r_outer, quad_segs=32)
         else:
-            r_inner = max(100.0, 100.0 * float(times_12[idx - 1]))
+            r_inner = 100.0 * float(times_12[idx - 1])
             # Ring: outer buffer minus inner buffer
             poly_2154 = Point(ORIGIN_X, ORIGIN_Y).buffer(r_outer, quad_segs=32).difference(
                 Point(ORIGIN_X, ORIGIN_Y).buffer(r_inner, quad_segs=32)
