@@ -6,6 +6,8 @@ Provides utilities for inspecting configuration, building caches, and testing.
 from __future__ import annotations
 
 import json
+import os
+from pathlib import Path
 
 import click
 import yaml
@@ -100,8 +102,37 @@ def build_cache(dept: str, step: str, force: bool) -> None:
             for layer_name, cnt in res_osm.get("counts", {}).items():
                 click.echo(f"  {layer_name}: {cnt} features")
 
-    if step_lower not in ("dem", "fuel", "osm", "all"):
+    if step_lower in ("graph", "all"):
+        click.echo(f"Building road graph cache for département {dept}...")
+        from cell.layers.roadgraph import build_road_graph_cache
+
+        data_root = os.environ.get("CELL_DATA_DIR", "data")
+        roads_file = Path(data_root) / "cache" / str(dept) / "osm" / "roads.gpkg"
+        bldg_file = Path(data_root) / "cache" / str(dept) / "osm" / "buildings.gpkg"
+
+        if not roads_file.exists():
+            click.echo("  roads.gpkg missing, building OSM cache first...")
+            from cell.layers.osm import build_osm_cache
+            build_osm_cache(dept, osm_dir=cfg.paths.osm_dir)
+
+        res_graph = build_road_graph_cache(
+            dept_code=dept,
+            roads_source=roads_file,
+            buildings_source=bldg_file if bldg_file.exists() else None,
+            force=force,
+        )
+        if res_graph.get("skipped"):
+            click.echo(f"[Graph] Cache hit for département {dept} (skipped).")
+        else:
+            click.echo(f"[Graph] Road graph built for département {dept}.")
+            stats = res_graph.get("stats", {})
+            click.echo(f"  Truck usable edges: {stats.get('truck_usable_roads')}")
+            click.echo(f"  Dead ends: {stats.get('dead_ends_count')}")
+            click.echo(f"  Single access zones: {stats.get('single_access_count')}")
+
+    if step_lower not in ("dem", "fuel", "osm", "graph", "all"):
         raise NotImplementedError(f"Cache step '{step}' is not yet implemented.")
+
 
 
 
