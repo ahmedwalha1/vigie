@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": "way/301",
+        "fclass": "water",
+        "name": "Lac de Rebaute",
+        "department_code": "11",
+        "department_name": "aude"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.4020082055431335,
+              43.36098496462877
+            ],
+            [
+              2.4143374763248664,
+              43.36105239003598
+            ],
+            [
+              2.414246014386431,
+              43.3700482565912
+            ],
+            [
+              2.4019148183088226,
+              43.36998082019558
+            ],
+            [
+              2.4020082055431335,
+              43.36098496462877
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

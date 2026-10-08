@@ -1,0 +1,59 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": "way/201",
+        "fclass": "secondary",
+        "name": "D123",
+        "maxspeed": 80,
+        "oneway": "B",
+        "bridge": "F",
+        "tunnel": "F",
+        "department_code": "11",
+        "department_name": "aude"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            2.421540836601788,
+            43.257637502822526
+          ],
+          [
+            2.419731976508395,
+            43.43755241868286
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": "way/202",
+        "fclass": "residential",
+        "name": "Impasse des C\u00e8dres",
+        "maxspeed": 30,
+        "oneway": "B",
+        "bridge": "F",
+        "tunnel": "F",
+        "department_code": "11",
+        "department_name": "aude"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            2.4205473615079054,
+            43.356587662979905
+          ],
+          [
+            2.4082190387981814,
+            43.35652094531641
+          ]
+        ]
+      }
+    }
+  ]
+}

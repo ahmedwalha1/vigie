@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": "node/501",
+        "amenity": "fire_station",
+        "name": "CIS Rebaute",
+        "department_code": "11",
+        "department_name": "aude"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.309701322247223,
+          43.34694096854526
+        ]
+      }
+    }
+  ]
+}

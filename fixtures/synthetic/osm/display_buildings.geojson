@@ -1,0 +1,119 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": "way/101",
+        "fclass": "building",
+        "type": "school",
+        "name": "\u00c9cole Les Pins",
+        "department_code": "11",
+        "department_name": "aude"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.4323523536792404,
+              43.34720416580841
+            ],
+            [
+              2.433584988105093,
+              43.34721062579352
+            ],
+            [
+              2.4335761458586624,
+              43.348110201838075
+            ],
+            [
+              2.432343492191606,
+              43.34810374174769
+            ],
+            [
+              2.4323523536792404,
+              43.34720416580841
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": "way/102",
+        "fclass": "building",
+        "type": "hospital",
+        "name": "H\u00f4pital du Sud",
+        "department_code": "11",
+        "department_name": "aude"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.530351269318505,
+              43.34722412421221
+            ],
+            [
+              2.532816559301286,
+              43.34723479723535
+            ],
+            [
+              2.5328019727222886,
+              43.34903396477165
+            ],
+            [
+              2.5303366057709074,
+              43.34902329140064
+            ],
+            [
+              2.530351269318505,
+              43.34722412421221
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": "way/103",
+        "fclass": "building",
+        "type": "residential",
+        "name": "R\u00e9sidence Les Ch\u00eanes",
+        "department_code": "11",
+        "department_name": "aude"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2.4076072479771544,
+              43.35606778267636
+            ],
+            [
+              2.408840069192156,
+              43.356074524612836
+            ],
+            [
+              2.408830839242682,
+              43.3569741046535
+            ],
+            [
+              2.4075979987807328,
+              43.356967362607186
+            ],
+            [
+              2.4076072479771544,
+              43.35606778267636
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": "way/401",
+        "power": "line",
+        "voltage": "63000",
+        "name": "Ligne 63kV",
+        "department_code": "11",
+        "department_name": "aude"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            2.4459825914234243,
+            43.275756908803885
+          ],
+          [
+            2.444597076567325,
+            43.419689198431755
+          ]
+        ]
+      }
+    }
+  ]
+}
