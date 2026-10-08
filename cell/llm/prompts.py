@@ -1,0 +1,101 @@
+"""Prompts and templates for SAOIECL brief generation and chat (T-28; FR-44, FR-45)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from cell.doctrine.retriever import DoctrinePassage
+
+BRIEF_SYSTEM_PROMPT = """Vous êtes un officier de planification opérationnelle feux de forêts (cellule feux tactiques / PC de colonne des sapeurs-pompiers de France).
+Votre mission est de rédiger une note de situation opérationnelle structurée selon la doctrine nationale au format réglementaire SAOIECL :
+1. SITUATION : dynamique générale du sinistre, cinétique, surface, météo, indice de sécheresse.
+2. ANTICIPATION : échéances critiques ordonnées par ETA croissante, fenêtres d'évacuation des ERP, bascules de vent, passages de crêtes/talwegs.
+3. OBJECTIFS : priorités absolues (sauvegarde des vies, protection des points sensibles, maintien des axes de repli).
+4. IDÉE DE MANŒUVRE : lignes d'arrêt, secteurs d'effort, tactiques de flanquement ou d'anticipation.
+5. EXÉCUTION : missions immédiates des groupes d'intervention (GIFF), guidage, secteurs d'engagement.
+6. COMMANDEMENT ET TRANSMISSIONS : sécurité des personnels, zones de refuge, coupures d'itinéraires et impasses.
+7. LOGISTIQUE : ressources hydrauliques (points d'eau recensés), norias d'alimentation, zones en déficit.
+
+RÈGLES OPÉRATIONNELLES STRICTES (FR-45) :
+- Rédigez en français opérationnel professionnel clair et direct (style COS / PC).
+- TOUS LES CHIFFRES (délais ETA, distances en mètres, surfaces en hectares, angles) DOIVENT provenir STRICTEMENT du contexte opérationnel fourni. N'INVENTEZ AUCUN CHIFFRE.
+- Les affirmations relatives à la tactique et à la doctrine DOIVENT être appuyées par les identifiants de citations fournis sous la forme [D1], [D2], etc.
+- N'utilisez AUCUN identifiant de citation [D#] absent de la liste des extraits doctrinaux fournis.
+- Les premières lignes de l'anticipation et de la manœuvre doivent impérativement traiter les plus courtes échéances temporelles (plus petits ETA).
+"""
+
+
+def format_doctrine_context(passages: list[DoctrinePassage]) -> str:
+    """Format retrieved doctrine passages into structured context string."""
+    if not passages:
+        return "Aucun extrait doctrinal pertinent disponible pour cette situation."
+
+    lines: list[str] = ["### EXTRAITS DE DOCTRINE OPÉRATIONNELLE DISPONIBLES :"]
+    for p in passages:
+        score_info = f" (pertinence {p.rerank_score:.2f})" if p.rerank_score is not None else ""
+        lines.append(f"[{p.citation_id}] Source : {p.source_file} — {p.title} / {p.section}{score_info}")
+        lines.append(f"Texte : « {p.text.strip()} »")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def build_brief_messages(
+    situation_rendered: str,
+    passages: list[DoctrinePassage],
+) -> list[dict[str, str]]:
+    """Build chat messages payload for SAOIECL brief generation."""
+    doctrine_text = format_doctrine_context(passages)
+    user_prompt = f"""Voici la situation opérationnelle courante déterminée par les algorithmes :
+
+{situation_rendered}
+
+---
+
+{doctrine_text}
+
+---
+
+Rédigez la note de situation opérationnelle complète au format SAOIECL en respectant strictement l'ensemble des règles opérationnelles.
+"""
+
+    return [
+        {"role": "system", "content": BRIEF_SYSTEM_PROMPT},
+        {"role": "user", "content": user_prompt},
+    ]
+
+
+CHAT_SYSTEM_PROMPT = """Vous êtes un assistant expert en analyse tactique et planification feux de forêts au sein d'une cellule de crise (PC).
+Vous répondez avec précision et concision aux questions de l'officier analyste.
+
+RÈGLES STRICTES :
+- Basez vos réponses EXCLUSIVEMENT sur la situation opérationnelle ciblée et les extraits doctrinaux fournis.
+- Si une information demandée n'est pas couverte par la situation ou la doctrine, énoncez-le explicitement.
+- Utilisez les citations [D#] lorsque vous appliquez des principes de doctrine. N'inventez aucun identifiant de citation.
+- Tous les chiffres doivent être strictement exacts et fidèles aux données fournies.
+"""
+
+
+def build_chat_messages(
+    situation_rendered: str,
+    passages: list[DoctrinePassage],
+    question: str,
+    history: list[dict[str, Any]] | None = None,
+) -> list[dict[str, str]]:
+    """Build messages for chat Q&A with spatial focus and history (FR-50)."""
+    messages: list[dict[str, str]] = [{"role": "system", "content": CHAT_SYSTEM_PROMPT}]
+
+    # Context message
+    doctrine_text = format_doctrine_context(passages)
+    context_str = f"### CONTEXTE DE SITUATION :\n{situation_rendered}\n\n### DOCTRINE :\n{doctrine_text}"
+    messages.append({"role": "system", "content": context_str})
+
+    # History
+    if history:
+        for msg in history[-6:]:  # last 3 turns
+            role = msg.get("role", "user")
+            content = msg.get("text", msg.get("content", ""))
+            if role in ("user", "assistant") and content:
+                messages.append({"role": role, "content": content})
+
+    messages.append({"role": "user", "content": question})
+    return messages
