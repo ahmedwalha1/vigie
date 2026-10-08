@@ -161,6 +161,8 @@ def compute_spread_metrics(
     active_perimeter_ratio: float = 0.5,
     stall_drop_pct: float = 50.0,
     acceleration_rise_pct: float = 100.0,
+    weather_data: dict[str, Any] | None = None,
+    wind_consistency_angle_deg: float = 60.0,
 ) -> SpreadMetrics:
     """Compute complete spread metrics per step and per hour (FR-10, FR-11, FR-13)."""
     gdf = incident.gdf_cumulative
@@ -324,7 +326,7 @@ def compute_spread_metrics(
                         value=round(pct_change, 1),
                     ))
 
-    return SpreadMetrics(
+    metrics = SpreadMetrics(
         step=steps,
         time_min=times,
         area_ha=areas_ha,
@@ -337,3 +339,55 @@ def compute_spread_metrics(
         events=events,
         consistency_notes=[],
     )
+
+    if weather_data is not None:
+        metrics = join_weather_consistency(
+            spread_metrics=metrics,
+            weather_data=weather_data,
+            wind_consistency_angle_deg=wind_consistency_angle_deg,
+        )
+
+    return metrics
+
+
+def join_weather_consistency(
+    spread_metrics: SpreadMetrics,
+    weather_data: dict[str, Any],
+    wind_consistency_angle_deg: float = 60.0,
+) -> SpreadMetrics:
+    """Compare hourly fire head direction to forecast wind direction (FR-12).
+
+    Fire propagates downwind. Wind direction is given as meteorological origin
+    (direction the wind blows from). Downwind propagation direction is (wind_dir + 180) % 360.
+    If the angular deviation between fire head direction and downwind direction exceeds
+    wind_consistency_angle_deg (default 60°), records a data-quality note in consistency_notes.
+    """
+    hourly_weather = weather_data.get("hourly", [])
+    if not hourly_weather or not spread_metrics.head_dir_deg:
+        return spread_metrics
+
+    notes: list[str] = list(spread_metrics.consistency_notes)
+
+    for h, head_dir in enumerate(spread_metrics.head_dir_deg, start=1):
+        target_t = h * 60.0
+        # Find closest weather record
+        best_rec = min(hourly_weather, key=lambda r: abs(float(r.get("t_min", 0.0)) - target_t))
+        w_dir = best_rec.get("wind_dir_deg")
+        if w_dir is None:
+            continue
+
+        downwind_dir = (float(w_dir) + 180.0) % 360.0
+        diff = abs(float(head_dir) - downwind_dir) % 360.0
+        if diff > 180.0:
+            diff = 360.0 - diff
+
+        if diff > wind_consistency_angle_deg:
+            note = (
+                f"Hour {h}: fire head spread direction ({head_dir:.1f}°) deviates by {diff:.1f}° "
+                f"from forecast wind downwind direction ({downwind_dir:.1f}°, wind from {float(w_dir):.1f}°)"
+            )
+            notes.append(note)
+
+    res = spread_metrics.model_copy()
+    res.consistency_notes = notes
+    return res
