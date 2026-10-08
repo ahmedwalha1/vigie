@@ -1,0 +1,78 @@
+# Doctrine Trigger Rules (FR-41, FR-42; F-6)
+# Maps operational findings from the Situation Object to French doctrine RAG queries.
+
+rules:
+  - id: "erp_evacuation"
+    priority: 1
+    when:
+      kind: "exposure"
+      min_severity: "high"
+      has_evac_window: true
+    query: "Évacuation d'urgence et confinement des ERP et écoles menacés par feu de forêt"
+    description: "Établissement recevant du public ou école menacé avec contrainte temporelle d'évacuation"
+
+  - id: "wui_exposure"
+    priority: 2
+    when:
+      kind: "exposure"
+      min_severity: "medium"
+    query: "Défense des points sensibles et des interfaces habitat-forêt feu de forêt"
+    description: "Zones habitées ou infrastructures en interface forêt-habitat atteintes par le front"
+
+  - id: "road_cut"
+    priority: 3
+    when:
+      kind: "road_cut"
+      min_severity: "medium"
+    query: "Coupure d'itinéraires et sécurité des axes de circulation des engins de secours"
+    description: "Axe routier coupé par le feu bloquant les accès des secours"
+
+  - id: "dead_end"
+    priority: 4
+    when:
+      kind: "dead_end"
+      min_severity: "medium"
+    query: "Règles d'engagement et sécurité des engins dans les voies sans issue et impasses"
+    description: "Voie sans issue menacée risquant d'enclaver des engins ou des civils"
+
+  - id: "single_access"
+    priority: 5
+    when:
+      kind: "single_access"
+    query: "Isolement de zone à accès unique et évacuation préventive"
+    description: "Zone habitée desservie par un accès unique coupée ou menacée"
+
+  - id: "wind_shift"
+    priority: 6
+    when:
+      kind: "weather_event"
+    query: "Conduite à tenir lors d'une bascule de vent soudaine en feu de forêt"
+    description: "Bascule de vent menaçant de transformer le flanc en front d'attaque"
+
+  - id: "chimney_thalweg"
+    priority: 7
+    when:
+      kind: "thalweg"
+    query: "Effet de cheminée et propagation accélérée dans les talwegs et vallons étroits"
+    description: "Propagation dans un talweg ou vallon étroit aligné avec le vent"
+
+  - id: "ridge_crossing"
+    priority: 8
+    when:
+      kind: "ridge"
+    query: "Passage de crête et comportement du feu sur les lignes de crête"
+    description: "Franchissement d'une ligne de crête par la tête de feu"
+
+  - id: "power_line_hazard"
+    priority: 9
+    when:
+      kind: "hazard"
+    query: "Sécurité des intervenants à proximité des lignes électriques à haute tension et gaz"
+    description: "Ligne haute tension ou poste sensible impacté par la fumée ou les flammes"
+
+  - id: "water_deficit"
+    priority: 10
+    when:
+      kind: "water_gap"
+    query: "Alimentation en eau et organisation des norias de camions-citernes en zone isolée"
+    description: "Déficit d'alimentation hydraulique sur les secteurs exposés"
