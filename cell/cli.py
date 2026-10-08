@@ -45,6 +45,45 @@ def build_cache(dept: str, step: str) -> None:
     raise NotImplementedError("Cache building will be implemented in Phase 2.")
 
 
+@cli.command("demo-eta")
+@click.argument("polygon_file", type=click.Path(exists=True, dir_okay=False))
+@click.option("--lon", required=True, type=float, help="Longitude in WGS84 (EPSG:4326).")
+@click.option("--lat", required=True, type=float, help="Latitude in WGS84 (EPSG:4326).")
+@click.option("--resolution", default=25.0, type=float, help="Grid resolution in meters.")
+def demo_eta(polygon_file: str, lon: float, lat: float, resolution: float) -> None:
+    """Compute ETA (Time of Arrival) for a point from a wildfire polygon file (FR-8, FR-9)."""
+    from shapely.geometry import Point
+
+    from cell.incident.toa import compute_toa
+    from cell.incident.validate import validate_incident
+
+    click.echo(f"Validating fire simulation: {polygon_file}")
+    validated = validate_incident(polygon_file)
+    click.echo(
+        f"Incident validated: {validated.n_steps} steps, "
+        f"semantics: {validated.semantics}, duration: {validated.duration_min:.1f} min"
+    )
+
+    click.echo(f"Computing ToA raster surface ({resolution} m resolution)...")
+    toa_grid = compute_toa(validated, resolution_m=resolution)
+
+    target_pt = Point(lon, lat)
+    res = toa_grid.arrival_time(target_pt, crs="EPSG:4326")
+
+    click.echo("--- Result ---")
+    click.echo(f"Point: lon={lon:.6f}, lat={lat:.6f}")
+    if res.first_contact is not None:
+        hours = int(res.first_contact // 60)
+        mins = int(round(res.first_contact % 60))
+        click.echo(
+            f"ETA (Arrival Time): {res.first_contact:.1f} min after t0 "
+            f"({hours:02d}h{mins:02d})"
+        )
+    else:
+        click.echo("ETA (Arrival Time): Non atteint / unreached")
+
+
+
 def main() -> None:
     cli()
 
