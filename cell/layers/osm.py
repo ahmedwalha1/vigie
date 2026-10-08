@@ -110,21 +110,19 @@ def derive_sensitive_sites(gdf_buildings: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
 
 def find_latest_display_files(dept_dir: Path) -> dict[str, Path]:
     """Find the latest display_* GeoJSON files in a department directory."""
+    import re
+
     files = list(dept_dir.glob("display_*.geojson"))
     groups: dict[str, list[Path]] = {}
 
     for f in files:
         name = f.stem
-        # Extract prefix up to the geometry/date part
-        # e.g., display_roads_lines_aude_20261006_epsg4326 -> display_roads
-        parts = name.split("_")
-        if len(parts) >= 2:
-            key = f"{parts[0]}_{parts[1]}"
-        else:
-            key = name
-        groups.setdefault(key, []).append(f)
+        # Extract prefix stripped of department and date suffixes
+        # e.g., display_roads_lines_aude_20261006_epsg4326 -> display_roads_lines
+        clean_key = re.sub(r"_[a-zA-Z]+_\d{8}_epsg\d+.*$", "", name)
+        groups.setdefault(clean_key, []).append(f)
 
-    # Sort each group and take the latest file
+    # Sort each group by filename (which sorts timestamps chronologically) and take the latest
     selected: dict[str, Path] = {}
     for key, flist in groups.items():
         flist.sort(key=lambda p: p.name)
@@ -183,11 +181,13 @@ def build_osm_cache(
                 and (out_osm_dir / "roads.gpkg").exists()
                 and (out_osm_dir / "buildings.gpkg").exists()
                 and (out_osm_dir / "sites.gpkg").exists()
+                and (out_osm_dir / "water.gpkg").exists()
             ):
                 return {
                     "roads": out_osm_dir / "roads.gpkg",
                     "buildings": out_osm_dir / "buildings.gpkg",
                     "sites": out_osm_dir / "sites.gpkg",
+                    "water": out_osm_dir / "water.gpkg",
                     "counts": osm_info.get("layer_counts", {}),
                     "skipped": True,
                 }
@@ -215,9 +215,12 @@ def build_osm_cache(
     layer_counts: dict[str, int] = {}
 
     # 1. Roads
-    road_file = display_files.get("display_roads")
-    if road_file and road_file.exists():
-        gdf_roads = _load_reproject_geojson(road_file)
+    road_files = [p for k, p in display_files.items() if "road" in k]
+    if road_files:
+        gdf_roads = gpd.GeoDataFrame(
+            gpd.pd.concat([_load_reproject_geojson(f) for f in road_files], ignore_index=True),
+            crs="EPSG:2154",
+        )
     else:
         gdf_roads = gpd.GeoDataFrame(columns=["osm_id", "fclass", "name", "geometry"], crs="EPSG:2154")
 
@@ -228,9 +231,12 @@ def build_osm_cache(
     layer_counts["roads"] = len(gdf_roads)
 
     # 2. Buildings & Sensitive Sites
-    bldg_file = display_files.get("display_buildings")
-    if bldg_file and bldg_file.exists():
-        gdf_buildings = _load_reproject_geojson(bldg_file)
+    bldg_files = [p for k, p in display_files.items() if "building" in k]
+    if bldg_files:
+        gdf_buildings = gpd.GeoDataFrame(
+            gpd.pd.concat([_load_reproject_geojson(f) for f in bldg_files], ignore_index=True),
+            crs="EPSG:2154",
+        )
     else:
         gdf_buildings = gpd.GeoDataFrame(columns=["osm_id", "type", "name", "geometry"], crs="EPSG:2154")
 
@@ -249,13 +255,12 @@ def build_osm_cache(
     layer_counts["sites"] = len(gdf_sites)
 
     # 3. Water (water polygons, waterways, swimming pools)
-    water_parts: list[gpd.GeoDataFrame] = []
-    for w_key in ["display_water", "display_waterways", "display_swimming"]:
-        if w_key in display_files:
-            water_parts.append(_load_reproject_geojson(display_files[w_key]))
-
-    if water_parts:
-        gdf_water = gpd.GeoDataFrame(gpd.pd.concat(water_parts, ignore_index=True), crs="EPSG:2154")
+    water_files = [p for k, p in display_files.items() if any(w in k for w in ["water", "swimming"])]
+    if water_files:
+        gdf_water = gpd.GeoDataFrame(
+            gpd.pd.concat([_load_reproject_geojson(f) for f in water_files], ignore_index=True),
+            crs="EPSG:2154",
+        )
     else:
         gdf_water = gpd.GeoDataFrame(columns=["osm_id", "name", "geometry"], crs="EPSG:2154")
 
@@ -266,13 +271,12 @@ def build_osm_cache(
     layer_counts["water"] = len(gdf_water)
 
     # 4. Power (electric lines, stations, transformers)
-    power_parts: list[gpd.GeoDataFrame] = []
-    for p_key in ["display_electric", "display_electrical", "display_transformers", "display_power"]:
-        if p_key in display_files:
-            power_parts.append(_load_reproject_geojson(display_files[p_key]))
-
-    if power_parts:
-        gdf_power = gpd.GeoDataFrame(gpd.pd.concat(power_parts, ignore_index=True), crs="EPSG:2154")
+    power_files = [p for k, p in display_files.items() if any(pw in k for pw in ["electric", "electrical", "transformer", "power"])]
+    if power_files:
+        gdf_power = gpd.GeoDataFrame(
+            gpd.pd.concat([_load_reproject_geojson(f) for f in power_files], ignore_index=True),
+            crs="EPSG:2154",
+        )
     else:
         gdf_power = gpd.GeoDataFrame(columns=["osm_id", "power", "voltage", "geometry"], crs="EPSG:2154")
 
@@ -283,13 +287,12 @@ def build_osm_cache(
     layer_counts["power"] = len(gdf_power)
 
     # 5. Gas
-    gas_parts: list[gpd.GeoDataFrame] = []
-    for g_key in ["display_gaz", "display_gas"]:
-        if g_key in display_files:
-            gas_parts.append(_load_reproject_geojson(display_files[g_key]))
-
-    if gas_parts:
-        gdf_gas = gpd.GeoDataFrame(gpd.pd.concat(gas_parts, ignore_index=True), crs="EPSG:2154")
+    gas_files = [p for k, p in display_files.items() if any(g in k for g in ["gaz", "gas"])]
+    if gas_files:
+        gdf_gas = gpd.GeoDataFrame(
+            gpd.pd.concat([_load_reproject_geojson(f) for f in gas_files], ignore_index=True),
+            crs="EPSG:2154",
+        )
     else:
         gdf_gas = gpd.GeoDataFrame(columns=["osm_id", "geometry"], crs="EPSG:2154")
 
@@ -300,9 +303,12 @@ def build_osm_cache(
     layer_counts["gas"] = len(gdf_gas)
 
     # 6. Fire stations
-    fs_file = display_files.get("display_fire")
-    if fs_file and fs_file.exists():
-        gdf_fs = _load_reproject_geojson(fs_file)
+    fs_files = [p for k, p in display_files.items() if "fire" in k]
+    if fs_files:
+        gdf_fs = gpd.GeoDataFrame(
+            gpd.pd.concat([_load_reproject_geojson(f) for f in fs_files], ignore_index=True),
+            crs="EPSG:2154",
+        )
     else:
         gdf_fs = gpd.GeoDataFrame(columns=["osm_id", "name", "geometry"], crs="EPSG:2154")
 

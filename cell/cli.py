@@ -130,7 +130,26 @@ def build_cache(dept: str, step: str, force: bool) -> None:
             click.echo(f"  Dead ends: {stats.get('dead_ends_count')}")
             click.echo(f"  Single access zones: {stats.get('single_access_count')}")
 
-    if step_lower not in ("dem", "fuel", "osm", "graph", "all"):
+    if step_lower in ("wui", "all"):
+        click.echo(f"Building WUI cache for département {dept}...")
+        from cell.layers.wui import build_wui_cache
+
+        data_root = os.environ.get("CELL_DATA_DIR", "data")
+        bldg_file = Path(data_root) / "cache" / str(dept) / "osm" / "buildings.gpkg"
+        fuel_file = Path(data_root) / "cache" / str(dept) / "fuel" / "continuity.gpkg"
+
+        if not bldg_file.exists():
+            click.echo("  buildings.gpkg missing, building OSM cache first...")
+            from cell.layers.osm import build_osm_cache
+            build_osm_cache(dept, osm_dir=cfg.paths.osm_dir)
+
+        if not fuel_file.exists():
+            click.echo("  continuity.gpkg missing, cannot build WUI without fuel layer.")
+        else:
+            wui_out = build_wui_cache(dept_code=dept, force=force)
+            click.echo(f"[WUI] WUI cache built: {wui_out}")
+
+    if step_lower not in ("dem", "fuel", "osm", "graph", "wui", "all"):
         raise NotImplementedError(f"Cache step '{step}' is not yet implemented.")
 
 
