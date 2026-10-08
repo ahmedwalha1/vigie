@@ -63,8 +63,30 @@ def build_cache(dept: str, step: str, force: bool) -> None:
         else:
             click.echo(f"[DEM] Cache built successfully for département {dept}.")
 
-    if step_lower not in ("dem", "all"):
+    if step_lower in ("fuel", "all"):
+        click.echo(f"Building Fuel cache for département {dept}...")
+        from cell.layers.fuel import build_fuel_cache
+        from cell.layers.terrain import get_department_bbox_2154
+
+        veg_sources = {k: v.raster for k, v in cfg.paths.vegetation.items()}
+        bbox = get_department_bbox_2154(dept, cfg.paths.osm_dir)
+        res_fuel = build_fuel_cache(
+            dept_code=dept,
+            vegetation_sources=veg_sources,
+            canopy_height_source=cfg.paths.canopy_height,
+            bbox_2154=bbox,
+            force=force,
+        )
+        if res_fuel.get("skipped"):
+            click.echo(f"[Fuel] Cache hit for département {dept} (skipped).")
+        else:
+            click.echo(f"[Fuel] Cache built for département {dept}.")
+            click.echo(f"  Class shares: {res_fuel['class_shares']}")
+            click.echo(f"  Overlaps: {res_fuel['overlap_pct']}%")
+
+    if step_lower not in ("dem", "fuel", "all"):
         raise NotImplementedError(f"Cache step '{step}' is not yet implemented.")
+
 
 
 
