@@ -195,6 +195,15 @@ def demo_eta(polygon_file: str, lon: float, lat: float, resolution: float) -> No
         click.echo("ETA (Arrival Time): Non atteint / unreached")
 
 
+@cli.command("export-schema")
+@click.option("--output", "-o", default="docs/situation.schema.json", help="Output path for JSON schema.")
+def export_schema(output: str) -> None:
+    """Export the Situation Object JSON Schema (FR-27)."""
+    from cell.situation.model import export_situation_schema
+
+    out_path = export_situation_schema(output)
+    click.echo(f"Exported Situation Object JSON Schema to {out_path}")
+
 
 def main() -> None:
     cli()

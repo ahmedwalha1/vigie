@@ -1,0 +1,329 @@
+{
+  "$defs": {
+    "AccessAnalysis": {
+      "description": "Access analysis summary (FR-29).",
+      "properties": {
+        "roads_cut": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Roads Cut",
+          "type": "array"
+        },
+        "dead_ends_affected": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Dead Ends Affected",
+          "type": "array"
+        },
+        "single_access_zones": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Single Access Zones",
+          "type": "array"
+        },
+        "routes": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Routes",
+          "type": "array"
+        }
+      },
+      "title": "AccessAnalysis",
+      "type": "object"
+    },
+    "Finding": {
+      "description": "Common base entity for all tactical findings (FR-35).",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "eta_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eta Min"
+        },
+        "evac_window_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evac Window Min"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "geometry_ref": {
+          "$ref": "#/$defs/GeometryRef"
+        },
+        "data_quality": {
+          "default": "OSM",
+          "title": "Data Quality",
+          "type": "string"
+        },
+        "doctrine": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Doctrine",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "severity",
+        "title",
+        "geometry_ref"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FuelAnalysis": {
+      "description": "Fuel analysis summary (FR-31).",
+      "properties": {
+        "head_path_classes": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Head Path Classes",
+          "type": "array"
+        },
+        "continuity_breaks": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Continuity Breaks",
+          "type": "array"
+        }
+      },
+      "title": "FuelAnalysis",
+      "type": "object"
+    },
+    "GeometryRef": {
+      "description": "Reference to geometry for map linking and spatial inspection.",
+      "properties": {
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "wkt_4326": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wkt 4326"
+        },
+        "osm_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Osm Id"
+        },
+        "coordinates": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coordinates"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "GeometryRef",
+      "type": "object"
+    },
+    "TerrainAnalysis": {
+      "description": "Terrain analysis summary (FR-30).",
+      "properties": {
+        "front_slope_by_hour": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Front Slope By Hour",
+          "type": "array"
+        },
+        "thalweg_crossings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Thalweg Crossings",
+          "type": "array"
+        },
+        "ridge_crossings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Ridge Crossings",
+          "type": "array"
+        }
+      },
+      "title": "TerrainAnalysis",
+      "type": "object"
+    },
+    "WaterAnalysis": {
+      "description": "Water reachability and coverage summary (FR-33).",
+      "properties": {
+        "near_flanks": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Near Flanks",
+          "type": "array"
+        },
+        "uncovered_exposed_zones": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Uncovered Exposed Zones",
+          "type": "array"
+        }
+      },
+      "title": "WaterAnalysis",
+      "type": "object"
+    }
+  },
+  "description": "Situation Object consolidating all deterministic analyses (F-5; FR-27, 05 \u00a73).",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scenario_id": {
+      "default": "default",
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "incident": {
+      "additionalProperties": true,
+      "title": "Incident",
+      "type": "object"
+    },
+    "provenance": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "spread": {
+      "additionalProperties": true,
+      "title": "Spread",
+      "type": "object"
+    },
+    "weather": {
+      "additionalProperties": true,
+      "title": "Weather",
+      "type": "object"
+    },
+    "exposure": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Exposure",
+      "type": "array"
+    },
+    "access": {
+      "$ref": "#/$defs/AccessAnalysis"
+    },
+    "terrain": {
+      "$ref": "#/$defs/TerrainAnalysis"
+    },
+    "fuel": {
+      "$ref": "#/$defs/FuelAnalysis"
+    },
+    "water": {
+      "$ref": "#/$defs/WaterAnalysis"
+    },
+    "hazards": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Hazards",
+      "type": "array"
+    },
+    "safety": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Safety",
+      "type": "array"
+    },
+    "data_gaps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Data Gaps",
+      "type": "array"
+    },
+    "config_hash": {
+      "default": "",
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "software_version": {
+      "default": "0.1.0",
+      "title": "Software Version",
+      "type": "string"
+    }
+  },
+  "title": "SituationObject",
+  "type": "object"
+}
