@@ -1,0 +1,25 @@
+# Fuel mapping configuration (FR-15, 07 §A.1)
+mapping:
+  pin:
+    fuel_class: "forest_conifer"
+    is_pine: true
+  conifere:
+    fuel_class: "forest_conifer"
+    is_pine: false
+  chene:
+    fuel_class: "forest_broadleaf"
+    is_pine: false
+  feuillus:
+    fuel_class: "forest_broadleaf"
+    is_pine: false
+  mixte:
+    fuel_class: "forest_mixed"
+    is_pine: false
+  shrubland:
+    fuel_class: "shrub_garrigue"
+    is_pine: false
+  grassland:
+    fuel_class: "grass"
+    is_pine: false
+
+default_class: "other_unclassified"

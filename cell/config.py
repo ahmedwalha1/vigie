@@ -1,0 +1,223 @@
+"""Configuration loader and models for the Wildfire Planning Cell Assistant.
+
+All thresholds and external paths live here (FR-60, A-4..A-8, A-14..A-16).
+No magic numbers in code.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+import yaml
+from pydantic import BaseModel, Field
+
+
+class RagConfig(BaseModel):
+    repo_path: str = "D:/DATA/firefighter-rag"
+    python: str | None = None
+    qdrant_dir: str | None = None
+
+
+class LLMConfig(BaseModel):
+    provider: str = "ollama"
+    ollama_host: str = "http://127.0.0.1:11434"
+    model: str = "qwen2.5:7b-instruct"
+    api_base: str | None = None
+    api_model: str | None = None
+
+
+class VegetationLayerConfig(BaseModel):
+    raster: str
+    kind: str
+
+
+class PathsConfig(BaseModel):
+    dem: str = "//nas70b642/data/terrain/dem/france/2015/terrain_dem_france_20260417_30m_epsg2154_cog.tif"
+    canopy_height: str = "//nas70b642/data/vegetation/height/france/2026/vegetation_heightp95_france_20260427_10m_epsg2154_cog.tif"
+    osm_dir: str = "D:/osm/sf-osm-data-engine/output_data/geojson/by_department"
+    vegetation: dict[str, VegetationLayerConfig] = Field(default_factory=dict)
+    fire_stations: str | None = "//nas70b642/data/other/fireStation/Fire_Station_point.geojson"
+    hazards_extra: str | None = "//nas70b642/data/other/pointSensible"
+    sensitive_sites: str | None = None
+    test_incidents: str | None = "fixtures/real/rebaute_real_inHeight_MNH_mean.geojson"
+    eval_incidents: str | None = "//nas70b642/data/other/historic_fire"
+
+
+class BrandingConfig(BaseModel):
+    name: str = "Assistant cellule de planification"
+    logo_light: str = "brand/logo-light.svg"
+    logo_dark: str = "brand/logo-dark.svg"
+    icon: str = "brand/icon.svg"
+    footer_text: str = ""
+
+
+class SeverityThresholds(BaseModel):
+    critical_eta_min: float = 60.0
+    high_eta_min: float = 180.0
+    medium_eta_min: float = 360.0
+
+
+class EvacuationTimesConfig(BaseModel):
+    school: float = 45.0
+    care_home: float = 180.0
+    hospital: float = 240.0
+    lodging: float = 90.0
+    other_erp: float = 60.0
+    residential_cluster: float = 60.0
+
+
+class TruckRoadsConfig(BaseModel):
+    fclasses: list[str] = Field(
+        default_factory=lambda: [
+            "motorway",
+            "motorway_link",
+            "trunk",
+            "trunk_link",
+            "primary",
+            "primary_link",
+            "secondary",
+            "secondary_link",
+            "tertiary",
+            "tertiary_link",
+            "residential",
+            "unclassified",
+            "service",
+            "living_street",
+            "track_grade1",
+            "track_grade2",
+        ]
+    )
+    speeds_kmh: dict[str, float] = Field(
+        default_factory=lambda: {
+            "motorway": 80.0,
+            "trunk": 70.0,
+            "primary": 60.0,
+            "secondary": 50.0,
+            "tertiary": 40.0,
+            "residential": 30.0,
+            "unclassified": 30.0,
+            "service": 20.0,
+            "living_street": 15.0,
+            "track_grade1": 20.0,
+            "track_grade2": 15.0,
+            "default": 30.0,
+        }
+    )
+
+
+class WuiConfig(BaseModel):
+    buffer_inner_m: float = 50.0
+    buffer_outer_m: float = 100.0
+
+
+class DrynessThresholds(BaseModel):
+    rain_event_min_mm: float = 2.0
+    tmax_high_c: float = 30.0
+    rh_low_pct: float = 30.0
+
+
+class WeatherThresholds(BaseModel):
+    wind_shift_angle_deg: float = 45.0
+    wind_shift_window_hours: float = 3.0
+    gust_peak_kmh: float = 50.0
+    stale_hours: float = 3.0
+    grid_trigger_bbox_km: float = 10.0
+    dryness: DrynessThresholds = Field(default_factory=DrynessThresholds)
+
+
+class GridConfig(BaseModel):
+    resolution_m: float = 25.0
+    working_crs: str = "EPSG:2154"
+    display_crs: str = "EPSG:4326"
+
+
+class SpreadConfig(BaseModel):
+    resample_spacing_m: float = 100.0
+    head_ros_percentile: float = 95.0
+    active_perimeter_ratio: float = 0.5
+    stall_drop_pct: float = 50.0
+    acceleration_rise_pct: float = 100.0
+    wind_consistency_angle_deg: float = 60.0
+
+
+class WaterThresholds(BaseModel):
+    near_flank_m: float = 500.0
+    uncovered_gap_m: float = 1000.0
+
+
+class TerrainThresholds(BaseModel):
+    chimney_slope_deg: float = 25.0
+    chimney_wind_alignment_deg: float = 30.0
+
+
+class DoctrineThresholds(BaseModel):
+    max_queries: int = 8
+    top_k: int = 3
+
+
+class AppThresholds(BaseModel):
+    focus_radius_m: float = 1000.0
+    upload_max_bytes: int = 209715200  # 200 MB
+    single_access_cut_horizon_min: float = 120.0
+
+
+class ThresholdsConfig(BaseModel):
+    severity: SeverityThresholds = Field(default_factory=SeverityThresholds)
+    evacuation_times_min: EvacuationTimesConfig = Field(default_factory=EvacuationTimesConfig)
+    truck_roads: TruckRoadsConfig = Field(default_factory=TruckRoadsConfig)
+    wui: WuiConfig = Field(default_factory=WuiConfig)
+    weather: WeatherThresholds = Field(default_factory=WeatherThresholds)
+    grid: GridConfig = Field(default_factory=GridConfig)
+    spread: SpreadConfig = Field(default_factory=SpreadConfig)
+    water: WaterThresholds = Field(default_factory=WaterThresholds)
+    terrain: TerrainThresholds = Field(default_factory=TerrainThresholds)
+    doctrine: DoctrineThresholds = Field(default_factory=DoctrineThresholds)
+    app: AppThresholds = Field(default_factory=AppThresholds)
+
+
+class AppConfig(BaseModel):
+    rag: RagConfig = Field(default_factory=RagConfig)
+    llm: LLMConfig = Field(default_factory=LLMConfig)
+    paths: PathsConfig = Field(default_factory=PathsConfig)
+    branding: BrandingConfig = Field(default_factory=BrandingConfig)
+    thresholds: ThresholdsConfig = Field(default_factory=ThresholdsConfig)
+
+
+def compute_config_hash(config_or_dict: AppConfig | dict[str, Any]) -> str:
+    """Compute a deterministic SHA-256 hash of configuration settings."""
+    if isinstance(config_or_dict, AppConfig):
+        data = config_or_dict.model_dump(mode="json")
+    else:
+        data = config_or_dict
+    normalized_json = json.dumps(data, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(normalized_json.encode("utf-8")).hexdigest()
+
+
+def get_data_dir() -> Path:
+    """Return the base data directory (default ./data)."""
+    env_dir = os.environ.get("CELL_DATA_DIR")
+    if env_dir:
+        return Path(env_dir)
+    return Path("./data")
+
+
+def load_config(config_path: str | Path | None = None) -> AppConfig:
+    """Load and validate application configuration from YAML file or defaults."""
+    target_path: Path
+    if config_path is not None:
+        target_path = Path(config_path)
+    elif "CELL_CONFIG" in os.environ:
+        target_path = Path(os.environ["CELL_CONFIG"])
+    else:
+        target_path = Path("config.yaml")
+
+    if target_path.exists():
+        with open(target_path, encoding="utf-8") as f:
+            raw_data = yaml.safe_load(f) or {}
+        return AppConfig.model_validate(raw_data)
+
+    return AppConfig()

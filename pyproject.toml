@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wildfire-planning-cell"
+version = "0.1.0"
+description = "Wildfire Planning Cell Assistant"
+readme = "CLAUDE.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Planning Cell Team" }
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "click>=8.0",
+    "geopandas>=0.14.0",
+    "shapely>=2.0.0",
+    "rasterio>=1.3.0",
+    "pyproj>=3.6.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "igraph>=0.11.0",
+    "httpx>=0.27.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "python-docx>=1.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.3.0",
+]
+
+[project.scripts]
+cell = "cell.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cell*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "real: tests requiring real data files (skipped by default)",
+]
+addopts = "-m 'not real'"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+ignore = ["E501"]

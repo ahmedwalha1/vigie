@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Project data and caches (Rule 7)
+data/
+fixtures/real/
+
+# Secrets / env
+*.env
+.env*
+
+# Node / Frontend
+node_modules/
+frontend/dist/

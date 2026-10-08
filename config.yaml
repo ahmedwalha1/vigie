@@ -1,0 +1,144 @@
+# Wildfire Planning Cell Assistant Configuration
+# All thresholds live here; no magic numbers in code (FR-60, A-4..A-8, A-14..A-16)
+
+rag:
+  repo_path: "D:/DATA/firefighter-rag"
+  python: null
+  qdrant_dir: null
+
+llm:
+  provider: "ollama"
+  ollama_host: "http://127.0.0.1:11434"
+  model: "qwen2.5:7b-instruct"
+  api_base: null
+  api_model: null
+
+paths:
+  dem: "//nas70b642/data/terrain/dem/france/2015/terrain_dem_france_20260417_30m_epsg2154_cog.tif"
+  canopy_height: "//nas70b642/data/vegetation/height/france/2026/vegetation_heightp95_france_20260427_10m_epsg2154_cog.tif"
+  osm_dir: "D:/osm/sf-osm-data-engine/output_data/geojson/by_department"   # + /<departement_name>: var, aude (checked)
+  vegetation:
+    pin:
+      raster: "//nas70b642/data/vegetation/pin/france/2022/vegetation_pin_france_20260417_10m_epsg2154_cog.tif"
+      kind: "forest"
+    chene:
+      raster: "//nas70b642/data/vegetation/chene/france/2022/vegetation_chene_france_20260417_10m_epsg2154_cog.tif"
+      kind: "forest"
+    conifere:
+      raster: "//nas70b642/data/vegetation/conifers/france/2022/vegetation_conifers_france_20260417_10m_epsg2154_cog.tif"
+      kind: "forest"
+    feuillus:
+      raster: "//nas70b642/data/vegetation/feuillus/france/2022/vegetation_feuillus_france_20260417_10m_epsg2154_cog.tif"
+      kind: "forest"
+    mixte:
+      raster: "//nas70b642/data/vegetation/mixed/france/2022/vegetation_mixed_france_20260417_10m_epsg2154_cog.tif"
+      kind: "forest"
+    shrubland:
+      raster: "//nas70b642/data/vegetation/shrubland/france/2022/vegetation_shrubland_france_20260417_10m_epsg2154_cog.tif"
+      kind: "shrub"
+    grassland:
+      raster: "//nas70b642/data/vegetation/grassland/france/2022/vegetation_grassland_france_20260417_10m_epsg2154_cog.tif"
+      kind: "grass"
+  fire_stations: "//nas70b642/data/other/fireStation/Fire_Station_point.geojson"
+  hazards_extra: "//nas70b642/data/other/pointSensible"
+  sensitive_sites: null
+  test_incidents: "fixtures/real/rebaute_real_inHeight_MNH_mean.geojson"
+  eval_incidents: "//nas70b642/data/other/historic_fire"
+
+branding:
+  name: "Assistant cellule de planification"
+  logo_light: "brand/logo-light.svg"
+  logo_dark: "brand/logo-dark.svg"
+  icon: "brand/icon.svg"
+  footer_text: ""
+
+thresholds:
+  severity:
+    critical_eta_min: 60.0
+    high_eta_min: 180.0
+    medium_eta_min: 360.0
+
+  evacuation_times_min:
+    school: 45.0
+    care_home: 180.0
+    hospital: 240.0
+    lodging: 90.0
+    other_erp: 60.0
+    residential_cluster: 60.0
+
+  truck_roads:
+    fclasses:
+      - "motorway"
+      - "motorway_link"
+      - "trunk"
+      - "trunk_link"
+      - "primary"
+      - "primary_link"
+      - "secondary"
+      - "secondary_link"
+      - "tertiary"
+      - "tertiary_link"
+      - "residential"
+      - "unclassified"
+      - "service"
+      - "living_street"
+      - "track_grade1"
+      - "track_grade2"
+    speeds_kmh:
+      motorway: 80.0
+      trunk: 70.0
+      primary: 60.0
+      secondary: 50.0
+      tertiary: 40.0
+      residential: 30.0
+      unclassified: 30.0
+      service: 20.0
+      living_street: 15.0
+      track_grade1: 20.0
+      track_grade2: 15.0
+      default: 30.0
+
+  wui:
+    buffer_inner_m: 50.0
+    buffer_outer_m: 100.0
+
+  weather:
+    wind_shift_angle_deg: 45.0
+    wind_shift_window_hours: 3.0
+    gust_peak_kmh: 50.0
+    stale_hours: 3.0
+    grid_trigger_bbox_km: 10.0
+    dryness:
+      rain_event_min_mm: 2.0
+      tmax_high_c: 30.0
+      rh_low_pct: 30.0
+
+  grid:
+    resolution_m: 25.0
+    working_crs: "EPSG:2154"
+    display_crs: "EPSG:4326"
+
+  spread:
+    resample_spacing_m: 100.0
+    head_ros_percentile: 95.0
+    active_perimeter_ratio: 0.5
+    stall_drop_pct: 50.0
+    acceleration_rise_pct: 100.0
+    wind_consistency_angle_deg: 60.0
+
+  water:
+    near_flank_m: 500.0
+    uncovered_gap_m: 1000.0
+
+  terrain:
+    chimney_slope_deg: 25.0
+    chimney_wind_alignment_deg: 30.0
+
+  doctrine:
+    max_queries: 8
+    top_k: 3
+
+  app:
+    focus_radius_m: 1000.0
+    upload_max_bytes: 209715200  # 200 MB (NFR-11)
+    single_access_cut_horizon_min: 120.0
