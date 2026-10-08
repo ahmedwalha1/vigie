@@ -84,8 +84,25 @@ def build_cache(dept: str, step: str, force: bool) -> None:
             click.echo(f"  Class shares: {res_fuel['class_shares']}")
             click.echo(f"  Overlaps: {res_fuel['overlap_pct']}%")
 
-    if step_lower not in ("dem", "fuel", "all"):
+    if step_lower in ("osm", "all"):
+        click.echo(f"Building OSM cache for département {dept}...")
+        from cell.layers.osm import build_osm_cache
+
+        res_osm = build_osm_cache(
+            dept_code=dept,
+            osm_dir=cfg.paths.osm_dir,
+            force=force,
+        )
+        if res_osm.get("skipped"):
+            click.echo(f"[OSM] Cache hit for département {dept} (skipped).")
+        else:
+            click.echo(f"[OSM] Cache built for département {dept}.")
+            for layer_name, cnt in res_osm.get("counts", {}).items():
+                click.echo(f"  {layer_name}: {cnt} features")
+
+    if step_lower not in ("dem", "fuel", "osm", "all"):
         raise NotImplementedError(f"Cache step '{step}' is not yet implemented.")
+
 
 
 
