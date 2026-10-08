@@ -1,0 +1,114 @@
+"""Tests for ChatService with spatial focus and history (T-29; FR-50..FR-53, AC F-8)."""
+
+from pathlib import Path
+
+from cell.doctrine.retriever import DoctrinePassage, FakeRetriever
+from cell.doctrine.triggers import DoctrineReport
+from cell.llm.chat import ChatService, load_chat_history
+from cell.llm.provider import FakeLLMProvider
+from cell.situation.model import (
+    AccessAnalysis,
+    Finding,
+    FuelAnalysis,
+    GeometryRef,
+    SituationObject,
+    TerrainAnalysis,
+    WaterAnalysis,
+)
+
+
+def _make_situation_with_distant_findings() -> SituationObject:
+    # Finding 1 in Sector A (lon 2.5, lat 43.1)
+    f1 = Finding(
+        id="f1",
+        kind="exposure",
+        severity="critical",
+        title="Camping menacé dans la vallée nord",
+        eta_min=45.0,
+        geometry_ref=GeometryRef(type="point", coordinates=[2.5, 43.1]),
+        details={},
+    )
+    # Finding 2 in Sector B (lon 2.9, lat 43.6 - far away)
+    f2 = Finding(
+        id="f2",
+        kind="road_cut",
+        severity="high",
+        title="Route coupée secteur sud",
+        eta_min=60.0,
+        geometry_ref=GeometryRef(type="point", coordinates=[2.9, 43.6]),
+        details={},
+    )
+
+    return SituationObject(
+        incident={"name": "Incendie Test", "departement": "11"},
+        exposure=[f1],
+        access=AccessAnalysis(roads_cut=[f2]),
+        terrain=TerrainAnalysis(),
+        fuel=FuelAnalysis(),
+        water=WaterAnalysis(),
+    )
+
+
+def test_different_focus_yields_different_prompts():
+    sit = _make_situation_with_distant_findings()
+    retriever = FakeRetriever()
+    provider = FakeLLMProvider("Réponse du modèle")
+
+    service = ChatService(situation=sit, retriever=retriever, provider=provider)
+
+    question = "Quel est le risque principal dans cette zone ?"
+
+    # Focus 1: around Sector A
+    focus_a = {"type": "point", "coordinates": [2.5, 43.1], "radius_m": 2000.0}
+    messages_a, _ = service.prepare_chat_prompt(question, focus=focus_a)
+    prompt_text_a = "".join(m["content"] for m in messages_a)
+
+    # Focus 2: around Sector B
+    focus_b = {"type": "point", "coordinates": [2.9, 43.6], "radius_m": 2000.0}
+    messages_b, _ = service.prepare_chat_prompt(question, focus=focus_b)
+    prompt_text_b = "".join(m["content"] for m in messages_b)
+
+    # They must be different!
+    assert prompt_text_a != prompt_text_b
+
+    # Prompt A must include Camping but exclude Route coupée secteur sud
+    assert "Camping menacé dans la vallée nord" in prompt_text_a
+    assert "Route coupée secteur sud" not in prompt_text_a
+
+    # Prompt B must include Route coupée secteur sud but exclude Camping
+    assert "Route coupée secteur sud" in prompt_text_b
+    assert "Camping menacé dans la vallée nord" not in prompt_text_b
+
+
+def test_chat_ask_and_history_persistence(tmp_path: Path):
+    sit = _make_situation_with_distant_findings()
+    p1 = DoctrinePassage(
+        citation_id="D1",
+        text="Doctrine talweg",
+        source_file="GDO.pdf",
+        title="Talweg",
+        section="Sécurité",
+    )
+    doc_report = DoctrineReport(passages=[p1])
+    provider = FakeLLMProvider("Il convient d'engager un repli préventif [D1].")
+
+    chat_file = tmp_path / "chat.json"
+    service = ChatService(
+        situation=sit,
+        doctrine_report=doc_report,
+        provider=provider,
+        chat_path=chat_file,
+    )
+
+    user_msg, asst_msg = service.ask("Quelle est la consigne ?")
+
+    assert user_msg.role == "user"
+    assert asst_msg.role == "assistant"
+    assert asst_msg.citations == ["D1"]
+    assert len(service.history) == 2
+
+    # Check file persistence
+    assert chat_file.exists()
+    loaded = load_chat_history(chat_file)
+    assert len(loaded) == 2
+    assert loaded[1].text == "Il convient d'engager un repli préventif [D1]."
