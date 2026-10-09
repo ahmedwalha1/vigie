@@ -14,7 +14,7 @@ from fastapi import APIRouter, BackgroundTasks, Form, HTTPException, Query, Uplo
 from shapely.geometry import Point, shape
 
 from cell.analyses.routes import compute_candidate_route
-from cell.api.dependencies import app_state, validate_incident_id
+from cell.api.dependencies import app_state, resolve_incident_file, validate_incident_id
 from cell.incident.toa import ToAGrid
 from cell.incident.validate import validate_incident
 from cell.layers.roadgraph import load_road_network
@@ -70,12 +70,10 @@ async def validate_incident_file(
 
 def _run_build_job(incident_id: str) -> None:
     """Synchronous worker function to run the full SituationBuilder pipeline."""
-    inc_dir = app_state.store.get_incident_dir(incident_id)
-    cache_root = app_state.store.base_dir.parent / "cache"
+    data_dir = app_state.store.base_dir.parent
     build_situation(
-        incident_dir=inc_dir,
-        cache_root=cache_root,
-        config=app_state.config,
+        incident_id=incident_id,
+        data_dir=data_dir,
     )
 
 
@@ -192,7 +190,7 @@ def get_build_status(incident_id: str) -> dict[str, Any]:
     """Get current build status (BuildStatus) (05 §6)."""
     validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
-    status_file = inc_dir / "cache" / "status.json"
+    status_file = resolve_incident_file(inc_dir, "status.json")
     if not status_file.exists():
         return {"state": "idle", "steps": []}
     with open(status_file, encoding="utf-8") as f:
@@ -204,7 +202,7 @@ def get_situation(incident_id: str) -> dict[str, Any]:
     """Get Situation Object (05 §6)."""
     validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
-    sit_file = inc_dir / "cache" / "situation.json"
+    sit_file = resolve_incident_file(inc_dir, "situation.json")
     if not sit_file.exists():
         raise HTTPException(status_code=404, detail={"error": {"code": "not_built", "message": "Situation non construite"}})
     with open(sit_file, encoding="utf-8") as f:
@@ -249,7 +247,7 @@ def get_eta_point(
     """Query fire arrival time for a specific coordinate (FR-8, F-2)."""
     validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
-    toa_tif = inc_dir / "cache" / "toa.tif"
+    toa_tif = resolve_incident_file(inc_dir, "toa.tif")
     if not toa_tif.exists():
         raise HTTPException(status_code=404, detail={"error": {"code": "no_toa", "message": "Surface ToA non construite"}})
     grid = ToAGrid.load(toa_tif)
@@ -268,7 +266,7 @@ def get_eta_geometry(
     """Query first/last contact for an arbitrary GeoJSON geometry (FR-8)."""
     validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
-    toa_tif = inc_dir / "cache" / "toa.tif"
+    toa_tif = resolve_incident_file(inc_dir, "toa.tif")
     if not toa_tif.exists():
         raise HTTPException(status_code=404, detail={"error": {"code": "no_toa", "message": "Surface ToA non construite"}})
     grid = ToAGrid.load(toa_tif)
@@ -293,14 +291,14 @@ def get_layer_geojson(
 
     # 1. Polygons layer
     if layer_name == "polygons":
-        poly_gpkg = inc_dir / "cache" / "polygons.gpkg"
+        poly_gpkg = resolve_incident_file(inc_dir, "polygons.gpkg")
         if not poly_gpkg.exists():
             raise HTTPException(status_code=404, detail={"error": {"code": "not_found", "message": "Layer not found"}})
         gdf = gpd.read_file(poly_gpkg, layer="steps").to_crs("EPSG:4326")
         return json.loads(gdf.to_json())
 
     # 2. Findings-based layers
-    sit_file = inc_dir / "cache" / "situation.json"
+    sit_file = resolve_incident_file(inc_dir, "situation.json")
     if not sit_file.exists():
         raise HTTPException(status_code=404, detail={"error": {"code": "not_found", "message": "Situation non construite"}})
     sit = SituationObject.model_validate_json(sit_file.read_text(encoding="utf-8"))

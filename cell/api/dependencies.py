@@ -25,6 +25,17 @@ def validate_incident_id(incident_id: str) -> str:
     return incident_id
 
 
+def resolve_incident_file(inc_dir: Any, filename: str) -> Any:
+    """Resolve file that could reside directly in inc_dir or in inc_dir/cache."""
+    direct = inc_dir / filename
+    if direct.exists():
+        return direct
+    cached = inc_dir / "cache" / filename
+    if cached.exists():
+        return cached
+    return direct
+
+
 class AppState:
     """Application-level dependencies and singletons."""
 

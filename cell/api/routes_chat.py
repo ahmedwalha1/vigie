@@ -10,7 +10,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 
-from cell.api.dependencies import app_state, validate_incident_id
+from cell.api.dependencies import app_state, resolve_incident_file, validate_incident_id
 from cell.doctrine.triggers import DoctrineReport
 from cell.llm.chat import ChatMessage, ChatService, load_chat_history, save_chat_history
 from cell.situation.model import SituationObject
@@ -53,13 +53,13 @@ async def chat_sse_endpoint(
     focus = payload.get("focus")
 
     inc_dir = app_state.store.get_incident_dir(incident_id)
-    sit_file = inc_dir / "cache" / "situation.json"
+    sit_file = resolve_incident_file(inc_dir, "situation.json")
     if not sit_file.exists():
         raise HTTPException(status_code=404, detail={"error": {"code": "not_built", "message": "Situation non construite"}})
 
     sit = SituationObject.model_validate_json(sit_file.read_text(encoding="utf-8"))
 
-    doc_file = inc_dir / "cache" / "doctrine.json"
+    doc_file = resolve_incident_file(inc_dir, "doctrine.json")
     doc_report = DoctrineReport.model_validate_json(doc_file.read_text(encoding="utf-8")) if doc_file.exists() else DoctrineReport()
 
     chat_path = inc_dir / "chat.json"

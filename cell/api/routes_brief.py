@@ -10,7 +10,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Query, Response
 from fastapi.responses import FileResponse, StreamingResponse
 
-from cell.api.dependencies import app_state, validate_incident_id
+from cell.api.dependencies import app_state, resolve_incident_file, validate_incident_id
 from cell.doctrine.retriever import DoctrinePassage
 from cell.doctrine.triggers import DoctrineReport, TriggerEngine
 from cell.export.docx import export_brief_docx
@@ -35,7 +35,7 @@ def get_doctrine_report(incident_id: str) -> dict[str, Any]:
     """Get triggered queries and passages from doctrine.json (05 §6)."""
     validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
-    doc_file = inc_dir / "cache" / "doctrine.json"
+    doc_file = resolve_incident_file(inc_dir, "doctrine.json")
     if not doc_file.exists():
         # Fallback to empty report
         return DoctrineReport().model_dump()
@@ -84,14 +84,14 @@ async def generate_brief_sse(incident_id: str) -> StreamingResponse:
     """Generate brief via SSE streaming (05 §6, FR-44)."""
     validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
-    sit_file = inc_dir / "cache" / "situation.json"
+    sit_file = resolve_incident_file(inc_dir, "situation.json")
     if not sit_file.exists():
         raise HTTPException(status_code=404, detail={"error": {"code": "not_built", "message": "Situation non construite"}})
 
     sit = SituationObject.model_validate_json(sit_file.read_text(encoding="utf-8"))
 
     # Load or run doctrine triggers
-    doc_file = inc_dir / "cache" / "doctrine.json"
+    doc_file = resolve_incident_file(inc_dir, "doctrine.json")
     if doc_file.exists():
         doc_report = DoctrineReport.model_validate_json(doc_file.read_text(encoding="utf-8"))
     else:
@@ -161,7 +161,7 @@ def export_brief(
     brief = Brief.model_validate_json(target.read_text(encoding="utf-8"))
 
     # Passages
-    doc_file = inc_dir / "cache" / "doctrine.json"
+    doc_file = resolve_incident_file(inc_dir, "doctrine.json")
     passages: list[DoctrinePassage] = []
     if doc_file.exists():
         doc_report = DoctrineReport.model_validate_json(doc_file.read_text(encoding="utf-8"))
