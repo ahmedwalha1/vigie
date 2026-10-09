@@ -32,6 +32,7 @@ from cell.config import compute_config_hash, load_config
 from cell.incident.spread import compute_spread_metrics
 from cell.incident.toa import compute_toa
 from cell.incident.validate import validate_incident
+from cell.layers.roadgraph import load_graph_payload
 from cell.layers.water import OSMWaterPointProvider
 from cell.layers.weather import WeatherClient, build_weather_object
 from cell.situation.model import SituationObject
@@ -90,6 +91,14 @@ class StatusTracker:
         self.state = "done"
         self._write()
 
+
+# data-gap notes cached by older OSM builds were written in English
+_GAPS_FR = {
+    "surface and width missing from road extract": "Revêtement et largeur des routes absents de l'extraction OSM",
+    "power towers absent (lines only)": "Pylônes électriques absents (lignes seulement)",
+    "hydrants and fire tanks absent from OSM extract": "Poteaux incendie et citernes DFCI absents de l'extraction OSM",
+    "campsites omitted; care homes dependent on name matching": "Campings non traités ; maisons de retraite repérées par leur nom",
+}
 
 def build_situation(
     incident_id: str,
@@ -168,7 +177,7 @@ def build_situation(
         try:
             with open(manifest_file, encoding="utf-8") as f:
                 manifest_data = json.load(f)
-            data_gaps.extend(manifest_data.get("osm", {}).get("data_gaps", []))
+            data_gaps.extend(_GAPS_FR.get(g, g) for g in manifest_data.get("osm", {}).get("data_gaps", []))
         except Exception:
             pass
     else:
@@ -270,9 +279,12 @@ def build_situation(
     )
 
     # Analysis 2: Access
+    road_payload = load_graph_payload(cache_root)
     access_analysis = analyze_access(
         toa_grid=toa_grid,
         edges_gdf=gdf_roads if gdf_roads is not None else gpd.GeoDataFrame(),
+        dead_ends=road_payload.get("dead_ends_gdf"),
+        single_access_zones=road_payload.get("single_access_gdf"),
     )
 
     # Analysis 3: Terrain

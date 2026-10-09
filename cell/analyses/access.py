@@ -13,7 +13,14 @@ from shapely.geometry import box
 
 from cell.config import load_config
 from cell.incident.toa import ToAGrid
-from cell.situation.model import AccessAnalysis, Finding, GeometryRef, determine_severity
+from cell.situation.model import (
+    ROAD_CLASS_FR,
+    AccessAnalysis,
+    Finding,
+    GeometryRef,
+    determine_severity,
+    when_fr,
+)
 
 transformer_2154_to_4326 = pyproj.Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
 
@@ -46,6 +53,8 @@ def analyze_access(
             edges_2154 = edges_2154.to_crs("EPSG:2154")
 
         candidate_roads = edges_2154[edges_2154.intersects(burned_box)]
+        # footpaths, steps and rough tracks are not routes for fire trucks
+        candidate_roads = candidate_roads[candidate_roads["fclass"].isin(cfg.thresholds.truck_roads.fclasses)]
 
         for _, road in candidate_roads.iterrows():
             geom = road.geometry
@@ -68,9 +77,10 @@ def analyze_access(
                 medium_eta_min=med_eta,
             )
 
-            road_name = str(road.get("name") or road.get("ref") or road.get("fclass") or "Route")
             fclass = str(road.get("fclass") or "unclassified")
-            title = f"Route {road_name} coupée à T+{int(cut_time_min)}min"
+            road_name = str(road.get("name") or road.get("ref") or "")
+            label = ROAD_CLASS_FR.get(fclass, "Route")
+            title = f"{label}{f' {road_name}' if road_name else ''} coupée {when_fr(cut_time_min)}"
 
             pt_repr = geom.representative_point()
             lon, lat = transformer_2154_to_4326.transform(pt_repr.x, pt_repr.y)

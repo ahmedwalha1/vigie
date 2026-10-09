@@ -11,7 +11,7 @@ import datetime
 from typing import Any
 
 from cell.config import load_config
-from cell.situation.model import Finding, GeometryRef, determine_severity
+from cell.situation.model import Finding, GeometryRef, determine_severity, when_fr
 
 
 def analyze_weather_impact(
@@ -40,10 +40,7 @@ def analyze_weather_impact(
         to_deg = float(shift.get("to_deg", 0.0))
 
         sev = "critical" if t_min <= crit_eta else "high"
-        title = (
-            f"Bascule de vent prévue à T+{int(t_min)}min "
-            f"({from_deg:.0f}° → {to_deg:.0f}°, rotation {delta:.0f}°)"
-        )
+        title = f"Bascule de vent {when_fr(t_min)} ({from_deg:.0f}° → {to_deg:.0f}°, rotation {delta:.0f}°)"
 
         findings.append(Finding(
             id=f"weather:shift:{idx + 1}",
@@ -62,7 +59,10 @@ def analyze_weather_impact(
         ))
 
     # 2. Gust Peaks (A-8, FR-25, FR-32)
-    for idx, gust in enumerate(weather_data.get("gust_peaks", [])):
+    # only peaks inside the simulation, and the three strongest: one finding per hour floods the list
+    in_window = [g for g in weather_data.get("gust_peaks", []) if float(g.get("time_min", 0.0)) >= 0.0]
+    strongest = sorted(in_window, key=lambda g: float(g.get("gust_kmh", 0.0)), reverse=True)[:3]
+    for idx, gust in enumerate(sorted(strongest, key=lambda g: float(g.get("time_min", 0.0)))):
         t_min = float(gust.get("time_min", 0.0))
         gust_kmh = float(gust.get("gust_kmh", 0.0))
 
@@ -73,7 +73,7 @@ def analyze_weather_impact(
             medium_eta_min=med_eta,
         )
 
-        title = f"Pic de rafales prévu à T+{int(t_min)}min ({gust_kmh:.0f} km/h)"
+        title = f"Rafales jusqu'à {gust_kmh:.0f} km/h {when_fr(t_min)}"
 
         findings.append(Finding(
             id=f"weather:gust:{idx + 1}",

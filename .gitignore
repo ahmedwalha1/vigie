@@ -20,3 +20,10 @@ fixtures/real/
 # Node / Frontend
 node_modules/
 frontend/dist/
+
+# copied from node_modules by frontend/scripts/copy-maplibre-worker.mjs
+frontend/public/maplibre/
+
+# tool output
+.playwright-mcp/
+*.log

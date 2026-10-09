@@ -5,9 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 import httpx
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from cell.api.dependencies import app_state
+from cell.auth import require_user
 from cell.config import compute_config_hash
 
 router = APIRouter(tags=["system"])
@@ -42,7 +43,7 @@ def health_check() -> dict[str, Any]:
     }
 
 
-@router.get("/config")
+@router.get("/config", dependencies=[Depends(require_user)])
 def get_effective_config() -> dict[str, Any]:
     """Get effective configuration and deterministic config hash (05 §6, F-10)."""
     cfg = app_state.config

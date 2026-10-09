@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
+import re
+import unicodedata
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -13,8 +16,9 @@ from fastapi.responses import FileResponse, StreamingResponse
 from cell.api.dependencies import app_state, resolve_incident_file, validate_incident_id
 from cell.doctrine.retriever import DoctrinePassage
 from cell.doctrine.triggers import DoctrineReport, TriggerEngine
-from cell.export.docx import export_brief_docx
+from cell.export.docx import ReportContext, export_brief_docx
 from cell.export.markdown import export_brief_markdown
+from cell.export.report import build_report_context
 from cell.llm.brief import (
     Brief,
     compute_doctrine_hash,
@@ -144,6 +148,32 @@ async def generate_brief_sse(incident_id: str) -> StreamingResponse:
     return StreamingResponse(sse_event_generator(), media_type="text/event-stream")
 
 
+def _file_stem(name: str, version: int) -> str:
+    """ASCII file name from the fire name, e.g. 'Feu de Rebaute (Aude)' -> 'Feu_de_Rebaute_Aude_note_v1'."""
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    slug = re.sub(r"[^A-Za-z0-9]+", "_", ascii_name).strip("_") or "sinistre"
+    return f"{slug}_note_v{version}"
+
+
+def _report_context(incident_id: str, inc_dir: Any) -> ReportContext | None:
+    """Map, weather and key figures for the Word report; None when the situation is not built."""
+    sit_file = inc_dir / "situation.json"
+    if not sit_file.exists():
+        return None
+    try:
+        inc = app_state.store.get(incident_id)
+        situation = json.loads(sit_file.read_text(encoding="utf-8"))
+        findings = SituationObject.model_validate(situation).all_findings()
+        cache_root = app_state.store.base_dir.parent / "cache" / str(inc.departement)
+        return build_report_context(
+            name=inc.name, departement=str(inc.departement), t0=inc.t0, duration_min=inc.duration_min,
+            inc_dir=inc_dir, cache_root=cache_root, situation=situation, findings=findings,
+        )
+    except Exception:  # noqa: BLE001 - never block the download: fall back to the plain note
+        logging.getLogger(__name__).warning("report context failed", exc_info=True)
+        return None
+
+
 @router.get("/{incident_id}/briefs/{version}/export")
 def export_brief(
     incident_id: str,
@@ -172,10 +202,10 @@ def export_brief(
 
     if format.lower() == "docx":
         docx_path = export_dir / f"brief_v{version}.docx"
-        export_brief_docx(brief, passages, docx_path)
+        export_brief_docx(brief, passages, docx_path, _report_context(incident_id, inc_dir))
         return FileResponse(
             docx_path,
-            filename=f"note_situation_v{version}.docx",
+            filename=_file_stem(app_state.store.get(incident_id).name, version) + ".docx",
             media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         )
     else:
@@ -183,6 +213,6 @@ def export_brief(
         export_brief_markdown(brief, passages, md_path)
         return FileResponse(
             md_path,
-            filename=f"note_situation_v{version}.md",
+            filename=_file_stem(app_state.store.get(incident_id).name, version) + ".md",
             media_type="text/markdown; charset=utf-8",
         )

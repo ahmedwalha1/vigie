@@ -11,13 +11,13 @@ Frontend: Vite + React + TypeScript + MapLibre GL, plain CSS variables. No datab
 LLM: provider interface, default Ollama (`qwen2.5:7b-instruct`). Weather: Open-Meteo (cached). RAG: `FirefighterRAGEngine` imported in-process from `rag.repo_path` in `config.yaml`.
 
 ## Layout
-`cell/` (incident, layers, analyses, situation, doctrine, llm, export, api), `tests/`, `fixtures/`, `frontend/`, `config.yaml`, `rules.yaml`, `config/fuel_mapping.yaml`, `data/` (gitignored).
+`cell/` (incident, layers incl. `layers/export.py` = map layer export, analyses, situation, doctrine, llm, export, api), `tests/`, `fixtures/`, `frontend/` (see `frontend/README.md`: `api/`, `components/`, `features/{map,findings,brief,chat,incidents}`, `lib/`, `styles/`), `config.yaml`, `rules.yaml`, `config/fuel_mapping.yaml`, `data/` (gitignored).
 
 ## Commands
 - Install: `pip install -e .[dev]` ; `cd frontend && npm install`
 - Test: `pytest` (no GPU/network/Ollama needed) ; lint: `ruff check .`
 - Cache: `python -m cell.cli build-cache --dept 11`
-- Run: `ollama serve` ; `python -m uvicorn cell.api.app:app --host 127.0.0.1 --port 8001` ; `cd frontend && npm run dev`
+- Run: `ollama serve` ; `cd frontend && npm run build` ; `python -m uvicorn cell.api.app:app --host 127.0.0.1 --port 8001` (serves API + UI on :8001) ; UI dev: `cd frontend && npm run dev`
 - Type-check UI: `cd frontend && npm run build`
 
 ## Conventions

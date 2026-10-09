@@ -1,15 +1,18 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+const api = 'http://127.0.0.1:8001'
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
     proxy: {
-      '/health': 'http://127.0.0.1:8001',
-      '/config': 'http://127.0.0.1:8001',
-      '/incidents': 'http://127.0.0.1:8001',
+      '/health': api,
+      '/config': api,
+      '/auth': api,
+      '/incidents': api,
     },
   },
 })

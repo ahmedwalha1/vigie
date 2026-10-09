@@ -17,6 +17,9 @@ from typing import Any
 
 import geopandas as gpd
 import igraph as ig
+import numpy as np
+import pandas as pd
+import shapely
 from shapely.geometry import Point
 
 from cell.config import compute_config_hash, load_config
@@ -83,6 +86,41 @@ def _snap_coord(x: float, y: float, precision_m: float = 1.0) -> tuple[float, fl
     return (round(x / precision_m) * precision_m, round(y / precision_m) * precision_m)
 
 
+def _node_roads(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Split roads at crossings and T-junctions so intersections become graph nodes.
+
+    The OSM export keeps whole ways, so junctions in the middle of a way are not endpoints and
+    the endpoint-only graph would be disconnected (every spur a "dead end"). Bridges and
+    tunnels are left whole: they must not connect to the roads they pass over.
+    """
+    if len(gdf) == 0:
+        return gdf
+
+    def flag(col: str) -> np.ndarray:
+        if col not in gdf.columns:
+            return np.zeros(len(gdf), dtype=bool)
+        return gdf[col].astype(str).str.upper().isin(["T", "TRUE", "YES", "1"]).to_numpy()
+
+    special = flag("bridge") | flag("tunnel")
+    plain = gdf[~special]
+    if len(plain) == 0:
+        return gdf
+
+    parts, owner = shapely.get_parts(plain.geometry.values, return_index=True)
+    keep = ~shapely.is_empty(parts) & (shapely.get_type_id(parts) == 1)
+    parts, owner = parts[keep], owner[keep]
+    if len(parts) == 0:
+        return gdf
+    noded = shapely.get_parts(shapely.node(shapely.multilinestrings(parts)))
+    mids = shapely.line_interpolate_point(noded, 0.5, normalized=True)
+    tree = shapely.STRtree(parts)
+    hit_in, hit_tree = tree.query_nearest(mids, max_distance=0.5, all_matches=False)
+    pieces = plain.iloc[owner[hit_tree]].copy()
+    pieces["geometry"] = noded[hit_in]
+    pieces = pieces[pieces.geometry.length > 0]
+    return gpd.GeoDataFrame(pd.concat([pieces, gdf[special]], ignore_index=True), crs=gdf.crs)
+
+
 def build_road_graph(
     gdf_truck_roads: gpd.GeoDataFrame,
     speeds_kmh: dict[str, float] | None = None,
@@ -93,6 +131,7 @@ def build_road_graph(
         speeds_kmh = DEFAULT_SPEEDS_KMH
 
     default_speed = speeds_kmh.get("default", 30.0)
+    gdf_truck_roads = _node_roads(gdf_truck_roads)
 
     node_to_id: dict[tuple[float, float], int] = {}
     edges_list: list[tuple[int, int]] = []
@@ -193,6 +232,19 @@ def build_road_graph(
     return g, gdf_edges
 
 
+def _count_buildings_near(
+    geoms: list,
+    gdf_buildings: gpd.GeoDataFrame | None,
+) -> list[int]:
+    """Number of buildings intersecting each geometry (vectorised spatial-index query)."""
+    if not geoms:
+        return []
+    if gdf_buildings is None or len(gdf_buildings) == 0:
+        return [0] * len(geoms)
+    pairs = gdf_buildings.sindex.query(np.asarray(geoms, dtype=object), predicate="intersects")
+    return np.bincount(pairs[0], minlength=len(geoms)).tolist()
+
+
 def detect_dead_ends(
     graph: ig.Graph,
     edges_gdf: gpd.GeoDataFrame,
@@ -200,57 +252,64 @@ def detect_dead_ends(
     buffer_building_m: float = 100.0,
 ) -> gpd.GeoDataFrame:
     """Identify dead ends (cul-de-sacs, degree-1 nodes) and associated buildings (FR-17)."""
+    columns = ["dead_end_id", "node_id", "edge_id", "name", "buildings_count", "geometry"]
+    crs = edges_gdf.crs or "EPSG:2154"
     if graph.vcount() == 0 or len(edges_gdf) == 0:
-        return gpd.GeoDataFrame(
-            columns=["dead_end_id", "node_id", "edge_id", "name", "buildings_count", "geometry"],
-            crs=edges_gdf.crs or "EPSG:2154",
-        )
+        return gpd.GeoDataFrame(columns=columns, crs=crs)
 
-    degrees = graph.degree()
-    degree_1_nodes = [vid for vid, deg in enumerate(degrees) if deg == 1]
-
-    dead_end_records = []
-    # Spatial index for buildings
-    bldg_sindex = gdf_buildings.sindex if gdf_buildings is not None and len(gdf_buildings) > 0 else None
-
-    for node_id in degree_1_nodes:
-        x, y = graph.vs[node_id]["x"], graph.vs[node_id]["y"]
-        pt = Point(x, y)
-
-        incident_edges = graph.incident(node_id)
-        if not incident_edges:
+    names = edges_gdf.drop_duplicates("edge_id").set_index("edge_id")["name"].to_dict()
+    node_ids: list[int] = []
+    edge_ids: list[int] = []
+    for vid, deg in enumerate(graph.degree()):
+        if deg != 1:
             continue
-        edge_id = incident_edges[0]
-        matching = edges_gdf[edges_gdf["edge_id"] == edge_id]
-        if len(matching) == 0:
-            continue
-        edge_row = matching.iloc[0]
+        inc = graph.incident(vid)
+        if inc and inc[0] in names:
+            node_ids.append(vid)
+            edge_ids.append(inc[0])
+    if not node_ids:
+        return gpd.GeoDataFrame(columns=columns, crs=crs)
 
-        # Check buildings within buffer of dead end point
-        buildings_count = 0
-        if bldg_sindex is not None and gdf_buildings is not None:
-            buf = pt.buffer(buffer_building_m)
-            possible = list(bldg_sindex.intersection(buf.bounds))
-            if possible:
-                candidates = gdf_buildings.iloc[possible]
-                buildings_count = int(candidates.intersects(buf).sum())
+    xs = np.asarray(graph.vs["x"], dtype=float)[node_ids]
+    ys = np.asarray(graph.vs["y"], dtype=float)[node_ids]
+    points = shapely.points(xs, ys)
+    counts = _count_buildings_near(list(shapely.buffer(points, buffer_building_m)), gdf_buildings)
+    return gpd.GeoDataFrame(
+        {
+            "dead_end_id": [f"deadend_{i + 1}" for i in range(len(node_ids))],
+            "node_id": node_ids,
+            "edge_id": edge_ids,
+            "name": [names[e] for e in edge_ids],
+            "buildings_count": counts,
+            "geometry": points,
+        },
+        crs=crs,
+    )
 
-        dead_end_records.append({
-            "dead_end_id": f"deadend_{len(dead_end_records) + 1}",
-            "node_id": node_id,
-            "edge_id": edge_id,
-            "name": edge_row["name"],
-            "buildings_count": buildings_count,
-            "geometry": pt,
-        })
 
-    if not dead_end_records:
-        return gpd.GeoDataFrame(
-            columns=["dead_end_id", "node_id", "edge_id", "name", "buildings_count", "geometry"],
-            crs=edges_gdf.crs or "EPSG:2154",
-        )
-
-    return gpd.GeoDataFrame(dead_end_records, crs=edges_gdf.crs or "EPSG:2154")
+def _small_side(
+    graph_inc: list[list[int]],
+    ends: list[tuple[int, int]],
+    bridge: int,
+    start: int,
+    limit: int,
+) -> set[int] | None:
+    """Nodes reachable from `start` without crossing `bridge`; None if more than `limit` nodes."""
+    seen = {start}
+    stack = [start]
+    while stack:
+        n = stack.pop()
+        for e in graph_inc[n]:
+            if e == bridge:
+                continue
+            a, b = ends[e]
+            m = b if a == n else a
+            if m not in seen:
+                seen.add(m)
+                if len(seen) > limit:
+                    return None
+                stack.append(m)
+    return seen
 
 
 def detect_single_access_zones(
@@ -260,102 +319,63 @@ def detect_single_access_zones(
     max_zone_edges: int = 100,
     buffer_m: float = 50.0,
 ) -> gpd.GeoDataFrame:
-    """Identify single-access zones isolated by bridges or cut edges (FR-17)."""
+    """Identify single-access zones isolated by bridges (graph cut edges) (FR-17).
+
+    A zone is the smaller side of a bridge, kept when it has at most `max_zone_edges` nodes
+    and contains buildings (or the bridge is a physical bridge). Each bridge costs one bounded
+    traversal, so the whole pass is linear in the number of bridges.
+    """
+    columns = ["zone_id", "bridge_edge_id", "bridge_name", "buildings_count", "geometry"]
+    crs = edges_gdf.crs or "EPSG:2154"
     if graph.ecount() == 0 or len(edges_gdf) == 0:
-        return gpd.GeoDataFrame(
-            columns=["zone_id", "bridge_edge_id", "bridge_name", "buildings_count", "geometry"],
-            crs=edges_gdf.crs or "EPSG:2154",
-        )
+        return gpd.GeoDataFrame(columns=columns, crs=crs)
 
-    # 1. Graph bridges (cut edges whose removal disconnects the component)
-    bridge_edge_indices = set(graph.bridges())
+    by_edge = edges_gdf.drop_duplicates("edge_id").set_index("edge_id")
+    geoms_by_edge = by_edge.geometry.to_dict()
+    inc = graph.get_inclist()
+    ends = graph.get_edgelist()
+    edge_attr = graph.es["edge_id"] if "edge_id" in graph.es.attributes() else list(range(graph.ecount()))
 
-    # 2. Also physical bridges marked in OSM
-    for idx, row in edges_gdf.iterrows():
-        if row["bridge"]:
-            bridge_edge_indices.add(int(row["edge_id"]))
+    zone_lines: list[list] = []
+    meta: list[tuple[int, str, bool]] = []  # (edge_id, bridge_name, is_physical_bridge)
+    fallback_pts: list = []
+    for b in graph.bridges():
+        u, v = ends[b]
+        side = _small_side(inc, ends, b, u, max_zone_edges)
+        if side is None:
+            side = _small_side(inc, ends, b, v, max_zone_edges)
+        if side is None:
+            continue  # both sides are large: not a single-access pocket
+        zone_edge_ids = {e for n in side for e in inc[n] if e != b and ends[e][0] in side and ends[e][1] in side}
+        lines = [geoms_by_edge[edge_attr[e]] for e in zone_edge_ids if edge_attr[e] in geoms_by_edge]
+        bridge_id = edge_attr[b]
+        row = by_edge.loc[bridge_id] if bridge_id in by_edge.index else None
+        zone_lines.append(lines)
+        meta.append((bridge_id, (row["name"] if row is not None else "") or "Pont / Voie unique", bool(row["bridge"]) if row is not None else False))
+        n0 = next(iter(side))
+        fallback_pts.append(Point(graph.vs[n0]["x"], graph.vs[n0]["y"]))
 
+    if not zone_lines:
+        return gpd.GeoDataFrame(columns=columns, crs=crs)
+
+    polys = [
+        (shapely.union_all(lines) if lines else pt).buffer(buffer_m)
+        for lines, pt in zip(zone_lines, fallback_pts, strict=True)
+    ]
+    counts = _count_buildings_near(polys, gdf_buildings)
     zones = []
-    bldg_sindex = gdf_buildings.sindex if gdf_buildings is not None and len(gdf_buildings) > 0 else None
-
-    # Edge lookup map
-    edge_map = {row["edge_id"]: row for _, row in edges_gdf.iterrows()}
-
-    for edge_id in bridge_edge_indices:
-        if edge_id >= graph.ecount():
-            continue
-
-        edge = graph.es[edge_id]
-        u, v = edge.source, edge.target
-
-        # Create graph without this edge to measure disconnected components
-        g_copy = graph.copy()
-        g_copy.delete_edges([edge_id])
-
-        # Get connected components
-        comps = g_copy.connected_components()
-        comp_u = [n for n in comps if u in n]
-        comp_v = [n for n in comps if v in n]
-
-        if not comp_u or not comp_v or comp_u[0] == comp_v[0]:
-            continue
-
-        nodes_u = comp_u[0]
-        nodes_v = comp_v[0]
-
-        # The single access zone is the smaller side containing buildings
-        smaller_nodes = nodes_u if len(nodes_u) <= len(nodes_v) else nodes_v
-        if len(smaller_nodes) > max_zone_edges:
-            continue
-
-        # Collect edges within the smaller component
-        zone_edges = [
-            e_idx
-            for e_idx in range(g_copy.ecount())
-            if (g_copy.es[e_idx].source in smaller_nodes and g_copy.es[e_idx].target in smaller_nodes)
-        ]
-
-        # Geometries of edges in isolated zone (plus the cut edge itself)
-        zone_geoms = [
-            edge_map[orig_id].geometry
-            for orig_id in [g_copy.es[eid]["edge_id"] for eid in zone_edges if "edge_id" in g_copy.es.attributes()]
-            if orig_id in edge_map
-        ]
-
-        if not zone_geoms:
-            # At minimum, end node of bridge
-            p_node = Point(graph.vs[smaller_nodes[0]]["x"], graph.vs[smaller_nodes[0]]["y"])
-            zone_poly = p_node.buffer(buffer_m)
-        else:
-            multi_line = gpd.GeoSeries(zone_geoms).union_all()
-            zone_poly = multi_line.buffer(buffer_m)
-
-
-        # Count buildings in zone
-        buildings_count = 0
-        if bldg_sindex is not None and gdf_buildings is not None:
-            possible = list(bldg_sindex.intersection(zone_poly.bounds))
-            if possible:
-                candidates = gdf_buildings.iloc[possible]
-                buildings_count = int(candidates.intersects(zone_poly).sum())
-
-        # If zone contains buildings, it is an operational single-access zone
-        if buildings_count > 0 or edge_map[edge_id]["bridge"]:
+    for poly, count, (bridge_id, name, physical) in zip(polys, counts, meta, strict=True):
+        if count > 0 or physical:
             zones.append({
                 "zone_id": f"zone_{len(zones) + 1}",
-                "bridge_edge_id": edge_id,
-                "bridge_name": edge_map[edge_id]["name"] or "Pont / Voie unique",
-                "buildings_count": buildings_count,
-                "geometry": zone_poly,
+                "bridge_edge_id": bridge_id,
+                "bridge_name": name,
+                "buildings_count": count,
+                "geometry": poly,
             })
-
     if not zones:
-        return gpd.GeoDataFrame(
-            columns=["zone_id", "bridge_edge_id", "bridge_name", "buildings_count", "geometry"],
-            crs=edges_gdf.crs or "EPSG:2154",
-        )
-
-    return gpd.GeoDataFrame(zones, crs=edges_gdf.crs or "EPSG:2154")
+        return gpd.GeoDataFrame(columns=columns, crs=crs)
+    return gpd.GeoDataFrame(zones, crs=crs)
 
 
 def build_road_graph_cache(
@@ -493,22 +513,23 @@ def build_road_graph_cache(
     }
 
 
-def load_road_network(pkl_or_dir: Path | str) -> ig.Graph:
-    """Load cached road igraph.Graph from roads.pkl or department directory."""
+def load_graph_payload(pkl_or_dir: Path | str) -> dict[str, Any]:
+    """Cached road network payload: graph, edges_gdf, dead_ends_gdf, single_access_gdf (empty dict if absent)."""
     path = Path(pkl_or_dir)
-    if path.is_dir():
-        pkl_path = path / "graph" / "roads.pkl"
-    else:
-        pkl_path = path
-
+    pkl_path = path / "graph" / "roads.pkl" if path.is_dir() else path
     if not pkl_path.exists():
-        return ig.Graph()
-
+        return {}
     with open(pkl_path, "rb") as f:
         data = pickle.load(f)
-        if isinstance(data, tuple) and len(data) >= 1:
-            return data[0]
-        elif isinstance(data, ig.Graph):
-            return data
-    return ig.Graph()
+    if isinstance(data, dict):
+        return data
+    if isinstance(data, tuple) and data:
+        return {"graph": data[0]}
+    if isinstance(data, ig.Graph):
+        return {"graph": data}
+    return {}
 
+
+def load_road_network(pkl_or_dir: Path | str) -> ig.Graph:
+    """Cached road igraph.Graph from roads.pkl or a département cache directory."""
+    return load_graph_payload(pkl_or_dir).get("graph") or ig.Graph()

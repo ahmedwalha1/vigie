@@ -1,0 +1,75 @@
+/* Design tokens. Brand colour comes from the EDHEC / Climate Innov banner (#551530). */
+:root {
+  --brand: #551530;
+  --brand-hover: #6d1c3e;
+  --on-brand: #ffffff;
+
+  --bg: #f6f1f3;
+  --surface: #ffffff;
+  --surface-2: #f0e7eb;
+  --surface-3: #e6d9df;
+  --border: #dccbd3;
+  --text: #2a1520;
+  --text-muted: #6c5560;
+  --link: #8a1f4f;
+
+  --primary: #551530;
+  --primary-hover: #6d1c3e;
+  --on-primary: #ffffff;
+  --accent: #c2410c; /* fire */
+  --focus: #1d5fb8;
+
+  --critical: #b42318;
+  --high: #c2410c;
+  --medium: #8a5a00;
+  --low: #1d5fb8;
+  --ok: #12795a;
+  --critical-bg: #fdeceb;
+  --high-bg: #fdeee3;
+  --medium-bg: #fbf1d9;
+  --low-bg: #e6eefa;
+
+  --map-chip-bg: rgba(255, 255, 255, 0.94);
+  --shadow: 0 4px 18px rgba(42, 21, 32, 0.18);
+
+  --font-ui: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --header-h: 60px;
+  --panel-w: 460px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #120a0f;
+  --surface: #1c1118;
+  --surface-2: #27171f;
+  --surface-3: #33202b;
+  --border: #46303b;
+  --text: #f6eef1;
+  --text-muted: #b9a3ac;
+  --link: #f08cb4;
+
+  --primary: #8f2a5a;
+  --primary-hover: #a6336a;
+  --on-primary: #ffffff;
+  --accent: #ff8a3d;
+  --focus: #6cb0ff;
+
+  --critical: #ff6b64;
+  --high: #ff8a3d;
+  --medium: #f5b93e;
+  --low: #6cb0ff;
+  --ok: #3fb68b;
+  --critical-bg: rgba(255, 107, 100, 0.14);
+  --high-bg: rgba(255, 138, 61, 0.14);
+  --medium-bg: rgba(245, 185, 62, 0.14);
+  --low-bg: rgba(108, 176, 255, 0.14);
+
+  --map-chip-bg: rgba(28, 17, 24, 0.92);
+  --shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}

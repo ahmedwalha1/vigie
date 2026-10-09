@@ -14,10 +14,34 @@ from pathlib import Path
 from typing import Any
 
 import geopandas as gpd
+import numpy as np
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.ops import unary_union
 
 from cell.config import compute_config_hash, load_config
+
+
+def fuel_distance_from_raster(buildings: gpd.GeoDataFrame, fuel_tif: Path | str, max_m: float) -> np.ndarray:
+    """Distance (m) from each building to the nearest flammable cell (fuel class >= 1), 999999 beyond max_m.
+
+    A Euclidean distance transform of the 10 m fuel raster is accurate to one cell, far finer than the
+    50/100 m WUI buffers, and orders of magnitude faster than exact polygon distances.
+    """
+    import rasterio
+    from scipy.ndimage import distance_transform_edt
+
+    with rasterio.open(fuel_tif) as src:
+        fuel = src.read(1) > 0
+        transform, res = src.transform, abs(src.transform.a)
+    dist = distance_transform_edt(~fuel, sampling=res).astype("float32")
+    pts = buildings.geometry.representative_point()
+    col = np.floor((pts.x.to_numpy() - transform.c) / transform.a).astype(int)
+    row = np.floor((pts.y.to_numpy() - transform.f) / transform.e).astype(int)
+    ok = (row >= 0) & (row < dist.shape[0]) & (col >= 0) & (col < dist.shape[1])
+    out = np.full(len(buildings), 999999.0)
+    out[ok] = dist[row[ok], col[ok]]
+    out[out > max_m] = 999999.0
+    return np.round(out, 2)
 
 
 def classify_wui_buildings(
@@ -55,41 +79,17 @@ def classify_wui_buildings(
     elif fuel_patches.crs.to_string() != "EPSG:2154":
         fuel_patches = fuel_patches.to_crs("EPSG:2154")
 
-    # Spatial query with outer buffer
-    buffered_outer = res.geometry.buffer(buffer_outer_m)
-    candidates = gpd.sjoin(
-        gpd.GeoDataFrame({"geometry": buffered_outer, "orig_idx": res.index}, crs="EPSG:2154"),
-        fuel_patches[["geometry"]],
-        how="left",
-        predicate="intersects",
-    )
-
-    indices_near_fuel = set(candidates.dropna(subset=["index_right"])["orig_idx"].unique())
-
-    fuel_distances: list[float] = []
-    wui_statuses: list[str] = []
-
-    # Calculate exact distance for candidates within outer buffer
-    for idx, row in res.iterrows():
-        if idx not in indices_near_fuel:
-            fuel_distances.append(999999.0)
-            wui_statuses.append("none")
-            continue
-
-        b_geom = row.geometry
-        # Calculate min distance to overlapping or nearby fuel patches
-        candidate_fuel_idx = candidates[candidates["orig_idx"] == idx]["index_right"].dropna().astype(int)
-        nearby_fuels = fuel_patches.loc[candidate_fuel_idx]
-
-        min_d = float(nearby_fuels.distance(b_geom).min())
-        fuel_distances.append(round(min_d, 2))
-
-        if min_d <= buffer_inner_m:
-            wui_statuses.append("inner")
-        elif min_d <= buffer_outer_m:
-            wui_statuses.append("outer")
-        else:
-            wui_statuses.append("none")
+    if "fuel_distance_m" in res.columns:  # precomputed from the fuel raster (fast path, see build_wui_cache)
+        dist = res["fuel_distance_m"].to_numpy(dtype=float)
+    else:
+        n = len(res)
+        dist = np.full(n, 999999.0)
+        (in_idx, _), d = fuel_patches.sindex.nearest(
+            res.geometry.values, max_distance=buffer_outer_m, return_distance=True, return_all=False
+        )
+        dist[in_idx] = np.round(d, 2)
+    fuel_distances = dist.tolist()
+    wui_statuses = np.where(dist <= buffer_inner_m, "inner", np.where(dist <= buffer_outer_m, "outer", "none")).tolist()
 
     res["fuel_distance_m"] = fuel_distances
     res["wui_status"] = wui_statuses
@@ -212,6 +212,11 @@ def build_wui_cache(
 
     buf_inner = cfg.thresholds.wui.buffer_inner_m
     buf_outer = cfg.thresholds.wui.buffer_outer_m
+
+    fuel_tif = dept_cache_dir / "fuel" / "fuel.tif"
+    if fuel_tif.exists():
+        gdf_buildings = gdf_buildings.copy()
+        gdf_buildings["fuel_distance_m"] = fuel_distance_from_raster(gdf_buildings, fuel_tif, buf_outer)
 
     gdf_wui = derive_wui_polygons(
         buildings=gdf_buildings,

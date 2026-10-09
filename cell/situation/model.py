@@ -11,6 +11,31 @@ from pydantic import BaseModel, Field
 Severity = Literal["critical", "high", "medium", "low"]
 
 
+def when_fr(eta_min: float | None) -> str:
+    """French phrase for an arrival time in minutes since t0 (used in finding titles)."""
+    if eta_min is None:
+        return "jamais dans la simulation"
+    if eta_min <= 0:
+        return "dès le début de la simulation"
+    m = int(round(eta_min))
+    h, r = divmod(m, 60)
+    return f"à H+{r} min" if h == 0 else (f"à H+{h} h" if r == 0 else f"à H+{h} h {r:02d}")
+
+
+SITE_KIND_FR = {
+    "school": "école", "hospital": "hôpital / clinique", "care_home": "établissement pour personnes âgées",
+    "lodging": "hébergement", "other_erp": "établissement recevant du public",
+}
+
+ROAD_CLASS_FR = {
+    "motorway": "Autoroute", "motorway_link": "Bretelle d'autoroute", "trunk": "Route nationale",
+    "trunk_link": "Bretelle", "primary": "Route principale", "primary_link": "Bretelle",
+    "secondary": "Route secondaire", "secondary_link": "Bretelle", "tertiary": "Route tertiaire",
+    "tertiary_link": "Bretelle", "unclassified": "Route", "residential": "Rue", "service": "Voie de service",
+    "living_street": "Zone de rencontre", "track_grade1": "Piste carrossable", "track_grade2": "Piste carrossable",
+}
+
+
 def determine_severity(
     eta_min: float | None,
     evac_window_min: float | None = None,

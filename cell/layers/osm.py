@@ -320,10 +320,10 @@ def build_osm_cache(
 
     # 7. Data gaps record
     data_gaps = [
-        "surface and width missing from road extract",
-        "power towers absent (lines only)",
-        "hydrants and fire tanks absent from OSM extract",
-        "campsites omitted; care homes dependent on name matching",
+        "Revêtement et largeur des routes absents de l'extraction OSM",
+        "Pylônes électriques absents (lignes seulement)",
+        "Poteaux incendie et citernes DFCI absents de l'extraction OSM",
+        "Campings non traités ; maisons de retraite repérées par leur nom",
     ]
 
     # Update manifest.json

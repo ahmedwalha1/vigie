@@ -12,7 +12,7 @@ from shapely.geometry import box
 
 from cell.config import load_config
 from cell.incident.toa import ToAGrid
-from cell.situation.model import Finding, GeometryRef, determine_severity
+from cell.situation.model import SITE_KIND_FR, Finding, GeometryRef, determine_severity, when_fr
 
 transformer_2154_to_4326 = pyproj.Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
 
@@ -79,8 +79,8 @@ def analyze_exposure(
 
             site_name = str(site.get("name") or f"Site {site_kind}")
             title = (
-                f"{site_name} ({site_kind}) — atteinte à T+{int(eta_min)}min "
-                f"(fenêtre évacuation: {int(evac_window_min)}min)"
+                f"{site_name} ({SITE_KIND_FR.get(site_kind, site_kind)}) — atteint {when_fr(eta_min)} "
+                f"(fenêtre d'évacuation : {int(evac_window_min)} min{' — dépassée' if evac_window_min <= 0 else ''})"
             )
 
             # Geometry reference in WGS84
@@ -139,10 +139,8 @@ def analyze_exposure(
 
             zone_type = str(wui.get("zone_type") or "interface")
             bldg_cnt = int(wui.get("building_count") or 1)
-            title = (
-                f"Interface Habitat-Forêt ({zone_type}) — atteinte à T+{int(eta_min)}min "
-                f"({bldg_cnt} bâtiments)"
-            )
+            zone_fr = {"inner": "à moins de 50 m du combustible", "outer": "à 50-100 m du combustible"}.get(zone_type, "en lisière de forêt")
+            title = f"Quartier habité {zone_fr} — {bldg_cnt} bâtiment{'s' if bldg_cnt > 1 else ''}, atteint {when_fr(eta_min)}"
 
             pt_2154 = geom.representative_point()
             lon, lat = transformer_2154_to_4326.transform(pt_2154.x, pt_2154.y)

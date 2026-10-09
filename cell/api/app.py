@@ -2,15 +2,21 @@
 
 from __future__ import annotations
 
-from fastapi import FastAPI, HTTPException, Request
+from pathlib import Path
+
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from cell.api.routes_brief import router as brief_router
 from cell.api.routes_chat import router as chat_router
 from cell.api.routes_incidents import router as incidents_router
+from cell.api.routes_layers import router as layers_router
 from cell.api.routes_system import router as system_router
+from cell.auth import require_user
+from cell.auth import router as auth_router
 
 app = FastAPI(
     title="Wildfire Planning Cell Assistant API",
@@ -22,7 +28,7 @@ app = FastAPI(
 # CORS Middleware (frontend dev server on 5173, etc.)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5174", "http://127.0.0.1:5174"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -52,6 +58,14 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
 # Mount routers
 app.include_router(system_router)
-app.include_router(incidents_router)
-app.include_router(brief_router)
-app.include_router(chat_router)
+app.include_router(auth_router)
+_protected = [Depends(require_user)]
+app.include_router(incidents_router, dependencies=_protected)
+app.include_router(layers_router, dependencies=_protected)
+app.include_router(brief_router, dependencies=_protected)
+app.include_router(chat_router, dependencies=_protected)
+
+# Built web UI (cd frontend && npm run build): served last so the API routes above take precedence
+_UI_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if _UI_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=_UI_DIST, html=True), name="ui")

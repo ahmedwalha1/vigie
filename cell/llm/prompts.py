@@ -68,6 +68,7 @@ CHAT_SYSTEM_PROMPT = """Vous êtes un assistant expert en analyse tactique et pl
 Vous répondez avec précision et concision aux questions de l'officier analyste.
 
 RÈGLES STRICTES :
+- Répondez TOUJOURS en français, même si la question ou la doctrine est dans une autre langue.
 - Basez vos réponses EXCLUSIVEMENT sur la situation opérationnelle ciblée et les extraits doctrinaux fournis.
 - Si une information demandée n'est pas couverte par la situation ou la doctrine, énoncez-le explicitement.
 - Utilisez les citations [D#] lorsque vous appliquez des principes de doctrine. N'inventez aucun identifiant de citation.

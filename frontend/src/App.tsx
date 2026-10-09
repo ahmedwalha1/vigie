@@ -1,236 +1,230 @@
-import { useEffect, useState } from 'react'
-import { Flame, Moon, Sun, FolderPlus } from 'lucide-react'
-import {
-  type Brief,
-  type ChatMessage,
-  type Finding,
-  type Incident,
-  fetchHealth,
-  getFindings,
-  getIncident,
-  listBriefs,
-  listIncidents,
-  getChatHistory,
-  getSituation,
-} from './api'
-import { MapViewer } from './components/MapViewer'
-import { TimeSlider } from './components/TimeSlider'
-import { RightPanel } from './components/RightPanel'
-import { IncidentModal } from './components/IncidentModal'
+import { useCallback, useEffect, useState } from 'react'
+import { api } from './api/client'
+import type { Brief, BuildStatus, Finding, Focus, Health, Incident, LayerCatalog, Weather } from './api/types'
+import { Header } from './components/Header'
+import { SidePanel } from './components/SidePanel'
+import { IncidentModal } from './features/incidents/IncidentModal'
+import type { BasemapId } from './features/map/basemaps'
+import { WeatherCard } from './features/map/WeatherCard'
+import { Legend } from './features/map/Legend'
+import { LayerPanel } from './features/map/LayerPanel'
+import { MapView } from './features/map/MapView'
+import { TimeSlider } from './features/map/TimeSlider'
 
-export function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
-  const [isHealthOk, setIsHealthOk] = useState(false)
+const store = {
+  get: (k: string) => {
+    try {
+      return localStorage.getItem(k)
+    } catch {
+      return null
+    }
+  },
+  set: (k: string, v: string) => {
+    try {
+      localStorage.setItem(k, v)
+    } catch {
+      /* private mode */
+    }
+  },
+}
+
+export default function App({ user, onLogout }: { user: string; onLogout: () => void }) {
+  const [theme, setTheme] = useState<'dark' | 'light'>(store.get('theme') === 'light' ? 'light' : 'dark')
+  const [health, setHealth] = useState<Health | null>(null)
   const [incidents, setIncidents] = useState<Incident[]>([])
-  const [activeIncidentId, setActiveIncidentId] = useState<string | null>(null)
-  const [activeIncident, setActiveIncident] = useState<Incident | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(store.get('incident'))
+  const [incident, setIncident] = useState<Incident | null>(null)
+  const [status, setStatus] = useState<BuildStatus | null>(null)
 
-  // Incident data
-  const [currentMin, setCurrentMin] = useState<number>(0)
   const [findings, setFindings] = useState<Finding[]>([])
   const [dataGaps, setDataGaps] = useState<string[]>([])
+  const [weather, setWeather] = useState<Weather | undefined>()
   const [briefs, setBriefs] = useState<Brief[]>([])
-  const [chatHistory, setChatHistory] = useState<ChatMessage[]>([])
-  const [selectedFinding, setSelectedFinding] = useState<Finding | null>(null)
-  const [focusPoint, setFocusPoint] = useState<[number, number] | null>(null)
+  const [catalog, setCatalog] = useState<LayerCatalog | null>(null)
+  const [enabled, setEnabled] = useState<Record<string, boolean>>({})
 
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [activeLayers] = useState<Record<string, boolean>>({
-    polygons: true,
-    exposure: true,
-    roads_cut: true,
-    water: true,
-    hazards: true,
-  })
+  const [timeMin, setTimeMin] = useState(0)
+  const [basemap, setBasemap] = useState<BasemapId>('ign')
+  const [layersOpen, setLayersOpen] = useState(true)
+  const [brightness, setBrightness] = useState(100)
+  const [focus, setFocus] = useState<Focus | null>(null)
+  const [selected, setSelected] = useState<Finding | null>(null)
+  const [tab, setTab] = useState<'findings' | 'brief' | 'chat'>('findings')
+  const [modal, setModal] = useState(false)
 
-  // Theme effect
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
+    document.documentElement.dataset.theme = theme
+    store.set('theme', theme)
   }, [theme])
 
-  // Initial load
-  useEffect(() => {
-    fetchHealth().then((h) => setIsHealthOk(h?.status === 'ok')).catch(() => setIsHealthOk(false))
-    listIncidents().then((list) => {
-      setIncidents(list)
-      if (list.length > 0 && !activeIncidentId) {
-        setActiveIncidentId(list[0].id)
-      }
-    })
+  const refreshList = useCallback(async () => {
+    const list = await api.incidents().catch(() => [] as Incident[])
+    setIncidents(list)
+    setActiveId((cur) => (cur && list.some((i) => i.id === cur) ? cur : (list[0]?.id ?? null)))
   }, [])
 
-  // Load active incident details
-  const loadIncidentData = async (id: string) => {
-    try {
-      const inc = await getIncident(id)
-      setActiveIncident(inc)
-      setCurrentMin(inc.duration_min || 180)
-
-      const sit = await getSituation(id)
-      setDataGaps(sit?.data_gaps || [])
-
-      const fList = await getFindings(id)
-      setFindings(fList)
-
-      const bList = await listBriefs(id)
-      setBriefs(bList)
-
-      const cList = await getChatHistory(id)
-      setChatHistory(cList)
-    } catch (e) {
-      console.error(e)
-    }
-  }
-
   useEffect(() => {
-    if (activeIncidentId) {
-      loadIncidentData(activeIncidentId)
+    api.health().then(setHealth).catch(() => setHealth(null))
+    void refreshList()
+  }, [refreshList])
+
+  const loadResults = useCallback(async (id: string) => {
+    const [f, s, b, c] = await Promise.all([
+      api.findings(id).catch(() => [] as Finding[]),
+      api.situation(id).catch(() => null),
+      api.briefs(id).catch(() => [] as Brief[]),
+      api.layers(id).catch(() => null),
+    ])
+    setFindings(f)
+    setDataGaps(s?.data_gaps ?? [])
+    setWeather(s?.weather)
+    setBriefs(b)
+    setCatalog(c)
+    if (c) setEnabled((cur) => (Object.keys(cur).length ? cur : Object.fromEntries(c.layers.map((l) => [l.id, l.default]))))
+  }, [])
+
+  // load the active incident
+  useEffect(() => {
+    if (!activeId) {
+      setIncident(null)
+      setCatalog(null)
+      setFindings([])
+      setWeather(undefined)
+      return
     }
-  }, [activeIncidentId])
+    store.set('incident', activeId)
+    setSelected(null)
+    setFocus(null)
+    setCatalog(null)
+    let cancelled = false
+    api
+      .incident(activeId)
+      .then((inc) => {
+        if (cancelled) return
+        setIncident(inc)
+        setTimeMin(inc.duration_min)
+      })
+      .catch(() => {
+        // the incident no longer exists (deleted): fall back to the empty state
+        if (cancelled) return
+        setIncident(null)
+        setActiveId(null)
+        store.set('incident', '')
+      })
+    void loadResults(activeId)
+    return () => {
+      cancelled = true
+    }
+  }, [activeId, loadResults])
+
+  // follow a running build, then reload results
+  useEffect(() => {
+    if (!activeId) return
+    let stop = false
+    const tick = async () => {
+      const s = await api.status(activeId).catch(() => null)
+      if (stop) return
+      setStatus(s)
+      if (s?.state === 'running') window.setTimeout(tick, 2000)
+      else if (s?.state === 'done') void loadResults(activeId)
+    }
+    void tick()
+    return () => {
+      stop = true
+    }
+  }, [activeId, loadResults])
+
+  const running = status?.state === 'running'
+  const step = status?.steps.find((s) => s.state === 'running')?.name
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
-      {/* Top Navigation Bar */}
-      <header
-        style={{
-          height: 52,
-          background: 'var(--bg-secondary)',
-          borderBottom: '1px solid var(--border-color)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '0 18px',
-          zIndex: 20,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              color: 'var(--fire-orange)',
-              fontWeight: 800,
-              fontSize: 16,
-              letterSpacing: '-0.02em',
+    <div className="app">
+      <Header
+        incident={incident}
+        health={health}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+        onOpenIncidents={() => setModal(true)}
+        user={user}
+        onLogout={onLogout}
+      />
+      <div className="main">
+        <div className="map-area">
+          <MapView
+            incidentId={activeId}
+            t0={incident?.t0}
+            catalog={catalog}
+            enabled={enabled}
+            timeMin={timeMin}
+            basemap={basemap}
+            brightness={brightness}
+            focus={focus}
+            selected={selected}
+            onFocus={(c) => {
+              setFocus({ type: 'point', coordinates: c, radius_m: 1000 })
+              setTab('chat')
             }}
-          >
-            <Flame size={22} />
-            CELLULE DE PLANIFICATION
-          </div>
-          <span style={{ fontSize: 11, background: 'var(--bg-tertiary)', padding: '2px 8px', borderRadius: 10, color: 'var(--text-secondary)' }}>
-            v0.1.0 • Sécurité Civile
-          </span>
-        </div>
-
-        {/* Center: Incident Switcher */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <button
-            onClick={() => setIsModalOpen(true)}
-            style={{
-              background: 'var(--bg-primary)',
-              border: '1px solid var(--border-color)',
-              color: 'var(--text-primary)',
-              padding: '6px 14px',
-              borderRadius: 6,
-              fontSize: 13,
-              fontWeight: 600,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              cursor: 'pointer',
-            }}
-          >
-            <FolderPlus size={16} color="var(--accent-blue)" />
-            {activeIncident ? `${activeIncident.name} (${activeIncident.departement})` : 'Sélectionner un sinistre'}
-          </button>
-        </div>
-
-        {/* Right: Status and Theme toggle */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-secondary)' }}>
-            <span
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: '50%',
-                background: isHealthOk ? '#22c55e' : '#ef4444',
-                boxShadow: isHealthOk ? '0 0 6px #22c55e' : 'none',
-              }}
+          />
+          {catalog && (
+            <LayerPanel
+              layers={catalog.layers}
+              enabled={enabled}
+              onToggle={(id) => setEnabled((e) => ({ ...e, [id]: !e[id] }))}
+              basemap={basemap}
+              onBasemap={setBasemap}
+              open={layersOpen}
+              onOpen={setLayersOpen}
+              brightness={brightness}
+              onBrightness={setBrightness}
             />
-            {isHealthOk ? 'Système opérationnel' : 'Serveur déconnecté'}
-          </div>
-
-          <button
-            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            style={{
-              background: 'none',
-              border: 'none',
-              color: 'var(--text-secondary)',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+          )}
+          {incident && <WeatherCard weather={weather} timeMin={timeMin} />}
+          <Legend enabled={enabled} durationH={(incident?.duration_min ?? 720) / 60} />
+          {incident && <TimeSlider durationMin={incident.duration_min} value={timeMin} t0={incident.t0} onChange={setTimeMin} />}
+          {running && (
+            <div className="map-card build-banner">
+              <span className="spinner" /> Analyse en cours{step ? ` · ${step}` : ''}…
+            </div>
+          )}
+          {!activeId && (
+            <div className="map-card build-banner">
+              <button className="btn primary" onClick={() => setModal(true)}>
+                Ouvrir ou créer un sinistre
+              </button>
+            </div>
+          )}
         </div>
-      </header>
-
-      {/* Main Content Area */}
-      <div style={{ display: 'flex', flex: 1, position: 'relative', overflow: 'hidden' }}>
-        {/* Map View */}
-        <div style={{ flex: 1, position: 'relative', height: '100%' }}>
-          <MapViewer
-            incidentId={activeIncidentId}
-            currentHourMin={currentMin}
-            selectedFinding={selectedFinding}
-            activeLayers={activeLayers}
-            focusPoint={focusPoint}
-            onSetFocusPoint={setFocusPoint}
-          />
-
-          {/* Time Slider */}
-          <TimeSlider
-            durationMin={activeIncident?.duration_min || 720}
-            currentMin={currentMin}
-            onChange={setCurrentMin}
-          />
-        </div>
-
-        {/* Right Panel Tabs */}
-        {activeIncidentId && (
-          <RightPanel
-            incidentId={activeIncidentId}
+        {activeId && (
+          <SidePanel
+            incidentId={activeId}
             findings={findings}
             dataGaps={dataGaps}
             briefs={briefs}
-            chatHistory={chatHistory}
-            selectedFinding={selectedFinding}
-            onSelectFinding={setSelectedFinding}
-            focusPoint={focusPoint}
-            onRefreshData={() => loadIncidentData(activeIncidentId)}
+            selected={selected}
+            onSelect={setSelected}
+            focus={focus}
+            onClearFocus={() => setFocus(null)}
+            onBriefsChanged={() => api.briefs(activeId).then(setBriefs).catch(() => undefined)}
+            tab={tab}
+            onTab={setTab}
           />
         )}
       </div>
-
-      {/* Incident Modal */}
-      <IncidentModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        incidents={incidents}
-        activeIncidentId={activeIncidentId}
-        onSelectIncident={(id) => {
-          setActiveIncidentId(id)
-          loadIncidentData(id)
-        }}
-        onCreated={(newInc) => {
-          setIncidents((prev) => [newInc, ...prev])
-          setActiveIncidentId(newInc.id)
-        }}
-      />
+      {modal && (
+        <IncidentModal
+          incidents={incidents}
+          health={health}
+          activeId={activeId}
+          onSelect={(id) => {
+            if (id !== activeId) {
+              setEnabled({})
+              setActiveId(id)
+            }
+          }}
+          onChanged={() => void refreshList()}
+          onClose={() => setModal(false)}
+        />
+      )}
     </div>
   )
 }
-
-export default App

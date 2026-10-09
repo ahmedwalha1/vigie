@@ -64,3 +64,10 @@ Text contrast ≥ 4.5:1 (large text ≥ 3:1) in both themes; non-text UI ≥ 3:1
 - Existing prototype `firefighter-rag/design/` mockups and Esri dark basemap: reuse layout feel (map-first, dark).
 - Operations-room tools (e.g. GIS dashboards): dense tables, restrained colour, strong status semantics.
 - Take from both: map dominant, one right-hand panel, no decorative elements.
+
+## 11. Update 2026-10-09: brand identity (supersedes the palette in §2 where they differ)
+- Brand colour **#551530** (deep maroon) taken from the EDHEC / Climate Innov banner: header, modal headers, primary buttons (lightened to #8f2a5a in the dark theme for contrast).
+- Header carries the **EDHEC Business School** and **Climate Innov** logos (white, transparent PNG in `frontend/public/brand/`; `*-dark.png` variants for light backgrounds).
+- Surfaces are warm, maroon-tinted neutrals (dark default `#120a0f` / `#1c1118`, light `#f6f1f3` / `#ffffff`); fire accent orange `#ff8a3d` (dark) / `#c2410c` (light) for active tab, times and the slider.
+- Map: satellite imagery (IGN) by default; fire perimeters use a yellow → orange → red → magenta → maroon ramp over simulated time; buildings, sites, roads and lines turn red when reached at the slider time.
+- The authoritative values are the CSS variables in `frontend/src/styles/tokens.css`.

@@ -49,7 +49,7 @@ def test_sunset_before_eta_key_exposure() -> None:
     # 2. Gust peak finding
     gust_f = next(f for f in findings if f.details.get("event_type") == "gust_peak")
     assert gust_f.eta_min == 90.0
-    assert "Pic de rafales" in gust_f.title
+    assert "Rafales" in gust_f.title
 
     # 3. Sunset before ETA finding (FR-32)
     sunset_f = next(f for f in findings if f.details.get("event_type") == "sunset_before_eta")

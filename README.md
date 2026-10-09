@@ -23,25 +23,34 @@ L'application transforme une série temporelle de polygones de propagation d'inc
 ## 2. Démarrage rapide (Quickstart)
 
 ### Prérequis
-- Python 3.11 (`.venv`)
-- Node.js ≥ 20 et npm
+- Python 3.11 (`.venv`), Node.js ≥ 20, Ollama (`ollama serve`) avec `qwen2.5:7b-instruct`
+- Accès au NAS `//nas70b642` pour la construction des caches (une seule fois par département)
 
-### Lancement du backend (FastAPI)
+### 1. Construire les caches d'un département (une fois)
 ```bash
-# Dans la racine du projet D:\DATA\stage_dete
+.\.venv\Scripts\python.exe -m cell.cli build-cache --dept 11      # Aude ; --step dem|fuel|osm|graph|wui pour une seule étape
+```
+
+### 2. Construire l'interface et lancer l'application
+```bash
+cd frontend && npm install && npm run build && cd ..
+set HF_HUB_OFFLINE=1
 .\.venv\Scripts\python.exe -m uvicorn cell.api.app:app --host 127.0.0.1 --port 8001
 ```
-L'API REST et la documentation OpenAPI interactive sont accessibles sur :
-- `http://127.0.0.1:8001/docs`
-- `http://127.0.0.1:8001/health`
+Ouvrir `http://127.0.0.1:8001` : l'API et l'interface sont servies par le même processus
+(documentation OpenAPI : `/docs`). Un seul processus peut ouvrir la base Qdrant de la doctrine.
 
-### Lancement de l'interface graphique (Frontend React + MapLibre)
+### Développement de l'interface
 ```bash
-cd frontend
-npm install
-npm run dev
+cd frontend && npm run dev     # http://localhost:5173, proxy vers l'API sur :8001
 ```
-L'application web s'ouvre sur `http://localhost:5173`.
+
+### Utilisation
+1. **Sinistres** (en-tête) → *Nouveau sinistre* : fichier de polygones, département, **date et heure t0** (pour la météo réelle) et durée simulée.
+2. La carte affiche l'imagerie satellite IGN, les périmètres du feu par tranche de 30 min et les couches
+   (bâtiments et routes colorés selon l'heure d'arrivée du feu, sites sensibles, eau, lignes électriques, combustible, pente…).
+   Le curseur de temps anime la propagation. Cliquer sur la carte donne l'heure d'arrivée et permet de poser une question ciblée.
+3. Onglets : **Constats** (priorisés), **Note SAOIECL** (génération, édition, export), **Questions** (chat doctrinal).
 
 ---
 

@@ -36,6 +36,7 @@ async def validate_incident_file(
     file: UploadFile,
     t0: str | None = Form(None),
     step_minutes: float | None = Form(None),
+    duration_min: float | None = Form(None),
     ignition_lon: float | None = Form(None),
     ignition_lat: float | None = Form(None),
 ) -> dict[str, Any]:
@@ -62,8 +63,9 @@ async def validate_incident_file(
             t0=t0_dt,
             step_minutes=step_minutes,
             ignition=ignition_pt,
+            **({"duration_min": duration_min} if duration_min else {}),
         )
-        return report.to_dict()
+        return report.report.model_dump()
     finally:
         tmp_path.unlink(missing_ok=True)
 
@@ -85,6 +87,7 @@ async def create_incident(
     file: UploadFile = ...,
     t0: str | None = Form(None),
     step_minutes: float | None = Form(None),
+    duration_min: float | None = Form(None),
     ignition_lon: float | None = Form(None),
     ignition_lat: float | None = Form(None),
 ) -> dict[str, Any]:
@@ -111,13 +114,14 @@ async def create_incident(
         t0=t0_dt,
         step_minutes=step_minutes,
         ignition=ignition_pt,
+        **({"duration_min": duration_min} if duration_min else {}),
     )
 
-    if not report.is_valid:
+    if not report.report.is_valid:
         tmp_path.unlink(missing_ok=True)
         raise HTTPException(
             status_code=400,
-            detail={"error": {"code": "validation_failed", "message": "Erreurs bloquantes dans le fichier", "report": report.to_dict()}},
+            detail={"error": {"code": "validation_failed", "message": "Erreurs bloquantes dans le fichier", "report": report.report.model_dump()}},
         )
 
     # Create in store
@@ -129,6 +133,7 @@ async def create_incident(
 
     # Move raw file to source folder
     source_dir = app_state.store.get_incident_dir(inc.id) / "source"
+    source_dir.mkdir(parents=True, exist_ok=True)
     dest_path = source_dir / f"polygons{suffix}"
     shutil.move(str(tmp_path), str(dest_path))
 
@@ -227,14 +232,50 @@ def get_situation_render(
     }
 
 
+# Findings shown per kind in the UI list; the rest stay on the map and in the situation object.
+_KIND_CAPS = {"road_cut": 10, "dead_end": 8, "single_access": 8, "hazard": 8, "thalweg": 4, "ridge": 0, "water_gap": 6}
+_KIND_LABELS = {
+    "road_cut": "routes coupées", "dead_end": "culs-de-sac menacés", "single_access": "zones à accès unique",
+    "hazard": "dangers", "wui": "quartiers en lisière de forêt", "thalweg": "passages de thalweg", "ridge": "passages de crête", "water_gap": "zones sans point d'eau",
+}
+
+
+def curate_findings(findings: list[Finding], default_cap: int = 12) -> list[Finding]:
+    """Most urgent findings first, capped per kind, with one summary line per capped kind."""
+    sev_rank = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+    ranked = sorted(findings, key=lambda f: (sev_rank.get(f.severity, 4), f.eta_min if f.eta_min is not None else 99999))
+    seen: dict[str, int] = {}
+    kept: list[Finding] = []
+    hidden: dict[str, list[Finding]] = {}
+    for f in ranked:
+        key = "wui" if f.id.startswith("exp:wui") else f.kind
+        n = seen.get(key, 0)
+        seen[key] = n + 1
+        if n < (_KIND_CAPS.get(f.kind, default_cap) if key != "wui" else 5):
+            kept.append(f)
+        else:
+            hidden.setdefault(key, []).append(f)
+    for kind, rest in hidden.items():
+        label = _KIND_LABELS.get(kind, kind)
+        kept.append(Finding(
+            id=f"summary:{kind}", kind="summary", severity="low", eta_min=None,
+            title=f"+ {len(rest)} autres {label} non listés (voir la carte)",
+            geometry_ref=rest[0].geometry_ref, data_quality="agrégé",
+        ))
+    return kept
+
+
 @router.get("/{incident_id}/findings")
-def get_findings(incident_id: str) -> list[dict[str, Any]]:
-    """Get all findings ranked by urgency (05 §6)."""
+def get_findings(incident_id: str, all: bool = Query(False)) -> list[dict[str, Any]]:
+    """Findings ranked by urgency, curated for the UI (`?all=true` returns every finding)."""
     sit_data = get_situation(incident_id)
     sit = SituationObject.model_validate(sit_data)
     findings = sit.all_findings()
-    sev_rank = {"critical": 0, "high": 1, "medium": 2, "low": 3}
-    findings.sort(key=lambda f: (sev_rank.get(f.severity, 4), f.eta_min if f.eta_min is not None else 99999))
+    if not all:
+        findings = curate_findings(findings)
+    else:
+        sev_rank = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+        findings.sort(key=lambda f: (sev_rank.get(f.severity, 4), f.eta_min if f.eta_min is not None else 99999))
     return [f.model_dump() for f in findings]
 
 
@@ -280,7 +321,6 @@ def get_eta_geometry(
     }
 
 
-@router.get("/{incident_id}/layers/{layer_name}")
 def get_layer_geojson(
     incident_id: str,
     layer_name: str,
@@ -382,8 +422,7 @@ def get_routes(incident_id: str, payload: dict[str, Any]) -> dict[str, Any]:
 
     # Load road graph
     dept_dir = app_state.store.base_dir.parent / "cache" / inc.departement
-    gpkg_path = dept_dir / "osm" / "roads.gpkg"
-    graph = load_road_network(gpkg_path)
+    graph = load_road_network(dept_dir)
 
     # Load roads cut
     sit_data = get_situation(incident_id)

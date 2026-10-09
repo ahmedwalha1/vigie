@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from cell.analyses.routes import compute_candidate_route
 from cell.api.app import app
 from cell.api.dependencies import app_state
+from cell.auth import require_user
 from cell.doctrine.triggers import DoctrineReport
 from cell.incident.validate import ValidationReport
 from cell.llm.provider import FakeLLMProvider
@@ -30,7 +31,9 @@ def client(tmp_path: Path):
     test_store = IncidentStore(base_dir=tmp_path / "data" / "incidents")
     app_state.store = test_store
     app_state.llm_provider = FakeLLMProvider("Réponse opérationnelle simulée.")
-    return TestClient(app)
+    app.dependency_overrides[require_user] = lambda: "test"
+    yield TestClient(app)
+    app.dependency_overrides.clear()
 
 
 def test_health_and_config(client: TestClient):
@@ -212,3 +215,21 @@ def test_candidate_route_calculation():
     assert res_blocked["status"] == "blocked"
     assert "Axe coupé" in res_blocked["message"]
 
+
+
+def test_validate_endpoint_returns_report(client: TestClient):
+    import json
+
+    def square(r: float) -> dict:
+        x, y = 600000.0, 6200000.0
+        ring = [[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r], [x - r, y - r]]
+        return {"type": "Polygon", "coordinates": [ring]}
+
+    fc = {
+        "type": "FeatureCollection",
+        "crs": {"type": "name", "properties": {"name": "EPSG:2154"}},
+        "features": [{"type": "Feature", "properties": {"t": i}, "geometry": square(100.0 * (i + 1))} for i in range(3)],
+    }
+    res = client.post("/incidents/validate", files={"file": ("p.geojson", json.dumps(fc), "application/geo+json")})
+    assert res.status_code == 200, res.text
+    assert res.json()["is_valid"] is True
