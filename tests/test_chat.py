@@ -112,3 +112,21 @@ def test_chat_ask_and_history_persistence(tmp_path: Path):
     loaded = load_chat_history(chat_file)
     assert len(loaded) == 2
     assert loaded[1].text == "Il convient d'engager un repli préventif [D1]."
+
+
+def test_question_passages_reuse_saved_citation_ids(tmp_path):
+    saved = DoctrinePassage(citation_id="D7", text="x", source_file="GDO_FDF_2020.pdf",
+                            title="Aérologie", section="Bascule de vent")
+    report = DoctrineReport(passages=[saved])
+    doc_path = tmp_path / "doctrine.json"
+    service = ChatService(situation=_make_situation_with_distant_findings(), doctrine_report=report,
+                          retriever=FakeRetriever(), provider=FakeLLMProvider(), doctrine_path=doc_path)
+
+    _, passages = service.prepare_chat_prompt("bascule de vent ?")
+    assert [p.citation_id for p in passages] == ["D7"]  # same section -> same id, nothing new saved
+    assert not doc_path.exists()
+
+    _, passages = service.prepare_chat_prompt("evacuation des ERP")
+    new = next(p for p in passages if p.section == "Évacuation des ERP")
+    assert new.citation_id == "D8"
+    assert "D8" in doc_path.read_text(encoding="utf-8")

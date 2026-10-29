@@ -14,7 +14,7 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from fastapi.responses import FileResponse, StreamingResponse
 
 from cell.api.dependencies import app_state, resolve_incident_file, validate_incident_id
-from cell.doctrine.retriever import DoctrinePassage
+from cell.doctrine.retriever import DoctrinePassage, DoctrineUnavailable
 from cell.doctrine.triggers import DoctrineReport, TriggerEngine
 from cell.export.docx import ReportContext, export_brief_docx
 from cell.export.markdown import export_brief_markdown
@@ -28,6 +28,7 @@ from cell.llm.brief import (
     save_new_version,
 )
 from cell.llm.prompts import build_brief_messages
+from cell.llm.validate import check_output
 from cell.situation.model import SituationObject
 from cell.situation.render import render_for_llm
 
@@ -95,13 +96,21 @@ async def generate_brief_sse(incident_id: str) -> StreamingResponse:
     sit = SituationObject.model_validate_json(sit_file.read_text(encoding="utf-8"))
 
     # Load or run doctrine triggers
+    doctrine_error: str | None = None
     doc_file = resolve_incident_file(inc_dir, "doctrine.json")
     if doc_file.exists():
         doc_report = DoctrineReport.model_validate_json(doc_file.read_text(encoding="utf-8"))
     else:
         engine = TriggerEngine(retriever=app_state.retriever, config=app_state.config)
-        doc_report = engine.run(sit)
-        engine.save_report(doc_report, doc_file)
+        try:
+            # blocking GPU retrieval: off the event loop
+            doc_report = await asyncio.to_thread(engine.run, sit)
+            engine.save_report(doc_report, doc_file)
+        except DoctrineUnavailable as e:
+            # no doctrine.json is written, so the next generation retries retrieval
+            logging.getLogger(__name__).warning("doctrine unavailable: %s", e)
+            doc_report = DoctrineReport()
+            doctrine_error = f"Doctrine indisponible, note générée sans extraits : {e}"
 
     rendered = render_for_llm(sit)
     messages = build_brief_messages(rendered, doc_report.passages)
@@ -142,7 +151,14 @@ async def generate_brief_sse(incident_id: str) -> StreamingResponse:
         )
         saved = save_new_version(briefs_dir, new_brief)
 
-        done_data = json.dumps({"version": saved.version})
+        warnings = check_output(
+            final_text,
+            rendered + " ".join(p.text for p in doc_report.passages),
+            {p.citation_id for p in doc_report.passages},
+        )
+        if doctrine_error:
+            warnings.insert(0, doctrine_error)
+        done_data = json.dumps({"version": saved.version, "warnings": warnings})
         yield f"event: done\ndata: {done_data}\n\n"
 
     return StreamingResponse(sse_event_generator(), media_type="text/event-stream")

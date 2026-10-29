@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
+import queue
 import subprocess
 import sys
+import tempfile
+import threading
 from pathlib import Path
-from typing import Protocol
+from typing import IO, Protocol
 
 from pydantic import BaseModel, Field
 
@@ -54,6 +58,12 @@ class CitationRegistry:
             self._keys_to_id[key] = cit_id
             self._counter += 1
         return self._keys_to_id[key]
+
+    def seed(self, passages: list[DoctrinePassage]) -> None:
+        """Adopt the ids of already-saved passages so new ones continue the numbering."""
+        for p in passages:
+            self._keys_to_id[(p.source_file.strip(), p.title.strip(), p.section.strip())] = p.citation_id
+            self._counter = max(self._counter, int(p.citation_id.lstrip("D")) + 1)
 
     def reset(self) -> None:
         self._keys_to_id.clear()
@@ -148,25 +158,90 @@ class FakeRetriever:
         return passages[:k]
 
 
+class DoctrineUnavailable(RuntimeError):
+    """The RAG worker failed to start, crashed, or timed out."""
+
+
+_WORKER = Path(__file__).with_name("rag_worker.py")
+
+
 class DoctrineRetriever:
-    """Wraps FirefighterRAGEngine via IPC or in-process (FR-39, FR-40)."""
+    """Wraps FirefighterRAGEngine through one long-lived worker process (FR-39, FR-40).
+
+    The engine needs CUDA and its own venv, so it runs in a subprocess started lazily on
+    the first query and kept alive (models and Qdrant lock loaded once). Calls are serialized.
+    """
 
     def __init__(
         self,
         repo_path: Path | str = r"D:\DATA\firefighter-rag",
         python_path: Path | str | None = None,
+        rerank: bool = True,
+        start_timeout_s: float = 180.0,
+        query_timeout_s: float = 60.0,
     ) -> None:
         self.repo_path = Path(repo_path)
         self.registry = CitationRegistry()
+        self.rerank = rerank
+        self.start_timeout_s = start_timeout_s
+        self.query_timeout_s = query_timeout_s
+        self.last_error: str | None = None
 
         if python_path is not None:
             self.python_path = Path(python_path)
         else:
             rag_venv = self.repo_path / ".venv" / "Scripts" / "python.exe"
-            if rag_venv.exists():
-                self.python_path = rag_venv
-            else:
-                self.python_path = Path(sys.executable)
+            self.python_path = rag_venv if rag_venv.exists() else Path(sys.executable)
+
+        self._lock = threading.Lock()
+        self._proc: subprocess.Popen[str] | None = None
+        self._out: queue.Queue[dict | None] = queue.Queue()
+        self._stderr: IO[str] | None = None
+
+    def _start(self) -> None:
+        self._stderr = tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace")
+        self._out = queue.Queue()
+        proc = subprocess.Popen(
+            [str(self.python_path), "-u", str(_WORKER), str(self.repo_path)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=self._stderr,
+            text=True,
+            encoding="utf-8",
+            cwd=self.repo_path,
+            env={**os.environ, "HF_HUB_OFFLINE": "1"},  # models are cached; skip the slow hub round-trips
+        )
+        self._proc = proc
+        out = self._out
+
+        def pump() -> None:
+            for line in proc.stdout:  # type: ignore[union-attr]
+                try:
+                    out.put(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+            out.put(None)
+
+        threading.Thread(target=pump, daemon=True).start()
+        self._read(self.start_timeout_s)  # {"ready": true}
+
+    def _read(self, timeout: float) -> dict:
+        msg = self._out.get(timeout=timeout)
+        if msg is None:
+            raise RuntimeError("worker exited")
+        return msg
+
+    def _stderr_tail(self) -> str:
+        if self._stderr is None:
+            return ""
+        self._stderr.seek(0)
+        return self._stderr.read()[-1500:]
+
+    def close(self) -> None:
+        proc, self._proc = self._proc, None
+        if proc is not None and proc.poll() is None:
+            proc.kill()
+            proc.wait()
 
     def retrieve(
         self,
@@ -176,66 +251,25 @@ class DoctrineRetriever:
         finding_ids: list[str] | None = None,
     ) -> list[DoctrinePassage]:
         """Query RAG engine and return DoctrinePassages with unique citation IDs."""
-        f_ids = finding_ids or []
-        script = f"""
-import sys, json
-sys.path.insert(0, r"{self.repo_path}")
-from rag_engine import FirefighterRAGEngine
-engine = FirefighterRAGEngine()
-chunks = engine.retrieve({json.dumps(query)}, rerank=False, final_k={k})
-out = []
-for c in chunks:
-    out.append({{
-        "text": c.text,
-        "source_file": c.source_file,
-        "title": c.title,
-        "section": c.section,
-        "cosine_score": float(c.cosine_score),
-        "rerank_score": float(c.rerank_score) if c.rerank_score is not None else None,
-    }})
-print("__OUTPUT_JSON__:" + json.dumps(out))
-"""
-        try:
-            res = subprocess.run(
-                [str(self.python_path), "-c", script],
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=60,
-                check=False,
-            )
-            raw = res.stdout
-            if "__OUTPUT_JSON__:" not in raw:
-                # Fallback to empty if error
-                return []
-            payload_str = raw.split("__OUTPUT_JSON__:", 1)[1].strip()
-            # If extra lines follow after JSON:
-            if "\n" in payload_str:
-                payload_str = payload_str.split("\n", 1)[0].strip()
-            raw_list = json.loads(payload_str)
+        with self._lock:
+            try:
+                if self._proc is None or self._proc.poll() is not None:
+                    self._start()
+                assert self._proc is not None and self._proc.stdin is not None
+                self._proc.stdin.write(json.dumps({"query": query, "k": k, "rerank": self.rerank}) + "\n")
+                self._proc.stdin.flush()
+                resp = self._read(self.query_timeout_s)
+                if "error" in resp:
+                    raise RuntimeError(resp["error"])
+            except Exception as e:  # noqa: BLE001 - any failure leaves the worker in an unknown state
+                detail = f"{type(e).__name__}: {e} {self._stderr_tail()}".strip()
+                self.close()
+                self.last_error = detail
+                raise DoctrineUnavailable(detail) from e
+            self.last_error = None
 
-            passages: list[DoctrinePassage] = []
-            for item in raw_list:
-                cid = self.registry.get_citation_id(
-                    item.get("source_file", "Inconnu"),
-                    item.get("title", "GDO"),
-                    item.get("section", "Tactique"),
-                )
-                passages.append(
-                    DoctrinePassage(
-                        citation_id=cid,
-                        text=item.get("text", ""),
-                        source_file=item.get("source_file", "Inconnu"),
-                        title=item.get("title", "GDO"),
-                        section=item.get("section", "Tactique"),
-                        cosine_score=item.get("cosine_score", 0.0),
-                        rerank_score=item.get("rerank_score"),
-                        query=query,
-                        rule_id=rule_id,
-                        finding_ids=f_ids,
-                    )
-                )
-            return passages
-        except Exception:
-            return []
+        passages: list[DoctrinePassage] = []
+        for item in resp["passages"]:
+            cid = self.registry.get_citation_id(item["source_file"], item["title"], item["section"])
+            passages.append(DoctrinePassage(**item, citation_id=cid, query=query, rule_id=rule_id, finding_ids=finding_ids or []))
+        return passages

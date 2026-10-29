@@ -20,6 +20,10 @@ class RagConfig(BaseModel):
     repo_path: str = "D:/DATA/firefighter-rag"
     python: str | None = None
     qdrant_dir: str | None = None
+    enabled: bool = True  # false -> canned FakeRetriever (tests, CPU-only dev)
+    rerank: bool = True
+    start_timeout_s: float = 180.0
+    query_timeout_s: float = 60.0
 
 
 class LLMConfig(BaseModel):
@@ -28,6 +32,7 @@ class LLMConfig(BaseModel):
     model: str = "qwen2.5:7b-instruct"
     api_base: str | None = None
     api_model: str | None = None
+    num_ctx: int = 8192  # Ollama context window; its default truncates rendition + doctrine + prompt
 
 
 class VegetationLayerConfig(BaseModel):

@@ -22,6 +22,7 @@ export function ChatTab({ incidentId, focus, onClearFocus }: Props) {
   const [busy, setBusy] = useState(false)
   const [live, setLive] = useState('')
   const [error, setError] = useState('')
+  const [warnings, setWarnings] = useState<string[]>([])
   const end = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -41,6 +42,7 @@ export function ChatTab({ incidentId, focus, onClearFocus }: Props) {
     if (!question || busy) return
     setInput('')
     setError('')
+    setWarnings([])
     setBusy(true)
     setLive('')
     setMessages((m) => [...m, { id: `tmp-${Date.now()}`, role: 'user', text: question, created_at: new Date().toISOString(), citations: [] }])
@@ -50,7 +52,8 @@ export function ChatTab({ incidentId, focus, onClearFocus }: Props) {
         acc += t
         setLive(acc)
       },
-      onDone: async () => {
+      onDone: async (p) => {
+        setWarnings((p.warnings as string[] | undefined) ?? [])
         // the server is the source of truth for the saved exchange
         try {
           setMessages(await api.chatHistory(incidentId))
@@ -113,6 +116,13 @@ export function ChatTab({ incidentId, focus, onClearFocus }: Props) {
           </div>
         )}
         {error && <div className="notice" style={{ color: 'var(--critical)' }}>{error}</div>}
+        {warnings.length > 0 && (
+          <div className="notice">
+            {warnings.map((w) => (
+              <div key={w}>{w}</div>
+            ))}
+          </div>
+        )}
         <div ref={end} />
       </div>
       <form

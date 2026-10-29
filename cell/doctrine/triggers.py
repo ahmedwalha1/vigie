@@ -83,6 +83,9 @@ class TriggerEngine:
 
     def run(self, situation: SituationObject) -> DoctrineReport:
         """Evaluate rules, retrieve passages, attach citation IDs, and return report."""
+        registry = getattr(self.retriever, "registry", None)
+        if registry is not None:
+            registry.reset()  # ids D1.. are numbered per saved report
         findings = situation.all_findings()
 
         # Map rules to triggering findings

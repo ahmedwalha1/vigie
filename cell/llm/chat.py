@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
+import logging
 import re
 import uuid
 from collections.abc import AsyncIterator, Iterator
@@ -12,7 +14,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from cell.doctrine.retriever import DoctrinePassage, DoctrineRetrieverProtocol
+from cell.doctrine.retriever import CitationRegistry, DoctrinePassage, DoctrineRetrieverProtocol
 from cell.doctrine.triggers import DoctrineReport
 from cell.llm.prompts import build_chat_messages
 from cell.llm.provider import LLMProvider
@@ -67,12 +69,17 @@ class ChatService:
         retriever: DoctrineRetrieverProtocol | None = None,
         provider: LLMProvider | None = None,
         chat_path: Path | str | None = None,
+        doctrine_path: Path | str | None = None,
     ) -> None:
         self.situation = situation
         self.doctrine_report = doctrine_report or DoctrineReport()
         self.retriever = retriever
         self.provider = provider
         self.chat_path = Path(chat_path) if chat_path else None
+        self.doctrine_path = Path(doctrine_path) if doctrine_path else None
+        # Question-time passages reuse the ids of doctrine.json so [D#] means one thing everywhere
+        self._registry = CitationRegistry()
+        self._registry.seed(self.doctrine_report.passages)
         self.history: list[ChatMessage] = load_chat_history(self.chat_path) if self.chat_path else []
 
     def prepare_chat_prompt(
@@ -88,9 +95,19 @@ class ChatService:
         # First, include passages retrieved for the specific question
         relevant_passages: dict[str, DoctrinePassage] = {}
         if self.retriever is not None:
-            question_passages = self.retriever.retrieve(query=question, k=3)
+            try:
+                question_passages = self.retriever.retrieve(query=question, k=3)
+            except Exception:  # noqa: BLE001 - chat still works from the saved doctrine
+                logging.getLogger(__name__).warning("question retrieval failed", exc_info=True)
+                question_passages = []
+            known = {p.citation_id for p in self.doctrine_report.passages}
             for p in question_passages:
+                p.citation_id = self._registry.get_citation_id(p.source_file, p.title, p.section)
                 relevant_passages[p.citation_id] = p
+                if p.citation_id not in known:
+                    self.doctrine_report.passages.append(p)
+                    known.add(p.citation_id)
+                    self._save_doctrine()
 
         # Second, include passages attached to the situation doctrine report
         for p in self.doctrine_report.passages:
@@ -111,6 +128,11 @@ class ChatService:
         )
 
         return messages, passages_list
+
+    def _save_doctrine(self) -> None:
+        if self.doctrine_path is not None:
+            self.doctrine_path.parent.mkdir(parents=True, exist_ok=True)
+            self.doctrine_path.write_text(self.doctrine_report.model_dump_json(indent=2), encoding="utf-8")
 
     def ask(
         self,
@@ -167,6 +189,7 @@ class ChatService:
         if self.provider is None:
             raise RuntimeError("LLMProvider is required for chat streaming")
 
-        messages, _ = self.prepare_chat_prompt(question, focus=focus)
+        # retrieval is blocking (GPU worker): keep it off the event loop
+        messages, _ = await asyncio.to_thread(self.prepare_chat_prompt, question, focus)
         async for token in self.provider.stream_async(messages):
             yield token

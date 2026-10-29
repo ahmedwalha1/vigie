@@ -67,6 +67,7 @@ def get_llm_provider(config: LLMConfig | None = None) -> LLMProvider:
         return OllamaProvider(
             host=cfg.ollama_host,
             model=cfg.model,
+            num_ctx=cfg.num_ctx,
         )
 
     if provider_type in ("openai", "openai_compatible", "openai_compat"):
@@ -80,4 +81,4 @@ def get_llm_provider(config: LLMConfig | None = None) -> LLMProvider:
     # Default fallback
     from cell.llm.ollama import OllamaProvider
 
-    return OllamaProvider(host=cfg.ollama_host, model=cfg.model)
+    return OllamaProvider(host=cfg.ollama_host, model=cfg.model, num_ctx=cfg.num_ctx)

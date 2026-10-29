@@ -19,10 +19,16 @@ class OllamaProvider(LLMProvider):
         host: str = "http://127.0.0.1:11434",
         model: str = "qwen2.5:7b-instruct",
         timeout_s: float = 120.0,
+        num_ctx: int | None = None,
     ) -> None:
         self.host = host.rstrip("/")
         self.model = model
         self.timeout = timeout_s
+        self.num_ctx = num_ctx
+
+    def _options(self, kwargs: dict[str, Any]) -> dict[str, Any]:
+        opts = {"num_ctx": self.num_ctx} if self.num_ctx else {}
+        return {**opts, **kwargs.get("options", {})}
 
     def generate(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
         """Synchronous completion."""
@@ -31,7 +37,7 @@ class OllamaProvider(LLMProvider):
             "model": kwargs.get("model", self.model),
             "messages": messages,
             "stream": False,
-            "options": kwargs.get("options", {}),
+            "options": self._options(kwargs),
         }
         with httpx.Client(timeout=self.timeout) as client:
             resp = client.post(url, json=payload)
@@ -46,7 +52,7 @@ class OllamaProvider(LLMProvider):
             "model": kwargs.get("model", self.model),
             "messages": messages,
             "stream": True,
-            "options": kwargs.get("options", {}),
+            "options": self._options(kwargs),
         }
         with httpx.Client(timeout=self.timeout) as client:
             with client.stream("POST", url, json=payload) as resp:
@@ -69,7 +75,7 @@ class OllamaProvider(LLMProvider):
             "model": kwargs.get("model", self.model),
             "messages": messages,
             "stream": True,
-            "options": kwargs.get("options", {}),
+            "options": self._options(kwargs),
         }
         async with httpx.AsyncClient(timeout=self.timeout) as client:
             async with client.stream("POST", url, json=payload) as resp:

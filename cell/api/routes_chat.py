@@ -13,7 +13,9 @@ from fastapi.responses import StreamingResponse
 from cell.api.dependencies import app_state, resolve_incident_file, validate_incident_id
 from cell.doctrine.triggers import DoctrineReport
 from cell.llm.chat import ChatMessage, ChatService, load_chat_history, save_chat_history
+from cell.llm.validate import check_output
 from cell.situation.model import SituationObject
+from cell.situation.render import render_for_llm
 
 router = APIRouter(prefix="/incidents", tags=["chat"])
 
@@ -69,11 +71,10 @@ async def chat_sse_endpoint(
         retriever=app_state.retriever,
         provider=app_state.llm_provider,
         chat_path=chat_path,
+        doctrine_path=doc_file,
     )
 
     user_msg = ChatMessage(role="user", text=question, focus=focus)
-    service.history.append(user_msg)
-    save_chat_history(service.history, chat_path)
 
     async def chat_sse_generator() -> AsyncIterator[str]:
         tokens: list[str] = []
@@ -83,6 +84,8 @@ async def chat_sse_endpoint(
                 data = json.dumps({"token": tok})
                 yield f"event: token\ndata: {data}\n\n"
         except Exception as e:
+            service.history.append(user_msg)
+            save_chat_history(service.history, chat_path)
             err_data = json.dumps({"error": str(e)})
             yield f"event: error\ndata: {err_data}\n\n"
             return
@@ -96,12 +99,18 @@ async def chat_sse_endpoint(
             focus=focus,
             citations=cited_cids,
         )
-        service.history.append(asst_msg)
+        service.history.extend([user_msg, asst_msg])
         save_chat_history(service.history, chat_path)
 
+        passages = service.doctrine_report.passages
         done_data = json.dumps({
             "id": asst_msg.id,
             "citations": cited_cids,
+            "warnings": check_output(
+                final_text,
+                render_for_llm(sit, focus=focus) + " ".join(p.text for p in passages),
+                {p.citation_id for p in passages},
+            ),
         })
         yield f"event: done\ndata: {done_data}\n\n"
 

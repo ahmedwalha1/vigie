@@ -5,6 +5,10 @@ rag:
   repo_path: "D:/DATA/firefighter-rag"
   python: null
   qdrant_dir: null
+  enabled: true
+  rerank: true
+  start_timeout_s: 180.0
+  query_timeout_s: 60.0
 
 llm:
   provider: "ollama"
@@ -12,6 +16,7 @@ llm:
   model: "qwen2.5:7b-instruct"
   api_base: null
   api_model: null
+  num_ctx: 8192
 
 paths:
   dem: "//nas70b642/data/terrain/dem/france/2015/terrain_dem_france_20260417_30m_epsg2154_cog.tif"

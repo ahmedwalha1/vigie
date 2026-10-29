@@ -18,6 +18,7 @@ export function BriefTab({ incidentId, briefs, onChanged }: Props) {
   const [mode, setMode] = useState<'preview' | 'edit'>('preview')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [warnings, setWarnings] = useState<string[]>([])
   const [exporting, setExporting] = useState<string | null>(null)
 
   const save_as = async (format: 'md' | 'docx') => {
@@ -43,6 +44,7 @@ export function BriefTab({ incidentId, briefs, onChanged }: Props) {
   const generate = async () => {
     setBusy(true)
     setError('')
+    setWarnings([])
     setText('')
     setMode('preview')
     let acc = ''
@@ -51,7 +53,8 @@ export function BriefTab({ incidentId, briefs, onChanged }: Props) {
         acc += t
         setText(acc)
       },
-      onDone: () => {
+      onDone: (p) => {
+        setWarnings((p.warnings as string[] | undefined) ?? [])
         setBusy(false)
         onChanged()
       },
@@ -98,6 +101,13 @@ export function BriefTab({ incidentId, briefs, onChanged }: Props) {
       </div>
       {latest?.outdated && <div className="notice" style={{ margin: 12 }}>Cette note est obsolète : la situation a changé depuis sa rédaction.</div>}
       {error && <div className="notice" style={{ margin: 12, color: 'var(--critical)' }}>{error}</div>}
+      {warnings.length > 0 && (
+        <div className="notice" style={{ margin: 12 }}>
+          {warnings.map((w) => (
+            <div key={w}>{w}</div>
+          ))}
+        </div>
+      )}
       {mode === 'edit' && !busy ? (
         <textarea
           className="editor"

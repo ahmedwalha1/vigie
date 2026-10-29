@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import logging
 import re
+from pathlib import Path
 from typing import Any
 
 from fastapi import HTTPException
 
 from cell.config import AppConfig, load_config
-from cell.doctrine.retriever import DoctrineRetrieverProtocol, FakeRetriever
+from cell.doctrine.retriever import DoctrineRetriever, DoctrineRetrieverProtocol, FakeRetriever
 from cell.llm.provider import LLMProvider, get_llm_provider
 from cell.store import IncidentStore
 
@@ -36,14 +38,28 @@ def resolve_incident_file(inc_dir: Any, filename: str) -> Any:
     return direct
 
 
+def build_retriever(config: AppConfig) -> DoctrineRetrieverProtocol:
+    """Real RAG worker (started lazily) unless disabled or the repo is missing."""
+    rag = config.rag
+    if not rag.enabled or not Path(rag.repo_path).exists():
+        logging.getLogger(__name__).warning("RAG disabled or repo missing: using FakeRetriever (canned doctrine)")
+        return FakeRetriever()
+    return DoctrineRetriever(
+        repo_path=rag.repo_path,
+        python_path=rag.python,
+        rerank=rag.rerank,
+        start_timeout_s=rag.start_timeout_s,
+        query_timeout_s=rag.query_timeout_s,
+    )
+
+
 class AppState:
     """Application-level dependencies and singletons."""
 
     def __init__(self) -> None:
         self.config: AppConfig = load_config()
         self.store: IncidentStore = IncidentStore()
-        # Default to FakeRetriever for safe test/offline operation, switchable via config
-        self.retriever: DoctrineRetrieverProtocol = FakeRetriever()
+        self.retriever: DoctrineRetrieverProtocol = build_retriever(self.config)
         self.llm_provider: LLMProvider = get_llm_provider(self.config.llm)
         self.background_tasks: dict[str, Any] = {}
 

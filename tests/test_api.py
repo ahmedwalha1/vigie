@@ -10,6 +10,7 @@ from cell.analyses.routes import compute_candidate_route
 from cell.api.app import app
 from cell.api.dependencies import app_state
 from cell.auth import require_user
+from cell.doctrine.retriever import FakeRetriever
 from cell.doctrine.triggers import DoctrineReport
 from cell.incident.validate import ValidationReport
 from cell.llm.provider import FakeLLMProvider
@@ -30,6 +31,7 @@ def client(tmp_path: Path):
     # Configure isolated store for API tests
     test_store = IncidentStore(base_dir=tmp_path / "data" / "incidents")
     app_state.store = test_store
+    app_state.retriever = FakeRetriever()
     app_state.llm_provider = FakeLLMProvider("Réponse opérationnelle simulée.")
     app.dependency_overrides[require_user] = lambda: "test"
     yield TestClient(app)
