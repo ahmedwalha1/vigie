@@ -21,6 +21,4 @@ tags:
   phase: []
   topic:
   - moyens_aeriens
-warnings:
-- 'maximum limit: wind_speed_kmh turned into > 36 (applies when exceeded)'
-- 'spec-sheet line (short quote without a verb): low review priority'
+status: reviewed

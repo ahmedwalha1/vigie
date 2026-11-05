@@ -181,6 +181,15 @@ qwen2.5:7b needs about 4.7 GB for weights, plus about 0.5 GB of KV cache at 8k c
   | SDIS 34 PC de site passage, 3 wordings | ranks 7, —, — | ranks 6, 6, 5 |
 
   It helps that one passage but hurts the held-out set badly: the sentences are generic and blur the small pieces. **Not adopted**; `build()` uses no contexts by default.
+- **Card review applied (user-approved, 2026-11-05).** The pre-review was applied:
+  - 21 cards with conditions set to `reviewed`; 8 rejected, recorded in `rag_cards/cards/_rejected.yaml`;
+  - fixes: wind band 20–50 km/h added to the EGE same-hour group; the foehn card reduced to RH ≤ 10; a `crosswind` local-data flag on the 3 crosswind cards.
+  - `cli validate` now rebuilds only a document's *draft* cards. It never rewrites a reviewed card and never brings back a rejected quote (tested).
+  - Afterwards, the actions of the 20 reviewed cards were checked: one (`propagation_risk_humidity`, "réduire les alertes d'EGE") was invented, and its action is blanked.
+  - The Rebaute brief is now fully reviewed: 2 cards apply, 3 are "à vérifier".
+- **Scenario eval** (`eval/scenarios.yaml`, 20 planning-cell situations from ONO/GDO passages, expected answers from doctrine).
+  - Search + rerank: right document in the top 5 for 95%; **answer in the top 5 for 20/20, at rank 1 for 17/20 (85%)**; gate 0 refused none.
+  - The judge must see the same 2,400-char window the answer LLM reads. At 1,500 chars it missed the E30F rule, which sits further down the section; earlier judge-based figures used 1,500 and slightly underestimate.
 - **Mojibake headings:** a title is rejected when over 40 % of its letters are non-ASCII, or when it contains ® ¦ ½ (FDF1 booklet: "II. OÙ¦Ä®Ýã®ÊÄ ..."). None remain; both evals unchanged within one question.
 - **Pre-review of the 29 cards with conditions:** `rag_cards/eval/prereview.md` (keep 13 + 7 low priority, fix 3, delete 6, each with a reason). Not applied: approving doctrine stays with the planning cell.
   - **Relevance filter (tried, not used).** A yes/no "useful to a planning cell during a fire?" from qwen3.5:4b agreed with Claude's labels on 12/20 cards with the first prompt and 15/20 with the strict one. It kept spec values ("70 nautiques", "2 800 litres") and dropped a useful rule (COS crew reliefs). Not reliable enough to delete cards.

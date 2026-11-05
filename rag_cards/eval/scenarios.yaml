@@ -1,0 +1,63 @@
+# Scenario eval: questions a cellule anticipation would ask during a fire (ONO/GDO situations), drafted by Claude on
+# 2026-11-05 from located doctrine passages; to be checked by the planning cell. Scored with the answer judge
+# (passage contains the expected answer), not by exact sentence. Never used for tuning.
+- q: Cet après-midi on prévoit 36 °C et 25 % d'humidité avec un vent de 30 km/h dans une garrigue en fond de talweg. Y a-t-il un risque d'embrasement généralisé éclair ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "Conditions favorables à l'EGE : fortes températures (> 35 °C à l'ombre), vent faible ou peu prononcé (20 à 50 km/h), hygrométrie inférieure à 30 %, végétation de type garrigue (romarin, thym, ciste), relief en fond de talweg."
+- q: Les quatre paramètres pente, température, humidité et vent dépassent tous 30. Comment qualifier le risque ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "Règle des 30 : risque majeur quand pente > 30°, température > 30 °C, hygrométrie < 30 % et vent > 30 km/h."
+- q: Le feu menace un lotissement de 200 maisons en dur bien débroussaillé. Faut-il évacuer les habitants ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "Le confinement doit rester la règle et l'évacuation l'exception, limitée aux sites présentant une vulnérabilité spécifique."
+- q: Le COS constate un péril imminent pour un hameau. Qui prend les mesures de protection de la population ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "En cas de péril imminent, le COS prend les mesures nécessaires à la protection de la population et à la sécurité des personnels engagés et en rend compte au DOS."
+- q: On demande une colonne de renfort extra-zonale. Combien de temps doit-elle pouvoir rester engagée sans relève ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "Les moyens extra-zonaux doivent assurer un engagement minimal de 7 jours sans relève (transit compris) et être autonomes pendant les 48 premières heures."
+- q: De quoi se compose une colonne de renfort feux de forêts ?
+  doc: ONO FDF 2024
+  expected: "Une colonne feux de forêts est composée de 3 GIFF minimum et d'un élément de commandement et de soutien."
+- q: La visibilité se dégrade fortement dans la fumée. Peut-on maintenir la mission de guet aérien armé ?
+  doc: ONO FDF 2024
+  expected: "Les missions de GAAr doivent être annulées si les conditions de visibilité ne permettent pas une observation efficace."
+- q: Le vent moyen atteint 33 km/h. Le Fokker 27 peut-il encore larguer ?
+  doc: Guide-emploi-moyens-aeriens
+  expected: "Fokker 27 : vent nul ou maximum 15 nœuds (27 km/h)."
+- q: Le feu est maîtrisé, que faire des avions bombardiers d'eau engagés ?
+  doc: Guide-emploi-moyens-aeriens
+  expected: "Sur le plan tactique, les avions doivent être désengagés lorsque le feu est maîtrisé."
+- q: Un avion souhaite larguer sans avoir eu de contact avec le sol. Est-ce autorisé ?
+  doc: Guide-emploi-moyens-aeriens
+  expected: "Tout largage ou série de largages doit être effectué après autorisation, faisant suite à un contact avec le sol."
+- q: Le feu progresse sous une ligne RTE mise hors tension. À quelle distance les sapeurs-pompiers peuvent-ils approcher ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "La mise hors tension n'autorise pas les sapeurs-pompiers à approcher à moins de 5 mètres des ouvrages RTE."
+- q: Les engins arrivent dans une zone exposée aux fumées. Comment les stationner ?
+  doc: GDO-Prevention-Risques-Toxicite-Fumees (1)
+  expected: "À l'arrivée des secours, un stationnement des engins avec vitres et ventilations fermées doit être privilégié, même hors de la zone d'exposition."
+- q: L'opération va durer plusieurs jours. Que prévoir pour l'alimentation des personnels ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "Lors des opérations de longue durée, le personnel doit pouvoir prendre au calme au moins un repas chaud par 24 heures."
+- q: Il fait 38 °C. Quel effet sur les personnels au sol ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "Au-delà de 30 °C, la pénibilité d'intervention et le risque de déshydratation s'accroissent considérablement."
+- q: L'humidité de l'air descend à 20 %. Quel effet sur l'éclosion et la propagation ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "En dessous de 30 % d'humidité, l'éclosion et la propagation du feu sont très fortement aggravées."
+- q: Le feu arrive vers un col. Pourquoi est-ce un point critique ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "Les cols et les points de divergence de talwegs sont des points névralgiques à l'origine d'une ouverture du cône de propagation."
+- q: Le front traverse une pinède. Quel risque de foyers secondaires ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "Les pinèdes sont un foyer privilégié d'émission de brandons à l'origine des sautes de feu, par décollement des écorces."
+- q: On arme un PC de site. Quelles fonctions faut-il tenir et avec quels niveaux de qualification ?
+  doc: sdis34_odff_2019
+  expected: "Sous l'autorité du chef de PC de site : anticipation (FDF4), moyens-renseignement (FDF4), moyens-logistique (FDF3), action-transmissions, renseignements (FDF3)."
+- q: Comment la cellule anticipation doit-elle évoluer sur les feux complexes ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  expected: "La cellule anticipation deviendrait une cellule analyse de plusieurs analystes travaillant sur le comportement et l'évolution du sinistre et sur les signaux faibles."
+- q: Un groupe est surpris par le front de flammes. Quelle manœuvre et quel matériel pour se protéger ?
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  expected: "Manœuvre d'autodéfense du groupe : lances queue de paon créant un rideau d'eau pour protéger personnels et véhicules contre le rayonnement."

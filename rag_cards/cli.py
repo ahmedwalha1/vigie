@@ -9,6 +9,7 @@ from . import pdf_pages
 from .validate import check, norm
 
 CARDS = Path(__file__).parent / "cards"
+REJECTED = CARDS / "_rejected.yaml"  # cards deleted in review: {doc, page, quote, id, reason}
 REGISTRY = yaml.safe_load((Path(__file__).parent / "registry.yaml").read_text(encoding="utf-8"))
 
 
@@ -27,11 +28,25 @@ def validate(stem: str) -> None:
         on_page = [s for s in secs if src.get("page") in s["pages"]]
         return next((s for s in on_page if q and q in norm(" ".join(b["text"] for b in s["blocks"] if b["page"] == src.get("page")))),
                     on_page[0] if on_page else None)
+    CARDS.mkdir(exist_ok=True)
+    # a person's decisions survive re-validation: reviewed cards are never rewritten, rejected quotes never come back;
+    # this document's draft cards are rebuilt from its candidates
+    rejected = {(r["doc"], r["page"], norm(r["quote"])) for r in (yaml.safe_load(REJECTED.read_text(encoding="utf-8")) or [])} if REJECTED.exists() else set()
+    protected = set()
+    for f in CARDS.glob("*.yaml"):
+        if f.name.startswith("_"):
+            continue
+        c = yaml.safe_load(f.read_text(encoding="utf-8"))
+        if c["source"]["doc"] != stem:
+            continue
+        if c.get("status") == "reviewed":
+            protected.add((c["source"]["page"], norm(c["source"]["quote"])))
+        else:
+            f.unlink()
     seen = {p.stem for p in CARDS.glob("*.yaml")}
     cand = pdf_pages.WORK / "candidates" / f"{stem}.jsonl"
     rejects, ok = [], 0
-    CARDS.mkdir(exist_ok=True)
-    quotes = set()  # same quote = same card; same id with another quote = a name clash, renamed
+    quotes = set(protected)  # same quote = same card; same id with another quote = a name clash, renamed
     for line in cand.open(encoding="utf-8"):
         row = json.loads(line)
         for raw in row["cards"]:
@@ -39,8 +54,10 @@ def validate(stem: str) -> None:
             raw = {**raw, "status": "draft", "tags": sec["tags"] if sec else {},
                    "source": {**raw.get("source", {}), "doc": stem, **({"section": " > ".join(sec["path"])} if sec else {})}}
             key = (raw["source"].get("page"), norm(raw["source"].get("quote", "")))
+            if (stem, *key) in rejected:
+                continue  # rejected in review
             if key in quotes:
-                rejects.append({"card": raw, "errors": ["duplicate quote"]})
+                rejects.append({"card": raw, "errors": ["duplicate quote" if key not in protected else "already reviewed"]})
                 continue
             base, n = str(raw.get("id", "card")), 2
             while raw.get("id") in seen:
@@ -62,7 +79,7 @@ def validate(stem: str) -> None:
 
 def review_queue() -> Path:
     """Draft cards in review order: with conditions first (they drive the brief), spec-sheet lines last."""
-    cards = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in sorted(CARDS.glob("*.yaml"))]
+    cards = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in sorted(CARDS.glob("*.yaml")) if not f.name.startswith("_")]
     cards = [c for c in cards if c.get("status") != "reviewed"]
     spec = lambda c: any("spec-sheet" in w for w in c.get("warnings", []))  # noqa: E731
     cards.sort(key=lambda c: (not c.get("when"), spec(c), c.get("tags", {}).get("tier", 9), c["source"]["doc"], c["source"]["page"]))

@@ -15,6 +15,12 @@ when:
   - term: relative_humidity_pct
     op: <
     value: 30
+  - term: wind_speed_kmh
+    op: '>='
+    value: 20
+  - term: wind_speed_kmh
+    op: <=
+    value: 50
 statement: Le risque d'embrasement généralisé éclair est favorisé par des températures
   supérieures à 35 °C, un vent entre 20 et 50 km/h et une hygrométrie inférieure à
   30 %.
@@ -41,4 +47,4 @@ tags:
   - terrain
   - vegetation
   - interface
-warnings: []
+status: reviewed

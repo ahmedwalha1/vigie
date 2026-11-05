@@ -33,5 +33,4 @@ tags:
   - terrain
   - vegetation
   - interface
-warnings:
-- 'condition dropped: value maquis clairsemé not allowed for vegetation_type'
+status: reviewed

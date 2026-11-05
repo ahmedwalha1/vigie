@@ -13,8 +13,7 @@ when:
   value: 50
 statement: Lorsque l'hygrométrie dépasse 50 %, le risque d'éclosion du feu est faible
   et sa propagation est ralentie.
-action: Réduire les alertes de risque d'embrasement généralisé éclair si l'hygrométrie
-  reste au-dessus de ce seuil.
+action: ''
 caveats: Ce seuil s'applique en conjonction avec la température et le vent.
 needs_local_data:
 - Hygrométrie
@@ -29,4 +28,4 @@ tags:
   - feu_etabli
   topic:
   - meteo
-warnings: []
+status: reviewed

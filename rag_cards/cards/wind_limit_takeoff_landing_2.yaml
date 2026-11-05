@@ -24,5 +24,6 @@ tags:
   - moyens_aeriens
   - pistes_dfci
   - meteo
-warnings:
-- 'maximum limit: wind_speed_kmh turned into > 55 (applies when exceeded)'
+needs_local_data:
+- crosswind
+status: reviewed

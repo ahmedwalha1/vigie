@@ -46,7 +46,7 @@ def evaluate(card: Card, rows: list[dict]) -> tuple[str, list[int]]:
 
 
 def load_cards(reviewed_only: bool = False) -> list[Card]:
-    cards = [Card.model_validate(yaml.safe_load(f.read_text(encoding="utf-8"))) for f in sorted(CARDS.glob("*.yaml"))]
+    cards = [Card.model_validate(yaml.safe_load(f.read_text(encoding="utf-8"))) for f in sorted(CARDS.glob("*.yaml")) if not f.name.startswith("_")]
     return [c for c in cards if c.status == "reviewed" or not reviewed_only]
 
 
