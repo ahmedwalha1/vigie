@@ -288,6 +288,117 @@ documents:
     becomes: [knowledge]
     why: Radio networks (commandement, opérationnel, accueil, tactiques), air/ground frequency.
 
+  # --- added 2026-11-05 from "new downloaded pdfs" (user-approved): chunks only, no card extraction ---
+  # Not ingested from that folder: exact copies of files above (fdf1_organisation, dcis_chaine_commandement, sdis05,
+  # livret_chef_groupe, memento chef de colonne); Guidat 2018 version (05 kept); image-only slide decks (outils graphiques,
+  # MTO-FR, RI/OI, moyens terrestres et aériens); policy and science reports (CGAAER, mission parlementaire, CNRS ESCo,
+  # INRAE combustible, OLD fiches, Corbières 2032, IHEMI); map-reading leaflets (IGN, OPEN DFCI); SITAC CWA (English,
+  # symbology); Ribaute RETEX kept out on purpose as ground truth for the Ribaute test; 37c12add… truncated download.
+  - file: document_to_add/memento_chef_site_ensosp.pdf
+    title: Mémento chef de site - GOC (ENSOSP)
+    type: training
+    authority: training (ENSOSP)
+    date: unknown
+    tier: 3
+    becomes: [knowledge]
+    why: PC de site reflex sheets (chef PC, anticipation, renseignements, moyens, actions, transmissions), situations envisageables, idées de manœuvre, DTA tables.
+  - file: document_to_add/guidat_methode_anticipation_2022.pdf
+    title: Méthode et outils d'anticipation (R. Guidat, GOC, 2022)
+    type: training
+    authority: training (ENSOSP GOC referent)
+    date: 2022-01
+    tier: 3
+    becomes: [knowledge, format]
+    why: What the officier anticipation produces - analysis, tableau des situations envisageables, centre de gravité, effet majeur, idées de manœuvre.
+  - file: document_to_add/sdis51_transmissions_messages.pdf
+    title: Les transmissions et les messages (SDIS 51)
+    type: training
+    authority: departmental (SDIS 51)
+    date: unknown
+    tier: 3
+    becomes: [knowledge]
+    why: ANTARES, radio procedure, message types (ambiance, compte rendu), OBNSIC references.
+  - file: document_to_add/sdis63_antares_2015.pdf
+    title: Mise en oeuvre des réseaux ANTARES - chaîne de commandement (SDIS 63, 2015)
+    type: training
+    authority: departmental (SDIS 63)
+    date: 2015-11
+    tier: 3
+    becomes: [knowledge]
+    why: Command-chain use of ANTARES talk groups, COS tools, RETEX on transmissions.
+  - file: document_to_add/pdpfci_11_2018_2027.pdf
+    title: PDPFCI de l'Aude 2018-2027
+    type: plan
+    authority: departmental (préfecture 11)
+    date: 2018
+    tier: 3
+    becomes: [knowledge]
+    why: Aude (Ribaute test fire) - territorial risk analysis, massifs, DFCI equipment, prevention organisation.
+  - file: document_to_add/ap_11_debroussaillement_2005.pdf
+    title: Arrêté préfectoral Aude n°2005-11-0388 - débroussaillement
+    type: regulation
+    authority: departmental (préfecture 11)
+    date: 2005-11
+    tier: 3
+    becomes: [knowledge]
+    why: Aude brush-clearing obligations (distances around buildings, roads), relevant to exposure of buildings.
+  - file: document_to_add/sdis84_ooi_fdf_2023.pdf
+    title: Ordre d'opération interservices feux de forêt 2023 (SDIS 84 Vaucluse)
+    type: ODO
+    authority: departmental (SDIS 84)
+    date: 2023
+    tier: 3
+    becomes: [knowledge]
+    why: Mediterranean departmental order - risk levels, prepositioning, command and interservice roles.
+  - file: document_to_add/sdis81_odo_fen_2025.pdf
+    title: Ordre d'opération départemental FEN 2025 (SDIS 81 Tarn)
+    type: ODO
+    authority: departmental (SDIS 81)
+    date: 2025
+    tier: 3
+    becomes: [knowledge]
+    why: Recent departmental order, Occitanie (same zone as the Aude).
+  - file: document_to_add/retex_camelas_sdis66_2024.pdf
+    title: RETEX FEN Camelas 12/09/2024 avec feux tactiques (SDIS 66)
+    type: retex
+    authority: departmental (SDIS 66)
+    date: 2024-09
+    tier: 2
+    becomes: [knowledge, eval]
+    why: Tramontane fire next to the Aude, tactical fires.
+  - file: document_to_add/retex_gonfaron_ddtm83_2022.pdf
+    title: RETEX feu de Gonfaron 16/08/2021 (DDTM 83)
+    type: retex
+    authority: departmental (DDTM 83)
+    date: 2022-06
+    tier: 2
+    becomes: [knowledge, eval]
+    why: Behaviour of fuel breaks and DFCI works, damage to buildings vs brush clearing.
+  - file: document_to_add/synthese_rn_retex_fen_2026.pdf
+    title: Synthèse des rencontres nationales RETEX FDF/FEN 2026 (ENSOSP)
+    type: retex
+    authority: national (ENSOSP CERISC)
+    date: 2026
+    tier: 2
+    becomes: [knowledge]
+    why: National synthesis of wildfire lessons learned.
+  - file: document_to_add/pex_sdis13_accident_thermique_2019.pdf
+    title: PEX FDF/01 accident thermique feu d'espace naturel (SDIS 13, 2019)
+    type: retex
+    authority: departmental (SDIS 13)
+    date: 2019-06
+    tier: 2
+    becomes: [knowledge, eval]
+    why: Burn injury of a crew in a protection mission, 45 °C and 50 km/h gusts.
+  - file: document_to_add/retex_montguers_sdis26_2020.pdf
+    title: RETEX feu de Montguers 26/08/2020 (SDIS 26)
+    type: retex
+    authority: departmental (SDIS 26)
+    date: 2020-08
+    tier: 2
+    becomes: [knowledge, eval]
+    why: Preventive posture on very severe danger day, early air attack, command build-up.
+
 # Other fire-service missions, NOT ingested: indexed only so that gate 0 can say "this question belongs to another GDO".
 # Read-only markdown from the older engine's OCR output; one folder per GDO.
 out_of_scope_root: D:/DATA/firefighter-rag/output

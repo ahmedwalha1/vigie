@@ -191,6 +191,51 @@ qwen2.5:7b needs about 4.7 GB for weights, plus about 0.5 GB of KV cache at 8k c
   | Tuned (drafted, used for tuning) | 30 | 90% | 100% |
 
   These supersede the earlier judge figures, which used a 1,500-char cut and underestimated (the independent set read 74% / 85%).
+- **Second batch of gap documents (user-approved, 2026-11-05).** 45 PDFs in `RAG_docs/new downloaded pdfs` were profiled.
+  - **13 ingested, chunks only, no cards** (tier 3 doctrine and training, tier 2 RETEX):
+    - ENSOSP mémento chef de site;
+    - Guidat's anticipation method (2022 version);
+    - SDIS 51 transmissions and SDIS 63 ANTARES;
+    - PDPFCI Aude 2018–2027 and the Aude brush-clearing order (2005);
+    - ODOs of SDIS 84 (2023) and SDIS 81 (2025);
+    - RETEX Camelas (SDIS 66), Gonfaron (DDTM 83), Montguers (SDIS 26), the PEX on a burn accident (SDIS 13), and the 2026 national RETEX synthesis.
+  - **Not ingested** (reasons in `registry.yaml`):
+    - 5 exact copies of earlier downloads;
+    - image-only slide decks;
+    - about 900 pages of policy and science reports;
+    - IGN/OPEN DFCI leaflets;
+    - the CEN SITAC standard;
+    - a truncated download (`37c12add…`, 13.7 of 19.6 MB).
+    - The **Ribaute RETEX** (ENSOSP, June 2026) is kept out on purpose, as ground truth for a Ribaute test. It gives:
+      - departure 5 Aug 2025 at 16:16, cellule anticipation activated at 18:30;
+      - 3 campsites protected, 1,132 buildings within 50 m of the front;
+      - intensity 2 to 9.5 times the GDO's 10,000 kW/m;
+      - "maîtrisé" given as 13 Aug on slide 13 but 10 Aug on slide 21.
+  - **Noise rules fixed** (they were dropping content):
+    - "préambule" / "avant-propos" removed from the front-matter words. They headed real content: SDIS 42 patrols and DIP pages, the Guidat method, the Tarn context.
+    - Front-matter words must appear in one of the first 3 short lines. "un mode d'emploi clair des outils" in the Guidat preamble had matched.
+    - The contact-line rule needs "tél :" / "mél." with punctuation, so "Téléphone" in the PC de site diagram no longer drops the page as a cover.
+    - Only 3 noise decisions change across the old corpus. Tests added.
+  - **Corpus now 4,614 chunks.**
+  - **Judge eval** (same method as above):
+
+    | Set | answer@1 | answer@5 |
+    |---|---|---|
+    | Independent | 87% → **83%** | 96% → 96% |
+    | Held-out | 70% → **83%** | 90% → 90% |
+    | Scenarios | 85% → 85% | 100% → 100% |
+    | Tuned | 90% → 90% | 100% → 100% |
+
+    The 2 lost independent questions ("c quoi le CTC ?", the HTA line distance) now have a Tarn ODO passage at rank 1. That is the cost of overlapping departmental orders.
+  - **18 FDF4/FDF5 gaps re-checked, top 5 read by Claude, no judge.**
+    - **7 closed by the new documents:**
+      - A4: elements for an idée de manœuvre (Guidat p.4);
+      - C1: PC de site description, its functions, the rens/moyens-log functions (mémento chef de site p.18–19, 26–27; GDO exercice p.57–58);
+      - B1: organisation, renseignements, rens/moyens.
+    - **Already covered, missed by the judge:** A2 cinématique (GDO p.37–39), B3 "je demande" (GDO exercice p.68, SDIS 34 p.99).
+    - **Partial:** B1 actions/transmissions (PC diagram p.22–23, found since the cover fix).
+    - **Still open:** chevelu, OCT writing, topographie aérienne (2 items), obstacles for aircraft.
+    - **MRT is now in the corpus but found only by some wordings.** "Étapes du raisonnement tactique" finds mémento p.8 and GDO exercice p.50 first. "Comment appliquer la MRT sur un feu de forêts ?" returns tactical-fire pages: "tactique" + "feu de forêts" collides with *feux tactiques*. Adding MRT to the acronym list did not change that and was reverted.
 - **Card review applied (user-approved, 2026-11-05).** The pre-review was applied:
   - 21 cards with conditions set to `reviewed`; 8 rejected, recorded in `rag_cards/cards/_rejected.yaml`;
   - fixes: wind band 20–50 km/h added to the EGE same-hour group; the foehn card reduced to RH ≤ 10; a `crosswind` local-data flag on the 3 crosswind cards.

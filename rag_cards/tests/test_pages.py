@@ -11,6 +11,11 @@ def test_noise_rules():
     assert noise("Comment utiliser le corpus doctrinal ?\n" + BODY, 0.0) == "front_matter"
     assert noise("| Date | Page(s) | Objet |\n|---|---|---|\n" + BODY, 0.0) == "revision_log"
     assert noise(BODY, 0.6) is None  # real text under a large figure is kept
+    assert noise("MÉTHODE\nPréambule\nLe présent document propose un mode d'emploi clair des outils.\n" + BODY, 0.0) is None
+    assert noise("VII.1 Préambule\n" + BODY, 0.0) is None  # operations orders put real content under "Préambule"
+    assert noise("Organisation possible d'un P.C de site : Chef P.C. Anticipation Opérateurs (Radios, Téléphone, Télécopie)"
+                 " Renseignements Action Moyens Logistique", 0.1, page=22) is None
+    assert noise("SDIS 42 - Tél : 04 77 00 00 00 - contact pour les engins de lutte et d'appui du département, standard ouvert", 0.0, page=9) == "cover"
 
 
 class FakeTable:

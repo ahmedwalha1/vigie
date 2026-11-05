@@ -15,8 +15,8 @@ MARGIN = 0.1  # top/bottom share of the page where running headers and footers l
 BOLD = 16  # pymupdf span flag
 FRONT = {  # heading words of pages that hold no doctrine; edit freely
     "toc": ("sommaire", "table des matières", "table des matieres"),
-    "front_matter": ("mode d'emploi", "mode d’emploi", "comment utiliser", "préambule", "avant-propos",
-                     "bibliographie", "crédits", "remerciements", "historique des modifications"),
+    # no "préambule"/"avant-propos": in operations orders they head real content (SDIS 42 patrols, Guidat method)
+    "front_matter": ("mode d'emploi", "mode d’emploi", "comment utiliser", "bibliographie", "crédits", "remerciements", "historique des modifications"),
     "glossary": ("glossaire", "lexique", "sigles", "acronymes", "abréviations"),
 }
 
@@ -97,12 +97,13 @@ def noise(text: str, img_cov: float, page: int = 99) -> str | None:
     words = body.split()
     if len(body) < 100:  # pages with real text stay, even under a big figure
         return "image_only" if img_cov > 0.3 else "empty"  # image_only: maps and diagrams, described later from the image
-    if len(body) < 400 and (page <= 3 or re.search(r"www\.|mél|tél|@", head + _key(body))):
+    if len(body) < 400 and (page <= 3 or re.search(r"www\.|\b(mél|tél|fax)\b\s*[.:]|@", head + _key(body))):  # "Téléphone" in a PC diagram is not a contact line
         return "cover"
     if sum(bool(re.search(r"(\w)\1\1", w)) for w in words) > len(words) / 4:
         return "garbled"  # fake-bold PDFs print every glyph several times
-    for reason, words in FRONT.items():
-        if any(w in head for w in words):
+    heads = [_key(ln) for ln in lines[:3] if len(ln.strip()) <= 60]  # front-matter words must be a heading, not prose
+    for reason, words in FRONT.items():  # ("un mode d'emploi clair des outils" opens the Guidat method)
+        if any(w in h for w in words for h in (heads if reason == "front_matter" else [head])):
             return reason
     if len(lines) >= 8 and sum(bool(re.search(r"(\.{4,}|…)\s*\d*\s*$|\s\d{1,3}\s*$", ln)) for ln in lines) > len(lines) / 2:
         return "toc"
