@@ -15,6 +15,7 @@ python -m rag_cards.cli ask "question"   # hybrid search + gates + cited answer
 python -m rag_cards.cli match situation.json   # cards that apply / are unknown for a Vigie situation
 python -m rag_cards.cli brief situation.json   # the brief's "Doctrine applicable" section (French, cited, code only)
 python -m rag_cards.eval.run [--rerank] [--heldout]   # recall@5, MRR, latency (tuned set, or held-out set)
+python -m rag_cards.eval.judge          # answer@1/@5 of production search on all eval sets (answer judge)
 pytest rag_cards
 ```
 

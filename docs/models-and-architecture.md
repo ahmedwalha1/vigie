@@ -181,6 +181,16 @@ qwen2.5:7b needs about 4.7 GB for weights, plus about 0.5 GB of KV cache at 8k c
   | SDIS 34 PC de site passage, 3 wordings | ranks 7, —, — | ranks 6, 6, 5 |
 
   It helps that one passage but hurts the held-out set badly: the sentences are generic and blur the small pieces. **Not adopted**; `build()` uses no contexts by default.
+- **Final consistent measurement** (`python -m rag_cards.eval.judge`, 2026-11-05): production search (fused + LLM rerank, top 5), one judge for all sets, reading the same 2,400-char window as the answer LLM. Calibration: yes on 0/20 random passages.
+
+  | Set | n | answer@1 | answer@5 |
+|---|---|---|---|
+  | Independent (older engine's questions, never tuned) | 53 | **87%** | **96%** |
+  | Scenarios (planning-cell situations) | 20 | 85% | 100% |
+  | Held-out v2 (random rule sentences) | 30 | 70% | 90% |
+  | Tuned (drafted, used for tuning) | 30 | 90% | 100% |
+
+  These supersede the earlier judge figures, which used a 1,500-char cut and underestimated (the independent set read 74% / 85%).
 - **Card review applied (user-approved, 2026-11-05).** The pre-review was applied:
   - 21 cards with conditions set to `reviewed`; 8 rejected, recorded in `rag_cards/cards/_rejected.yaml`;
   - fixes: wind band 20–50 km/h added to the EGE same-hour group; the foehn card reduced to RH ≤ 10; a `crosswind` local-data flag on the 3 crosswind cards.
