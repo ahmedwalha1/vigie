@@ -171,6 +171,16 @@ qwen2.5:7b needs about 4.7 GB for weights, plus about 0.5 GB of KV cache at 8k c
   - **Re-check of the 18 gaps.** The judge marked 9 as closed, but Claude read the passages: only **1 closure is real**, the frequency hierarchy (ENASIS transmissions p.3). The other closures cite the FDF1 booklet p.9 (chef de groupe roles) or SDIS 43 p.27 (reporting), which are judge false positives.
   - **The PC de site content is now in the corpus.** SDIS 34 p.41 lists the 5 functions: anticipation FDF4, moyens-rens FDF4, moyens-log FDF3, action-trans, renseignements FDF3. Search reaches it for "les différentes fonctions du PC de site" (rank 3 with rerank, 7 fused) but not for other wordings: it sits under a generic "CODIS 34" heading, and the sentence says "il" for the command group.
   - **Still missing:** the full MRT, map reading (topographie aérienne), and the SDIS 11 transmissions order.
+- **Contextual retrieval (tried, rejected, 2026-11-05).** `context.py` writes one LLM sentence per chunk (3,589 in 52 min), prefixed to its pieces in an experimental index.
+
+  | Set | Baseline | With context sentences |
+  |---|---|---|
+  | Tuned | recall@1 53%, recall@5 97% | recall@1 57%, recall@5 83% |
+  | Held-out | recall@1 57%, recall@5 70% | recall@1 33%, recall@5 53% |
+  | Independent (answer judge) | answer@1 74%, answer@5 85% | answer@1 75%, answer@5 83% |
+  | SDIS 34 PC de site passage, 3 wordings | ranks 7, —, — | ranks 6, 6, 5 |
+
+  It helps that one passage but hurts the held-out set badly: the sentences are generic and blur the small pieces. **Not adopted**; `build()` uses no contexts by default.
 - **Mojibake headings:** a title is rejected when over 40 % of its letters are non-ASCII, or when it contains ® ¦ ½ (FDF1 booklet: "II. OÙ¦Ä®Ýã®ÊÄ ..."). None remain; both evals unchanged within one question.
 - **Pre-review of the 29 cards with conditions:** `rag_cards/eval/prereview.md` (keep 13 + 7 low priority, fix 3, delete 6, each with a reason). Not applied: approving doctrine stays with the planning cell.
   - **Relevance filter (tried, not used).** A yes/no "useful to a planning cell during a fire?" from qwen3.5:4b agreed with Claude's labels on 12/20 cards with the first prompt and 15/20 with the strict one. It kept spec values ("70 nautiques", "2 800 litres") and dropped a useful rule (COS crew reliefs). Not reliable enough to delete cards.
