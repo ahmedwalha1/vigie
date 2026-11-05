@@ -1,0 +1,22 @@
+id: group_leader_actions_zone_selection
+source:
+  doc: ip07_fdf_2026
+  page: 11
+  quote:  choisit la zone la moins défavorable ;
+  section: 1. LA SECURITÉ > 1.2 La sécurité collective > 1.2.4 Les mesures d’autoprotection
+    et d’autodéfense
+kind: rule
+statement: Le chef de groupe doit choisir la zone la moins défavorable.
+action: Sélectionner la zone présentant les conditions les moins défavorables.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  phase: []
+  topic:
+  - securite
+warnings: []

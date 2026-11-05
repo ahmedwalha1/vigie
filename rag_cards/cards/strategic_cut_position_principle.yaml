@@ -1,0 +1,26 @@
+id: strategic_cut_position_principle
+source:
+  doc: dfci_guide_var_complet
+  page: 18
+  quote: L'ensemble des zones d'appui retenues pour constituer un ouvrage stratégique
+    est effectué en tenant compte de leur position topographique particulièrement
+    favorable
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.4 Ouvrages
+    stratégiques :'
+kind: principle
+statement: La sélection des zones d'appui pour former un ouvrage stratégique doit
+  tenir compte d'une position topographique particulièrement favorable.
+action: Intégrer cette condition dans le processus de définition et de maillage des
+  ouvrages stratégiques.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings: []

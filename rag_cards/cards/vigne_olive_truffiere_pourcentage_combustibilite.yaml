@@ -1,0 +1,30 @@
+id: vigne_olive_truffiere_pourcentage_combustibilite
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 96
+  quote: A la différence des céréales, ces cultures ne sont généralement pas pénétrables
+    par les engins de lutte mais présentent une combustibilité réduite (le plus souvent
+    seule la strate herbacée participe à la combustion).
+  section: 1. Les feux dans les espaces agricoles > 1.4. Les cas particuliers
+kind: rule
+statement: Dans les vignes enherbées, oliveraies et truffières, le plus souvent seule
+  la strate herbacée participe à la combustion.
+action: Ne pas pénétrer ces cultures avec des engins de lutte car elles ne sont généralement
+  pas pénétrables.
+caveats: La combustibilité est réduite par rapport aux céréales.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - tactique
+  - vegetation
+warnings:
+- 'kind threshold without a number: set to rule'

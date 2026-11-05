@@ -1,0 +1,24 @@
+id: permanence_tuyaux_eau
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 83
+  quote: assurer la permanence de l'eau dans les tuyaux
+  section: Chapitre 3 - La sécurité des intervenants > 1. La sécurité collective des
+    équipages 52
+kind: rule
+statement: Maintenir un débit d'eau continu et constant dans le réseau de tuyauterie.
+action: Surveiller en temps réel que l'eau ne s'arrête jamais dans les conduites.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - eau
+warnings: []

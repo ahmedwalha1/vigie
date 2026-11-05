@@ -1,0 +1,23 @@
+id: water_reserve_recovery
+source:
+  doc: ip07_fdf_2026
+  page: 19
+  quote: Toutes les réserves d'eau non utilisées en fin d'intervention (établissements,
+    bâches HBE ou diverses réserves posées au sol) doivent être récupérées pour réalimenter
+    les engins.
+  section: 1. LA SECURITÉ > 1.11 Les ressources en eau et sobriétés d’usage
+kind: rule
+statement: Récupérer toutes les réserves d'eau inutilisées à la fin de l'intervention.
+action: Utiliser les eaux stockées dans les établissements, bâches HBE ou réserves
+  au sol pour réalimenter les engins.
+caveats: Cette action vise à limiter les usages inappropriés et la chasse au gaspillage.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic: []
+warnings: []

@@ -1,0 +1,24 @@
+id: heli_surface_safety_vehicle
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 104
+  quote: 'il est malgré tout sécurisant de disposer à proximité de l''aire choisie,
+    d''un véhicule d''incendie avec une équipe chargée : des contacts radio avec l''équipage,
+    de la sécurité de la plate-forme (surveillance des abords), d''humidifier la surface
+    si le sol est poussiéreux.'
+  section: HÉLICOPTÈRES
+kind: rule
+statement: Il est sécurisant de disposer à proximité de l'aire de poser choisie d'un
+  véhicule d'incendie avec une équipe.
+action: Cette équipe doit assurer les contacts radio avec l'équipage, la sécurité
+  de la plate-forme et l'humidification du sol poussiéreux.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic: []
+warnings: []

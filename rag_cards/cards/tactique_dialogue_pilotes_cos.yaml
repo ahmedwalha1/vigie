@@ -1,0 +1,23 @@
+id: tactique_dialogue_pilotes_cos
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 79
+  quote: de la tactique à employer, un dialogue doit s'établir entre les pilotes et
+    le COS.
+  section: CHOIX TACTIQUES > CHOIX TACTIQUES
+kind: principle
+statement: Un dialogue doit s'établir entre les pilotes et le COS pour définir les
+  choix stratégiques.
+action: Établir un dialogue avec les pilotes avant de lancer des opérations.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - commandement
+warnings: []

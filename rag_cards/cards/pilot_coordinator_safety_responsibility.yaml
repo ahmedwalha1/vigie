@@ -1,0 +1,30 @@
+id: pilot_coordinator_safety_responsibility
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 108
+  quote: Le pilote coordonnateur engage sa responsabilité dans l'organisation de la
+    protection anti-collision des aéronefs engagés sur un feu et à l'intérieur de
+    la zone protégée d'intervention.
+  section: FICHE DE TACHES DU CHEF DE NORIA
+kind: rule
+statement: Le pilote coordonnateur doit s'assurer que la sécurité aérienne est prioritaire.
+action: Engager sa responsabilité dans l'organisation de la protection anti-collision
+  des aéronefs engagés sur un feu et à l'intérieur de la zone protégée d'intervention.
+caveats: Cette responsabilité inclut le respect des consignes de sécurité permanentes
+  et des procédures radio réglementaires.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase:
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

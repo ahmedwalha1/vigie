@@ -1,0 +1,26 @@
+id: eau_point_d_sector_20km
+source:
+  doc: dfci_guide_var_complet
+  page: 32
+  quote: des citernes modèle HBE sont implantées tous les 20 km environ (en distance
+    aérienne)
+  section: 3. IMPLANTATION DES POINTS D'EAU SUR UN OUVRAGE
+kind: threshold
+statement: Dans les secteurs dépourvus de points d'eau naturels accessibles aux HBE,
+  les citernes doivent être implantées toutes les 20 km en distance aérienne.
+action: Calculer la distance aérienne entre les citernes modèle HBE pour garantir
+  l'accessibilité dans les zones sans eau naturelle.
+caveats: Cette règle s'applique uniquement aux secteurs dépourvus de points d'eau
+  naturels accessibles aux HBE.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - eau
+warnings: []

@@ -1,0 +1,35 @@
+id: debroussaillement_espaces_feuillus_adultes
+source:
+  doc: dfci_guide_var_complet
+  page: 26
+  quote: Dans un peuplement de chênes verts, chênes pubescents ou châtaigniers adultes,
+    il peut être souhaitable de conserver un certain couvert et de déroger à la mise
+    à distance des houppiers, dans la mesure où la discontinuité horizontale en bordure
+    du peuplement non débroussaillé et la discontinuité verticale par élimination
+    du sous-étage sont strictement respectées.
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral >
+    3.1.1 Intervention sur le peuplement arboré
+kind: principle
+statement: Conserver un certain couvert dans les peuplements de chênes verts, chênes
+  pubescents ou châtaigniers adultes.
+action: Déroger à la mise à distance des houppiers uniquement si la discontinuité
+  horizontale en bordure du peuplement non débroussaillé et la discontinuité verticale
+  par élimination du sous-étage sont strictement respectées.
+caveats: Le sous-bois est à l'abri du vent, la strate herbacée reste verte plus longtemps
+  l'été, l'humus est plus humide et le manque de lumière réduit la biomasse.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+warnings:
+- 'condition dropped: vegetation_type == feuillus not supported by the quote'

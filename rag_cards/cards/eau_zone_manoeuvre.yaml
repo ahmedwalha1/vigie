@@ -1,0 +1,24 @@
+id: eau_zone_manoeuvre
+source:
+  doc: dfci_guide_var_complet
+  page: 32
+  quote: Une zone de manœuvre de 200 m² acceptant les véhicules de 19 t
+  section: 2. LES RESSOURCES EN EAU > 2.2 Réseau de distribution
+kind: threshold
+statement: L'installation d'un poteau d'incendie sur une route ou piste en massif
+  boisé doit être accompagnée d'une zone de manœuvre de 200 mètres carrés capable
+  d'accueillir des véhicules de 19 tonnes.
+action: Prévoir et préparer une aire de stationnement de 200 m² apte à recevoir les
+  engins incendiaires lourds lors du déploiement.
+caveats: Cette zone complète l'équipement pour faciliter son utilisation dans un environnement
+  boisé.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic: []
+warnings: []

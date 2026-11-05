@@ -1,0 +1,26 @@
+id: evacuation_risk_factors
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 102
+  quote: (encombrement des voies de circulations, exposition inutiles des personnes
+    aux fumées…)
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.3. Les mises en sécurité
+kind: principle
+statement: Les évacuations sont généralement interdites en raison des risques d'encombrement
+  et d'exposition aux fumées.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - population
+  - commandement
+warnings: []

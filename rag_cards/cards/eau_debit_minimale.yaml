@@ -1,0 +1,24 @@
+id: eau_debit_minimale
+source:
+  doc: dfci_guide_var_complet
+  page: 31
+  quote: débit de 17 l/s
+  section: 2. LES RESSOURCES EN EAU > 2.2 Réseau de distribution
+kind: threshold
+statement: Le réseau de distribution d'eau doit garantir un débit minimum de 17 litres
+  par seconde.
+action: Vérifier que le débit disponible sur les poteaux d'incendie est supérieur
+  ou égal à 17 l/s avant leur utilisation.
+caveats: Ce seuil s'applique aux conduites de diamètre minimum 100 mm dans les zones
+  urbaines et périurbaines.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic: []
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

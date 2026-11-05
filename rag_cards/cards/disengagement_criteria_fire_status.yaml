@@ -1,0 +1,25 @@
+id: disengagement_criteria_fire_status
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 61
+  quote: Sur le plan tactique les avions doivent être désengagés lorsque le feu est
+    maîtrisé.
+  section: DÉSENGAGEMENT
+kind: rule
+statement: Les moyens aériens doivent être désengagés sur le plan tactique lorsque
+  le feu est maîtrisé.
+action: Désengager les appareils de combat si la situation du feu indique qu'il est
+  maîtrisé.
+caveats: Un avion en chien de garde peut exceptionnellement être maintenu sur place.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - commandement
+warnings: []

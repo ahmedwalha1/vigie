@@ -1,0 +1,29 @@
+id: lga_ldt_cote_oppose
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 89
+  quote: Pour cela les engins établissent des LDT du côté opposé au front de flammes.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 5. Les manœuvres défensives
+    > 5.2. Les lignes d’appui > 5.2.2. Les lignes d’appui statique au moyen de GIFF
+kind: rule
+statement: Les engins doivent établir des lignes d'appui statiques (LDT) du côté opposé
+  au front de flammes.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - groupe
+  - colonne
+  phase:
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - commandement
+  - transmissions
+warnings: []

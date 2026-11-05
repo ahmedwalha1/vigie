@@ -1,0 +1,28 @@
+id: vol_basse_altitude_exception
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 102
+  quote: Pour les besoins de la lutte contre les incendies de forêts, les aéronefs
+    d'intervention sont amenés à descendre en dessous de cette hauteur.
+  section: LA ZONE DE PROTECTION
+kind: principle
+statement: Les aéronefs d'intervention doivent descendre en dessous de la hauteur
+  réglementaire pour la lutte contre les incendies de forêts.
+action: ''
+caveats: Cette descente est une exception au règlement de l'Aviation Civile, justifiée
+  par les besoins spécifiques de la lutte contre les feux.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

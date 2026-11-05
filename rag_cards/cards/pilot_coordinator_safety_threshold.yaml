@@ -1,0 +1,31 @@
+id: pilot_coordinator_safety_threshold
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 108
+  quote: Il suspend et annule la mission dès qu'il estime la sécurité engagée (respect
+    des diagrammes de vol).
+  section: FICHE DE TACHES DU CHEF DE NORIA
+kind: rule
+statement: La suspension ou l'annulation de la mission est déclenchée lorsque le pilote
+  coordonnateur estime que la sécurité est compromise.
+action: Suspender et annuler la mission dès qu'il estime la sécurité engagée (respect
+  des diagrammes de vol).
+caveats: Cette décision doit être prise en cas d'incompatibilité avec les règles de
+  sécurité ou si l'aérologie rend aléatoire la précision des largages.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase:
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,27 @@
+id: dfci_placement_tangential_axis
+source:
+  doc: dfci_guide_var_complet
+  page: 33
+  quote: Ils seront de préférence tangentiels à l'axe de propagation du feu afin de
+    le réduire progressivement jusqu'à son extinction complète.
+  section: 1. PRINCIPES GENERAUX
+kind: rule
+statement: Les ouvrages doivent être tangentiels à l'axe de propagation du feu.
+action: ''
+caveats: Cette configuration contribue à limiter l'extension des flancs.
+needs_local_data:
+- axe_de_propagation
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+warnings: []

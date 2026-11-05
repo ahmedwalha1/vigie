@@ -1,0 +1,23 @@
+id: attack_offensive_flank
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 95
+  quote: préférer la manœuvre offensive par percée de flanc (par la zone arrière,
+    engin(s) roulant(s)
+  section: 1. Les feux dans les espaces agricoles > 1.3. L’attaque
+kind: rule
+statement: Préférez la manœuvre offensive par percée de flanc en utilisant la zone
+  arrière.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  topic:
+  - tactique
+warnings: []

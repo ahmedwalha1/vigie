@@ -1,0 +1,23 @@
+id: eau_densite_citerne
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 21
+  quote: La densité des citernes est en moyenne d'une citerne pour 350 ha réparties
+    sur l'ensemble du territoire.
+  section: 5 Les points d’eau
+kind: threshold
+statement: Une citerne DFCI doit être disponible pour chaque 350 hectares.
+action: ''
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - eau
+  - pistes_dfci
+warnings: []

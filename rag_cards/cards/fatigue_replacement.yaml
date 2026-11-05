@@ -1,0 +1,30 @@
+id: fatigue_replacement
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 57
+  quote: Dans ce cas, le Commandant de Bord demandera son remplacement afin de poursuivre
+    la mission.
+  section: MISE EN PLACE DU DISPOSITIF PRÉVENTIF AÉRIEN
+kind: rule
+statement: Si un équipage doit interrompre une mission pour des raisons de fatigue,
+  le commandant de bord doit demander un remplaçant.
+action: ''
+caveats: Cette procédure vise à permettre la poursuite de la mission avec un équipage
+  frais.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - anticipation
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - meteo
+  - commandement
+  - soutien
+warnings: []

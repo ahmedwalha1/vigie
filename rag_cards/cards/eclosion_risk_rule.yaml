@@ -1,0 +1,30 @@
+id: eclosion_risk_rule
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: Consiste, lorsque le risque d'éclosion est élevé, à prendre toute mesure
+    pour permettre aux moyens aériens d'attaquer un feu au plus vite après son éclosion.
+  section: LE LARGAGE > LE LARGAGE > Largage monitoré
+kind: rule
+statement: Lorsque le risque d'éclosion est élevé, il faut prendre toute mesure pour
+  permettre aux moyens aériens d'attaquer un feu au plus vite après son éclosion.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - anticipation
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings:
+- 'condition dropped: ifm: the quote does not mention it'
+- 'condition dropped: fire_danger_level: the quote does not mention it'

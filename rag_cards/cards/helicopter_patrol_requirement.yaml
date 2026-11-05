@@ -1,0 +1,29 @@
+id: helicopter_patrol_requirement
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 49
+  quote: Composé de personnels spécialisés et d'une patrouille d'au moins deux hélicoptères
+    (pour la sécurité) et coordonné par un chef de D.I.H., le détachement d'intervention
+    héliporté est apte à réaliser des missions de lutte contre les incendies de forêts
+    en terrain difficile
+  section: PÉLICANDROMES
+kind: rule
+statement: Un détachement d'intervention héliporté doit être composé de personnels
+  spécialisés et d'une patrouille d'au moins deux hélicoptères pour la sécurité.
+action: S'assurer que le détachement comprend une patrouille minimale de deux hélicoptères
+  coordonnée par un chef de D.I.H.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - equipe
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings: []

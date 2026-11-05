@@ -1,0 +1,32 @@
+id: topo_restriction_evolution
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 67
+  quote: Selon les pentes et le nivellement alentour il peut y avoir restriction de
+    l'aire d'évolution des avions en présentation, conduisant parfois à des impossibilités
+    de dégagement après largages.
+  section: LE LARGAGE > LE LARGAGE > Paramètres affectant l’efficacité d’un largage
+kind: rule
+statement: Les pentes et le nivellement peuvent restreindre l'aire d'évolution et
+  causer des impossibilités de dégagement.
+action: Rechercher une autre trajectoire au détriment parfois de la meilleure efficacité.
+caveats: Cette restriction peut empêcher les présentations et les manœuvres de dégagement.
+needs_local_data:
+- pentee
+- nivellement
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - terrain
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,27 @@
+id: eg_prepositionnement
+source:
+  doc: guide_strategie_generale
+  page: 11
+  quote: Le choix de prépositionnement des moyens dans l'espace et dans le temps
+  section: 2. MAITRISER LES ECLOSIONS AU STADE INITIAL > 2.2. L'ATTAQUE DES FEUX NAISSANTS
+kind: principle
+statement: L'efficacité du dispositif de mobilisation préventive repose principalement
+  sur le choix de prépositionnement des moyens dans l'espace et dans le temps.
+action: ''
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - commandement
+warnings: []

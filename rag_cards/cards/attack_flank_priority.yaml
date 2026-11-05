@@ -1,0 +1,39 @@
+id: attack_flank_priority
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 11
+  quote: elle consiste à engager les moyens sur l'avant du flanc le plus défavorable
+  section: Le choix du type d’attaque
+kind: rule
+statement: L'attaque de flanc vise à engager les moyens sur l'avant du flanc le plus
+  défavorable.
+action: Positionner les ressources pour attaquer la partie du front qui présente les
+  conditions les moins favorables au feu.
+caveats: Le but est de remonter cette section jusqu'à la tête du feu pour stopper
+  sa propagation.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings: []

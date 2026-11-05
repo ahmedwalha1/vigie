@@ -1,0 +1,26 @@
+id: ege_weather_dissemination
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 142
+  quote: de diffuser les indices de danger météo du jour jusqu'au niveau du chef de
+    groupe.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.4. L’engagement
+kind: rule
+statement: Les indices de danger météo du jour doivent être diffusés.
+action: Assurer la diffusion de ces indices jusqu'au niveau du chef de groupe.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - commandement
+  - soutien
+warnings: []

@@ -1,0 +1,24 @@
+id: group_leader_actions_vehicle_clustering
+source:
+  doc: ip07_fdf_2026
+  page: 11
+  quote:  regroupe ses engins au plus serré ;
+  section: 1. LA SECURITÉ > 1.2 La sécurité collective > 1.2.4 Les mesures d’autoprotection
+    et d’autodéfense
+kind: rule
+statement: Le chef de groupe doit regrouper ses engins au plus serré.
+action: Regrouper immédiatement tous les engins dans la configuration la plus compacte
+  possible.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

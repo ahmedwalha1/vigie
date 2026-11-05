@@ -1,0 +1,25 @@
+id: crise_gere_proposition_mesures
+source:
+  doc: guide_strategie_generale
+  page: 14
+  quote: Il lui appartient de proposer au représentant de l'Etat les mesures appropriées,
+    notamment en matière de renforts extérieurs publics ou privés.
+  section: 3. LIMITER LES DEVELOPPEMENTS CATASTROPHIQUES > 3.3. LA GESTION DE LA SITUATION
+    DE CRISE
+kind: rule
+statement: Le directeur des services d'incendie et de secours doit proposer au représentant
+  de l'État les mesures appropriées.
+action: Proposer des mesures, notamment pour le renfort extérieur public ou privé.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - population
+  - commandement
+warnings: []

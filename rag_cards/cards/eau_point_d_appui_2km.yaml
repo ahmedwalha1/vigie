@@ -1,0 +1,25 @@
+id: eau_point_d_appui_2km
+source:
+  doc: dfci_guide_var_complet
+  page: 32
+  quote: sont implantés sur les zones d'appui élémentaires ou principales sur des
+    aires de retournement tous les 2 km environ
+  section: 3. IMPLANTATION DES POINTS D'EAU SUR UN OUVRAGE
+kind: threshold
+statement: Les points d'eau sur zones d'appui doivent être espacés d'environ 2 km.
+action: Planifier la distance entre les aires de retournement pour l'implantation
+  des citernes ou poteaux.
+caveats: Cette règle s'applique aux zones d'appui élémentaires et principales équipées
+  par des HBE.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - eau
+warnings: []

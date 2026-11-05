@@ -1,0 +1,28 @@
+id: renforts_equipment_pii
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 138
+  quote: Ils doivent également être dotés d'équipements de protection individuelle
+    conformes aux exigences techniques en vigueur.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres
+kind: rule
+statement: Les sapeurs-pompiers concourant aux opérations de renfort doivent être
+  dotés d'équipements de protection individuelle conformes aux exigences techniques.
+action: S'assurer que tous les sapeurs-pompiers sont équipés conformément aux normes
+  en vigueur avant le déploiement.
+needs_local_data:
+- conformite_equipment
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - soutien
+warnings: []

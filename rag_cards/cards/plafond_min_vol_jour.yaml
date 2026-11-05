@@ -1,0 +1,22 @@
+id: plafond_min_vol_jour
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 41
+  quote: hors nuages
+  section: ÉCUREUIL
+kind: rule
+statement: Le vol de jour doit se faire hors nuages.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'
+- 'kind threshold without a number: set to rule'

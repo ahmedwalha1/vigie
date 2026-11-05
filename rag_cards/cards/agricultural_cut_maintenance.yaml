@@ -1,0 +1,29 @@
+id: agricultural_cut_maintenance
+source:
+  doc: dfci_guide_var_complet
+  page: 20
+  quote: il y a lieu de réaliser impérativement l'entretien régulier des zones interstitielles
+    entre les cultures
+  section: 3. LES OUVRAGES DE DFCI > 3.2 Autres coupures > 3.2.2 Les coupures agricoles
+kind: principle
+when:
+- term: vegetation_type
+  op: ==
+  value: cultures
+statement: L'entretien régulier des zones interstitielles (fossés, talus, haies et
+  friches) est impératif.
+action: Planifier et exécuter l'entretien périodique de toutes les zones interstitielles
+  pour maintenir la faible combustibilité.
+caveats: La non-réalisation de cet entretien compromet le dispositif d'appui à la
+  DFCI.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

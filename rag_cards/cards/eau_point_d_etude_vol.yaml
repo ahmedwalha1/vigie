@@ -1,0 +1,29 @@
+id: eau_point_d_etude_vol
+source:
+  doc: dfci_guide_var_complet
+  page: 32
+  quote: L'implantation d'un point d'eau utilisable par les HBE (citernes ou points
+    d'eau naturel) implique une étude spécifique, au cas par cas, des conditions d'approche
+    et de poser de l'appareil et des impératifs liés au vol en stationnaire par fort
+    vent
+  section: 3. IMPLANTATION DES POINTS D'EAU SUR UN OUVRAGE
+kind: principle
+statement: L'implantation d'un point d'eau utilisable par les HBE nécessite une étude
+  spécifique des conditions d'approche, de pose et du vol en stationnaire par fort
+  vent.
+action: Commander une étude technique couvrant l'accessibilité au sol et la sécurité
+  des opérations aériennes avant installation.
+caveats: Cette étude est obligatoire pour tous les points d'eau utilisables par les
+  HBE, citernes ou naturels.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - eau
+warnings: []

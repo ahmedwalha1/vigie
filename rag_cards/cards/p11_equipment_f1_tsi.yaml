@@ -1,0 +1,25 @@
+id: p11_equipment_f1_tsi
+source:
+  doc: ip07_fdf_2026
+  page: 11
+  quote: La tenue F1 (pantalon + veste) ou tenue de service et d'intervention (TSI)
+    doit être portée en insistant sur le fait que le col doit être fermé et les manches
+    baissées.
+  section: 1. LA SECURITÉ > 1.3 La sécurité individuelle > 1.3.3 La protection du
+    tronc et des membres
+kind: rule
+statement: Le porteur de la tenue F1 ou TSI doit fermer le col et baisser les manches.
+action: Vérifier immédiatement l'état du col et des manches avant chaque intervention.
+caveats: Une veste portée sur la peau nue peut causer des brûlures dues à la vapeur
+  générée par l'échauffement de la sueur.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

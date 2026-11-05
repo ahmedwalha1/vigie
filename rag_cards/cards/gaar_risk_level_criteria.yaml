@@ -1,0 +1,24 @@
+id: gaar_risk_level_criteria
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: Le CIRCOSC exprime le besoin de couverture (zone et horaire, emport) et après
+    concertation la BASC adapte les moyens en fonction de leurs capacités.
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: rule
+statement: Le CIRCOSC exprime le besoin de couverture selon la zone, l'horaire et
+  l'emport.
+action: La BASC doit adapter les moyens disponibles en fonction de leurs capacités
+  après concertation.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings: []

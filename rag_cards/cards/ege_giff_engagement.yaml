@@ -1,0 +1,29 @@
+id: ege_giff_engagement
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 142
+  quote: de ne pas dissocier un GIFF lors de son engagement sauf ordre express du
+    COS si plusieurs points sensibles sont menacés en même temps,
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.4. L’engagement
+kind: rule
+statement: Un GIFF ne doit pas être dissocié lors de son engagement.
+action: Maintenir l'engagement conjoint des différents éléments du GIFF sauf ordre
+  express du COS.
+caveats: L'ordre express du COS est nécessaire uniquement si plusieurs points sensibles
+  sont menacés en même temps.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - commandement
+  - soutien
+warnings: []

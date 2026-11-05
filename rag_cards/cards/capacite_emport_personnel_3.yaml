@@ -1,0 +1,25 @@
+id: capacite_emport_personnel_3
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 44
+  quote: 'INTERNE en PERSONNEL : 10 à 16 passagers selon la mission en plus des membres
+    d''équipage.'
+  section: PUMA
+kind: threshold
+statement: La capacité d'emport interne en personnel varie de 10 à 16 passagers selon
+  la mission, en plus des membres d'équipage.
+action: Adapter le nombre de passagers entre 10 et 16 selon les besoins spécifiques
+  de la mission.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings: []

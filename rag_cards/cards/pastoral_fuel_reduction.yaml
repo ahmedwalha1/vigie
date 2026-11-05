@@ -1,0 +1,25 @@
+id: pastoral_fuel_reduction
+source:
+  doc: dfci_guide_var_complet
+  page: 29
+  quote: le pâturage permet de diminuer le nombre de repasses mécaniques et permet
+    une réduction chaque année de la strate herbacée et des rejets de quelques feuillus.
+  section: 4. TECHNIQUES ET MODES D’ENTRETIEN DU DEBROUSSAILLEMENT > 4.4 La contribution
+    à l’entretien du sylvopastoralisme
+kind: rule
+statement: Le pastoralisme diminue le nombre de repasses mécaniques nécessaires.
+action: Réduire l'entretien mécanique en fonction du niveau d'impact animal.
+caveats: La réduction dépend de la gestion des rejets de feuillus et de la strate
+  herbacée.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+  - vegetation
+warnings: []

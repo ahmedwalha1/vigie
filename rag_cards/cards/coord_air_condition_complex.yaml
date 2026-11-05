@@ -1,0 +1,32 @@
+id: coord_air_condition_complex
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 130
+  quote: la situation se complique en raison du nombre de certains paramètres (nombre
+    appareils, difficulté du chantier, types d'avions différents), où d'une demande
+    explicite émanant des chefs norias engagés
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.2. La coordination aérienne
+kind: rule
+statement: Un coordonnateur aérien spécifique doit être engagé si le nombre d'appareils,
+  la difficulté du chantier ou les types d'avions diffèrent, ou si une demande explicite
+  est formulée par les chefs de noria.
+action: Activer un coordonnateur aérien pour gérer la gestion aéronautique et la coordination
+  de l'activité aérienne.
+caveats: L'activation peut également être décidée dès que la sécurité est en jeu,
+  notamment en cas de feu transfrontalier avec présence d'aéronefs étrangers.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+warnings:
+- 'kind threshold without a number: set to rule'

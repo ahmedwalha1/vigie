@@ -1,0 +1,34 @@
+id: bdiff_general_scope
+source:
+  doc: ip07_fdf_2026
+  page: 72
+  quote: chaque intervention d'un SIS dans le cadre d'un incendie a vocation à intégrer
+    la BDIFF.
+  section: UIFF
+kind: principle
+statement: Toute intervention d'un Service d'Incendie et de Secours dans un incendie
+  doit être intégrée à la BDIFF.
+action: Assurer l'intégration systématique de chaque intervention SIS dans le système
+  BDIFF, quel que soit le type de végétation ou la surface.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+  - vegetation
+  - commandement
+  - transmissions
+  - electricite
+warnings: []

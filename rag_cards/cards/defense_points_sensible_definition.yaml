@@ -1,0 +1,29 @@
+id: defense_points_sensible_definition
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 109
+  quote: 'la défense de points sensibles : les points sensibles sont des sites stratégiques
+    ou des enjeux définis par le COS ayant des conséquences pour les personnes, les
+    biens et les animaux et plus globalement pour la continuité de l''activité humaine
+    (habitations, ERP, relais hertziens, points de distribution d''énergie, industries,
+    etc.).'
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.3. Les manœuvres tactiques défensives
+kind: rule
+statement: Les points sensibles sont définis comme des sites stratégiques ayant des
+  conséquences sur les personnes, les biens, les animaux ou la continuité de l'activité
+  humaine.
+action: Identifier ces points en fonction des enjeux du COS pour prioriser leur protection.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  topic:
+  - tactique
+warnings: []

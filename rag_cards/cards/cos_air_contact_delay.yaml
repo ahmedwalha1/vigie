@@ -1,0 +1,27 @@
+id: cos_air_contact_delay
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 90
+  quote: En général, ce sont les avions qui contactent le COS ou l'AÉRO en vue du
+    feu (délai d'arrivée voisin de 5 minutes).
+  section: RÈGLES DE COMMUNICATION > À l’arrivée à proximité du département
+kind: threshold
+statement: Le délai d'arrivée des aéronefs au COS ou à l'AÉRO doit être voisin de
+  5 minutes.
+action: Planifier les approches pour respecter un délai d'arrivée de 5 minutes.
+caveats: Ce délai s'applique en général, sauf si le contact initial se fait sur une
+  fréquence autre que celle assignée A/S.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

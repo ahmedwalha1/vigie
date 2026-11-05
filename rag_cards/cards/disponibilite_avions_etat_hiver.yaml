@@ -1,0 +1,24 @@
+id: disponibilite_avions_etat_hiver
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 15
+  quote: Hors saison, la disponibilité exigible auprès de l'industriel chargé de la
+    maintenance est de 4 amphibies, 4 S2F.
+  section: Les détachements d’avion > Avions
+kind: threshold
+statement: En dehors de la saison estivale, une disponibilité minimale de 4 avions
+  amphibies et 4 S2F est exigible.
+action: S'assurer que l'industriel chargé de la maintenance dispose d'au moins 4 amphibies
+  et 4 S2F disponibles hors saison.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - alerte_engagement
+  topic:
+  - moyens_aeriens
+warnings: []

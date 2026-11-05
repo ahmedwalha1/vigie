@@ -1,0 +1,23 @@
+id: accord_chefs_norias
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 127
+  quote: un accord des chefs de norias ou du pilote coordonnateur.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.1. Les moyens aériens départementaux
+kind: rule
+statement: Un accord doit être obtenu entre les chefs de noria ou le pilote coordonnateur.
+action: Obtenir la validation conjointe des chefs de noria ou du pilote coordonnateur
+  avant l'engagement des moyens départementaux.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - transmissions
+warnings: []

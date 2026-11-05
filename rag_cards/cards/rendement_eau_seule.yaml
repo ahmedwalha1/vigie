@@ -1,0 +1,23 @@
+id: rendement_eau_seule
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 33
+  quote: Les valeurs seuils de référence prise en compte pour ces calculs sont respectivement
+    des taux d'application de 1,6 l/m2 pour l'eau seule
+  section: Fokker 27 - 7 soutes
+kind: threshold
+statement: Le rendement de référence pour l'utilisation d'eau seule est un taux d'application
+  de 1,6 litre par mètre carré.
+action: Utiliser 1,6 l/m² comme seuil de performance pour les calculs d'efficacité
+  avec eau.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings: []

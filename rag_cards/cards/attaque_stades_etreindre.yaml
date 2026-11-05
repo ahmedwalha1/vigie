@@ -1,0 +1,28 @@
+id: attaque_stades_etreindre
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 7
+  quote: 'Éteindre : Ce dernier stade consiste à supprimer tout point incandescent
+    faisant courir un risque de réinflammation.'
+  section: LES FEUX DE FORÊTS > des opérations
+kind: rule
+statement: La phase Éteindre vise à supprimer tout point incandescent.
+action: ''
+caveats: Cette action est nécessaire pour éliminer les risques de réinflammation.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - population
+warnings: []

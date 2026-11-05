@@ -1,0 +1,28 @@
+id: route_high_speed_circulation_cut
+source:
+  doc: ip07_fdf_2026
+  page: 18
+  quote: en cas de risques importants pour les personnels ou les usagers, le COS en
+    accord avec les forces de l'ordre et le concessionnaire demandera la coupure de
+    circulation soit dans un sens soit dans les deux.
+  section: 1. LA SECURITÉ > 1.7 Les lignes électriques, voies routières et ferroviaires
+    > 1.7.2 La sécurité sur des feux en bordure des voies autoroutières ou routières
+    à grande vitesse
+kind: rule
+statement: Le COS doit demander la coupure de circulation sur une voie autoroutière
+  ou routière à grande vitesse.
+action: Demander la coupure de circulation en accord avec les forces de l'ordre et
+  le concessionnaire.
+caveats: La décision ne s'applique qu'en cas de risques importants pour les personnels
+  ou les usagers.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

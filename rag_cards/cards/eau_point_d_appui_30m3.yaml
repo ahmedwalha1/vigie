@@ -1,0 +1,25 @@
+id: eau_point_d_appui_30m3
+source:
+  doc: dfci_guide_var_complet
+  page: 32
+  quote: Ces points d'eau tels que citernes contenant 30 m³ au moins ou poteau d'incendie
+    ou tout autre aménagement permettant de mobiliser 30 m³ en 30 minutes
+  section: 3. IMPLANTATION DES POINTS D'EAU SUR UN OUVRAGE
+kind: threshold
+statement: Un point d'eau sur zone d'appui doit contenir au moins 30 m³ ou permettre
+  de mobiliser 30 m³ en 30 minutes.
+action: Vérifier la capacité du réservoir ou le temps de remplissage avant implantation.
+caveats: Le volume minimum s'applique aux citernes et poteaux d'incendie sur zones
+  d'appui élémentaires ou principales.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - eau
+warnings: []

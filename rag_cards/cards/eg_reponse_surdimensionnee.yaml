@@ -1,0 +1,29 @@
+id: eg_reponse_surdimensionnee
+source:
+  doc: guide_strategie_generale
+  page: 11
+  quote: Que la capacité de réponse doit être significative et en tout état de cause
+    SURDIMENSIONNEE lorsque les risques d'éclosion et de propagation sont les plus
+    grands
+  section: 2. MAITRISER LES ECLOSIONS AU STADE INITIAL > 2.2. L'ATTAQUE DES FEUX NAISSANTS
+kind: principle
+statement: La capacité de réponse doit être significative et en tout état de cause
+  surdimensionnée lorsque les risques d'éclosion et de propagation sont les plus grands.
+action: ''
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - commandement
+warnings: []

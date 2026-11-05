@@ -1,0 +1,36 @@
+id: threshold_ocr_cellule_feu
+source:
+  doc: ip07_fdf_2026
+  page: 90
+  quote: Seuil de déclenchement de l'OCR dans la cellule feu
+  section: Défavorable 
+kind: rule
+statement: Le seuil de déclenchement de l'OCR est défini dans la cellule feu.
+action: Déclencher l'OCR lorsque le seuil est atteint.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - equipe
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - commandement
+  - transmissions
+  - soutien
+warnings:
+- 'kind threshold without a number: set to rule'

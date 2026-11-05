@@ -1,0 +1,28 @@
+id: cos_air_drop_authorization
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 90
+  quote: le COS (AÉRO) donne ensuite impérativement l'autorisation de largage aux
+    aéronefs.
+  section: RÈGLES DE COMMUNICATION > À l’arrivée à proximité du département
+kind: rule
+statement: Le COS (Aéro) doit impérativement donner l'autorisation de largage aux
+  aéronefs.
+action: Accorder ou refuser formellement l'autorisation de largage une fois la mission
+  définie et les conditions aéronautiques vérifiées.
+caveats: Cette autorisation intervient après le tour de feu, la réception du message
+  d'intention et la concertation.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

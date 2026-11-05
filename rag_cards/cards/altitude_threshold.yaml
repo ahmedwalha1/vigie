@@ -1,0 +1,27 @@
+id: altitude_threshold
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 74
+  quote: 40 m hauteur
+  section: LE LARGAGE > LE LARGAGE > Largage monitoré
+kind: threshold
+statement: La hauteur est de 40 mètres.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - anticipation
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

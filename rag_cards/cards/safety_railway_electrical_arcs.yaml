@@ -1,0 +1,27 @@
+id: safety_railway_electrical_arcs
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 90
+  quote: Toute intervention sur ou à proximité du réseau ferré présente des risques
+    électriques et de heurt accidentel. Un arc électrique peut se créer même sans
+    contact direct.
+  section: Chapitre 3 - La sécurité des intervenants > 9. La sécurité aux abords des
+    voies ferrées
+kind: principle
+statement: Les interventions sur ou près du réseau ferré présentent des risques électriques
+  et d'accident par heurt.
+action: Prévoir des mesures de sécurité adaptées aux risques d'arc électrique pouvant
+  se créer sans contact direct.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - commandement
+warnings: []

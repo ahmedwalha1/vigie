@@ -1,0 +1,26 @@
+id: la_risque_fort_vent
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 77
+  quote: Par fort vent, il n'est pas judicieux d'orienter la ligne d'appui retardant
+    perpendiculairement à la progression des flammes.
+  section: TACTIQUES ET TECHNIQUES > TACTIQUES ET TECHNIQUES > Technique de la ligne
+    d’appui retardant
+kind: rule
+statement: Lorsque le vent est fort, l'orientation de la ligne d'appui retardante
+  doit éviter d'être perpendiculaire à la progression des flammes.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - moyens_aeriens
+warnings:
+- 'condition dropped: threshold wind_speed_kmh >= 0 not in the quote'
+- 'condition dropped: fire_spread_direction == montante not supported by the quote'

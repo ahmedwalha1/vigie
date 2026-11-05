@@ -1,0 +1,23 @@
+id: canadair_runway_length
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 21
+  quote: Nécessaire pour le décollage et atterrissage = 1 400 m
+  section: CANADAIR CL 415
+kind: threshold
+statement: La longueur de la piste nécessaire pour le décollage et l'atterrissage
+  est de 1 400 mètres.
+action: Vérifier que la piste disponible mesure au moins 1 400 mètres.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings: []

@@ -1,0 +1,21 @@
+id: forbidden_water_sources
+source:
+  doc: ip07_fdf_2026
+  page: 16
+  quote: Il est interdit de boire de l'eau des citernes ou des ruisseaux en raison
+    du risque d'intoxication.
+  section: 1. LA SECURITÉ > 1.5 L’hygiène > 1.5.2 Les apports hydriques
+kind: rule
+statement: Il est interdit de boire de l'eau provenant des citernes ou des ruisseaux.
+action: Interdire la consommation d'eau issue des citernes et des ruisseaux pour prévenir
+  les intoxications.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic: []
+warnings: []

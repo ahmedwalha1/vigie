@@ -1,0 +1,24 @@
+id: ege_population_surprise_factor
+source:
+  doc: guide_strategie_generale
+  page: 13
+  quote: L'expérience prouve que les VICTIMES SE COMPTENT LE PLUS SOUVENT PARMI DES
+    PERSONNES SURPRISES PAR LE FEU AU COURS DE DEPLACEMENTS.
+  section: 3. LIMITER LES DEVELOPPEMENTS CATASTROPHIQUES > 3.2. LA SECURITE DES PERSONNES
+    ET DES BIENS
+kind: rule
+statement: La majorité des victimes sont des personnes surprises par le feu lors de
+  déplacements.
+action: Prioriser la protection des populations en mouvement et les itinéraires de
+  circulation.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase: []
+  topic:
+  - population
+warnings: []

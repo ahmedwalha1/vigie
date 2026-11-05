@@ -1,0 +1,26 @@
+id: strategic_cut_width_threshold
+source:
+  doc: dfci_guide_var_complet
+  page: 18
+  quote: Dans le cas où l'ouvrage d'appui principal choisi a une largeur de débroussaillement
+    inférieure à 100 m
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.4 Ouvrages
+    stratégiques :'
+kind: threshold
+statement: Si la largeur du débroussaillement d'un ouvrage d'appui principal est inférieure
+  à 100 mètres.
+action: ''
+caveats: L'ouvrage complémentaire vise à améliorer l'efficacité de la lutte sur l'ouvrage
+  principal.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings: []

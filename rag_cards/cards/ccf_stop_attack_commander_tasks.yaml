@@ -1,0 +1,29 @@
+id: ccf_stop_attack_commander_tasks
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 76
+  quote: 'Dans tous les cas, le chef de l''UIFF : reconnaît la zone d''action et détermine
+    le point d''attaque ; détermine l''emplacement des CCF ; veille à la permanence
+    de l''eau ; assure la liaison avec les personnels et sa hiérarchie.'
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.1. Les manœuvres de l’unité > 4.1.2. La manœuvre offensive à partir de CCF
+    à l’arrêt
+kind: rule
+statement: Le chef de l'UIFF doit reconnaître la zone d'action, déterminer le point
+  d'attaque, l'emplacement des CCF, veiller à la permanence de l'eau et assurer la
+  liaison.
+action: 'Exécuter les quatre tâches impératives : reconnaissance du secteur, définition
+  du point d''attaque, positionnement des CCF, surveillance de l''eau et communication.'
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  topic:
+  - tactique
+warnings: []

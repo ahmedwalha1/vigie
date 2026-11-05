@@ -1,0 +1,26 @@
+id: groupe_moyens_hydrauliques
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 53
+  quote: 'Le groupe a la possibilité et le temps de mettre en œuvre des moyens hydrauliques
+    : utilisation d''un canon, mise en place de lances.'
+  section: 4. L’autodéfense des unités organiques > 4.4. L’autodéfense du GIFF > 4.4.1.
+    L’autodéfense active du GIFF
+kind: rule
+statement: Le groupe dispose du temps nécessaire pour déployer des moyens hydrauliques
+  tels que canons ou lances.
+action: Mettre en œuvre les moyens hydrauliques disponibles.
+caveats: La réussite du positionnement n'est jamais acquise hors entrainement.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  phase: []
+  topic:
+  - securite
+  - tactique
+warnings: []

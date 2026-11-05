@@ -1,0 +1,24 @@
+id: vehicle_speed_limit_urgent
+source:
+  doc: ip07_fdf_2026
+  page: 8
+  quote: Lors des situations urgentes, et en tant que véhicule d'intérêt général prioritaire,
+    le conducteur peut choisir de déroger à certaines règles d'usage des voies.
+  section: 1. LA SECURITÉ > 1.2 La sécurité collective > 1.2.1 Pendant le trajet
+kind: rule
+statement: Le conducteur peut déroger aux règles d'usage des voies uniquement lors
+  de situations urgentes.
+action: Seul le statut de véhicule d'intérêt général prioritaire en situation d'urgence
+  autorise la dérogation.
+caveats: La dérogation est strictement liée à l'urgence de l'intervention.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

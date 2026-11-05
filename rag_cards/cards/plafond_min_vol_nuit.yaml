@@ -1,0 +1,25 @@
+id: plafond_min_vol_nuit
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 41
+  quote: '4 000 m.
+
+    450 m.'
+  section: ÉCUREUIL
+kind: threshold
+statement: Le plafond minimal pour le vol de nuit est de 4 000 mètres en visibilité
+  et de 450 mètres en hauteur.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'condition dropped: water_point_distance_m: the quote does not mention it'
+- 'spec-sheet line (short quote without a verb): low review priority'

@@ -1,0 +1,28 @@
+id: pfi_cos_adaptation
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 37
+  quote: Le COS et le personnel d'encadrement peuvent ponctuellement, en fonction
+    des risques liés aux sites, aux activités et aux véhicules mis en œuvre, compléter
+    ou adapter les mesures de sécurité générales énoncées ci-après afin de préserver
+    l'intégrité des intervenants
+  section: 1. La sécurité individuelle
+kind: principle
+statement: Le COS et le personnel d'encadrement peuvent compléter ou adapter les mesures
+  de sécurité générales.
+action: Adapter les protocoles de sécurité en fonction des risques spécifiques au
+  site, aux activités et aux véhicules utilisés.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - soutien
+  - fumees
+warnings: []

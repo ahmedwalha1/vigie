@@ -1,0 +1,28 @@
+id: renfort_minimal_jours
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 138
+  quote: les moyens extra-zonaux mobilisés doivent être en mesure d'assurer un engagement
+    minimal de 7 jours sans relève (transit compris)
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.1. Les colonnes de renfort
+kind: threshold
+statement: Les moyens extra-zonaux mobilisés pour les renforts terrestres doivent
+  assurer un engagement minimal de 7 jours.
+action: Vérifier que la durée d'intervention prévue dépasse ou égale 7 jours avant
+  l'engagement.
+caveats: Cette durée inclut le temps de transit.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - soutien
+warnings: []

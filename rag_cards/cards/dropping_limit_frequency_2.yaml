@@ -1,0 +1,23 @@
+id: dropping_limit_frequency_2
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 30
+  quote: limités à 60 par équipage et par jour.
+  section: FOKKER 27
+kind: threshold
+statement: Le nombre de largages ne doit pas dépasser 60 par équipage et par jour.
+action: Arrêter les largages si le compteur atteint 60 opérations pour l'équipage
+  actuel.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings: []

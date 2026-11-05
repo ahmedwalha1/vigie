@@ -1,0 +1,21 @@
+id: gaar_fokker_canadair_single_aircraft
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: Le Fokker et le Canadair effectuent la mission GAAR en avion isolé.
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: rule
+statement: Le Fokker et le Canadair effectuent la mission GAAR avec un appareil.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings: []

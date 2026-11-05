@@ -1,0 +1,29 @@
+id: cos_air_rescue_aircraft_range
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 90
+  quote: présence éventuelle d'aéronefs de secours (Dragon/Horus/aéronefs départementaux/etc.)
+    dans la zone d'intervention.
+  section: RÈGLES DE COMMUNICATION > À l’arrivée à proximité du département
+kind: rule
+statement: La présence d'aéronefs de secours doit être signalée si elle est détectée
+  dans la zone d'intervention.
+action: Signaler au COS (Aéro) toute présence éventuelle d'aéronefs de secours dans
+  la zone d'intervention.
+caveats: Cette information doit être fournie après concertation et avant l'autorisation
+  de largage.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

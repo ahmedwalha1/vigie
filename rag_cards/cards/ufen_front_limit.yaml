@@ -1,0 +1,24 @@
+id: ufen_front_limit
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 79
+  quote: L'unité complète peut traiter jusqu'à 100 mètres de front de feu.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.2. Les manœuvres de l’unité feu d’espace naturel
+kind: threshold
+statement: La capacité d'une unité complète à traiter un front de feu est limitée
+  à 100 mètres.
+action: Ne pas dépasser une largeur de front de feu de 100 mètres lors des opérations.
+caveats: Cette limite s'applique spécifiquement au traitement par l'unité complète.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - surveillance
+  topic:
+  - tactique
+warnings: []

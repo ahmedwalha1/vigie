@@ -1,0 +1,44 @@
+id: ege_risk_thresholds
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 79
+  quote: fortes températures (> à 35°C à l'ombre) ; vent faible ou peu prononcé (20
+    à 50km/h) ; taux d'hygrométrie inférieur à 30%
+  section: CHAPITRE 2 - Les risques > 2. Les risques pour les personnes > 2.2. L’embrasement
+    généralisé éclair en plein air
+kind: threshold
+when:
+- each:
+  - term: air_temperature_c
+    op: '>='
+    value: 35
+  - term: relative_humidity_pct
+    op: <
+    value: 30
+statement: Le risque d'embrasement généralisé éclair est favorisé par des températures
+  supérieures à 35 °C, un vent entre 20 et 50 km/h et une hygrométrie inférieure à
+  30 %.
+action: Surveiller ces paramètres environnementaux comme indicateurs précurseurs d'un
+  EGE potentiel.
+caveats: Ces conditions s'appliquent spécifiquement au romarin, au thym, au ciste,
+  au pin d'Alep et aux buissons de chêne kermès ou chêne garrigue.
+needs_local_data:
+- température
+- vent
+- hygrométrie
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+warnings: []

@@ -1,0 +1,27 @@
+id: temp_30_penibilite_personnel
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 35
+  quote: Au-delà de 30 °C, la pénibilité d'intervention pour le personnel au sol et
+    le risque de déshydratation s'accroissent considérablement.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.3. La météorologie > 2.3.1. La température
+kind: threshold
+when:
+- term: air_temperature_c
+  op: '>='
+  value: 30
+statement: Au-delà de 30 °C, la pénibilité d'intervention pour le personnel au sol
+  et le risque de déshydratation s'accroissent considérablement.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - meteo
+warnings: []

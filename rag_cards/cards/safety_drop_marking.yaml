@@ -1,0 +1,25 @@
+id: safety_drop_marking
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 56
+  quote: Le largage bénéficiera, dans la mesure du possible, d'un marquage par hélicoptère.
+  section: 4. L’autodéfense des unités organiques > 4.5. Le largage de sécurité
+kind: rule
+statement: Le largage de sécurité doit bénéficier d'un marquage par hélicoptère.
+action: ''
+caveats: La réalisation du marquage n'est pas systématique si des contraintes empêchent
+  son exécution.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

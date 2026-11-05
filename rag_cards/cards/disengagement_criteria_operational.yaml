@@ -1,0 +1,22 @@
+id: disengagement_criteria_operational
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 61
+  quote: au vu de la situation opérationnelle (voir 3.4).
+  section: DÉSENGAGEMENT
+kind: principle
+statement: Le désengagement des moyens aériens doit également être considéré au regard
+  de la situation opérationnelle.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - commandement
+warnings: []

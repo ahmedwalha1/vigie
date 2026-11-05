@@ -1,0 +1,39 @@
+id: crepitement_sec_virulence
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 22
+  quote: 'un crépitement sec mais fort : le feu est virulent ou il vient de tomber
+    sur un combustible de choix'
+  section: Le choix du type d’attaque
+kind: rule
+statement: Un crépitement sec mais fort indique que le feu est virulent ou qu'il vient
+  de toucher un combustible de choix.
+action: Considérer le feu comme virulent ou en contact avec un combustible spécifique
+  lors d'un crépitement sec fort.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings:
+- 'kind threshold without a number: set to rule'

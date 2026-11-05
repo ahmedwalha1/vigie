@@ -1,0 +1,33 @@
+id: codis_preventif_emplacement
+source:
+  doc: ip07_fdf_2026
+  page: 22
+  quote: Bien que figurant dans l'annexe 6, les positionnements des GIFF/UIFF/MIL
+    seront privilégiés sur le terrain plutôt que dans les CIS, pour accélérer leur
+    arrivée sur les lieux et demeurer aussi dissuasifs en constitution préventive
+  section: 2. L’ÉVALUATION PREVISIONNELLE ET LES MESURES PRÉVENTIVES > 2.3 Le tableau
+    d’évaluation des dangers feux de forêts
+kind: principle
+statement: Les positionnements des GIFF/UIFF/MIL doivent être effectués sur le terrain
+  plutôt que dans les CIS.
+action: Privilégier l'emplacement sur le terrain pour accélérer l'arrivée et maintenir
+  la dissuasion en constitution préventive.
+caveats: Cette règle s'applique même si les positionnements sont habituellement figurés
+  dans l'annexe 6.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - commandement
+warnings: []

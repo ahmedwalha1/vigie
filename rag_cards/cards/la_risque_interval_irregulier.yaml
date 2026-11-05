@@ -1,0 +1,24 @@
+id: la_risque_interval_irregulier
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 77
+  quote: De plus, l'intervalle entre deux aéronefs doit être régulier et pas inférieur
+    à 3 minutes, pour permettre la fluidité continue dans l'arrivée des avions, le
+    déplacement et le repositionnement de l'hélicoptère.
+  section: TACTIQUES ET TECHNIQUES > TACTIQUES ET TECHNIQUES > Technique de la ligne
+    d’appui retardant
+kind: threshold
+statement: L'intervalle entre deux aéronefs ne doit pas être inférieur à 3 minutes.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - moyens_aeriens
+warnings: []

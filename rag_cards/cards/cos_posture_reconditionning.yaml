@@ -1,0 +1,26 @@
+id: cos_posture_reconditionning
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 123
+  quote: cherchera à reconditionner rapidement son unité de manière à entreprendre
+    le plus rapidement possible une nouvelle manœuvre
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 1. Le commandement
+    des opérations de secours > 1.2. La posture du chef
+kind: rule
+statement: En cas d'échec de manœuvre, l'unité doit être reconditionnée rapidement.
+action: Reconditionner rapidement l'unité pour entreprendre une nouvelle manœuvre.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  - colonne
+  - site
+  phase: []
+  topic:
+  - tactique
+  - commandement
+warnings: []

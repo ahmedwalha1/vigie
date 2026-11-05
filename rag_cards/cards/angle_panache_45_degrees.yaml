@@ -1,0 +1,31 @@
+id: angle_panache_45_degrees
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 73
+  quote: Si le panache est incliné à moins de 45°, on peut considérer que la vitesse
+    du vent au sol est de l'ordre de 15 m/s de vent au sol (54km/h), avec rafales
+    20 m/s (72km/h).
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.4.
+    La lecture du feu > 1.4.1. La vue
+kind: threshold
+statement: Si le panache est incliné à moins de 45°.
+action: Considérer que la vitesse du vent au sol est de l'ordre de 15 m/s (54 km/h)
+  avec des rafales de 20 m/s (72 km/h) et que le feu peut s'avérer incontrôlable au
+  sol dès son départ.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+  - fumees
+warnings:
+- 'condition dropped: wind_speed_kmh == 54: a measurement takes <, >, <= or >='
+- 'condition dropped: wind_gust_kmh == 72: a measurement takes <, >, <= or >='

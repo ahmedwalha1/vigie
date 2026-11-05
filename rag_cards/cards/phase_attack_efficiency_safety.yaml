@@ -1,0 +1,27 @@
+id: phase_attack_efficiency_safety
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 103
+  quote: 'La phase d’attaque doit se mener : de la manière la plus efficace et la
+    plus rapide en gardant à l’esprit l’aspect sécuritaire (connaitre les capacités
+    et les limites des engins) ; de façon coordonnée.'
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque
+kind: rule
+statement: La phase d'attaque doit être menée de la manière la plus efficace et la
+  plus rapide tout en gardant à l'esprit l'aspect sécuritaire.
+action: Connaître les capacités et les limites des engins avant d'intervenir.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  topic:
+  - tactique
+  - pistes_dfci
+  - commandement
+warnings: []

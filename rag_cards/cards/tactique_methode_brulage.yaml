@@ -1,0 +1,29 @@
+id: tactique_methode_brulage
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 103
+  quote: le brûlage tactique
+  section: CHAPITRE 6 – Les feux tactiques
+kind: rule
+statement: Le brûlage tactique consiste à allumer un feu secondaire ancré sur une
+  zone servant d'appui face à un front de feu en développement.
+action: ''
+caveats: La technique nécessite du matériel léger de type torches d'allumage et des
+  moyens d'extinction adaptés à la situation.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - feu_etabli
+  - surveillance
+  topic:
+  - feux_tactiques
+  - vegetation
+  - commandement
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

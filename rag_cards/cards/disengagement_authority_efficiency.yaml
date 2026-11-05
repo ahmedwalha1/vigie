@@ -1,0 +1,23 @@
+id: disengagement_authority_efficiency
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 61
+  quote: par le COS en concertation avec les pilotes et l'investigation ou ICARE ;
+    par le chef d'état major de zone, après concertation avec les acteurs concernés.
+  section: DÉSENGAGEMENT
+kind: rule
+statement: L'efficacité des largages justifie également une décision de désengagement.
+action: Le COS ou le chef d'état major de zone peuvent décider de désengager si la
+  coordination confirme que les largages sont inefficaces.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - commandement
+warnings: []

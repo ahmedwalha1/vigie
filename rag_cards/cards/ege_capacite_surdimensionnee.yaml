@@ -1,0 +1,30 @@
+id: ege_capacite_surdimensionnee
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 92
+  quote: La capacité de réponse doit être significative et surdimensionnée lorsque
+    les dangers d'éclosion et de propagation sont les plus grands.
+  section: Chapitre 4 - La réponse opérationnelle > 1. La stratégie générale
+kind: rule
+statement: La capacité de réponse doit être significative et surdimensionnée lorsque
+  les dangers d'éclosion et de propagation sont les plus grands.
+action: Déployer une capacité de réponse significative et surdimensionnée lors des
+  périodes de plus grands dangers d'éclosion et de propagation.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - anticipation
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  topic:
+  - securite
+  - population
+warnings:
+- 'kind threshold without a number: set to rule'

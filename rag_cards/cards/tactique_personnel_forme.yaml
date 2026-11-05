@@ -1,0 +1,30 @@
+id: tactique_personnel_forme
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 104
+  quote: un emploi de personnel formé (a minima, un cadre feux tactiques)
+  section: CHAPITRE 6 – Les feux tactiques
+kind: rule
+statement: L'emploi d'un personnel formé est obligatoire, avec a minima un cadre feux
+  tactiques.
+action: Déployer un personnel formé incluant au moins un cadre feux tactiques pour
+  l'exécution du feu tactique.
+caveats: L'absence de personnel formé rend l'exécution du feu tactique impossible
+  ou dangereuse.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - feu_etabli
+  - surveillance
+  topic:
+  - feux_tactiques
+  - vegetation
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

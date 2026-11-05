@@ -1,0 +1,24 @@
+id: dfci_cutting_height_limit
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 27
+  quote: Les abattages devront être effectués ras de sol.
+  section: 7 Eclaircies à caractère DFCI
+kind: rule
+statement: Les abattages doivent être effectués au niveau du sol.
+action: Ne pas laisser de rémanents de coupe au-dessus du sol.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - vegetation
+  - interface
+warnings:
+- 'kind threshold without a number: set to rule'

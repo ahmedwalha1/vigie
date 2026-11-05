@@ -1,0 +1,24 @@
+id: piste_3eme_cat_largeur_minimale
+source:
+  doc: dfci_guide_var_complet
+  page: 23
+  quote: 3,5 m minimum de largeur utilisable dont une bande de roulement de 3 m au
+    moins.
+  section: 2 TROISIEME CATEGORIE
+kind: threshold
+statement: La largeur utilisable d'une piste à usage de DFCI classée en 3ème catégorie
+  doit être d'au moins 3,5 mètres.
+action: Vérifier que la largeur disponible sur le terrain est supérieure ou égale
+  à 3,5 m avant de valider la piste.
+caveats: Cette règle s'applique aux pistes ne répondant pas aux critères des 1ère
+  et 2ème catégories.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic: []
+warnings: []

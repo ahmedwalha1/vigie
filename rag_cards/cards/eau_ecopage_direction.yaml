@@ -1,0 +1,20 @@
+id: eau_ecopage_direction
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: L’écopage se fait de préférence face au vent,
+  section: PUMA > Zone à contrôler
+kind: rule
+statement: L'écopage sur un plan d'eau doit être effectué de préférence face au vent.
+action: Orienter les moyens aériens pour qu'ils soient en position face au vent lors
+  de l'écopage.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic: []
+warnings: []

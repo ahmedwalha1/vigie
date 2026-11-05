@@ -1,0 +1,26 @@
+id: agricole_risque_ogm_huile
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 24
+  quote: Il est à noter que le recours aux OGM, augmente la teneur en huile des cultures
+    comme le colza, offrant au feu un combustible de choix.
+  section: CHAPITRE 1 – Connaissances générales > 1. L’environnement > 1.2. Les différents
+    milieux > 1.2.2. Les espaces cultivés dits F agricoles G
+kind: principle
+statement: Les cultures génétiquement modifiées telles que le colza possèdent une
+  teneur accrue en huile.
+action: ''
+caveats: L'huile agit comme un combustible de choix pour les feux de surface.
+needs_local_data:
+- crop_type
+- is_ogm
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic: []
+warnings: []

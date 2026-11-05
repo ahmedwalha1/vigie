@@ -1,0 +1,25 @@
+id: volume_evolution_appareils
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 127
+  quote: un volume d'évolution des appareils, compatible à cet emploi et/ou des largages
+    en F quinquonce
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.1. Les moyens aériens départementaux
+kind: rule
+statement: Le volume d'évolution des appareils doit être compatible avec l'emploi
+  ou les largages en quinonce.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

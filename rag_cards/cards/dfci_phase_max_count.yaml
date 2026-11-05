@@ -1,0 +1,24 @@
+id: dfci_phase_max_count
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 28
+  quote: une réalisation de ces ouvrages en deux ou trois phases maximum
+  section: 7 Eclaircies à caractère DFCI
+kind: rule
+statement: Le nombre maximum de phases pour une éclaircie DFCI est de trois.
+action: ''
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - vegetation
+  - interface
+warnings:
+- 'kind threshold without a number: set to rule'

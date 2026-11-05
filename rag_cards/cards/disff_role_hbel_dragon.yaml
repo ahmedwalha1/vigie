@@ -1,0 +1,28 @@
+id: disff_role_hbel_dragon
+source:
+  doc: ip07_fdf_2026
+  page: 30
+  quote: Organiser la zone de travail avec un HBEL ou Dragon
+  section: 3. LA LUTTE > 3.4 Le détachement d’intervention spécialisée feux de forêts
+    – DISFF
+kind: rule
+statement: Le DISFF organise la zone de travail avec un HBEL ou Dragon.
+action: ''
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - equipe
+  - groupe
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - surveillance
+  topic:
+  - tactique
+  - commandement
+warnings: []

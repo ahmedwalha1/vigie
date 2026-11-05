@@ -1,0 +1,27 @@
+id: drone_with_state_regulation
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 102
+  quote: en présence d'aéronef d'Etat, ils devront être posés avant l'arrivée sur
+    zone des moyens nationaux
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.2. La reconnaissance
+kind: rule
+statement: En présence d'un aéronef d'État, il est impératif qu'il soit posé avant
+  l'arrivée sur zone des moyens nationaux.
+action: Assurer le positionnement de l'aéronef d'État prioritairement aux autres moyens.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - vegetation
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

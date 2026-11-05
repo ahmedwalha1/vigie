@@ -1,0 +1,27 @@
+id: groupe_fdf_commandement
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 96
+  quote: Le chef de groupe FDF peut commander une opération de secours nécessitant
+    jusqu'à l'engagement d'un groupe FDF en plus du sien et/ou jusqu'à l'arrivée de
+    l'échelon supérieur.
+  section: Chapitre 4 - La réponse opérationnelle > 2. La préparation de la réponse
+    opérationnelle > 2.5. L’articulation des moyens opérationnels 64
+kind: rule
+statement: Un chef de groupe FDF peut engager un groupe FDF supplémentaire ou attendre
+  l'échelon supérieur.
+action: Autoriser le chef de groupe FDF à commander un groupe FDF additionnel dans
+  des opérations de secours complexes.
+caveats: Cette action est limitée aux situations nécessitant un déploiement accru.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  phase: []
+  topic:
+  - commandement
+warnings: []

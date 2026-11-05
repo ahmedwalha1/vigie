@@ -1,0 +1,26 @@
+id: radio_indicatifs_observeurs
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 127
+  quote: 'Les moyens aériens départementaux utilisent obligatoirement les indicatifs
+    radio F HORUS G pour les aéronefs d''observation ou de coordination (Ex : HORUS
+    30)'
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.1. Les moyens aériens départementaux
+kind: rule
+statement: Les aéronefs d'observation ou de coordination doivent utiliser l'indicatif
+  radio HORUS.
+action: Assigner un indicatif HORUS aux appareils d'observation et de coordination.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

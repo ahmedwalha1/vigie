@@ -1,0 +1,25 @@
+id: eau_trappe_visite_mixed
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 22
+  quote: Pour pouvoir être utilisées par les services de secours, ces réserves d'eau
+    doivent être munies d'un dispositif d'aspiration d'eau avec un demi-raccord répondant
+    à la norme NF S61-703 (cf. 5.3) directement accessible aux moyens de luttes.
+  section: 5 Les points d’eau
+kind: rule
+statement: Les points d'eau mixtes doivent avoir un demi-raccord NF S61-703 directement
+  accessible.
+action: Vérifier la présence et l'accessibilité du dispositif d'aspiration conforme.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - eau
+  - pistes_dfci
+warnings: []

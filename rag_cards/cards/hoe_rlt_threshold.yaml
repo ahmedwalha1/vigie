@@ -1,0 +1,24 @@
+id: hoe_rlt_threshold
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 67
+  quote: de l'ordre de 40 m pour des largages de produit retardant long terme
+  section: LE LARGAGE > LE LARGAGE > LARGAGE DE RLT
+kind: threshold
+statement: La Hauteur Optimale d'Efficacité (H.O.E.) est d'environ 40 mètres pour
+  les produits retardants à long terme (RLT).
+action: ''
+caveats: Cette valeur est inférieure à la Hauteur Garantie de Sécurité.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+warnings: []

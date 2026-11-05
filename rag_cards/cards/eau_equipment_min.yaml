@@ -1,0 +1,23 @@
+id: eau_equipment_min
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: Constitués d'une embarcation équipée d'un moteur d'un minimum de 40 CV, et
+    d'un cordage d'au moins 50 mètres
+  section: PLANS D’EAU > Mise en place des moyens
+kind: threshold
+statement: Le dispositif d'assistance plan d'eau doit être constitué d'une embarcation
+  avec un moteur d'au moins 40 CV et un cordage d'au moins 50 mètres.
+action: Vérifier que le bateau respecte ces spécifications minimales avant de l'utiliser.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings: []

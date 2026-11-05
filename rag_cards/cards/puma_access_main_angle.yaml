@@ -1,0 +1,22 @@
+id: puma_access_main_angle
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: l'approche s'effectue sous un angle de 45 °
+  section: PUMA > Consignes
+kind: threshold
+statement: L'accès principal se situe à l'arrière gauche du fuselage avec une approche
+  sous un angle de 45 degrés.
+action: Aligner le vaisseau pour une approche principale sous cet angle spécifique.
+caveats: Vérifier les schémas en annexe 8.12 pour la configuration exacte.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

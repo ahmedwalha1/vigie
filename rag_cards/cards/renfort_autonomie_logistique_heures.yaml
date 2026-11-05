@@ -1,0 +1,29 @@
+id: renfort_autonomie_logistique_heures
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 139
+  quote: Une cellule logistique assure l'autonomie (alimentation, hébergement, logistique
+    individuelle de sécurité) de la colonne sur une période minimum de 48 heures (intégrant
+    le trajet)
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.1. Les colonnes de renfort
+kind: threshold
+statement: La cellule logistique doit assurer l'autonomie complète de la colonne sur
+  une période minimum de 48 heures.
+action: Déployer une cellule logistique capable d'alimenter, héberger et garantir
+  la sécurité individuelle pour au moins 48 heures.
+caveats: Cette période inclut le temps de trajet vers le secteur d'intervention.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - soutien
+warnings: []

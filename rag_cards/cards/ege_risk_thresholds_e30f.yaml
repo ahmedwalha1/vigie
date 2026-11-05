@@ -1,0 +1,42 @@
+id: ege_risk_thresholds_e30f
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 39
+  quote: Le risque feux de forêts est considéré comme majeur lorsque les conditions
+    suivantes sont réunies (règle dite des E 30 F) • pente > 30°, • température >
+    30°C, • hygrométrie < 30% • vent > 30km/h.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.4. Les paramètres hydriques
+kind: threshold
+when:
+- each:
+  - term: air_temperature_c
+    op: '>='
+    value: 30
+  - term: relative_humidity_pct
+    op: <=
+    value: 30
+  - term: wind_speed_kmh
+    op: '>='
+    value: 30
+- term: slope_deg
+  op: '>='
+  value: 30
+statement: Le risque de feux de forêts est considéré comme majeur lorsque la pente
+  dépasse 30 degrés, la température dépasse 30 °C, l'hygrométrie est inférieure à
+  30 % et le vent dépasse 30 km/h.
+action: Appliquer la règle dite des E 30 F pour identifier les situations de risque
+  majeur.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - meteo
+  - vegetation
+warnings: []

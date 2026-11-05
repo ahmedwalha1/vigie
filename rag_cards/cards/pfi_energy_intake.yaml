@@ -1,0 +1,26 @@
+id: pfi_energy_intake
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 37
+  quote: Alimentation équilibrée, repas quotidiens Apport de sucre rapide (prévoir
+    barres énergétiques non chocolatées)
+  section: 1. La sécurité individuelle
+kind: rule
+statement: L'alimentation doit être équilibrée avec des repas quotidiens et un apport
+  de sucre rapide.
+action: Prévoir des barres énergétiques non chocolatées pour assurer l'apport de sucre
+  rapide.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - soutien
+  - fumees
+warnings: []

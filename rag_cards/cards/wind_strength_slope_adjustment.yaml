@@ -1,0 +1,25 @@
+id: wind_strength_slope_adjustment
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 81
+  quote: Sur pente forte, il faut majorer la force du vent.
+  section: CHOIX TACTIQUES > CHOIX TACTIQUES > TABLEAU À TITRE STRICTEMENT INDICATIF
+kind: rule
+statement: En présence de fortes pentes, il faut augmenter la valeur estimée de la
+  force du vent.
+action: Ajuster le calcul de la vitesse du vent vers des valeurs plus élevées pour
+  compenser l'effet de la topographie sur la trajectoire balistique.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - vegetation
+warnings:
+- 'condition dropped: threshold slope_deg >= 30 not in the quote'

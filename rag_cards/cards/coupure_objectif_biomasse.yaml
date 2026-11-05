@@ -1,0 +1,29 @@
+id: coupure_objectif_biomasse
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 23
+  quote: les actions qui y sont menées ne constituent pas des opérations sylvicoles,
+    mais bien des travaux répétitifs destinés à maîtriser le développement de la biomasse
+    et empêcher la reconstitution d'un couvert complet
+  section: 6 Coupures de combustibles > 6.2.1 Les coupures de combustible
+kind: principle
+statement: Les travaux sur les coupures de combustible visent à maîtriser le développement
+  de la biomasse.
+action: Mettre en œuvre des interventions répétitives pour éviter la reconstitution
+  d'un couvert végétal complet.
+caveats: Ces actions ne sont pas considérées comme des opérations sylvicoles.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - securite
+  - pistes_dfci
+  - vegetation
+warnings: []

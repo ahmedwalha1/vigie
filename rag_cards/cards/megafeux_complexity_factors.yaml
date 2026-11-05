@@ -1,0 +1,28 @@
+id: megafeux_complexity_factors
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 146
+  quote: Les facteurs de complexité, agilité, surprise…devront laisser place à une
+    stratégie globalisée, déclinée en effets à obtenir avec une gestion des moyens
+    de toute nature.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 4. La gestion des
+    feux complexes > 4.1. Les marqueurs des E mégafeux F
+kind: principle
+statement: La réponse aux méga-feux doit intégrer la complexité, l'agilité et la surprise.
+action: Déployer une stratégie globalisée déclinée en effets à obtenir avec une gestion
+  des moyens de toute nature.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - meteo
+  - vegetation
+  - interface
+  - population
+  - soutien
+warnings: []

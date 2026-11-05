@@ -1,0 +1,27 @@
+id: ufen_extinction_equipment
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 79
+  quote: La réalisation d'une extinction pédestre au moyen de battes à feu, seau pompes
+    et outils de forestage s'effectue avec tout ou partie des personnels de l'unité.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.2. Les manœuvres de l’unité feu d’espace naturel
+kind: rule
+statement: L'extinction pédestre utilisant des battes à feu, seaux pompes et outils
+  de forestage peut être réalisée par tout ou partie du personnel.
+action: Déployer les équipements d'extinction (battes, seaux, outils) avec une fraction
+  ou l'intégralité du personnel disponible.
+caveats: Le choix entre utiliser tout le personnel ou une partie dépend des ressources
+  disponibles.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - surveillance
+  topic:
+  - tactique
+warnings: []

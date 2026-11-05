@@ -1,0 +1,28 @@
+id: vent_limit_ground_rolling
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 20
+  quote: À éviter dès que la force du vent atteint 75 km/h (40 nœuds) (mesure préconisée
+    par la BASC)
+  section: CANADAIR CL 415
+kind: threshold
+when:
+- term: wind_speed_kmh
+  op: '>='
+  value: 75
+statement: Le roulage au sol est interdit lorsque la force du vent dépasse 75 km/h.
+action: Arrêter le roulage et attendre une diminution de la vitesse du vent.
+caveats: Cette mesure est préconisée par la BASC.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings: []

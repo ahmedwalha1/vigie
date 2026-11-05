@@ -1,0 +1,31 @@
+id: ege_vehicle_stationing
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 142
+  quote: Lorsque des renforts ont été engagés depuis des zones éloignées, la possibilité
+    de maintenir les rames de véhicules sur des sites de stationnement identifiés
+    sera étudiée par le COZ bénéficiaire en lien avec le COGIC et la zone pourvoyeuse
+    de moyens.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.6. Le désengagement
+kind: rule
+statement: Si des renforts sont engagés depuis des zones éloignées, l'option de maintenir
+  les rames de véhicules sur des sites de stationnement identifiés doit être étudiée.
+action: Le COZ bénéficiaire étudie cette option en lien avec le COGIC et la zone pourvoyeuse
+  de moyens.
+caveats: Cette étude vise à réduire la fatigue du personnel et l'usure du matériel
+  grâce au roulage en charge sur longues distances.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - soutien
+warnings: []

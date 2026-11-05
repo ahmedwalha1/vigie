@@ -1,0 +1,30 @@
+id: antares_air_support_channel
+source:
+  doc: ip07_fdf_2026
+  page: 15
+  quote: En cas de présence sur zone de moyens aériens, le gestionnaire de la détresse
+    bascule sur le canal 08 et demande au déclencheur de faire de même.
+  section: 1. LA SECURITÉ > 1.4 La gestion des appels de détresse émis par les réseaux
+    de transmission > 1.4.2 Le déclenchement de la détresse ANTARES en mode direct
+    (DIR)
+kind: rule
+statement: Si des moyens aériens sont présents sur la zone de l'incident, le gestionnaire
+  de la détresse doit basculer vers le canal 08.
+action: Demander immédiatement au déclencheur d'exécuter le même basculement pour
+  permettre la coordination avec les aéronefs de lutte (ABE ou HBE).
+caveats: Le COS ou le PC effectue également ce basculement simultanément.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - commandement
+  - transmissions
+warnings: []

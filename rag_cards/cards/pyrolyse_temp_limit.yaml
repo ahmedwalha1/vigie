@@ -1,0 +1,22 @@
+id: pyrolyse_temp_limit
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 59
+  quote: Jusqu'à 280°C, les produits libérés ne sont pas inflammables.
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.1.
+    Les feux de forêts et d’espaces naturels > 1.1.1. Les phases de combustion
+kind: threshold
+statement: Les produits de pyrolyse restent non inflammables jusqu'à 280 °C.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - meteo
+  - vegetation
+warnings: []

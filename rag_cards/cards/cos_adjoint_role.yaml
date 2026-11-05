@@ -1,0 +1,26 @@
+id: cos_adjoint_role
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 6
+  quote: Le Commandant des Opérations de Secours pourra disposer d'un adjoint, chargé
+    de faire appliquer son idée de manoeuvre.
+  section: INTÉGRATION DES MOYENS AÉRIENS DANS LA STRATÉGIE GÉNÉRALE > acteurs au
+    sol
+kind: rule
+statement: Le COS peut être assisté par un adjoint.
+action: L'adjoint est chargé de faire appliquer l'idée de manoeuvre du COS.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - commandement
+warnings: []

@@ -1,0 +1,26 @@
+id: safety_railway_protection_criteria
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 90
+  quote: Les demandes de protection doivent être appréhendées en relation avec les
+    enjeux en présence et la sécurité des intervenants.
+  section: Chapitre 3 - La sécurité des intervenants > 9. La sécurité aux abords des
+    voies ferrées
+kind: principle
+statement: Les demandes de protection doivent être appréhendées en relation avec les
+  enjeux présents et la sécurité des intervenants.
+action: Évaluer chaque demande de protection selon les enjeux spécifiques et la sécurité
+  du personnel.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - commandement
+warnings: []

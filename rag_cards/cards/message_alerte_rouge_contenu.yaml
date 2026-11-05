@@ -1,0 +1,31 @@
+id: message_alerte_rouge_contenu
+source:
+  doc: ip07_fdf_2026
+  page: 44
+  quote: 'Le message doit comporter les éléments suivants : la localisation exacte
+    du sinistre, l''importance du sinistre (superficie, relief, végétation, violence
+    et cinétique), les potentialités et enjeux (propagations, points sensibles, massif
+    menacé), l''accessibilité du terrain aux moyens terrestres.'
+  section: 5. LES MOYENS NATIONAUX > 5.1 Les moyens aériens > 5.1.2 Les avions bombardiers
+    d’eau en intervention
+kind: rule
+statement: Le message d'ALERTE ROUGE doit contenir la localisation exacte, l'importance
+  (superficie, relief, végétation, violence, cinétique), les potentialités et enjeux
+  (propagations, points sensibles, massif menacé) et l'accessibilité du terrain.
+action: Inclure tous ces éléments dans le message transmis au COZ Sud.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

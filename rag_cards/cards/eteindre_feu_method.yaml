@@ -1,0 +1,26 @@
+id: eteindre_feu_method
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 105
+  quote: Il s'agit d'éviter toute reprise de feu sous l'effet du vent notamment. Le
+    traitement des points incandescents doit être minutieux par un noyage à l'eau
+    (grosses gouttes) ou qui peut être additionnée de mouillant.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.1. Les stades de la phase d’attaque
+kind: rule
+statement: Il faut éviter toute reprise de feu sous l'effet du vent en traitant minutieusement
+  les points incandescents.
+action: Utiliser un noyage à l'eau (grosses gouttes) ou ajouter du mouillant pour
+  traiter les points incandescents et la totalité des lisières.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  - surveillance
+  topic: []
+warnings: []

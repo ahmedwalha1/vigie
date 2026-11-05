@@ -1,0 +1,26 @@
+id: aero_officer_release
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 110
+  quote: En fin d'intervention, sur instruction du COS, il libère les moyens aériens.
+  section: D’INVESTIGATION
+kind: rule
+statement: Les moyens aériens doivent être libérés en fin d'intervention.
+action: Le cadre doit libérer les moyens aériens sur instruction du COS.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+  - commandement
+  - transmissions
+warnings: []

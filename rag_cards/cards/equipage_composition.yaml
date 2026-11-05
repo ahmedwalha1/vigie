@@ -1,0 +1,24 @@
+id: equipage_composition
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 44
+  quote: 2 pilotes et 1 mécanicien navigant
+  section: PUMA
+kind: principle
+statement: L'équipage doit être composé de 2 pilotes et 1 mécanicien navigant.
+action: S'assurer que chaque mission est conduite par exactement 2 pilotes et 1 mécanicien
+  navigant.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

@@ -1,0 +1,21 @@
+id: disengagement_authority_safety
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 61
+  quote: par le commandant de bord, par le Chef de noria ; par ICARE.
+  section: DÉSENGAGEMENT
+kind: rule
+statement: La sécurité aérienne prime sur les autres critères pour le désengagement.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - commandement
+warnings: []

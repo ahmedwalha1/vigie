@@ -1,0 +1,26 @@
+id: surface_fire_obstacle_factor
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 66
+  quote: la présence ou non d'obstacles au vent
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.2.
+    Les différents types de feux > 1.2.2. Les feux de surface
+kind: principle
+statement: La présence d'obstacles au vent influence le développement du sinistre.
+action: ''
+caveats: Cela peut modifier la cinétique de propagation horizontale ou verticale.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

@@ -1,0 +1,30 @@
+id: tactique_efficacite_front
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 104
+  quote: Pour une bonne efficacité, il est nécessaire que la zone brûlée par le feu
+    tactique soit suffisamment efficace pour ne pas être franchie par le front de
+    feu initial.
+  section: CHAPITRE 6 – Les feux tactiques
+kind: rule
+statement: La zone brûlée par le feu tactique doit être suffisamment efficace pour
+  ne pas être franchie par le front de feu initial.
+action: Assurer que la zone brûlée empêche le franchissement du front de feu initial.
+caveats: L'efficacité de la zone brûlée est déterminante pour la bonne efficacité
+  du feu tactique.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - feu_etabli
+  - surveillance
+  topic:
+  - feux_tactiques
+  - vegetation
+  - commandement
+warnings: []

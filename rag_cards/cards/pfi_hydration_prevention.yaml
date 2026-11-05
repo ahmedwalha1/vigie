@@ -1,0 +1,23 @@
+id: pfi_hydration_prevention
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 37
+  quote: Boire avant d'avoir soif (prévoir bouteilles d'eau)
+  section: 1. La sécurité individuelle
+kind: rule
+statement: Les personnels doivent boire avant d'avoir soif.
+action: Prévoir des bouteilles d'eau pour assurer une hydratation proactive.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - soutien
+  - fumees
+warnings: []

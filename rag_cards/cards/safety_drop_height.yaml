@@ -1,0 +1,27 @@
+id: safety_drop_height
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 56
+  quote: Il est réalisé à une hauteur suffisante pour éviter tout accident (écrasement
+    du pavillon des engins, chute d'arbres, …).
+  section: 4. L’autodéfense des unités organiques > 4.5. Le largage de sécurité
+kind: rule
+statement: Le largage de sécurité doit être effectué à une hauteur suffisante.
+action: Cette hauteur minimale vise à éviter tout accident lié à l'écrasement du pavillon
+  des engins ou la chute d'arbres.
+caveats: La définition précise de la hauteur dépend du type d'engin et du relief.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,27 @@
+id: ab_e_priority_contact
+source:
+  doc: ip07_fdf_2026
+  page: 17
+  quote: La prise en compte, radio, rapide des avions bombardiers d'eau doit rester
+    une priorité pour le COS au vu de l'importance des ABE dans la conduite de la
+    lutte.
+  section: 1. LA SECURITÉ > 1.6 La sécurité aérienne > 1.6.2 Le contact radio
+kind: rule
+statement: La prise en compte radio rapide des avions bombardiers d'eau (ABE) doit
+  rester une priorité pour le COS.
+action: Assurer un contact radio immédiat avec les ABE pour coordonner leur intervention
+  dans la conduite de la lutte.
+caveats: Cette priorité est dictée par l'importance des ABE dans la conduite de la
+  lutte.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - securite
+  - transmissions
+warnings: []

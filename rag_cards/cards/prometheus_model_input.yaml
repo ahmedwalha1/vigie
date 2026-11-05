@@ -1,0 +1,30 @@
+id: prometheus_model_input
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 166
+  quote: l'emploi du modèle Prométhéus, renseigné préalablement de la planimétrie
+    et des cartes de combustibles à l'échelle de 900 m2 par pixel puis enrichi à la
+    demande du fichier .txt du bulletin feu en cours.
+  section: Annexe C – Les indices spécifiques aux zones > La zone sud-ouest
+kind: rule
+statement: Le modèle Prométhéus doit être renseigné avec la planimétrie et les cartes
+  de combustibles.
+action: Enrichir le modèle Prométhéus avec le fichier .txt du bulletin feu en cours
+  pour une meilleure compréhension du phénomène en cours.
+caveats: La modélisation permet d'accroître significativement la possibilité d'anticiper
+  efficacement sur le choix tactique de lutte à mettre en œuvre.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - anticipation
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings: []

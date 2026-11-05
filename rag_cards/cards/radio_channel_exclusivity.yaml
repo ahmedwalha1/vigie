@@ -1,0 +1,27 @@
+id: radio_channel_exclusivity
+source:
+  doc: ip07_fdf_2026
+  page: 16
+  quote: La saturation des canaux air/sol, et leur brouillage, s'avère être le principal
+    point noir des campagnes feux de forêts. Ceux-ci doivent être employés exclusivement
+    pour les relations qui leurs sont affectées.
+  section: 1. LA SECURITÉ > 1.6 La sécurité aérienne > 1.6.2 Le contact radio
+kind: rule
+statement: Les fréquences radio doivent être utilisées exclusivement pour les relations
+  qui leur sont affectées.
+action: Interdire l'usage des canaux air/sol pour toute autre communication afin d'éviter
+  la saturation et le brouillage.
+caveats: La saturation est identifiée comme le principal point noir des campagnes
+  de feux de forêts.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - securite
+  - transmissions
+warnings: []

@@ -1,0 +1,30 @@
+id: maetriser_criterium_absence_flamme
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 7
+  quote: Le feu est maîtrisé lorsqu'aucune flamme ne subsiste sur les lisières.
+  section: LES FEUX DE FORÊTS > des opérations
+kind: rule
+statement: La phase Maîtriser est terminée lorsqu'aucune flamme ne subsiste sur les
+  lisières.
+action: Passer à la phase Éteindre une fois qu'aucune flamme visible n'existe sur
+  les bordures.
+caveats: Des points incandescents peuvent encore être présents.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - population
+warnings:
+- 'kind threshold without a number: set to rule'

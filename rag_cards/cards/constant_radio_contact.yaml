@@ -1,0 +1,27 @@
+id: constant_radio_contact
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 42
+  quote: Le contact radio doit être constant entre tous les échelons hiérarchiques
+  section: 2. La protection des personnels à pieds > 2.1. Généralités
+kind: principle
+statement: Maintenir un contact radio constant entre tous les échelons hiérarchiques.
+action: ''
+caveats: Le personnel doit pouvoir indiquer la situation, sa position et le moyen
+  de protection envisagé.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - groupe
+  - colonne
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - tactique
+warnings: []

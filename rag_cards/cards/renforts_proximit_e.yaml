@@ -1,0 +1,31 @@
+id: renforts_proximit_e
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 138
+  quote: les colonnes extra-zonales les plus éloignées de la zone concernée par le
+    risque sont sollicitées dans le cadre d'engagements préventifs tandis que les
+    plus proches sont préférentiellement engagées sur des incendies déclarés.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres
+kind: rule
+statement: Les colonnes extra-zonales les plus éloignées de la zone à risque sont
+  sollicitées pour des engagements préventifs, tandis que les plus proches sont préférentiellement
+  engagées sur des incendies déclarés.
+action: Prioriser l'engagement des colonnes les plus proches pour les incendies déclarés
+  et solliciter celles les plus éloignées pour la prévention.
+needs_local_data:
+- distance
+- statut_incendie
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - soutien
+warnings: []

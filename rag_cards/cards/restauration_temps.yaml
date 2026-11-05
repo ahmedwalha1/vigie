@@ -1,0 +1,24 @@
+id: restauration_temps
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 45
+  quote: 'RESTAURATION : 1h00 si repas pris sur le terrain ; sinon 1h30.'
+  section: PUMA
+kind: threshold
+statement: Le temps de restauration est de 1 heure si le repas a été pris sur le terrain,
+  ou de 1 heure 30 minutes dans les autres cas.
+action: Allouer 1 h de repos après un repas consommé en vol, ou 1 h 30 si le repas
+  n'a pas été pris sur le terrain.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings: []

@@ -1,0 +1,27 @@
+id: feu_isotropique_surface_plane
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 74
+  quote: Le développement du feu sans vent et en surface plane est dit isotropique,
+    c'est-à-dire que sa distribution circulaire est identique dans toutes les directions.
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.4.
+    La lecture du feu > 1.4.1. La vue
+kind: principle
+statement: Si le feu se développe sans vent sur une surface plane.
+action: Considérer que la distribution du feu est isotropique (circulaire et identique
+  dans toutes les directions).
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+  - fumees
+warnings: []

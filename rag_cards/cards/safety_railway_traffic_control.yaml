@@ -1,0 +1,26 @@
+id: safety_railway_traffic_control
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 90
+  quote: 'Le COS pourra demander au centre opérationnel de gestion (COGC) des circulations
+    via le CODIS : la marche prudente des trains ; l''arrêt de la circulation des
+    trains ; la coupure d''urgence du courant de traction.'
+  section: Chapitre 3 - La sécurité des intervenants > 9. La sécurité aux abords des
+    voies ferrées
+kind: rule
+statement: Le Centre Opérationnel de Sécurité peut demander au COGC, via le CODIS,
+  la marche prudente, l'arrêt ou la coupure d'urgence du courant.
+action: Demander au COGC des circulations via le CODIS selon les besoins opérationnels.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - commandement
+warnings: []

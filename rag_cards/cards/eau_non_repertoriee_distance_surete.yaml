@@ -1,0 +1,24 @@
+id: eau_non_repertoriee_distance_surete
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: À la vue de cette manoeuvre, les navires et engins de toute nature, les baigneurs
+    et les plongeurs, doivent s'éloigner le plus rapidement possible de l'axe de passage
+    en suivant une route perpendiculaire jusqu'à une distance minimale de 500 mètres.
+  section: PLANS D’EAU > Mise en œuvre
+kind: threshold
+statement: Les navires, engins, baigneurs et plongeurs doivent se maintenir à une
+  distance minimale de 500 mètres de l'axe de passage.
+action: S'éloigner le plus rapidement possible en suivant une route perpendiculaire.
+caveats: Cette règle s'applique aux écopages en mer sur plans d'eau non répertoriés.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings: []

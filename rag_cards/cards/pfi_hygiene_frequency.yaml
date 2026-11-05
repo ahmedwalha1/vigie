@@ -1,0 +1,24 @@
+id: pfi_hygiene_frequency
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 37
+  quote: Toilette même succincte (respecter la pudeur des autres, prévoir un nécessaire
+    de toilette)
+  section: 1. La sécurité individuelle
+kind: rule
+statement: Une toilette même succincte doit être effectuée pour éviter les irritations.
+action: Prévoir un nécessaire de toilette et assurer une hygiène personnelle régulière.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - soutien
+  - fumees
+warnings: []

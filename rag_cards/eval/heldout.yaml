@@ -1,0 +1,125 @@
+# Held-out retrieval eval (v2): random rule sentences (seed 77) from all indexed chunks; precise questions written by qwen3.5:4b,
+# kept only when a strict judge says the sentence alone answers them. Never used for tuning. gold = a verbatim line of the sentence.
+- q: Quel est l'engagement spécifique des relèves concernant le maintien du niveau de vigilance face aux risques et à la sécurité ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Les relèves ne doivent pas faire diminuer le niveau de
+  sentence: Les relèves ne doivent pas faire diminuer le niveau de vigilance quant à la sécurité et aux risques.
+- q: Quel est l'obligation immédiate d'un intervenant lorsqu'il rencontre un problème sur le terrain ?
+  doc: livret_stagiaire_fdf1_2013
+  gold: Chaque intervenant doit veiller à sa sécurité et informer
+  sentence: Chaque intervenant doit veiller à sa sécurité et informer son chef hiérarchique direct de tout problème.
+- q: Quelle est la consigne de sécurité concernant l'orientation du jet d'un porte-lance lors des opérations sur les lignes électriques, même lorsque le courant est coupé ?
+  doc: ip07_fdf_2026
+  gold: Les porte-lances ne doivent pas diriger leur jet de lance
+  sentence: Les porte-lances ne doivent pas diriger leur jet de lance en direction des lignes même si le courant est coupé.
+- q: Quel est le critère principal qui autorise le déploiement ponctuel d'un dispositif spécifique lors des feux de forêt ?
+  doc: Guide-emploi-moyens-aeriens
+  gold: un tel dispositif peut être mis en œuvre
+  sentence: un tel dispositif peut être mis en œuvre ponc- tuellement lorsque des moyens aériens y ont été positionnés.
+- q: Quel est l'objectif principal de l'autonomie des colonnes de renfort durant les premiers jours d'intervention ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Les colonnes de renfort doivent pouvoir être autonomes lors
+  sentence: Les colonnes de renfort doivent pouvoir être autonomes lors des premiers jours d'engagement pour ne pas être une charge logistique supplémentaire pour le service qui les accueille.
+- q: Où doit être positionné l'engin lance-eau lors de l'intervention sur un feu de forêt ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: 'Point d''attaque : point sur lequel doivent être établies'
+  sentence: 'Point d''attaque : point sur lequel doivent être établies les lances (emplacement de la lance).'
+- q: Quel est l'objectif de la régulation des séances d'incendie contrôlé afin d'éviter les pratiques déviantes comme la bigorexie ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: doivent permettre de réguler ces séances afin de ne pas
+  sentence: doivent permettre de réguler ces séances afin de ne pas tomber dans des pratiques déviantes, comme la bigorexie .
+- q: Quelle est la consigne concernant l'intensité des séances de préparation physique lors des gardes ou en période d'astreinte afin de préserver la capacité à intervenir ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Pour préserver la capacité à intervenir, les séances de
+  sentence: Pour préserver la capacité à intervenir, les séances de préparation physique lors des gardes ou en période d'astreinte ne doivent pas être intensives.
+- q: Quel est l'objectif principal de la vigilance particulière vis-à-vis des feux de forêt ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Une vigilance particulière doit permettre de les identifier
+  sentence: Une vigilance particulière doit permettre de les identifier et d'anticiper les actions potentielles à réaliser.
+- q: Quel est l'obligation légale des utilisateurs concernant les règles d'utilisation des engins de lutte contre les feux de forêt ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Il est indispensable et obligatoire que les utilisateurs
+  sentence: Il est indispensable et obligatoire que les utilisateurs aient connaissance des règles d'utilisation et qu'ils les appliquent.
+- q: Quel est l'objectif principal de la stratégie d'attente du feu dans les documents de doctrine sur les feux de forêt ?
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  gold: Elle consiste à « attendre le feu » et doit permettre de
+  sentence: Elle consiste à « attendre le feu » et doit permettre de stopper / attendre le feu / protéger.
+- q: Quel est l'engagement spécifique concernant la surveillance d'une fréquence Air/Sol analogique dès qu'elle a été attribuée ?
+  doc: ip07_fdf_2026
+  gold: Lorsqu'une fréquence Air/Sol analogique est attribuée, elle
+  sentence: Lorsqu'une fréquence Air/Sol analogique est attribuée, elle doit impérativement être veillée.
+- q: Quelle mesure de priorité d'intervention doit être prise en priorité absolue sans compromettre l'intégrité physique des sapeurs-pompiers ni celle des autres usagers de la route ?
+  doc: GDO-Exercice-Commandement-Conduite-Operations-V2 (1)
+  gold: Cette priorité, justifiée par la mission, ne doit pas
+  sentence: Cette priorité, justifiée par la mission, ne doit pas mettre en danger la vie des sapeurs- pompiers, ni celle des autres usagers de la route.
+- q: Quel est le rôle de l'intelligence de situation concernant l'organisation du retour en centre de secours ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: L'intelligence de situation doit guider les cadres dans
+  sentence: L'intelligence de situation doit guider les cadres dans l'organisation des actions à réaliser au retour en centre de secours (remise en condition du personnel, du matériel, des engins, etc.).
+- q: Quel est le principe directeur de la gestion des feux de forêt concernant leur déclenchement et leur intensité ?
+  doc: od_fdf_ain
+  gold: Elle doit être anticipée, graduelle et adaptée en fonction
+  sentence: Elle doit être anticipée, graduelle et adaptée en fonction des secteurs, des risques du jour et des enjeux.
+- q: Quel est le moyen de contact spécifique et accessible que les sapeurs-pompiers doivent être informés d'avoir mis en place pour accéder au soutien psychologique ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: lls doivent aussi avoir été informés sur le soutien
+  sentence: lls doivent aussi avoir été informés sur le soutien psychologique que le service a mis en place et pouvoir y accéder facilement (diffusion d'un numéro de téléphone contact par exemple).
+- q: Quel est le terme technique désignant la situation où un dispositif de confinement contient le sinistre mais que celui-ci contourne les côtés ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: 'Être débordé : se dit lorsque le dispositif contient le'
+  sentence: 'Être débordé : se dit lorsque le dispositif contient le sinistre mais que celui-ci passe par les côtés.'
+- q: La procédure de mise en œuvre des moyens aériens départementaux est-elle obligatoire lors d'une intervention ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: Cette procédure n’est pas obligatoire en cas d’intervention
+  sentence: Cette procédure n’est pas obligatoire en cas d’intervention de moyens aériens départementaux.
+- q: Quelle est la quantité minimale d'eau qu'un agent doit consommer quotidiennement en plus de celle contenue dans les repas ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Une alimentation équilibrée inclut également une
+  sentence: Une alimentation équilibrée inclut également une hydratation suffisante, c'est-à-dire au moins un litre et demi d'eau par jour sans compter l'eau des repas.
+- q: Quelle mesure nutritionnelle spécifique doit être recommandée aux acteurs intervenant sur les feux de forêt ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Il convient notamment de limiter les produits gras, salés
+  sentence: Il convient notamment de limiter les produits gras, salés et sucrés, d'adopter une alimentation diversifiée et équilibrée et de privilégier la consommation de fruits et légumes.
+- q: Quelle est la fonction principale d'une zone de soutien en matière de port des équipements de protection individuelle ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Installée en zone de soutien, cette zone doit permettre une
+  sentence: Installée en zone de soutien, cette zone doit permettre une activité sans le port des équipements de protection individuelle de lutte contre le sinistre, mais aussi être suffisamment proche
+    pour permettre un accès aisé des intervenants.
+- q: L'engagement de l'officier d'investigation peut-il se faire a priori en cas de risques très sévères aggravés par fort vent ?
+  doc: Guide-emploi-moyens-aeriens
+  gold: En cas de risques très sévères aggravés par fort vent ,
+  sentence: En cas de risques très sévères aggravés par fort vent , l'engage- ment de l'officier d'investigation peut se faire a priori.
+- q: Le COS peut-il augmenter ou réduire ses moyens en fonction de l'évaluation des risques ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Cet engagement a priori ne doit pas empêcher l'adaptation
+  sentence: Cet engagement a priori ne doit pas empêcher l'adaptation des moyens par le COS, soit une montée en puissance progressive des moyens après évaluation des risques, soit un désengagement.
+- q: Quel est l'objectif principal de la stratégie d'attente du feu dans la doctrine incendie ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: Elle consiste à F attendre le feu G et doit permettre de
+  sentence: Elle consiste à F attendre le feu G et doit permettre de stopper / attendre le feu / protéger.
+- q: Quel est le rôle des services d'incendie et de secours concernant l'identification et la prise en charge des troubles lors d'un feu de forêt ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Les services d'incendie et de secours doivent faire
+  sentence: Les services d'incendie et de secours doivent faire connaitre aux intervenants l'organisation mise en place pour identifier puis faire prendre en charge, le cas échéant ces troubles.
+- q: Quelle est la différence entre l'intensité des efforts mesurée lors de la manœuvre de la garde et celle des séquences de formation hors période d'astreinte ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: On distingue notamment l'intensité des efforts mis en œuvre
+  sentence: On distingue notamment l'intensité des efforts mis en œuvre lors de la manœuvre de la garde qui doit être mesurée et celle des séquences de formation hors période d'astreinte opérationnelle.
+- q: Quel est l'obligation de communication radio des pilotes lorsqu'ils effectuent une mission de GAAr ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: Lorsqu’ils effectuent une mission de GAAr, les pilotes
+  sentence: Lorsqu’ils effectuent une mission de GAAr, les pilotes doivent être en contact radio avec le COZ.
+- q: L'organisation de sécurité doit-elle être activée uniquement en cas d'accident survenu ou peut-elle être mise en place à l'avance ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Une telle organisation ne doit pas être activée seulement
+  sentence: Une telle organisation ne doit pas être activée seulement lorsque l'incident ou l'accident d'un personnel est survenu.
+- q: Quel est le devoir fondamental du sapeur-pompier professionnel ou volontaire concernant lui-même et les personnes présentes sur le lieu d'exercice ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Le sapeur-pompier, qu'il soit professionnel ou volontaire,
+  sentence: Le sapeur-pompier, qu'il soit professionnel ou volontaire, doit quant à lui, prendre soin de sa santé, veiller à sa sécurité et à celles des autres personnes présentes sur le lieu d'exercice
+    de leur activité.
+- q: Quelle est l'objectif principal des mises en situation professionnelles lors des formations FMPA ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: Les mises en situation professionnelles réalisées lors des
+  sentence: Les mises en situation professionnelles réalisées lors des formations de maintien et de perfectionnement des acquis (FMPA) doivent être l'occasion de préparer et d'aguerrir le sapeur-pompier
+    à la réalité des missions exercées et d'identifier ses capacités.

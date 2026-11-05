@@ -1,0 +1,25 @@
+id: antares_emergency_hold_time
+source:
+  doc: ip07_fdf_2026
+  page: 14
+  quote: L'appel de détresse est obtenu en appuyant de manière prolongée (> 5 sec.)
+    sur la touche prévue à cet effet.
+  section: 1. LA SECURITÉ > 1.4 La gestion des appels de détresse émis par les réseaux
+    de transmission
+kind: threshold
+statement: Un appel de détresse doit être déclenché par une pression prolongée supérieure
+  à 5 secondes.
+action: Appuyer plus de 5 secondes sur la touche dédiée du terminal ANTARES pour initier
+  l'appel.
+caveats: Cette durée s'applique aux terminaux numériques ANTARES.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - transmissions
+warnings: []

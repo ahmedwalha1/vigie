@@ -1,0 +1,27 @@
+id: debroussaillement_espaces_selection_prioritaire
+source:
+  doc: dfci_guide_var_complet
+  page: 26
+  quote: 'Lors de l''éclaircie sélective, il est vivement conseillé d''éliminer en
+    priorité les espèces suivantes: mimosas, eucalyptus, cyprès.'
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral >
+    3.1.1 Intervention sur le peuplement arboré
+kind: rule
+statement: Éliminer en priorité les espèces mimosas, eucalyptus et cyprès lors de
+  l'éclaircie sélective.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

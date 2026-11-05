@@ -1,0 +1,27 @@
+id: principle_prefer_least_impact
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 13
+  quote: Le choix entre différentes options techniques identifiées pour un même aménagement,
+    la préférence est donnée à l’option la moins impactant sur le plan écologique
+    et paysager, sous réserve de sa faisabilité opérationnelle
+  section: 2 Principes généraux de réalisation des équipements DFCI dans les Bouches-du-Rhône
+kind: principle
+statement: La préférence technique est donnée à l'option la moins impactante sur le
+  plan écologique et paysager.
+action: Choisir l'option d'aménagement la moins impactante parmi celles identifiées,
+  à condition qu'elle soit faisable opérationnellement.
+caveats: La faisabilité opérationnelle est une condition sine qua non pour appliquer
+  cette préférence.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings: []

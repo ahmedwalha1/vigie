@@ -1,0 +1,25 @@
+id: crise_gere_pc_activable_prefecture
+source:
+  doc: guide_strategie_generale
+  page: 14
+  quote: Un PC de crise peut être activé au niveau de la préfecture, réunissant les
+    administrations, les élus et les services concernés
+  section: 3. LIMITER LES DEVELOPPEMENTS CATASTROPHIQUES > 3.3. LA GESTION DE LA SITUATION
+    DE CRISE
+kind: rule
+statement: Un PC de crise peut être activé au niveau de la préfecture.
+action: Activer un PC de crise à la préfecture pour réunir administrations, élus et
+  services.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - population
+  - commandement
+warnings: []

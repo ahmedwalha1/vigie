@@ -1,0 +1,28 @@
+id: surface_fire_height_limit
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 64
+  quote: un front de flamme à progression rapide de 3-4 mètres de haut
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.2.
+    Les différents types de feux > 1.2.2. Les feux de surface
+kind: threshold
+statement: Les feux de récoltes sur pied se caractérisent par un front de flamme atteignant
+  entre 3 et 4 mètres de hauteur.
+action: Identifier immédiatement les feux de récoltes sur pied lorsque la hauteur
+  du front dépasse 3 mètres.
+caveats: Ces feux présentent une propagation rapide, des fumées denses et une persistance
+  relative après le passage du front.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

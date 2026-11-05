@@ -1,0 +1,26 @@
+id: croute_incidence_15_45
+source:
+  doc: dfci_guide_var_complet
+  page: 37
+  quote: La direction du vent forme avec la ligne de crête un angle d’incidence compris
+    entre 15 ° et 45 °
+  section: '2. IMPLANTATION : > 2.2 EN TERRAIN ACCIDENTE'
+kind: threshold
+statement: L'angle d'incidence du vent sur la crête doit être compris entre 15 et
+  45 degrés.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+warnings: []

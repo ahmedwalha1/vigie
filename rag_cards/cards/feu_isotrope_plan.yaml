@@ -1,0 +1,38 @@
+id: feu_isotrope_plan
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 19
+  quote: Le développement du feu sans vent et en surface plane est dit isotropique,
+    c'est-à-dire que sa distribution circulaire est identique dans toutes les directions.
+  section: Le choix du type d’attaque
+kind: principle
+statement: Un feu se développe de manière isotrope (distribution circulaire identique
+  dans toutes les directions) lorsqu'il évolue sans vent sur une surface plane.
+action: Anticiper une propagation radiale uniforme en l'absence de vents et sur des
+  terrains plats.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings: []

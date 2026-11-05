@@ -1,0 +1,29 @@
+id: ataque_perce_condition
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 107
+  quote: En cas de front de feu violent et ou de difficulté d'accès pour réaliser
+    une attaque de flanc, cette technique est mise en œuvre.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.2. Les manœuvres tactiques offensives
+kind: rule
+statement: Mettre en œuvre l'attaque par percée de flanc en cas de front de feu violent
+  ou de difficulté d'accès.
+action: ''
+caveats: Cette méthode permet de travailler avec le vent dans le dos.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - tactique
+  - meteo
+  - commandement
+warnings: []

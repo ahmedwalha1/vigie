@@ -1,0 +1,25 @@
+id: agricultural_cut_water_access
+source:
+  doc: dfci_guide_var_complet
+  page: 20
+  quote: '- des points d''eau utilisables par les services de lutte'
+  section: 3. LES OUVRAGES DE DFCI > 3.2 Autres coupures > 3.2.2 Les coupures agricoles
+kind: rule
+statement: La coupure agricole doit comporter des points d'eau utilisables par les
+  services de lutte.
+action: S'assurer que la présence de points d'eau est confirmée avant de considérer
+  la parcelle comme un ouvrage DFCI complet.
+caveats: L'absence de ces éléments empêche le statut d'ouvrage DFCI même si les autres
+  critères sont remplis.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings:
+- 'kind threshold without a number: set to rule'

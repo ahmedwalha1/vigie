@@ -1,0 +1,27 @@
+id: surface_fire_stubble_contact_risk
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 66
+  quote: notamment en raison du contact possible des pots d'échappement avec le chaume.
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.2.
+    Les différents types de feux > 1.2.2. Les feux de surface
+kind: rule
+statement: Le risque incendie sur les champs coupés non déchaumés est fort en raison
+  du contact possible des pots d'échappement avec le chaume.
+action: ''
+caveats: Ce risque s'applique aux rassemblements officiels ou sauvages (concerts,
+  brocantes) utilisant ces champs comme parkings.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

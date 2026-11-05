@@ -1,0 +1,28 @@
+id: phase_attack_coordination
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 103
+  quote: 'Chaque échelon du commandement donne des ordres et les vérifie (un chef
+    de groupe attribue des missions aux chefs d’agrès) Chaque échelon du commandement,
+    porteur de conseils auprès du personnel, est garant : du contrôle de l’application
+    des ordres donnés ; de la sécurité des intervenants ; de l’anticipation sur la
+    réussite de la mission.'
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque
+kind: rule
+statement: Chaque échelon du commandement donne des ordres et les vérifie.
+action: Un chef de groupe attribue des missions aux chefs d'agrès.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  topic:
+  - tactique
+  - pistes_dfci
+  - commandement
+warnings: []

@@ -1,0 +1,28 @@
+id: coupure_objectif_circulation
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 23
+  quote: tout en permettant au premier passage la circulation des engins de lutte
+    sur la coupure
+  section: 6 Coupures de combustibles > 6.2.1 Les coupures de combustible
+kind: rule
+statement: La première étape d'une coupure de combustible doit permettre la circulation
+  des engins de lutte.
+action: Assurer que le traitement initial ne bloque pas l'accès aux véhicules de combat.
+caveats: Le traitement doit être plus vigoureux que sur les parcelles forestières
+  ordinaires sans remettre en question leur caractère boisé.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - securite
+  - pistes_dfci
+  - vegetation
+warnings: []

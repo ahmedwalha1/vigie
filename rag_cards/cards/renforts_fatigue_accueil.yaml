@@ -1,0 +1,27 @@
+id: renforts_fatigue_accueil
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 141
+  quote: Afin d'assurer la sécurité du personnel, une période d'accueil et de reconditionnement
+    devra intervenir si le chef de colonne estime que le niveau de fatigue de son
+    détachement n'est pas compatible avec un engagement immédiat.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.3. L’accueil
+kind: rule
+statement: Une période d'accueil et de reconditionnement est obligatoire si le chef
+  de colonne juge que la fatigue du détachement empêche un engagement immédiat.
+action: Organiser une période d'accueil et de reconditionnement avant l'engagement.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - soutien
+warnings: []

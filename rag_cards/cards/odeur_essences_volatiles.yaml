@@ -1,0 +1,39 @@
+id: odeur_essences_volatiles
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 23
+  quote: Une forte odeur aromatique « d'herbes à grillades », de térébenthine ou d'essences
+    volatiles peut indiquer que la végétation privée d'eau est en train de libérer
+    ses essences les plus volatiles.
+  section: Le choix du type d’attaque
+kind: rule
+statement: Une forte odeur aromatique d'herbes à grillades, de térébenthine ou d'essences
+  volatiles indique que la végétation privée d'eau libère des essences volatiles.
+action: Identifier une végétation desséchée en train de libérer des composés inflammables
+  lors d'une forte odeur aromatique.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings: []

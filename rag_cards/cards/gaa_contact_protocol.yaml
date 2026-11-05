@@ -1,0 +1,26 @@
+id: gaa_contact_protocol
+source:
+  doc: ip07_fdf_2026
+  page: 43
+  quote: Les avions, après avoir détecté un feu, prennent contact sur le canal 25
+    analogique avec le CODIS.
+  section: 5. LES MOYENS NATIONAUX > 5.1 Les moyens aériens > 5.1.1 Les avions bombardiers
+    d’eau en guet aérien armé – GAAr
+kind: rule
+statement: Un avion ayant détecté un feu naissant doit prendre contact avec le CODIS.
+action: Utiliser le canal 25 analogique pour établir la communication.
+caveats: Le contact se fait uniquement après la détection du feu.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - moyens_aeriens
+  - commandement
+warnings: []

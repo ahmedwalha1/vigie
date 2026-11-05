@@ -1,0 +1,25 @@
+id: dfci_access_density
+source:
+  doc: dfci_guide_var_complet
+  page: 18
+  quote: Le réseau de pistes ou de voies constituant les itinéraires DFCI doit être
+    suffisamment dense de manière à permettre un accès rapide aux zones sensibles
+    pour faciliter la détection et la maîtrise des feux naissants.
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.3 Ouvrages
+    de liaison :'
+kind: principle
+statement: Le réseau de pistes ou de voies du DFCI doit permettre un accès rapide
+  aux zones sensibles.
+action: Assurer une densité suffisante pour faciliter la détection et la maîtrise
+  des feux naissants.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

@@ -1,0 +1,26 @@
+id: gaar_severe_risk_concomitant
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: En conséquence, les mises en place des moyens préventifs aériens et terrestres
+    lourds sont concomitantes les jours à risques très sévères aggravés ,soit du fait
+    de l'intensité des risques, soit de l'étendue de la zone concernée.
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: rule
+statement: Les mises en place des moyens préventifs aériens et terrestres lourds sont
+  concomitantes les jours à risques très sévères aggravés.
+action: ''
+caveats: Cela s'applique soit du fait de l'intensité des risques, soit de l'étendue
+  de la zone concernée.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings: []

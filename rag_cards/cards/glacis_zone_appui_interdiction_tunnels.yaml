@@ -1,0 +1,30 @@
+id: glacis_zone_appui_interdiction_tunnels
+source:
+  doc: dfci_guide_var_complet
+  page: 27
+  quote: Pour les zones d'appui, les « tunnels de végétation » au-dessus des véhicules
+    de lutte sont interdits. Pour cela, il ne doit exister ni branche, ni feuillage
+    au-dessus de la bande de roulement de la piste ainsi qu'au-dessus des aires de
+    croisement et de retournement
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.2 Glacis et gabarit de sécurité
+    > 3.2.2 Gabarit de sécurité
+kind: rule
+statement: Il est interdit d'avoir des branches ou du feuillage au-dessus de la bande
+  de roulement, des aires de croisement et des aires de retournement dans les zones
+  d'appui.
+action: Nettoyer impérativement toute végétation (branches, feuillage) située au-dessus
+  de ces zones pour éviter l'interdiction de « tunnels de végétation ».
+caveats: Cette interdiction vise à garantir la visibilité et la sécurité des véhicules
+  de lutte.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - securite
+  - pistes_dfci
+warnings: []

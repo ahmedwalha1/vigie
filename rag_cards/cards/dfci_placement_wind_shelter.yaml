@@ -1,0 +1,32 @@
+id: dfci_placement_wind_shelter
+source:
+  doc: dfci_guide_var_complet
+  page: 33
+  quote: 'Les ouvrages de DFCI destinés à permettre l''arrêt du front doivent être
+    installés dans des lieux propices à la lutte définis lors de l''élaboration du
+    PIDAF, contre les feux propagés par l''un des vents dominants (mistral ou vent
+    d''est) : ⇒ à l''abri du vent, ⇒ dans les versants ne recevant pas le vent dominant.'
+  section: 1. PRINCIPES GENERAUX
+kind: rule
+statement: Les ouvrages de DFCI destinés à arrêter le front doivent être installés
+  à l'abri du vent et dans des versants ne recevant pas le vent dominant.
+action: Définir les lieux d'installation lors de l'élaboration du PIDAF en fonction
+  des vents dominants (mistral ou vent d'est).
+caveats: La configuration doit être propice à la lutte contre les feux propagés par
+  ces vents.
+needs_local_data:
+- vents_dominants
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+warnings: []

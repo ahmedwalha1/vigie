@@ -1,0 +1,28 @@
+id: niveau_eau_minimum
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 84
+  quote: contrôler le niveau d'eau de la citerne en conservant une quantité d'eau
+    minimum nécessaire à l'éventuelle protection du véhicule ou de ses personnels
+  section: Chapitre 3 - La sécurité des intervenants > 1. La sécurité collective des
+    équipages 52
+kind: rule
+statement: Conserver un volume d'eau minimal strictement suffisant pour protéger le
+  véhicule et les occupants.
+action: Surveiller constamment que la réserve d'eau ne descend jamais en dessous du
+  seuil de sécurité opérationnelle.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - eau
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,23 @@
+id: debroussaillement_largeur_cote_vegetation
+source:
+  doc: dfci_guide_var_complet
+  page: 25
+  quote: du côté où la végétation est la plus dense
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral
+kind: principle
+statement: La largeur du débroussaillement doit être augmentée du côté où la végétation
+  est la plus dense.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+warnings: []

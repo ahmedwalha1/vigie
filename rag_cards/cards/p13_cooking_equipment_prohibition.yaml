@@ -1,0 +1,24 @@
+id: p13_cooking_equipment_prohibition
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 33
+  quote: (réchaud à gaz interdit)
+  section: CHAPITRE 1 - Les matériels et les moyens de lutte > 4. Les différents matériels
+    utilisés lors des opérations de lutte > 4.9. Le paquetage G de feu H13
+kind: rule
+statement: Le réchaud à gaz est interdit.
+action: Interdire l'utilisation de réchauds à gaz pour l'alimentation énergétique
+  du personnel.
+caveats: Cette interdiction s'applique dans le contexte des opérations de lutte contre
+  les feux de forêt où ces équipements sont mentionnés comme non autorisés.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic: []
+warnings:
+- 'kind threshold without a number: set to rule'

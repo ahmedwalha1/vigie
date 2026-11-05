@@ -1,0 +1,30 @@
+id: fixer_criterium_arret_propagation
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 7
+  quote: Le feu est fixé lorsque la propagation du sinistre est arrêtée.
+  section: LES FEUX DE FORÊTS > des opérations
+kind: rule
+statement: La phase Fixer est considérée comme terminée lorsque la propagation du
+  sinistre s'arrête.
+action: Arrêter l'intervention active sur le front principal une fois la propagation
+  stoppée.
+caveats: Cela ne signifie pas que le feu est éteint, mais qu'il n'avance plus.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - population
+warnings:
+- 'kind threshold without a number: set to rule'

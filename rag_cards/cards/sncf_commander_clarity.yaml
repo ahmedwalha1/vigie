@@ -1,0 +1,36 @@
+id: sncf_commander_clarity
+source:
+  doc: ip07_fdf_2026
+  page: 18
+  quote: Il est indispensable qu'en présence d'une ligne électrique le 1er commandant
+    des opérations de secours (COS) informe clairement le CODIS 26 et donne toute
+    indication permettant de déterminer SANS CONFUSION la ligne en cause (moyenne
+    tension / haute tension / situation précise).
+  section: 1. LA SECURITÉ > 1.7 Les lignes électriques, voies routières et ferroviaires
+    > 1.7.3 La sécurité sur des feux en bordure de voies ferrées
+kind: rule
+when:
+- term: power_line_in_fire_path
+  op: ==
+  value: true
+statement: Le COS doit identifier sans confusion le type de tension et la situation
+  précise de la ligne.
+action: Fournir au CODIS 26 une indication claire sur la tension (moyenne ou haute)
+  et l'état exact de la voie.
+caveats: L'ambiguïté est inacceptable lors de la communication avec le CODIS 26.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - pistes_dfci
+  - commandement
+  - electricite
+warnings: []

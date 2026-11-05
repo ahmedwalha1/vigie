@@ -1,0 +1,24 @@
+id: evolution_obstacle_reconnaissance
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 72
+  quote: Il est rappelé que, si le contournement est impossible, la reconnaissance
+    est indispensable avant chaque franchissement d'obstacle.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 3. Les règles d’évolution
+    en terrain accidenté
+kind: rule
+statement: Si le contournement d'un obstacle est impossible, une reconnaissance est
+  obligatoire avant son franchissement.
+action: Le chef d'agrès et le conducteur doivent réaliser cette reconnaissance avant
+  toute manœuvre de franchissement.
+caveats: La reconnaissance doit être effectuée par les deux rôles spécifiés.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic: []
+warnings: []

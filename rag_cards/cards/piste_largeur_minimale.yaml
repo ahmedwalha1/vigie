@@ -1,0 +1,28 @@
+id: piste_largeur_minimale
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 14
+  quote: La largeur de la bande de roulement de la piste est d’au moins 4 m.
+  section: 3 Les pistes
+kind: threshold
+statement: La largeur minimale de la chaussée d'une piste DFCI en terrain naturel
+  doit être de 4 mètres.
+action: Vérifier que les travaux respectent cette largeur minimale avant validation
+  du projet.
+caveats: Des rétrécissements ponctuels sont envisageables si des contraintes techniques
+  ou foncières le nécessitent.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - securite
+  - pistes_dfci
+  - terrain
+  - population
+warnings: []

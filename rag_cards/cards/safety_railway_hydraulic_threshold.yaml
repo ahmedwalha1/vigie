@@ -1,0 +1,27 @@
+id: safety_railway_hydraulic_threshold
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 90
+  quote: Toute mise en œuvre de dispositif hydraulique sous pression dans le périmètre
+    des 3 mètres de la caténaire doit s'effectuer après confirmation du COGC ou du
+    chef d'incident local (CIL) de la coupure d'urgence du courant de traction.
+  section: Chapitre 3 - La sécurité des intervenants > 9. La sécurité aux abords des
+    voies ferrées
+kind: threshold
+statement: La mise en œuvre de dispositifs hydrauliques sous pression est interdite
+  dans un périmètre de 3 mètres autour de la caténaire sans autorisation.
+action: Obtenir la confirmation du COGC ou du CIL de la coupure d'urgence du courant
+  de traction avant toute intervention hydraulique sous pression.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - commandement
+warnings: []

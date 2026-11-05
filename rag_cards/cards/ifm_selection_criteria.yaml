@@ -1,0 +1,27 @@
+id: ifm_selection_criteria
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 163
+  quote: L'IFM utilisé est l'IFM F sans rafales G car adapté à la topographie et aux
+    régimes de vent.
+  section: Annexe C – Les indices spécifiques aux zones > La zone sud-ouest
+kind: rule
+statement: Sélectionner l'indice IFM F pour les prévisions en zone sud-ouest.
+action: Utiliser l'IFM F (sans rafales G) car il est adapté à la topographie et aux
+  régimes de vent.
+caveats: L'IFMx F avec rafales G ne doit pas être utilisé.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - anticipation
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings: []

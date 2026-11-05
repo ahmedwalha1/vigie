@@ -1,0 +1,29 @@
+id: gpcc_upgrade_condition
+source:
+  doc: ip07_fdf_2026
+  page: 41
+  quote: Sur demande du COS et lorsque l'opération monte en puissance le GPCC sera
+    upgradé en GPCS.
+  section: 4. L’ORGANISATION DU COMMANDEMENT > 4.6 Les procédures de mise en œuvre
+    des postes de commandement
+kind: rule
+statement: Le passage d'un GPCC à un GPCS est déclenché sur demande du COS lorsque
+  l'opération monte en puissance.
+action: Procéder à la mise à niveau du GPCC en GPCS dès que les conditions de montée
+  en puissance sont réunies.
+caveats: Cette transformation ne s'applique qu'en cas de demande explicite du COS.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - commandement
+warnings: []

@@ -1,0 +1,34 @@
+id: bdiff_prevention_data
+source:
+  doc: ip07_fdf_2026
+  page: 72
+  quote: Disposer de données pour le suivi des politiques publiques de prévention
+    et de lutte contre les incendies.
+  section: UIFF
+kind: principle
+statement: Il doit être disposé de données pour le suivi des politiques publiques
+  de prévention et de lutte contre les incendies.
+action: Garantir la disponibilité des données nécessaires à l'évaluation des politiques
+  publiques.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+  - vegetation
+  - commandement
+  - transmissions
+  - electricite
+warnings: []

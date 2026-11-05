@@ -1,0 +1,26 @@
+id: surface_fire_speed_limit
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 64
+  quote: La vitesse de propagation est de l'ordre de 0,5 à 1 km/h.
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.2.
+    Les différents types de feux > 1.2.2. Les feux de surface
+kind: threshold
+statement: Pour les feux de surface se développant librement sur garrigue ou landes,
+  la vitesse de propagation est comprise entre 0,5 et 1 km/h.
+action: ''
+caveats: Cette vitesse peut être plus rapide sur pente ou avec vent soutenu.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

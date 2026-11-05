@@ -1,0 +1,27 @@
+id: landing_area_ground_objects
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 49
+  quote: '- aucun objet susceptible de s''envoler, à proximité (parasol, linge, portière
+    ouverte...)'
+  section: PÉLICANDROMES
+kind: rule
+statement: Il ne doit y avoir aucun objet susceptible de s'envoler à proximité.
+action: Vérifier l'absence d'objets comme parasols, linges ou portières ouvertes près
+  de l'aire de pose.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - equipe
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

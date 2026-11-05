@@ -1,0 +1,31 @@
+id: quitter_engin_exception
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 84
+  quote: L'analyse de situation en temps réel par chaque chef d'agrès et/ou d'unité
+    peut conduire exceptionnellement à quitter, sur ordre, le camion si l'environnement
+    thermique extérieur est estimé devenir plus favorable que la poursuite du repli
+    à l'intérieur de la cabine
+  section: Chapitre 3 - La sécurité des intervenants > 1. La sécurité collective des
+    équipages 52
+kind: rule
+statement: Quitter le véhicule uniquement sur ordre si l'analyse temporelle estime
+  que l'extérieur devient thermiquement plus favorable que l'intérieur.
+action: Ne jamais abandonner la cabine sauf décision exceptionnelle basée sur une
+  estimation thermique dynamique.
+caveats: Cette exception nécessite une analyse de situation en temps réel par le chef
+  d'agrès ou d'unité.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - eau
+warnings: []

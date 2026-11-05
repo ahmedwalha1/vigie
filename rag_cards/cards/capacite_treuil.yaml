@@ -1,0 +1,21 @@
+id: capacite_treuil
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 42
+  quote: 'TREUIL : 272 kg.'
+  section: DAUPHIN
+kind: threshold
+statement: La capacité du treuil est de 272 kilogrammes.
+action: Ne pas dépasser une charge de 272 kg lors de l'utilisation du treuil.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

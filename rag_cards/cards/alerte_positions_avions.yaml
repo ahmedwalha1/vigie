@@ -1,0 +1,28 @@
+id: alerte_positions_avions
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 15
+  quote: 'Les équipages (un par avion et par jour) peuvent être placés en alerte suivant
+    l''une des trois positions suivantes : a) sur base : prêt à décoller (environ
+    20 minutes), b) à domicile de jour : délai de décollage, environ 1 heure. De nuit
+    : délai de décollage, environ 3 heures, c) libérés : relevés de toute astreinte.'
+  section: Les détachements d’avion > Avions
+kind: rule
+statement: Les équipages d'avions peuvent être placés en alerte selon trois positions
+  définies par des délais de décollage spécifiques.
+action: Placer les équipages sur base (20 min), à domicile de jour (1 h) ou de nuit
+  (3 h) ou libérés selon la situation opérationnelle.
+caveats: Ces positions peuvent être panachées.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - alerte_engagement
+  topic:
+  - moyens_aeriens
+warnings:
+- 'kind threshold without a number: set to rule'

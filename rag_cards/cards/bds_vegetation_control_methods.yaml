@@ -1,0 +1,28 @@
+id: bds_vegetation_control_methods
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 26
+  quote: Sur une BDS la végétation arbustive et herbacée doit être maîtrisée soit
+    par broyage, soit par brûlage dirigé.
+  section: 6 Coupures de combustibles > 6.2.2 Les Bandes débroussaillees de securité
+    (BDS)
+kind: rule
+statement: La végétation arbustive et herbacée sur une bande débroussaillée de sécurité
+  doit être maîtrisée.
+action: Utiliser le broyage ou le brûlage dirigé pour la maîtrise de cette végétation.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - securite
+  - feux_tactiques
+  - pistes_dfci
+  - meteo
+  - vegetation
+warnings: []

@@ -1,0 +1,25 @@
+id: eau_authorisation
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 12
+  quote: Les installations, ouvrages, travaux susceptibles de modifier de façon notable
+    le régime des eaux ou leur qualité sont soumises à une autorisation ou déclaration
+    préalable au titre de la police de l'eau.
+  section: 2 Principes généraux de réalisation des équipements DFCI dans les Bouches-du-Rhône
+kind: rule
+statement: Les travaux modifiant notablement le régime des eaux ou leur qualité nécessitent
+  une autorisation ou déclaration.
+action: Contacter la police de l'eau en amont de l'élaboration du projet.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings:
+- 'kind threshold without a number: set to rule'

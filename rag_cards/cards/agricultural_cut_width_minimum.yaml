@@ -1,0 +1,23 @@
+id: agricultural_cut_width_minimum
+source:
+  doc: dfci_guide_var_complet
+  page: 20
+  quote: '- une piste d''un gabarit de 4 mètres au moins'
+  section: 3. LES OUVRAGES DE DFCI > 3.2 Autres coupures > 3.2.2 Les coupures agricoles
+kind: threshold
+statement: La coupure agricole doit comporter une piste d'au moins 4 mètres de largeur.
+action: Vérifier que la largeur de la piste est supérieure ou égale à 4 mètres avant
+  de l'utiliser comme ouvrage DFCI.
+caveats: Cette exigence s'applique uniquement si la parcelle fait partie du dispositif
+  d'appui à la DFCI.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

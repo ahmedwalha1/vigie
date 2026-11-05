@@ -1,0 +1,29 @@
+id: deseengagement_decision_maker_zone
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 62
+  quote: si le territoire concerné est la Zone, le CIRCOSC effectue les arbitrages
+    et les bascules
+  section: ARBITRAGES ET BASCULES
+kind: rule
+statement: Si le territoire concerné par les arbitrages entre plusieurs feux est une
+  seule Zone, le CIRCOSC effectue les arbitrages et les bascules.
+action: ''
+caveats: Cette règle s'applique uniquement lorsque toutes les zones concernées ne
+  sont qu'une seule.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase:
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

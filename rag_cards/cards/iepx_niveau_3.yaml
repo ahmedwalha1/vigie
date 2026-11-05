@@ -1,0 +1,26 @@
+id: iepx_niveau_3
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 43
+  quote: 'niveau 3/5 (jaune): des feux peuvent se produire.'
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.5. Les indices de danger > 2.5.2. L’indice d’éclosion propagation maximum
+kind: threshold
+statement: Lorsque l'indice IEPx atteint le niveau 3 sur 5.
+action: Anticiper la possibilité d'apparition de feux dans les strates herbacées,
+  sous-bois ou cultures sur pied en été secs.
+caveats: Cet indice intègre également les rafales de vent et est calculé au maximum
+  d'intensité de la journée.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings: []

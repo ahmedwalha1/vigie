@@ -1,0 +1,26 @@
+id: grp_218_communication
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 140
+  quote: Durant le trajet, le GRP 218 sera veillé en permanence afin que le détachement
+    soit en liaison avec les CODIS des départements traversés et plus particulièrement
+    celui du département bénéficiaire.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.2. Le transit
+kind: rule
+statement: Le GRP 218 doit être veillé en permanence durant le trajet.
+action: S'assurer que le détachement maintient une liaison avec les CODIS des départements
+  traversés, notamment celui du département bénéficiaire.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  - colonne
+  - prefectoral
+  phase: []
+  topic: []
+warnings: []

@@ -1,0 +1,29 @@
+id: geometry_d_800m
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 74
+  quote: d = 800 m { a = 300 m { b = 700 m
+  section: LE LARGAGE > LE LARGAGE > Largage monitoré
+kind: threshold
+statement: Lorsque d vaut 800 mètres, a doit valoir 300 mètres et b doit valoir 700
+  mètres.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - anticipation
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings:
+- 'condition dropped: water_point_distance_m: the quote does not mention it'
+- 'spec-sheet line (short quote without a verb): low review priority'

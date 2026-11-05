@@ -1,0 +1,30 @@
+id: aero_authorisation_largage
+source:
+  doc: ip07_fdf_2026
+  page: 41
+  quote: Le cadre sapeur-pompier affecté à la fonction AÉRO est chargé de transmettre
+    aux moyens aériens présents sur un sinistre, les obstacles, les objectifs du COS
+    et l'autorisation de largage.
+  section: 4. L’ORGANISATION DU COMMANDEMENT > 4.8 La fonction AÉRO
+kind: rule
+statement: L'officier Aéro doit transmettre les obstacles, les objectifs du COS et
+  autoriser les largages.
+action: Transmettre ces éléments aux moyens aériens présents sur le sinistre.
+caveats: Cette mission est dévolue par défaut au cadre d'astreinte FDF4 sans autre
+  sollicitation.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - commandement
+warnings: []

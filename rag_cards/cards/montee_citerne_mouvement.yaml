@@ -1,0 +1,26 @@
+id: montee_citerne_mouvement
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 83
+  quote: s'assurer qu'aucune personne n'est montée sur la citerne de l'engin durant
+    l'attaque et sur un engin en mouvement
+  section: Chapitre 3 - La sécurité des intervenants > 1. La sécurité collective des
+    équipages 52
+kind: rule
+statement: Interdire strictement toute personne à bord de la citerne pendant l'attaque
+  ou le déplacement du véhicule.
+action: Vérifier l'absence d'agrès sur la citerne avant chaque phase opérationnelle.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - eau
+warnings: []

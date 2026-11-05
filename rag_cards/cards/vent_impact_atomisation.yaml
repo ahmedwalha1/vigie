@@ -1,0 +1,32 @@
+id: vent_impact_atomisation
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 67
+  quote: De par son instabilité en direction et intensité, il accélère l'atomisation
+    des gouttes de liquide et accroît la dispersion de la masse larguée. Ces phénomènes
+    croissent avec l'intensité du vent.
+  section: LE LARGAGE > LE LARGAGE > Paramètres affectant l’efficacité d’un largage
+kind: rule
+statement: L'instabilité du vent en direction et intensité accélère l'atomisation
+  et augmente la dispersion.
+action: Prévoir une augmentation des pertes de charge lorsque l'intensité du vent
+  est élevée.
+caveats: Ces phénomènes sont plus fréquents dans les zones à relief et sous le vent.
+needs_local_data:
+- intensite_vent
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - terrain
+  - commandement
+warnings:
+- 'condition dropped: threshold wind_speed_kmh >= 0 not in the quote'

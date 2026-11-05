@@ -1,0 +1,27 @@
+id: ege_personnel_transport
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 142
+  quote: Les personnels relevés et la relève sont acheminés selon contexte et disponibilité
+    par transport ferroviaire, aérien ou bus.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.6. Le désengagement
+kind: rule
+statement: Le transport des personnels relevés et de la relève doit être adapté au
+  contexte et à la disponibilité.
+action: Acheminer les personnels par transport ferroviaire, aérien ou bus selon ces
+  critères.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - soutien
+warnings: []

@@ -1,0 +1,23 @@
+id: alo_u3_restoration_time
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 39
+  quote: 'RESTAURATION : 1h00 si repas pris sur le terrain ; sinon 1h30.'
+  section: ALOUETTE III
+kind: threshold
+statement: Le temps de restauration est de 1 heure si le repas a été pris sur le terrain,
+  ou de 1 heure 30 minutes sinon.
+action: Allouer 1 heure pour la restauration en cas de repas sur le terrain, et 1
+  heure 30 minutes dans les autres cas.
+caveats: Le temps de restauration ne compte pas dans l'autonomie opérationnelle.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

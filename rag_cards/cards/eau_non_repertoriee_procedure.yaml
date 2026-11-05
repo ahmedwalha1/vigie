@@ -1,0 +1,24 @@
+id: eau_non_repertoriee_procedure
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: Pour les écopages en mer, sur plan d'eau non répertorié, aucun préavis ne
+    pouvant être donné, les aéronefs effectuent un ou plusieurs passages à très basse
+    altitude au-dessus de l'axe de présentation.
+  section: PLANS D’EAU > Mise en œuvre
+kind: rule
+statement: Sur un plan d'eau non répertorié, aucun préavis ne peut être donné.
+action: Les aéronefs doivent effectuer un ou plusieurs passages à très basse altitude
+  au-dessus de l'axe de présentation.
+caveats: Cette procédure s'applique aux écopages en mer.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings: []

@@ -1,0 +1,29 @@
+id: surface_fire_stubble_height_limit
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 64
+  quote: une vitesse de propagation du front de flamme38 souvent faible à modérée
+    (avec des flammes d'une hauteur de 1 mètre maximum généralement)
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.2.
+    Les différents types de feux > 1.2.2. Les feux de surface
+kind: threshold
+statement: Les feux de chaumes se caractérisent par des flammes dont la hauteur est
+  généralement inférieure ou égale à 1 mètre.
+action: Classer le feu comme de type chaume si la hauteur du front reste sous 1 mètre,
+  indiquant une virulence modeste.
+caveats: La persistance du feu après passage du front sera courte en raison de la
+  faible quantité de matière.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

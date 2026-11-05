@@ -1,0 +1,39 @@
+id: tactical_fire_objective
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 15
+  quote: L'objectif de cette technique de lutte contre les feux de forêts et d'espaces
+    naturels, est de stopper la propagation d'un incendie sur une lisière
+  section: Le choix du type d’attaque
+kind: rule
+statement: Le feu tactique a pour objectif de stopper la propagation d'un incendie
+  sur une lisière.
+action: ''
+caveats: Cette technique est réservée aux équipes spécialisées et utilise des engins
+  lourds ou du matériel portable pour créer des accès au feu.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings: []

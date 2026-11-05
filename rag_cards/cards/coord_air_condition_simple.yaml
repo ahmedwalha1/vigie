@@ -1,0 +1,28 @@
+id: coord_air_condition_simple
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 130
+  quote: 'situation la plus simple : la présence d''un coordonnateur spécifique n''est
+    pas nécessaire.'
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.2. La coordination aérienne
+kind: principle
+statement: Lorsque l'opération est de nature simple, un coordonnateur aérien spécifique
+  n'est pas requis.
+action: ''
+caveats: Cette règle s'applique uniquement en l'absence de paramètres complexes ou
+  de demandes explicites.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+warnings: []

@@ -1,0 +1,26 @@
+id: gaar_position_reporting
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 76
+  quote: Afin de minimiser les communications radio, les comptes-rendus de position
+    se font sur demande du CIRCOSC.
+  section: TACTIQUES ET TECHNIQUES > TACTIQUES ET TECHNIQUES > Tactique attaque immédiate
+kind: principle
+statement: Les comptes-rendus de position se font sur demande du CIRCOSC.
+action: Ne pas effectuer de rapports de position proactifs sauf si le CIRCOSC en fait
+  la demande.
+caveats: Cette procédure vise à minimiser les communications radio.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+warnings: []

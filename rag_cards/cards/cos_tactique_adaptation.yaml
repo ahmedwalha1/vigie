@@ -1,0 +1,31 @@
+id: cos_tactique_adaptation
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 121
+  quote: La tactique du COS retenue dépend notamment du sinistre, du terrain (zone
+    d'intervention, points de rendez-vous), des conditions météorologiques et des
+    moyens disponibles.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 1. Le commandement
+    des opérations de secours > 1.1. Lors d’une opération de grande envergure
+kind: rule
+statement: La tactique du COS dépend du sinistre, du terrain, des conditions météorologiques
+  et des moyens disponibles.
+action: Adapter la stratégie opérationnelle selon ces quatre facteurs.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - tactique
+  - pistes_dfci
+  - commandement
+warnings: []

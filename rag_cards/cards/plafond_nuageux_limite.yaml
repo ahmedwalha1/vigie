@@ -1,0 +1,23 @@
+id: plafond_nuageux_limite
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 24
+  quote: pas d'intervention si le plafond   220 m (750 pieds)
+  section: BE 200
+kind: threshold
+statement: L'intervention aérienne est interdite lorsque le plafond nuageux sur la
+  zone est inférieur à 220 mètres.
+action: Annuler toute intervention si le plafond nuageux sur la zone est sous 220
+  m.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+  - meteo
+warnings: []

@@ -1,0 +1,26 @@
+id: crise_gere_priorite_directeur_services
+source:
+  doc: guide_strategie_generale
+  page: 14
+  quote: Les aspects opérationnels concernent en priorité le directeur des services
+    d'incendie et de secours dans le cadre de son commandement
+  section: 3. LIMITER LES DEVELOPPEMENTS CATASTROPHIQUES > 3.3. LA GESTION DE LA SITUATION
+    DE CRISE
+kind: rule
+statement: Les aspects opérationnels de la crise concernent en priorité le directeur
+  des services d'incendie et de secours.
+action: Le directeur des services d'incendie et de secours doit exercer son commandement
+  prioritaire.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - population
+  - commandement
+warnings: []

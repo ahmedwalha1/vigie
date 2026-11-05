@@ -1,0 +1,30 @@
+id: codis_26_reinforcement_threshold
+source:
+  doc: ip07_fdf_2026
+  page: 27
+  quote: Si l'intervention prend de l'ampleur, et nécessite l'engagement de plus de
+    3 GIFF, le CODIS 26 renforcé engagera les renforts après analyse et en tenant
+    compte de la recouverture opérationnelle.
+  section: 3. LA LUTTE > 3.2 Le CODIS 26
+kind: threshold
+statement: Lorsque l'intervention nécessite l'engagement de plus de 3 GIFF.
+action: Le CODIS 26 renforcé engage les renforts après analyse.
+caveats: L'analyse doit tenir compte de la recouverture opérationnelle.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - commandement
+  - soutien
+warnings: []

@@ -1,0 +1,23 @@
+id: canadair_water_type
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 21
+  quote: Nécessite 50 l d'eau déminéralisée ou pure (fait par équipage)
+  section: CANADAIR CL 415
+kind: threshold
+statement: Le rinçage complet du moteur et du fuselage nécessite 50 litres d'eau.
+action: Préparer au moins 50 litres d'eau déminéralisée ou pure pour le lavage.
+caveats: Impératif si écopages en mer ou en eau saumâtre.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings: []

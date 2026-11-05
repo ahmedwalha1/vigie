@@ -1,0 +1,30 @@
+id: phase_attack_objectives
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 103
+  quote: 'Cette phase consiste à avoir une action directe sur l’évolution libre du
+    feu. En fonction de la virulence et de l’étendue du sinistre ainsi que des moyens
+    disponibles, les différents COS s’attacheront à : limiter l’impact du feu sur
+    les personnes et les biens ; éviter l’élargissement du front de feu ; fixer le
+    feu'
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque
+kind: rule
+statement: Cette phase consiste à avoir une action directe sur l'évolution libre du
+  feu.
+action: Limiter l'impact du feu sur les personnes et les biens, éviter l'élargissement
+  du front de feu et fixer le feu.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  topic:
+  - tactique
+  - pistes_dfci
+  - commandement
+warnings: []

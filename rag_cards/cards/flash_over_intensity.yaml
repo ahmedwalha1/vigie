@@ -1,0 +1,34 @@
+id: flash_over_intensity
+source:
+  doc: dfci_guide_var_complet
+  page: 13
+  quote: 'Lorsque les conditions de concentration sont remplies, ils s''enflamment
+    avec une très grande rapidité (Palasca : 6 ha s''embrasent en 1 minute).'
+  section: 3. SIGNALISATION DES EQUIPEMENTS 4. DISPOSITIF D'OUVERTURE / FERMETURE
+kind: threshold
+statement: Un embrasement généralisé éclair se produit lorsque 6 hectares s'embrasent
+  en 1 minute.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - population
+  - soutien
+  - fumees
+warnings: []

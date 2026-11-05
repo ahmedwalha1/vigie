@@ -1,0 +1,22 @@
+id: rendement_eau_volume
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 29
+  quote: 'rendement en volume (%) : 30,3'
+  section: Tracker S2F 4 soutes
+kind: rule
+statement: Le rendement en volume pour l'eau est de 30,3 %.
+action: Prévoir un volume d'eau supérieur au besoin théorique compte tenu du rendement
+  de 30,3 %.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

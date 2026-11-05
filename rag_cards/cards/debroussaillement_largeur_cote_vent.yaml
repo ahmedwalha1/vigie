@@ -1,0 +1,24 @@
+id: debroussaillement_largeur_cote_vent
+source:
+  doc: dfci_guide_var_complet
+  page: 25
+  quote: du côté du vent dominant pris en compte (mistral ou vent d'est)
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral
+kind: principle
+statement: La largeur du débroussaillement doit être augmentée du côté du vent dominant,
+  tel que le mistral ou le vent d'est.
+action: Prévoir une largeur accrue sur le côté où souffle le vent dominant identifié
+  dans la situation.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+warnings: []

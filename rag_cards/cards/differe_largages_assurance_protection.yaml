@@ -1,0 +1,30 @@
+id: differe_largages_assurance_protection
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 102
+  quote: Chaque fois que le pilote n'aura pas l'assurance que les troupes au sol se
+    sont protégées, les largages seront différés.
+  section: LA ZONE DE PROTECTION
+kind: rule
+statement: Les largages doivent être différés si le pilote n'a pas l'assurance que
+  les troupes au sol se sont protégées.
+action: Différer tous les largages jusqu'à ce que le Commandant de Bord ait l'assurance
+  que les troupes au sol sont protégées.
+caveats: Le pilote doit avoir une assurance personnelle et complète avant d'exécuter
+  un largage.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

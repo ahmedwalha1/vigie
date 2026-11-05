@@ -1,0 +1,29 @@
+id: duree_mise_hors_tension_ouvrage
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 89
+  quote: de l'ordre de plusieurs dizaines de minutes
+  section: Chapitre 3 - La sécurité des intervenants > 8. La sécurité aux abords des
+    dispositifs électriques
+kind: rule
+statement: La mise hors tension de l'ouvrage doit durer de l'ordre de plusieurs dizaines
+  de minutes.
+action: ''
+caveats: Les courants induits ne sont pas supprimés par cette mesure seule.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - electricite
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,31 @@
+id: sncf_interface_creation
+source:
+  doc: ip07_fdf_2026
+  page: 18
+  quote: Le COS donnera l'ordre d'intervenir sur la voie lorsque le CODIS 26 et la
+    SNCF auront répondu à sa demande.
+  section: 1. LA SECURITÉ > 1.7 Les lignes électriques, voies routières et ferroviaires
+    > 1.7.3 La sécurité sur des feux en bordure de voies ferrées
+kind: rule
+statement: Le chef des opérations de secours (COS) doit obtenir la confirmation du
+  CODIS 26 et de la SNCF avant d'autoriser toute intervention sur une voie ferrée.
+action: Attendre les réponses écrites ou orales des deux parties pour donner l'ordre
+  d'intervention.
+caveats: L'intervention ne peut pas commencer tant que ces deux entités n'ont pas
+  répondu.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - pistes_dfci
+  - commandement
+  - electricite
+warnings: []

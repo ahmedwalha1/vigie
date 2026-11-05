@@ -1,0 +1,25 @@
+id: veille_reseaux_radio
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 127
+  quote: une veille effective et permanente des réseaux radio utilisées sur le chantier
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.1. Les moyens aériens départementaux
+kind: rule
+statement: Une veille effective et permanente doit être assurée sur les réseaux radio
+  utilisés.
+action: Maintenir une surveillance continue des fréquences de communication en cours
+  d'utilisation.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

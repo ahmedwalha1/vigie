@@ -1,0 +1,26 @@
+id: cos_posture_contact_physical
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 122
+  quote: Cette prise de contact sera dans la mesure du possible physique
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 1. Le commandement
+    des opérations de secours > 1.2. La posture du chef
+kind: rule
+statement: La prise de contact entre le COS désigné et le COS en fonction doit être
+  physique.
+action: Effectuer une prise de contact physique pour favoriser l'échange d'informations.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  - colonne
+  - site
+  phase: []
+  topic:
+  - tactique
+  - commandement
+warnings: []

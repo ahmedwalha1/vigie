@@ -1,0 +1,23 @@
+id: evolution_pente_limite_ccf
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 72
+  quote: 'P – Pente : évaluée en pourcentage (%), elle se franchit de face et ne doit
+    pas dépasser 50% pour un CCF ;'
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 3. Les règles d’évolution
+    en terrain accidenté
+kind: threshold
+statement: La pente d'un terrain accidenté ne doit pas dépasser 50 % pour être franchie
+  par un CCF.
+action: Ne franchir la pente que si elle est inférieure ou égale à 50 %.
+caveats: La pente doit être évaluée en pourcentage et franchie de face.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic: []
+warnings: []

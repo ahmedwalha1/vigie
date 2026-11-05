@@ -1,0 +1,22 @@
+id: disponibilite_avions_etete
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 15
+  quote: L'été, l'objectif est que la disponibilité soit totale.
+  section: Les détachements d’avion > Avions
+kind: principle
+statement: Pendant la saison estivale, l'objectif opérationnel est une disponibilité
+  totale des moyens aériens.
+action: Maintenir une disponibilité totale de la flotte d'avions en période estivale.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - alerte_engagement
+  topic:
+  - moyens_aeriens
+warnings: []

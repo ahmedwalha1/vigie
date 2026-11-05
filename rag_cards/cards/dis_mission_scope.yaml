@@ -1,0 +1,39 @@
+id: dis_mission_scope
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 16
+  quote: dans la lutte contre les feux dans des zones inaccessibles aux moyens conventionnels
+  section: Le choix du type d’attaque
+kind: rule
+statement: Les détachements d'intervention spécialisés (DIS) interviennent dans des
+  zones inaccessibles aux moyens conventionnels.
+action: Déployer un DIS lorsque le terrain ne permet pas l'accès ou l'efficacité des
+  moyens terrestres standards.
+caveats: Leur mission inclut la mise en œuvre d'établissements de grandes longueurs
+  et la création de points d'eau.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings: []

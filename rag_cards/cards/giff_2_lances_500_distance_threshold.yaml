@@ -1,0 +1,27 @@
+id: giff_2_lances_500_distance_threshold
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 81
+  quote: Pour l'établissement de 2 lances 500, débit XX L/min par les CCF… à plus
+    de 120 m, établissez H
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.3. Les manœuvres du groupe > 4.3.2. L’établissement de 2 lances 500 jusqu’à
+    280 mètres
+kind: threshold
+statement: Si la distance entre les deux lances dépasse 120 mètres.
+action: Établir les deux lances 500.
+caveats: Le débit doit être de XX L/min par CCF.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - groupe
+  phase: []
+  topic:
+  - tactique
+warnings:
+- 'condition dropped: water_point_distance_m: the quote does not mention it'

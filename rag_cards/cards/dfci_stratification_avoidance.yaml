@@ -1,0 +1,25 @@
+id: dfci_stratification_avoidance
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 27
+  quote: les surfaces non débroussaillées ne doivent pas aboutir à une superposition
+    de strates (notamment tours des arbres dégagés)
+  section: 7 Eclaircies à caractère DFCI
+kind: principle
+statement: Il est interdit d'avoir une superposition de strates après le débroussaillement.
+action: S'assurer que les surfaces non débroussaillées ne forment pas de tours d'arbres
+  dégagés.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - vegetation
+  - interface
+warnings: []

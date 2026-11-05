@@ -1,0 +1,23 @@
+id: radio_indicatifs_bombardiers
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 127
+  quote: 'et F MORANE G pour les aéronefs bombardiers d''eau. (Ex : MORANE 2A)'
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.1. Les moyens aériens départementaux
+kind: rule
+statement: Les aéronefs bombardiers d'eau doivent utiliser l'indicatif radio MORANE.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,27 @@
+id: relief_venturi_danger
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 34
+  quote: les situations topographiques de danger potentiel où toute action des secours
+    doit être dans la mesure du possible, évitée.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.2. Le relief
+kind: rule
+statement: Les situations topographiques de danger potentiel doivent être évitées.
+action: Éviter d'engager des actions de secours dans les zones à risque lié au relief.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

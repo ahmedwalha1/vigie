@@ -1,0 +1,24 @@
+id: agricultural_cut_regularity
+source:
+  doc: dfci_guide_var_complet
+  page: 20
+  quote: sous réserve que les parcelles soient régulièrement exploitées et entretenues
+  section: 3. LES OUVRAGES DE DFCI > 3.2 Autres coupures > 3.2.2 Les coupures agricoles
+kind: principle
+statement: Les parcelles doivent être régulièrement exploitées et entretenues pour
+  contribuer à l'aménagement d'une zone d'appui.
+action: Vérifier la régularité des pratiques culturales avant de valider une parcelle
+  comme zone d'appui.
+caveats: Une exploitation irrégulière ou un entretien insuffisant invalide le potentiel
+  de la coupure agricole.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

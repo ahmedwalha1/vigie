@@ -1,0 +1,26 @@
+id: safety_drop_authority
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 56
+  quote: En cas de danger, le COS quel que soit son niveau (chef d'agrès à chef de
+    site) peut annuler un largage ou demander un largage de sécurité.
+  section: 4. L’autodéfense des unités organiques > 4.5. Le largage de sécurité
+kind: rule
+statement: Le commandant des opérations (COS), quelle que soit sa hiérarchie, peut
+  autoriser ou annuler un largage de sécurité.
+action: ''
+caveats: L'autorité s'exerce quel que soit le niveau hiérarchique du COS.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

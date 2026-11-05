@@ -1,0 +1,22 @@
+id: eau_non_boitable
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 87
+  quote: Ne jamais boire l'eau des citernes des engins ou des points d'eau d'incendie
+  section: Chapitre 3 - La sécurité des intervenants > 5. L’hydratation
+kind: rule
+statement: L'eau issue des citernes des engins ou des points d'eau d'incendie est
+  interdite à la consommation.
+action: Interdire strictement le boire de cette eau.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - soutien
+warnings: []

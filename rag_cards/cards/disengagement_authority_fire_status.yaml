@@ -1,0 +1,26 @@
+id: disengagement_authority_fire_status
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 61
+  quote: par le COS après concertation avec les pilotes, la coordination et l'investigation
+    ; par le chef d'état major de zone après concertation avec les acteurs concernés,
+    lorsque les moyens ne sont pas utilisés conformément aux règles d'emploi définies
+    par la DDSC.
+  section: DÉSENGAGEMENT
+kind: rule
+statement: Le COS ou le chef d'état major de zone peut décider du désengagement en
+  fonction de la situation du feu.
+action: Le COS ou le chef d'état major de zone doivent concertés avec les acteurs
+  concernés pour autoriser le désengagement si les règles d'emploi ne sont pas suivies.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - commandement
+warnings: []

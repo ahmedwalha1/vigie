@@ -1,0 +1,23 @@
+id: security_search_optimal_conditions
+source:
+  doc: ip07_fdf_2026
+  page: 8
+  quote: Toute action dans le cadre des feux de forêts doit s’accompagner d’une recherche
+    permanente des conditions optimales de sécurité.
+  section: 1. LA SECURITÉ > 1.1 Généralités
+kind: principle
+statement: Toute action dans le cadre des feux de forêts doit s'accompagner d'une
+  recherche permanente des conditions optimales de sécurité.
+action: Lancer une recherche continue des conditions optimales de sécurité lors de
+  toute intervention.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

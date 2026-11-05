@@ -1,0 +1,29 @@
+id: ccf_citerne_vide_demontage_recommandation
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 78
+  quote: Quand la citerne est vide, démonte le ½ raccord de la sortie refoulement
+    et le donne au conducteur CCF 2
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.1. Les manœuvres de l’unité > 4.1.2.1. L’établissement de la lance du dévidoir
+    tournant - CCF à l’arrêt
+kind: rule
+statement: La citerne doit être complètement vide pour procéder au démontage.
+action: Démontez le demi-raccord de la sortie de refoulement une fois la citerne vide
+  et transférez-le au conducteur du second CCF.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  topic:
+  - tactique
+  - eau
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,26 @@
+id: landing_area_authority_decision
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 49
+  quote: '- aire de poser proposée par le COS (ou l''aéro), décision d''atterrissage
+    prise par le pilote.'
+  section: PÉLICANDROMES
+kind: principle
+statement: L'aire de pose doit être proposée par le COS ou l'aéro, mais la décision
+  d'atterrissage est prise par le pilote.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - equipe
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings: []

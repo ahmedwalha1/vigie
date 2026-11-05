@@ -1,0 +1,30 @@
+id: sis_activation_criteria
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 135
+  quote: 'Ils activent à la demande du COZ tout ou partie de leurs pélicandromes :
+    lorsqu''un circuit de guet armé couvrant le département est activé, lorsqu''une
+    intervention est demandée pour leur département. ou : pour des interventions assurées
+    dans les départements voisins, lorsque le contexte opérationnel justifie l''armement
+    de tous les pélicandromes.'
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.3.3. Le remplissage des aéronefs
+kind: rule
+statement: Le SIS active ses pélicandromes si un circuit de guet armé couvre son département,
+  si une intervention est demandée pour son département, ou si le contexte opérationnel
+  justifie l'armement de tous.
+action: Activer les pélicandromes concernés et mettre en place la liaison radio AIR/AIR
+  avec l'équipage des avions.
+caveats: L'équipe doit être composée d'un responsable et au minimum de deux servants.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings: []

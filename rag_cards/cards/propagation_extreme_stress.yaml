@@ -1,0 +1,32 @@
+id: propagation_extreme_stress
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 38
+  quote: En situation de stress hydrique extrême, lorsque le couple température –
+    humidité atmosphérique est très défavorable ou encore dans les formations végétales
+    peu denses, à forte proportion de graminées, la vitesse de l'incendie à plat peut
+    atteindre 4 à 10 % de la vitesse du vent.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.3. La météorologie > 2.3.3. Le vent
+kind: threshold
+statement: En situation de stress hydrique extrême avec végétation dense en graminées,
+  la vitesse de propagation peut atteindre entre 4 % et 10 % de la vitesse du vent.
+action: Anticiper une virulence accrue et adapter les stratégies de confinement pour
+  éviter l'englobement rapide des zones d'intervention.
+caveats: Ce rapport Vp/Vm peut être proche de 10 % ou plus, rendant la lutte extrêmement
+  difficile.
+needs_local_data:
+- Type de végétation
+- Stress hydrique
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+warnings: []

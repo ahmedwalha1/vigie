@@ -1,0 +1,27 @@
+id: phase_attack_agricultural_support
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 104
+  quote: Dans le cas des feux de chaumes et/ou de récoltes, les secours peuvent être
+    appuyés par les agriculteurs sur place (connaissance des lieux et des enjeux,
+    conseils et renfort matériel).
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque
+kind: rule
+statement: Dans le cas des feux de chaumes et/ou de récoltes, les secours peuvent
+  être appuyés par les agriculteurs sur place.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  topic:
+  - tactique
+  - pistes_dfci
+  - commandement
+warnings: []

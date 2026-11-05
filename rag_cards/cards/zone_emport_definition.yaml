@@ -1,0 +1,23 @@
+id: zone_emport_definition
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 49
+  quote: une Z.E. est une surface plane, accessible par la route, et permettant de
+    poser plusieurs hélicoptères pour des opérations de transport de personnel et
+    de matériel.
+  section: HÉLICOPTÈRES
+kind: rule
+statement: Une zone d'emport doit être une surface plane.
+action: Sélectionner un terrain plat pour le stationnement des hélicoptères.
+caveats: La surface doit être accessible par la route.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic: []
+warnings:
+- 'kind threshold without a number: set to rule'

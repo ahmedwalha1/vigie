@@ -1,0 +1,28 @@
+id: vent_thresholds_classification
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 81
+  quote: VENT FAIBLE < 20 km/h MOYEN < 40 KM/H FORT < 40 km/h < 10 nœuds < 25 nœuds
+    > 25 nœuds
+  section: CHOIX TACTIQUES > CHOIX TACTIQUES > TABLEAU À TITRE STRICTEMENT INDICATIF
+kind: threshold
+when:
+- term: wind_speed_kmh
+  op: <
+  value: 20
+statement: Le vent est classé faible si il est inférieur à 20 km/h, moyen s'il est
+  inférieur à 40 km/h et fort s'il dépasse 25 nœuds.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - vegetation
+warnings: []

@@ -1,0 +1,27 @@
+id: renforts_engagement_conjoint
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 141
+  quote: De façon générale et plus particulièrement dans les phases de lutte active,
+    les renforts ne peuvent être engagés que conjointement avec les moyens locaux.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.4. L’engagement
+kind: rule
+statement: Dans les phases de lutte active, les renforts ne peuvent être engagés que
+  conjointement avec les moyens locaux.
+action: Ne pas engager les renforts sans l'accompagnement des moyens locaux.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - commandement
+  - soutien
+warnings: []

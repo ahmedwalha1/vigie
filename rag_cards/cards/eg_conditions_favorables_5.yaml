@@ -1,0 +1,27 @@
+id: eg_conditions_favorables_5
+source:
+  doc: dfci_guide_var_complet
+  page: 42
+  quote: les opérations de débroussaillement suivies d'un dessouchage ou d'un labour
+    avec ou non sur-semis nécessitent une évaluation préalable sérieuse du patrimoine
+    naturel en place avant tout commencement des travaux
+  section: 1. PRESERVATION DES ESPECES PROTEGEES
+kind: rule
+statement: Les opérations de débroussaillement suivies d'un dessouchage ou d'un labour
+  nécessitent une évaluation préalable sérieuse.
+action: Effectuer une évaluation préalable sérieuse du patrimoine naturel en place
+  avant tout commencement des travaux.
+caveats: Ceci s'applique aux opérations de débroussaillement suivies d'un dessouchage
+  ou d'un labour.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic: []
+warnings:
+- 'kind threshold without a number: set to rule'

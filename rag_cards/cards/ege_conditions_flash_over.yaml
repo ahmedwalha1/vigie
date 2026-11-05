@@ -1,0 +1,36 @@
+id: ege_conditions_flash_over
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 9
+  quote: Sous certaines conditions, les gaz produits par la distillation des végétaux
+    peuvent être piégés dans un mouvement de terrain et s'accumuler dans le fond de
+    vallons, thalwegs, cuvettes. Lorsque les conditions de concentration sont remplies,
+    ils s'enflamment avec une très grande rapidité.
+  section: Rappel de quelques notions sur les incendies de forêt
+kind: rule
+statement: Les gaz produits par la distillation des végétaux peuvent être piégés et
+  s'accumuler dans le fond de vallons, thalwegs ou cuvettes.
+action: Ne pas implanter les ouvrages à vocation de zone d'appui dans les secteurs
+  où ce phénomène peut se produire.
+caveats: L'enflamme ment a lieu avec une très grande rapidité et des cas de détonation
+  ont été observés.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+  - soutien
+  - fumees
+warnings:
+- 'condition dropped: terrain_form == fond de talweg not supported by the quote'
+- 'condition dropped: value thalweg not allowed for terrain_form'
+- 'condition dropped: value cuvette not allowed for terrain_form'
+- 'kind threshold without a number: set to rule'

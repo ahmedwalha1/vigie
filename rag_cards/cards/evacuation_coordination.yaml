@@ -1,0 +1,25 @@
+id: evacuation_coordination
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 102
+  quote: un contact étroit et le plus tôt possible doit être établi entre le COS et
+    COPG74 sur le chantier
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.3. Les mises en sécurité
+kind: rule
+statement: Un contact étroit doit être établi entre le COS et le COPG dès que possible.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - population
+  - commandement
+warnings: []

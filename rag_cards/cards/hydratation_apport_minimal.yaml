@@ -1,0 +1,22 @@
+id: hydratation_apport_minimal
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 87
+  quote: l'apport de 3,5 à 5 litres minimum en eau potable est nécessaire pour 24
+    heures
+  section: Chapitre 3 - La sécurité des intervenants > 5. L’hydratation
+kind: threshold
+statement: L'apport d'eau potable doit être d'au moins 3,5 à 5 litres par jour.
+action: Assurer cet apport quotidien au personnel.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - soutien
+warnings: []

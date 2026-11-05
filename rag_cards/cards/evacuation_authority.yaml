@@ -1,0 +1,27 @@
+id: evacuation_authority
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 102
+  quote: Les décisions en matière d'évacuation, lorsque celles-ci s'avèrent nécessaires,
+    relèvent du directeur des opérations de secours (DOS), sur proposition du commandant
+    des opérations de secours
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.3. Les mises en sécurité
+kind: rule
+statement: Les décisions d'évacuation sont la responsabilité exclusive du DOS sur
+  proposition du CO.
+action: Le planning doit soumettre toute demande d'évacuation au DOS via le CO.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - population
+  - commandement
+warnings: []

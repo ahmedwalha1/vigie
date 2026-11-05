@@ -1,0 +1,24 @@
+id: principle_global_approach_2
+source:
+  doc: guide_strategie_generale
+  page: 4
+  quote: Il n'est plus possible de se satisfaire de la séparation arbitraire et artificielle
+    entre PREVENTION et LUTTE, conséquence de conflits de compétences administratives
+    et d'intérêts corporatifs maintenant dépassés.
+  section: LL ’’ II N > N CC EE N N D D II EE
+kind: principle
+statement: L'approche globale interdit toute séparation arbitraire entre prévention
+  et lutte.
+action: Intégrer la prévention et la lutte dans un cadre commun et cohérent.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level:
+  - anticipation
+  phase: []
+  topic:
+  - tactique
+warnings: []

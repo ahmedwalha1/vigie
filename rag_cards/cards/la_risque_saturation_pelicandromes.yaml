@@ -1,0 +1,24 @@
+id: la_risque_saturation_pelicandromes
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 77
+  quote: On cherchera à éviter la saturation des pélicandromes en fixant plusieurs
+    points de ravitaillement.
+  section: TACTIQUES ET TECHNIQUES > TACTIQUES ET TECHNIQUES > Technique de la ligne
+    d’appui retardant
+kind: rule
+statement: Pour éviter la saturation des pélicandromes, il faut fixer plusieurs points
+  de ravitaillement.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - moyens_aeriens
+warnings: []

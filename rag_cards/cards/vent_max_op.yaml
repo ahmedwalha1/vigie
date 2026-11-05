@@ -1,0 +1,26 @@
+id: vent_max_op
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 29
+  quote: 'Vent nul ou max. : 20 nds (36 km/h)'
+  section: Tracker S2F 4 soutes
+kind: threshold
+when:
+- term: wind_speed_kmh
+  op: '>'
+  value: 36
+statement: Le vent doit être nul ou inférieur à 20 nœuds.
+action: Ne pas effectuer de largage si le vent dépasse 20 nœuds.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings:
+- 'maximum limit: wind_speed_kmh turned into > 36 (applies when exceeded)'
+- 'spec-sheet line (short quote without a verb): low review priority'

@@ -1,0 +1,26 @@
+id: recognition_continuity_principle
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 101
+  quote: Cette étape forcément incomplète, doit être dynamique et continue ; elle
+    doit se poursuivre tout au long du sinistre afin de nourrir l'anticipation.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.2. La reconnaissance
+kind: principle
+statement: La reconnaissance doit être dynamique et continue tout au long du sinistre.
+action: Poursuivre la collecte d'informations pour nourrir l'anticipation en temps
+  réel.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - vegetation
+  - commandement
+warnings: []

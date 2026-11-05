@@ -1,0 +1,28 @@
+id: decision_time_definition
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 74
+  quote: H = heure de décision de ligne d'appui H+x = heure estimée d'arrivée des
+    avions. H+Y = heure où le feu attaque la ligne d'appui (anticipation).
+  section: LE LARGAGE > LE LARGAGE > Largage monitoré
+kind: principle
+statement: L'heure de décision de ligne d'appui est notée H, l'heure estimée d'arrivée
+  des avions est H+x et l'heure où le feu attaque la ligne d'appui est H+Y.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - anticipation
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings: []

@@ -1,0 +1,28 @@
+id: attaque_stades_maetriser
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 7
+  quote: 'Maîtriser : Ce stade vise à circonscrire le feu par un dispositif continu
+    et à supprimer toute flamme sur les lisières.'
+  section: LES FEUX DE FORÊTS > des opérations
+kind: rule
+statement: La phase Maîtriser vise à circonscrire le feu par un dispositif continu.
+action: Supprimer toutes les flammes présentes sur les lisières du périmètre.
+caveats: Il s'agit d'une étape intermédiaire entre Fixer et Éteindre.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - population
+warnings: []

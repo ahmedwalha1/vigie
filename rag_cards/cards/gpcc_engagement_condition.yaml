@@ -1,0 +1,28 @@
+id: gpcc_engagement_condition
+source:
+  doc: ip07_fdf_2026
+  page: 40
+  quote: Sauf s'il est déjà mobilisé sur une autre intervention, la fonction PC de
+    site est assurée par le PCS26/07 basé au CIS Etoile (cf NSI 2024/19)
+  section: 4. L’ORGANISATION DU COMMANDEMENT > 4.6 Les procédures de mise en œuvre
+    des postes de commandement
+kind: rule
+statement: La fonction PC de site est assurée par le PCS26/07 basé au CIS Etoile sauf
+  si ce dernier est déjà mobilisé sur une autre intervention.
+action: Assigner le PCS26/07 à la fonction PC de site en vérifiant son statut de disponibilité.
+caveats: L'engagement du PCS26/07 est conditionné par son absence d'autres missions.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - commandement
+warnings: []

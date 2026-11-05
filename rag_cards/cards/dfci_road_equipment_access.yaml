@@ -1,0 +1,23 @@
+id: dfci_road_equipment_access
+source:
+  doc: dfci_guide_var_complet
+  page: 18
+  quote: Elles permettent l'acheminement des engins de lutte des réseaux routiers
+    communaux et départementaux jusqu'aux ouvrages de DFCI et entre ouvrages.
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.3 Ouvrages
+    de liaison :'
+kind: principle
+statement: Les voies du DFCI doivent permettre l'acheminement des engins de lutte.
+action: Concevoir les itinéraires pour assurer la circulation des véhicules communaux
+  et départementaux.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

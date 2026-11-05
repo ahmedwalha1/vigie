@@ -1,0 +1,26 @@
+id: dfci_cutting_location_priority
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 27
+  quote: Les éclaircies se situent prioritairement au-delà et en continuité des zones
+    de coupures de combustibles ou en interface avec les habitations.
+  section: 7 Eclaircies à caractère DFCI
+kind: principle
+statement: Les éclaircies doivent être situées prioritairement au-delà et en continuité
+  des zones de coupures de combustibles.
+action: Planifier les éclaircies pour qu'elles soient en continuité avec les zones
+  de coupures de combustibles.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - vegetation
+  - interface
+warnings: []

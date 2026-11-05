@@ -1,0 +1,22 @@
+id: rendement_eau_seul
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 37
+  quote: Les valeurs seuils de référence prise en compte pour ces calculs sont respectivement
+    des taux d'application de 1,6 l/m2 pour l'eau seule
+  section: Hercules C130 1/2 vol, level 6
+kind: threshold
+statement: Le taux d'application de référence pour l'eau seule est de 1,6 litre par
+  mètre carré.
+action: Utiliser 1,6 l/m² comme seuil de rendement pour les calculs avec eau seule.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings: []

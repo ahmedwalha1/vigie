@@ -1,0 +1,24 @@
+id: hgs_safety_principle
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 67
+  quote: garantissant aux personnels de ne subir AUCUN DOMMAGE du fait du largage
+  section: LE LARGAGE > LE LARGAGE > LARGAGE DE RLT
+kind: principle
+statement: La Hauteur Garantie de Sécurité (H.G.S.) garantit que les personnels ne
+  subissent aucun dommage lors du largage.
+action: ''
+caveats: Le respect de cette hauteur prime sur l'efficacité maximale si nécessaire.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+warnings: []

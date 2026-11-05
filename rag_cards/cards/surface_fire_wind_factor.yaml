@@ -1,0 +1,28 @@
+id: surface_fire_wind_factor
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 66
+  quote: augmentée selon le vent (potentiel phénomènes de tornade)
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.2.
+    Les différents types de feux > 1.2.2. Les feux de surface
+kind: principle
+statement: Le développement rapide et difficilement contrôlable des feux virulents
+  est augmenté par le vent.
+action: Anticiper les phénomènes de tornade lors de la propagation du feu en cas de
+  vent fort.
+caveats: Ce risque s'applique aux moissons récoltées par temps sec avec un taux d'humidité
+  bas.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

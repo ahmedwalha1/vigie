@@ -1,0 +1,23 @@
+id: distance_elevation_objectif
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 41
+  quote: 'Sur objectif
+
+    70 Nm'
+  section: ÉCUREUIL
+kind: threshold
+statement: La distance d'éloignement sur objectif est de 70 nautiques.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

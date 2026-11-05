@@ -1,0 +1,35 @@
+id: principle_anticipation_2
+source:
+  doc: dfci_guide_var_complet
+  page: 7
+  quote: Le principe de l'ANTICIPATION est une règle absolue. Il faut chercher à résoudre
+    le problème feux de forêts aussi loin que possible en amont, et précéder les événements
+    à tous moments et en toutes circonstances.
+  section: 3. SIGNALISATION DES EQUIPEMENTS 4. DISPOSITIF D'OUVERTURE / FERMETURE
+kind: principle
+statement: L'anticipation est une règle absolue pour résoudre les problèmes d'incendie
+  aussi loin que possible en amont.
+action: Précéder les événements à tous moments et en toutes circonstances.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - population
+  - soutien
+  - fumees
+warnings: []

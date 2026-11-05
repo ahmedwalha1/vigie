@@ -1,0 +1,33 @@
+id: attack_phase_stages_definition_2
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 8
+  quote: 'Maitriser le feu : les moyens sont suffisants pour que le feu ne progresse
+    plus. Il baisse d''intensité.'
+  section: La Marche Générale des Opérations
+kind: rule
+statement: Le feu est maîtrisé lorsque les moyens disponibles empêchent toute progression
+  et que l'intensité diminue.
+action: Considérer le feu comme maîtrisé si la progression s'arrête et l'intensité
+  chute grâce aux moyens déployés.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - site
+  - anticipation
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - vegetation
+  - population
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,32 @@
+id: visibilite_autorisation_cos
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 68
+  quote: Toutes ces raisons confortent l'obligation d'obtenir l'autorisation de larguer
+    par le COS ou l'aéro en vue d'assurer la sécurité maximale vis à vis des moyens
+    au sol.
+  section: LE LARGAGE > LE LARGAGE > Paramètres affectant l’efficacité d’un largage
+kind: principle
+statement: L'interaction du vent et les incertitudes topographiques obligent à obtenir
+  une autorisation avant le largage.
+action: Obtenir l'autorisation de larguer par le COS ou l'aéro pour assurer la sécurité
+  maximale.
+caveats: Cela est nécessaire en raison du manque d'instrumentation sophistiquée et
+  des variations de trajectoire.
+needs_local_data:
+- autorisation_cos
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - terrain
+  - commandement
+warnings: []

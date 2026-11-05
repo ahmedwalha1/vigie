@@ -1,0 +1,29 @@
+id: vpso_calculation_method
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 164
+  quote: La VPSO est issue de la méthode canadienne de prévision du comportement des
+    incendies de forêt (PCI) sans tenir compte des quantités variables de combustibles
+    et pour un combustible de type C4 (pin gris).
+  section: Annexe C – Les indices spécifiques aux zones > La zone sud-ouest
+kind: rule
+statement: Calculer la vitesse de propagation sud-ouest (VPSO) en utilisant la méthode
+  canadienne PCI.
+action: Appliquer le modèle avec un combustible de type C4 (pin gris) et sans tenir
+  compte des quantités variables de combustibles.
+caveats: La VPSO prend en compte l'ICL et le vent moyen.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - anticipation
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings: []

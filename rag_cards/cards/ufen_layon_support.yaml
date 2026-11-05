@@ -1,0 +1,24 @@
+id: ufen_layon_support
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 79
+  quote: Il est possible de s'appuyer sur le terrain et ou les pentes existantes
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.2. Les manœuvres de l’unité feu d’espace naturel
+kind: principle
+statement: Les opérations d'extinction peuvent utiliser le terrain et les pentes existants
+  comme appui.
+action: Exploiter les reliefs naturels pour stabiliser les positions d'intervention.
+caveats: L'utilisation des pentes doit être adaptée à la topographie locale.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - surveillance
+  topic:
+  - tactique
+warnings: []

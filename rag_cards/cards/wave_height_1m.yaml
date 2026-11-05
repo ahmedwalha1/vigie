@@ -1,0 +1,29 @@
+id: wave_height_1m
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 57
+  quote: '- amplitude de la houle   3,5 pieds (1,05m).'
+  section: MISE EN PLACE DU DISPOSITIF PRÉVENTIF AÉRIEN
+kind: threshold
+statement: L'amplitude de la houle ne doit pas dépasser 3,5 pieds.
+action: Considérer l'onde comme une limite opérationnelle lorsque son amplitude atteint
+  1,05 mètre.
+caveats: Cette limitation s'applique conformément aux règles fixées par le constructeur
+  ou la BASC.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - anticipation
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - meteo
+  - commandement
+  - soutien
+warnings: []

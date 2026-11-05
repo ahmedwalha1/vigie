@@ -1,0 +1,29 @@
+id: landing_area_dimensions
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 49
+  quote: '- dimensions minimum : 30 x 30 m'
+  section: PÉLICANDROMES
+kind: threshold
+statement: Les aires de poser doivent avoir des dimensions minimales de 30 mètres
+  sur 30 mètres.
+action: Vérifier que l'emplacement proposé respecte la dimension minimale de 30 x
+  30 m.
+caveats: Ceci s'applique aux aérodromes, hélisurfaces et emplacements réservés désignés
+  à cet effet.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - equipe
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

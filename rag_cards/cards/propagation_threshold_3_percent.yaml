@@ -1,0 +1,30 @@
+id: propagation_threshold_3_percent
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 37
+  quote: La valeur empirique de 3 % de la vitesse du vent moyen est retenue comme
+    recevable en conditions moyennes pour estimer la vitesse de propagation de l'incendie
+    sur le terrain.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.3. La météorologie > 2.3.3. Le vent
+kind: threshold
+statement: En conditions météorologiques moyennes, la vitesse de propagation de l'incendie
+  est estimée à 3 % de la vitesse du vent moyen.
+action: ''
+caveats: Cette règle doit être nuancée en fonction de l'hygrométrie et des facteurs
+  locaux.
+needs_local_data:
+- Hygrométrie
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+warnings:
+- 'condition dropped: wind_speed_kmh == 3: a measurement takes <, >, <= or >='

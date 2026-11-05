@@ -1,0 +1,30 @@
+id: cos_engagement_proportionnel
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 120
+  quote: l'engagement des moyens doit être proportionné aux enjeux ainsi qu'aux conditions
+    opérationnelles.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 1. Le commandement
+    des opérations de secours > 1.1. Lors d’une opération de grande envergure
+kind: rule
+statement: L'engagement des moyens doit être proportionné aux enjeux et aux conditions
+  opérationnelles.
+action: Adapter le niveau d'intervention en fonction de la balance enjeux-risques.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - tactique
+  - pistes_dfci
+  - commandement
+warnings: []

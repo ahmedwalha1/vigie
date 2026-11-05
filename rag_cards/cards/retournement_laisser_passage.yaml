@@ -1,0 +1,26 @@
+id: retournement_laisser_passage
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 70
+  quote: le chef de détachement et les chefs d'agrès s'assurent de laisser autant
+    que possible le passage sur la piste afin de permettre le croisement d'engins
+    et ainsi le cheminement des renforts ou l'acheminement des norias en eau
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 2. Les différents déplacements
+    > 2.2. La manœuvre de retournement
+kind: rule
+statement: Le chef de détachement et les chefs d'agrès doivent laisser le passage
+  sur la piste.
+action: Laisser le passage pour permettre le croisement d'engins, le cheminement des
+  renforts ou l'acheminement des norias en eau.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - tactique
+  - pistes_dfci
+warnings: []

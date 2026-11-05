@@ -1,0 +1,21 @@
+id: altitude_vol_min
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 29
+  quote: 'Altitude : 100 ft (33 m)'
+  section: Tracker S2F 4 soutes
+kind: threshold
+statement: L'altitude de vol est fixée à 100 pieds.
+action: Maintenir l'altitude de 100 ft pendant le vol.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

@@ -1,0 +1,23 @@
+id: tortue_eviter_ouvrages_nouveaux
+source:
+  doc: dfci_guide_var_complet
+  page: 43
+  quote: '- Éviter la création d’ouvrages nouveaux, sauf modifications mineures de
+    tracé existant.'
+  section: 1. PRESERVATION DES ESPECES PROTEGEES > 1.2 Sensibilité notable (couleur
+    jaune)
+kind: rule
+statement: Éviter la création d'ouvrages nouveaux.
+action: Seul le cas de modifications mineures de tracé existants est autorisé.
+caveats: Tout nouvel ouvrage nécessite une étude préalable et une demande de dérogation
+  CNPN.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic: []
+warnings: []

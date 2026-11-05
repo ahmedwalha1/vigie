@@ -1,0 +1,28 @@
+id: eg_melange_additifs_eau
+source:
+  doc: guide_strategie_generale
+  page: 11
+  quote: Ce résultat est obtenu d'autant plus facilement que les moyens engagés utilisent
+    un mélange de produits additifs et d'eau.
+  section: 2. MAITRISER LES ECLOSIONS AU STADE INITIAL > 2.2. L'ATTAQUE DES FEUX NAISSANTS
+kind: principle
+statement: Le résultat de l'attaque des feux naissants s'obtient plus facilement lorsque
+  les moyens engagés utilisent un mélange de produits additifs et d'eau.
+action: ''
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - commandement
+warnings: []

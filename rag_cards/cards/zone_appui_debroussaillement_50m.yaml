@@ -1,0 +1,26 @@
+id: zone_appui_debroussaillement_50m
+source:
+  doc: dfci_guide_var_complet
+  page: 17
+  quote: Elles sont pourvues d'un débroussaillement totalisant 50 m minimum de largeur
+    (chaussée exclue)
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.1 Zones d’appui
+    élémentaires :'
+kind: threshold
+statement: Le débroussaillement autour d'une zone d'appui élémentaire doit avoir une
+  largeur minimale de 50 mètres, excluant la chaussée.
+action: S'assurer que le dégagement de végétation respecte cette largeur minimale
+  avant l'occupation du poste.
+caveats: La mesure ne comprend pas la largeur de la route ou piste elle-même.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings: []

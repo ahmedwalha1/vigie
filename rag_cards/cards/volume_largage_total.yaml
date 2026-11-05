@@ -1,0 +1,20 @@
+id: volume_largage_total
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 33
+  quote: 'Volume largué : 4 900 l (1 270 gallons US)'
+  section: Fokker 27 - 7 soutes
+kind: threshold
+statement: Le volume total de charge larguée par opération est de 4 900 litres.
+action: Cible un volume de 4 900 l pour chaque mission.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings: []

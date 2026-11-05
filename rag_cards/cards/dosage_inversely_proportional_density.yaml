@@ -1,0 +1,28 @@
+id: dosage_inversely_proportional_density
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 82
+  quote: Le dosage doit donc être inversement proportionnel à la densité de la végétation,
+    mais aussi à la force du vent pour éviter une dispersion trop importante du largage
+    et une meilleure pénétration.
+  section: 4413 Autres règles
+kind: rule
+statement: Le dosage des produits retardants doit être inversement proportionnel à
+  la densité de la végétation et à la force du vent.
+action: Réduire le dosage lorsque la densité de la végétation ou la force du vent
+  augmente pour favoriser la pénétration.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings:
+- 'kind threshold without a number: set to rule'

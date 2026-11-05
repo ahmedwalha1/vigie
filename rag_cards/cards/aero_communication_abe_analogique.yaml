@@ -1,0 +1,29 @@
+id: aero_communication_abe_analogique
+source:
+  doc: ip07_fdf_2026
+  page: 41
+  quote: Pour les communications avec les ABE, l'officier AÉRO devra impérativement
+    avoir un moyen analogique (portatif et son chargeur, la valise analogique du VPC,
+    le mobile de la VLTT).
+  section: 4. L’ORGANISATION DU COMMANDEMENT > 4.8 La fonction AÉRO
+kind: rule
+statement: L'officier Aéro doit impérativement disposer d'un moyen analogique pour
+  communiquer avec les ABE.
+action: Présenter un portatif avec son chargeur, une valise analogique du VPC ou un
+  mobile de la VLTT.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - commandement
+warnings: []

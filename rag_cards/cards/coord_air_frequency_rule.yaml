@@ -1,0 +1,28 @@
+id: coord_air_frequency_rule
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 130
+  quote: Pour éviter les interférences, ces fréquences sont indiquées par le COZ au
+    départ de la mission.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.2. La coordination aérienne
+kind: rule
+statement: Les fréquences opérationnelles doivent être indiquées par le COZ avant
+  le début de la mission.
+action: ''
+caveats: Cela s'applique aux liaisons exploitées pour assurer la sécurité et l'optimisation
+  des moyens aériens.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+warnings: []

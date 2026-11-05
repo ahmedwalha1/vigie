@@ -1,0 +1,21 @@
+id: eau_largeur_minimale
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: une largeur de 100 mètres.
+  section: PUMA > Zone à contrôler
+kind: threshold
+statement: La largeur minimale requise pour la zone à contrôler sur un plan d'eau
+  est de 100 mètres.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic: []
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

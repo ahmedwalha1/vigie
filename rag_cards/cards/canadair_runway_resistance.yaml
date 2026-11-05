@@ -1,0 +1,23 @@
+id: canadair_runway_resistance
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 21
+  quote: 9 TRSI (Tonnes par roue simple isolée) ou 18 LCN (Landing Classification
+    Number)
+  section: CANADAIR CL 415
+kind: threshold
+statement: La résistance de la piste doit être d'au moins 9 TRSI ou 18 LCN.
+action: Vérifier que la piste offre une résistance supérieure à 9 TRSI ou 18 LCN.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings: []

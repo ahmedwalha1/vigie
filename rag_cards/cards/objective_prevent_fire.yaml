@@ -1,0 +1,31 @@
+id: objective_prevent_fire
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 4
+  quote: EMPECHER LES FEUX est un objectif primordial, consistant à identifier les
+    causes pour mieux les traiter, informer et sensibiliser le public, estimer et
+    prévoir le risque, surveiller pour dissuader les inconscients et les malveillants.
+  section: Principes fondamentaux et objectifs principaux de la DFCI
+kind: rule
+statement: L'objectif primordial est d'empêcher les feux en identifiant les causes,
+  estimant et prévoyant le risque.
+action: Informer et sensibiliser le public, surveiller pour dissuader les inconscients
+  et les malveillants.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - population
+warnings: []

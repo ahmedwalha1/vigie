@@ -1,0 +1,29 @@
+id: eg_pump_engine_selection
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 84
+  quote: Il convient d'utiliser les deux engins possédant le meilleur indice de pompe,
+    en G série H, pour refouler dans l'établissement.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 440 mètres, (ou 2 x 150
+    l/mm à 500 m). En reconnaissance H > 4.3.4. L’établissement supérieur à 440 mètres
+    dit de grande longueur
+kind: rule
+statement: Les deux engins possédant le meilleur indice de pompe, de la série G H,
+  doivent être utilisés pour refouler dans l'établissement.
+action: Réserver les deux pompes à indice de pompe optimal (série G H) au service
+  de refoulement de l'établissement.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - groupe
+  phase: []
+  topic:
+  - tactique
+  - commandement
+  - transmissions
+warnings: []

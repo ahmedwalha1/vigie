@@ -1,0 +1,27 @@
+id: landing_area_elevation_preference
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 49
+  quote: '- sur un point haut plutôt que dans une cuvette'
+  section: PÉLICANDROMES
+kind: principle
+statement: L'aire de poser doit être située sur un point haut plutôt que dans une
+  cuvette.
+action: Privilégier les emplacements situés en hauteur pour l'atterrissage.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - equipe
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'condition dropped: terrain_form == crête not supported by the quote'
+- 'condition dropped: terrain_form == crête not supported by the quote'

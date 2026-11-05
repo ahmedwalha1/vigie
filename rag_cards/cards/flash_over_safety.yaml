@@ -1,0 +1,34 @@
+id: flash_over_safety
+source:
+  doc: dfci_guide_var_complet
+  page: 13
+  quote: Les ouvrages à vocation de zone d'appui ne devront pas être implantés dans
+    les secteurs où ce phénomène peut se produire.
+  section: 3. SIGNALISATION DES EQUIPEMENTS 4. DISPOSITIF D'OUVERTURE / FERMETURE
+kind: rule
+statement: Les zones propices à l'accumulation de gaz pyrogènes sont interdites aux
+  implantations d'ouvrages de zone d'appui.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - population
+  - soutien
+  - fumees
+warnings: []

@@ -1,0 +1,30 @@
+id: geometry_d_1000m
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 74
+  quote: d = 1 000 m { a = 400 m { b = 900 m
+  section: LE LARGAGE > LE LARGAGE > Largage monitoré
+kind: threshold
+statement: Lorsque d vaut 1 000 mètres, a doit valoir 400 mètres et b doit valoir
+  900 mètres.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - anticipation
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings:
+- 'condition dropped: water_point_distance_m: the quote does not mention it'
+- 'condition dropped: fire_arrival_min: the quote does not mention it'
+- 'spec-sheet line (short quote without a verb): low review priority'

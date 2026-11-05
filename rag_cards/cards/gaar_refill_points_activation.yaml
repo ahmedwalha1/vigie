@@ -1,0 +1,28 @@
+id: gaar_refill_points_activation
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 76
+  quote: 'Les points de remplissage : tous les pélicandromes des secteurs survolés
+    doivent être activés dès le déclenchement des missions de GAAR.'
+  section: TACTIQUES ET TECHNIQUES > TACTIQUES ET TECHNIQUES > Tactique attaque immédiate
+kind: rule
+statement: Tous les pélicandromes des secteurs survolés doivent être activés dès le
+  déclenchement des missions de GAAR.
+action: ''
+caveats: Cela doit se faire dès le déclenchement initial de la mission.
+needs_local_data:
+- secteurs survolés
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+warnings: []

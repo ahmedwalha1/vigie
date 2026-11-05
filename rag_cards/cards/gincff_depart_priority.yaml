@@ -1,0 +1,29 @@
+id: gincff_depart_priority
+source:
+  doc: ip07_fdf_2026
+  page: 36
+  quote: Le GINCFF le plus proche sera mis au départ.
+  section: '1 élément de soutien composé de : > 3.8 Les groupes incendie feux de forêts
+    EXTRA – GINCFF'
+kind: rule
+statement: Le groupe incendie feux de forêts (GINCFF) le plus proche doit être mis
+  en mouvement.
+action: Prioriser le déploiement du GINCFF géographiquement adjacent à la zone d'intervention.
+caveats: Cette règle s'applique lors de l'engagement par le CODIS 26.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - surveillance
+  topic:
+  - vegetation
+  - soutien
+warnings: []

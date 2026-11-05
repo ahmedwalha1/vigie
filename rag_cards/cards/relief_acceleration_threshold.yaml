@@ -1,0 +1,30 @@
+id: relief_acceleration_threshold
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 31
+  quote: Plus la pente sera à fort pourcentage plus la vitesse du feu sera modifiée.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.2. Le relief
+kind: rule
+statement: La vitesse du feu est modifiée lorsque la pente atteint un pourcentage
+  élevé.
+action: Identifier les zones à forte pente pour anticiper une modification de la vitesse
+  de propagation.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - meteo
+  - terrain
+  - vegetation
+warnings:
+- 'condition dropped: threshold slope_deg >= 0 not in the quote'
+- 'kind threshold without a number: set to rule'

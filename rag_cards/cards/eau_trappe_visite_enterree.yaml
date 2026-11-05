@@ -1,0 +1,24 @@
+id: eau_trappe_visite_enterree
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 21
+  quote: Chaque équipement doit disposer d'une trappe de visite avec échelle et permettant
+    la mise en aspiration pour la lutte, fermée par une serrure DFCI.
+  section: 5 Les points d’eau
+kind: rule
+statement: Les citernes enterrées doivent avoir une trappe de visite avec échelle
+  et serrure DFCI.
+action: Vérifier l'existence d'une trappe sécurisée permettant l'aspiration.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - eau
+  - pistes_dfci
+warnings: []

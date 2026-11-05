@@ -1,0 +1,27 @@
+id: eg_pipe_first_length
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 85
+  quote: Déroulent ou établissent les premiers 120 mètres de tuyaux ø 45 mm.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 440 mètres, (ou 2 x 150
+    l/mm à 500 m). En reconnaissance H > 4.3.4. L’établissement supérieur à 440 mètres
+    dit de grande longueur
+kind: threshold
+statement: Les personnels doivent établir les premiers 120 mètres de tuyaux de diamètre
+  45 mm.
+action: Déployer ou installer les 120 mètres initiaux de tuyauterie ø 45 mm.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - groupe
+  phase: []
+  topic:
+  - tactique
+  - commandement
+  - transmissions
+warnings: []

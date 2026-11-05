@@ -1,0 +1,26 @@
+id: tactical_change_obligation
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 83
+  quote: Dans certains cas, il y a donc obligation de changer d'objectif, voire de
+    désengager les moyens aériens.
+  section: 4413 Autres règles
+kind: rule
+statement: Il existe une obligation de changer d'objectif ou de désengager les moyens
+  aériens si la faisabilité est compromise.
+action: Changer d'objectif ou désengager les appareils lorsque les conditions météorologiques
+  ou topographiques l'imposent.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings: []

@@ -1,0 +1,30 @@
+id: wind_cross_21kmh
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 57
+  quote: '- vent traversier   12 nœuds (21 km/h)'
+  section: MISE EN PLACE DU DISPOSITIF PRÉVENTIF AÉRIEN
+kind: threshold
+statement: Le vent traversier ne doit pas dépasser 12 nœuds.
+action: ''
+caveats: Cette limitation s'applique conformément aux règles fixées par le constructeur
+  ou la BASC.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - anticipation
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - meteo
+  - commandement
+  - soutien
+warnings:
+- 'condition dropped: wind_speed_kmh == 21: a measurement takes <, >, <= or >='
+- 'spec-sheet line (short quote without a verb): low review priority'

@@ -1,0 +1,30 @@
+id: gaar_relay_planning_factors
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: 'Pour éviter les discontinuités dans la mission de guet, les relèves sur
+    zone doivent être prévues en tenant compte : des heures de début et de fin de
+    mission * du délai de décollage de l''avion de relève * du délai de transit entre
+    la base et la zone * du point de début de mission de l''avion de relève, qu''il
+    est préférable de ne pas faire coïncider avec le point de fin de mission de l''avion
+    relevé.'
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: rule
+statement: Les relèves sur zone doivent être prévues en tenant compte des heures de
+  début et de fin de mission, du délai de décollage de l'avion de relève, du délai
+  de transit entre la base et la zone et du point de début de mission de l'avion de
+  relève.
+action: Le point de début de mission de l'avion de relève ne doit pas être fait coïncider
+  avec le point de fin de mission de l'avion relevé.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings: []

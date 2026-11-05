@@ -1,0 +1,37 @@
+id: ccf_stop_attack_conditions
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 76
+  quote: 'L''unité feux de forêts peut réaliser des établissements lorsque la pénétration
+    des véhicules dans le massif forestier est impossible en raison de : l''état du
+    terrain qui entraînerait l''enlisement des véhicules (zones humides ou sablonneuses)
+    ; le relief accidenté du terrain ; la densité et la nature de peuplements qui
+    causeraient de graves détériorations aux véhicules ; la présence d''obstacles
+    infranchissables.'
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.1. Les manœuvres de l’unité > 4.1.2. La manœuvre offensive à partir de CCF
+    à l’arrêt
+kind: rule
+statement: L'établissement est possible lorsque la pénétration des véhicules dans
+  le massif forestier est impossible.
+action: Réaliser l'établissement si les conditions de terrain (enlisement, relief
+  accidenté, peuplements destructeurs, obstacles) empêchent la pénétration.
+caveats: Le feu ne doit pas être violent.
+needs_local_data:
+- état du terrain
+- relief
+- densité des peuplements
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  topic:
+  - tactique
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,30 @@
+id: lga_zone_securite
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 89
+  quote: Le chef du GIFF veille à laisser une zone de sécurité entre les engins et
+    le front de feu
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 5. Les manœuvres défensives
+    > 5.2. Les lignes d’appui > 5.2.2. Les lignes d’appui statique au moyen de GIFF
+kind: rule
+statement: Il doit être laissé une zone de sécurité entre les engins et le front de
+  feu.
+action: Le chef du GIFF veille à cette disposition lors du stationnement des engins.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - groupe
+  - colonne
+  phase:
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - commandement
+  - transmissions
+warnings: []

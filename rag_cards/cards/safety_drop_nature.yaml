@@ -1,0 +1,26 @@
+id: safety_drop_nature
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 56
+  quote: Il ne s’agit pas d’un G appui aérien H. A ce titre, le largage de sécurité
+    n’est demandé qu'en situation d'autodéfense.
+  section: 4. L’autodéfense des unités organiques > 4.5. Le largage de sécurité
+kind: principle
+statement: Le largage de sécurité n'est jamais considéré comme un G appui aérien lourd
+  (GAL).
+action: L'intervention est strictement limitée aux situations d'autodéfense.
+caveats: Il ne remplace pas les missions de lutte contre le feu classiques.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

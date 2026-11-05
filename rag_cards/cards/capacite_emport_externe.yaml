@@ -1,0 +1,20 @@
+id: capacite_emport_externe
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 38
+  quote: 'EXTERNE : Charge maximum à l''élingue = 750 kg'
+  section: ALOUETTE III
+kind: threshold
+statement: La charge maximum à l'élingue externe est de 750 kg.
+action: Ne pas dépasser 750 kg lors du chargement externe.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

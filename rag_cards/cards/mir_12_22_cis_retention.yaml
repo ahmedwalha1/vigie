@@ -1,0 +1,38 @@
+id: mir_12_22_cis_retention
+source:
+  doc: ip07_fdf_2026
+  page: 88
+  quote: Durant la saison et si les centres ont été fortement sollicités, les CCF
+    qui composent les MIR 12 ou 22 pourront être laissés dans leur CIS
+  section: Défavorable 
+kind: rule
+statement: Si les centres sont fortement sollicités durant la saison, les CCF des
+  MIR 12 ou 22 peuvent rester en CIS.
+action: Laisser les CCF de MIR 12 ou 22 dans leur CIS sous réserve d'une forte sollicitation
+  des centres.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - equipe
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - commandement
+  - transmissions
+  - soutien
+warnings: []

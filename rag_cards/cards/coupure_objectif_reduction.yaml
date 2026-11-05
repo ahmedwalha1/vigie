@@ -1,0 +1,28 @@
+id: coupure_objectif_reduction
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 23
+  quote: réduire la puissance d'un front de feu l'affectant et créer une discontinuité
+    dans la propagation du feu
+  section: 6 Coupures de combustibles > 6.2.1 Les coupures de combustible
+kind: rule
+statement: Les coupures de combustible doivent réduire la puissance d'un front de
+  feu.
+action: Traiter la végétation en volume et en structure pour créer une discontinuité
+  dans la propagation du feu.
+caveats: Le traitement doit viser à diminuer l'intensité des incendies.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - securite
+  - pistes_dfci
+  - vegetation
+warnings: []

@@ -1,0 +1,26 @@
+id: investigation_prioritization
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 109
+  quote: La mission de reconnaissance est prioritaire et ne doit pas interférer avec
+    celle de la coordination.
+  section: FICHE DE TACHES DU PILOTE COORDONNATEUR
+kind: principle
+statement: La mission de reconnaissance est prioritaire.
+action: Assurer la reconnaissance sans interférer avec la coordination.
+caveats: Cette priorité s'applique en tout état de cause.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - commandement
+warnings: []

@@ -1,0 +1,26 @@
+id: tactical_feasability_pilot_decision
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 83
+  quote: Seuls les pilotes peuvent confirmer ou infirmer la faisabilité de l'attaque
+    envisagée.
+  section: 4413 Autres règles
+kind: principle
+statement: La faisabilité d'une attaque aérienne ne peut être confirmée ou infirmée
+  que par le pilote.
+action: Confier exclusivement au pilote la validation de la tactique préférentielle
+  choisie.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings: []

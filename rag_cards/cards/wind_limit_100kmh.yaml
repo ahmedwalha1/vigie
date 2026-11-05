@@ -1,0 +1,34 @@
+id: wind_limit_100kmh
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 57
+  quote: Si vent Ž 52 kts (100 km/h) le roulage est interdit pour les CL 415 ( déconseillé
+    pour les autres).
+  section: MISE EN PLACE DU DISPOSITIF PRÉVENTIF AÉRIEN
+kind: threshold
+when:
+- term: wind_speed_kmh
+  op: '>='
+  value: 100
+statement: Le vent doit rester inférieur à 52 nœuds (100 km/h) pour permettre le roulage.
+action: Interdire le roulage des avions CL 415 et déconseiller celui des autres types
+  si le vent atteint ou dépasse 100 km/h.
+caveats: Les conditions de vent peuvent être dangereuses pour des raisons techniques
+  ou opérationnelles.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - anticipation
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - meteo
+  - commandement
+  - soutien
+warnings: []

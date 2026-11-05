@@ -1,0 +1,24 @@
+id: cut_width_elongation_threshold
+source:
+  doc: dfci_guide_var_complet
+  page: 19
+  quote: Le débroussaillement de la zone d'appui retenue peut être porté au-delà de
+    100 mètres
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.4 Ouvrages
+    stratégiques :'
+kind: threshold
+statement: La largeur du débroussaillement d'une zone d'appui peut être portée au-delà
+  de 100 mètres.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings: []

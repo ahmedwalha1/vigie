@@ -1,0 +1,27 @@
+id: confinement_prevalence_evacuation_exception
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 7
+  quote: Le confinement doit rester la règle et l'évacuation l'exception.
+  section: LES FEUX DE FORÊTS > des opérations
+kind: principle
+statement: La priorité absolue est le confinement de la population.
+action: Mettre en œuvre des mesures de confinement avant toute évacuation.
+caveats: L'évacuation ne doit être envisagée que si le confinement échoue.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - population
+warnings: []

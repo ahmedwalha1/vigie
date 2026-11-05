@@ -1,0 +1,35 @@
+id: debroussaillement_houppiers_topographie_favorable
+source:
+  doc: dfci_guide_var_complet
+  page: 25
+  quote: Cette mise à distance des houppiers pourra être portée à 5 m, notamment lorsque
+    la topographie est moins favorable (ouvrage en terrain plat ou situé sur un versant
+    exposé au vent dominant de pente inférieure à 10 %).
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral >
+    3.1.1 Intervention sur le peuplement arboré
+kind: threshold
+when:
+- term: slope_pct
+  op: <=
+  value: 10
+statement: Porter la distance entre les houppiers à 5 mètres si le terrain est plat
+  ou si la pente du versant exposé au vent dominant est inférieure à 10 %.
+action: Envisager cette augmentation de distance lorsque ces conditions topographiques
+  sont réunies.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+warnings:
+- 'slope 10 is in % in the quote: term set to slope_pct'
+- 'condition dropped: terrain_form == plateau not supported by the quote'

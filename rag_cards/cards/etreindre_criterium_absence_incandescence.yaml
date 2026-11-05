@@ -1,0 +1,31 @@
+id: etreindre_criterium_absence_incandescence
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 7
+  quote: Le feu est éteint lorsqu'aucun point incandescent ne peut plus être décelé
+    sur les lisières
+  section: LES FEUX DE FORÊTS > des opérations
+kind: rule
+statement: Le feu est considéré comme éteint lorsqu'aucun point incandescent ne peut
+  plus être décelé sur les lisières.
+action: Arrêter les opérations de lutte une fois qu'aucune source de chaleur visible
+  n'est détectée.
+caveats: La surveillance doit continuer pour prévenir toute reprise de feu.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - population
+warnings:
+- 'kind threshold without a number: set to rule'

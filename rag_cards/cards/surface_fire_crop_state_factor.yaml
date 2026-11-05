@@ -1,0 +1,27 @@
+id: surface_fire_crop_state_factor
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 66
+  quote: l'état de la récolte (sèche ou verte)
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.2.
+    Les différents types de feux > 1.2.2. Les feux de surface
+kind: principle
+statement: L'état de la récolte, sèche ou verte, influence le développement du sinistre.
+action: ''
+caveats: Les récoltes vertes peuvent servir de pare-feu mais restent vulnérables au
+  dessèchement par vent et soleil.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

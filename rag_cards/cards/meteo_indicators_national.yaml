@@ -1,0 +1,31 @@
+id: meteo_indicators_national
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 45
+  quote: A l'échelle nationale, l'analyse du danger météorologique d'incendie est
+    réalisée sur la base de ces trois indicateurs principaux.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.6. Le danger météorologique d’incendie
+kind: principle
+statement: L'analyse nationale du danger météorologique d'incendie repose sur trois
+  indicateurs principaux.
+action: Utiliser ces trois indicateurs pour l'évaluation initiale.
+caveats: Ces indices doivent impérativement être complétés et adaptés aux spécificités
+  locales.
+needs_local_data:
+- végétation
+- état_végétation
+- activités_generatrices_de_feu
+- niveau_de_reponse_sis
+- enjeux_sociaux
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - meteo
+warnings: []

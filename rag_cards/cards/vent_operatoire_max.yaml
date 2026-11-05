@@ -1,0 +1,26 @@
+id: vent_operatoire_max
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 33
+  quote: 'Vent nul ou max. : 15 nds (27 km/h)'
+  section: Fokker 27 - 7 soutes
+kind: threshold
+when:
+- term: wind_speed_kmh
+  op: '>'
+  value: 27
+statement: Les opérations sont limitées à un vent nul ou maximum de 15 nœuds.
+action: Ne pas procéder au largage si le vent dépasse 15 nœuds.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings:
+- 'maximum limit: wind_speed_kmh turned into > 27 (applies when exceeded)'
+- 'spec-sheet line (short quote without a verb): low review priority'

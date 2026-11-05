@@ -1,0 +1,22 @@
+id: capacite_emport_exterieur
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 44
+  quote: 'EXTERNE : Charge maximum à l''élingue = 2 500 kg.'
+  section: PUMA
+kind: threshold
+statement: La charge maximum à l'élingue pour le transport externe est de 2 500 kg.
+action: Ne pas dépasser une charge d'élingue de 2 500 kg lors des opérations extérieures.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings: []

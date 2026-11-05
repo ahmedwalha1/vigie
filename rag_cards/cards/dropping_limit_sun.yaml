@@ -1,0 +1,24 @@
+id: dropping_limit_sun
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 20
+  quote: Interdits après l'heure du coucher du soleil et avant l'heure du lever du
+    soleil
+  section: CANADAIR CL 415
+kind: rule
+statement: Les largages sont interdits entre le coucher du soleil et le lever du soleil.
+action: Ne pas effectuer de largage durant la période sombre.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings:
+- 'kind threshold without a number: set to rule'

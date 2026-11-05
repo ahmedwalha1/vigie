@@ -1,0 +1,27 @@
+id: hoe_effectiveness_principle
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 67
+  quote: garantissant une certaine efficacité du largage, compte tenu du couvert végétal
+    et de l'intensité du vent
+  section: LE LARGAGE > LE LARGAGE > LARGAGE DE RLT
+kind: principle
+statement: La Hauteur Optimale d'Efficacité (H.O.E.) garantit une efficacité du largage
+  adaptée au couvert végétal et à l'intensité du vent.
+action: Le pilote doit sélectionner la hauteur H.O.E. en fonction des conditions météorologiques
+  et de la végétation présentes sur le feu.
+caveats: L'efficacité est compromise par les vents forts qui rabattent les fumées
+  vers le sol.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+warnings: []

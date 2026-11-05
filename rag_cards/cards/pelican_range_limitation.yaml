@@ -1,0 +1,25 @@
+id: pelican_range_limitation
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 81
+  quote: Sans objet (sauf si pélicandrome < 10 km.)
+  section: CHOIX TACTIQUES > CHOIX TACTIQUES > TABLEAU À TITRE STRICTEMENT INDICATIF
+kind: threshold
+statement: La règle concernant le pélicandrome n'est d'application que lorsque la
+  distance de tir est inférieure à 10 kilomètres.
+action: Activer les contraintes liées au pélicandrome uniquement dans des scénarios
+  où la portée du tir excède 10 km.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - vegetation
+warnings:
+- 'condition dropped: ifm: the quote does not mention it'

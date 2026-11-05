@@ -1,0 +1,28 @@
+id: geometry_d_900m
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 74
+  quote: d = 900 m { a = 350 m { b = 800 m
+  section: LE LARGAGE > LE LARGAGE > Largage monitoré
+kind: threshold
+statement: Lorsque d vaut 900 mètres, a doit valoir 350 mètres et b doit valoir 800
+  mètres.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - anticipation
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

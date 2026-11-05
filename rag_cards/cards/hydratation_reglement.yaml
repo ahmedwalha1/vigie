@@ -1,0 +1,23 @@
+id: hydratation_reglement
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 87
+  quote: S'hydrater, c'est boire régulièrement de l'eau avant d'avoir la sensation
+    de soif
+  section: Chapitre 3 - La sécurité des intervenants > 5. L’hydratation
+kind: principle
+statement: L'hydratation doit se faire par ingestion régulière d'eau avant l'apparition
+  de la soif.
+action: Boire de l'eau régulièrement sans attendre la sensation de soif.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - soutien
+warnings: []

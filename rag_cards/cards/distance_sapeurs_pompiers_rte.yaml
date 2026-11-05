@@ -1,0 +1,33 @@
+id: distance_sapeurs_pompiers_rte
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 89
+  quote: la F mise hors tension G n'autorise pas les sapeurs-pompiers à approcher
+    à moins de 5 mètres des ouvrages RTE
+  section: Chapitre 3 - La sécurité des intervenants > 8. La sécurité aux abords des
+    dispositifs électriques
+kind: threshold
+when:
+- term: power_line_in_fire_path
+  op: ==
+  value: true
+statement: Les sapeurs-pompiers ne doivent pas s'approcher de moins de 5 mètres des
+  ouvrages RTE lors d'une mise hors tension.
+action: Respecter la distance minimale de 5 mètres avant toute approche.
+caveats: Cette restriction s'applique même si le courant induit n'est pas supprimé.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - electricite
+warnings: []

@@ -1,0 +1,29 @@
+id: coordination_regulation
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 73
+  quote: En cas d'activation de la coordination, les présentations sont régulées dans
+    le temps et l'espace par un contrôle serré des bombardiers d'eau par ICARE qui
+    précise le cap de présentation et le mode de largage.
+  section: LE LARGAGE > LE LARGAGE > Largage monitoré
+kind: rule
+statement: Lorsque la coordination est activée, les présentations doivent être régulées
+  dans le temps et l'espace.
+action: ICARE doit préciser le cap de présentation et le mode de largage.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - anticipation
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings: []

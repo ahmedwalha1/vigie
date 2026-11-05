@@ -1,0 +1,27 @@
+id: surface_fire_uniformity_factor
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 66
+  quote: l'uniformité de la végétation sur de grandes surfaces
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.2.
+    Les différents types de feux > 1.2.2. Les feux de surface
+kind: principle
+statement: L'uniformité de la végétation sur de grandes surfaces est un facteur majorant
+  du développement du sinistre.
+action: Identifier les zones à risque accru lorsque la végétation est uniforme et
+  couvre de grandes surfaces.
+caveats: Cela favorise une propagation rapide et difficilement contrôlable.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

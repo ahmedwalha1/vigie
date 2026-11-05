@@ -1,0 +1,20 @@
+id: eau_longueur_minimale
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: La zone à contrôler sur le plan d’eau a une longueur de 2 000 mètres (minimum),
+  section: PUMA > Zone à contrôler
+kind: threshold
+statement: La longueur minimale de la zone à contrôler sur un plan d'eau est de 2
+  000 mètres.
+action: Définir la zone de contrôle avec au moins 2 000 mètres de longueur.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic: []
+warnings: []

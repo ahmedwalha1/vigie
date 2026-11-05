@@ -1,0 +1,30 @@
+id: survol_feu_analyse_environnement
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 102
+  quote: C'est pourquoi, en début d'intervention et lors de tout changement d'objectif,
+    les pilotes sont tenus d'effectuer un (ou plusieurs) tour(s) du feu pour analyser
+    son environnement, le plus souvent hostile et enfumé.
+  section: LA ZONE DE PROTECTION
+kind: rule
+statement: En début d'intervention et lors de tout changement d'objectif, les pilotes
+  doivent effectuer un ou plusieurs tours du feu.
+action: Analyser l'environnement du feu, qui est généralement hostile et enfumé, avant
+  de commencer l'intervention ou changer d'objectif.
+caveats: Cette analyse est obligatoire en début d'intervention et à chaque changement
+  d'objectif.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

@@ -1,0 +1,28 @@
+id: eg_intervention_prioritaire
+source:
+  doc: guide_strategie_generale
+  page: 11
+  quote: Qu'en toutes circonstances l'attaque des feux naissants reste prioritaire
+    sur toutes les autres formes d'intervention.
+  section: 2. MAITRISER LES ECLOSIONS AU STADE INITIAL > 2.2. L'ATTAQUE DES FEUX NAISSANTS
+kind: principle
+statement: En toutes circonstances l'attaque des feux naissants reste prioritaire
+  sur toutes les autres formes d'intervention.
+action: ''
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - commandement
+warnings: []

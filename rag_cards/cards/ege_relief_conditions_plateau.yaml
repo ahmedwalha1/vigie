@@ -1,0 +1,37 @@
+id: ege_relief_conditions_plateau
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 79
+  quote: 'plateaux : même avec une faible densité végétale, herbe basse, petit maquis
+    clairsemé : phénomène de tapis de feu'
+  section: CHAPITRE 2 - Les risques > 2. Les risques pour les personnes > 2.2. L’embrasement
+    généralisé éclair en plein air
+kind: rule
+when:
+- term: terrain_form
+  op: ==
+  value: plateau
+statement: Sur les plateaux, même avec une faible densité végétale, une herbe basse
+  ou un petit maquis clairsemé peut entraîner un phénomène de tapis de feu.
+action: Prévoir des risques d'embrasement généralisé éclair sur les plateaux peu denses.
+caveats: La nature du sol et la végétation basse sont déterminantes ici.
+needs_local_data:
+- densité_végétation
+- type_sols
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+warnings:
+- 'condition dropped: value maquis clairsemé not allowed for vegetation_type'

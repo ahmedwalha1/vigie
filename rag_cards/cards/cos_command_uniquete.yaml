@@ -1,0 +1,30 @@
+id: cos_command_uniquete
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 120
+  quote: Quelle que soit l'importance des moyens engagés, un seul commandant des opérations
+    de secours coordonne et dirige les opérations à tout moment d'une intervention.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 1. Le commandement
+    des opérations de secours > 1.1. Lors d’une opération de grande envergure
+kind: rule
+statement: Un seul commandant des opérations de secours coordonne et dirige les opérations
+  à tout moment.
+action: S'assurer que l'ensemble des intervenants connaît cet officier.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - tactique
+  - pistes_dfci
+  - commandement
+warnings: []

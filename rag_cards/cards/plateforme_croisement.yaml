@@ -1,0 +1,30 @@
+id: plateforme_croisement
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 15
+  quote: Les plates-formes larges autorisent le croisement occasionnel des véhicules
+    par emprunt des accotements et permettent de se dispenser de places de croisement
+    ou du moins d'en diminuer le nombre.
+  section: 3 Les pistes
+kind: principle
+statement: La largeur de la plate-forme conditionne essentiellement les possibilités
+  de croisement.
+action: Prévoir des plates-formes larges pour autoriser le croisement occasionnel
+  et réduire le besoin de places dédiées.
+caveats: Ces solutions coûtent plus cher et ont un impact paysager fort, surtout en
+  zones accidentées.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - securite
+  - pistes_dfci
+  - terrain
+  - population
+warnings: []

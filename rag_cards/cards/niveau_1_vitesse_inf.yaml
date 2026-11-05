@@ -1,0 +1,28 @@
+id: niveau_1_vitesse_inf
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 60
+  quote: Très faible 1 | V < 400 m/h
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.1.
+    Les feux de forêts et d’espaces naturels > 1.1.2. La puissance du feu
+kind: threshold
+statement: Le niveau de puissance est classé très faible lorsque la vitesse de propagation
+  du feu est inférieure à 400 mètres par heure.
+action: Classer le front de feu dans la catégorie très faible pour évaluer les risques
+  d'embrasement limité.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - vegetation
+  - fumees
+warnings:
+- 'condition dropped: wind_speed_kmh 400 outside 0..200: another quantity'
+- 'condition dropped: fire_danger_level: the quote does not mention it'
+- 'spec-sheet line (short quote without a verb): low review priority'

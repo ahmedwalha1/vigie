@@ -1,0 +1,27 @@
+id: iepx_niveau_4
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 43
+  quote: 'niveau 4/5 (orange) : des feux peuvent se produire et se propager si un
+    traitement rapide n''intervient pas.'
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.5. Les indices de danger > 2.5.2. L’indice d’éclosion propagation maximum
+kind: threshold
+statement: Lorsque l'indice IEPx atteint le niveau 4 sur 5.
+action: Intervenir rapidement pour éviter la propagation des feux dans les strates
+  herbacées et les végétaux morts.
+caveats: Ce seuil indique un risque accru de sautes de feux en cas de fort dessèchement
+  de la végétation basse.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings: []

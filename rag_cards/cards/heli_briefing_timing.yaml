@@ -1,0 +1,30 @@
+id: heli_briefing_timing
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 136
+  quote: Il est également primordial en fin ou en début de journée pour établir un
+    bilan du feu et permettre une réorganisation du dispositif diurne ou nocturne.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.4. Les hélicoptères de la sécurité civile
+kind: rule
+statement: Un hélicoptère doit intervenir impérativement au début ou à la fin de la
+  journée.
+action: Utiliser l'hélicoptère pour établir le bilan du feu et réorganiser le dispositif
+  selon les conditions diurnes ou nocturnes.
+caveats: L'intervention est cruciale pour la transition entre les phases de jour et
+  de nuit.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

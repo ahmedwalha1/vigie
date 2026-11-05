@@ -1,0 +1,23 @@
+id: waste_collection_principle
+source:
+  doc: ip07_fdf_2026
+  page: 19
+  quote: Comme sur l'ensemble des interventions la gestion des déchets doit être une
+    préoccupation de l'ensemble des personnels pour la préservation de l'environnement
+    et pour l'image du service départemental d'incendie et de secours.
+  section: 1. LA SECURITÉ > 1.10 La gestion des déchets
+kind: principle
+statement: La gestion des déchets est une préoccupation obligatoire pour tous les
+  personnels lors de toutes les interventions.
+action: Assurer la collecte et l'élimination correcte des déchets pour préserver l'environnement
+  et l'image du service.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic: []
+warnings: []

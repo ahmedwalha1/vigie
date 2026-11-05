@@ -1,0 +1,28 @@
+id: coupure_objectif_siege
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 23
+  quote: Constituer des zones d'appui aux moyens de lutte et leur garantir des conditions
+    de sécurité maximales
+  section: 6 Coupures de combustibles > 6.2.1 Les coupures de combustible
+kind: rule
+statement: Une coupure de combustible doit constituer une zone d'appui aux moyens
+  de lutte.
+action: Développer la coupure pour offrir des conditions de sécurité maximales aux
+  intervenants.
+caveats: Le traitement prioritaire est lié à la fonction de défense contre l'incendie.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - securite
+  - pistes_dfci
+  - vegetation
+warnings: []

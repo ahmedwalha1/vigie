@@ -1,0 +1,36 @@
+id: tactical_sequence
+source:
+  doc: dfci_guide_var_complet
+  page: 14
+  quote: La tactique de lutte consiste à tout mettre en œuvre pour arrêter le front,
+    puis, dès que possible, remonter le long des flancs jusqu'à l'arrière pour arrêter
+    définitivement l'incendie.
+  section: 3. SIGNALISATION DES EQUIPEMENTS 4. DISPOSITIF D'OUVERTURE / FERMETURE
+kind: rule
+statement: L'ordre opérationnel est d'abord l'arrêt du front, ensuite la remontée
+  des flancs et enfin la fixation de l'arrière.
+action: Exécuter les actions de lutte dans cette séquence hiérarchisée pour garantir
+  l'efficacité globale.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - population
+  - soutien
+  - fumees
+warnings: []

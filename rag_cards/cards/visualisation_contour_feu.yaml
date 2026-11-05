@@ -1,0 +1,27 @@
+id: visualisation_contour_feu
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 149
+  quote: Une visualisation du contour du feu doit permettre d'identifier les lisières
+    actives, de celle qui ont été maitrisées.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 4. La gestion des
+    feux complexes > 4.2. Vers une agilité des structures de commandement > 4.2.2.
+    Une représentation différente du sinistre
+kind: principle
+statement: La représentation visuelle du sinistre doit identifier clairement les lisières
+  actives et celles maîtrisées.
+action: Utiliser une visualisation du contour du feu pour distinguer les zones d'activité
+  des zones contrôlées.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - commandement
+warnings: []

@@ -1,0 +1,21 @@
+id: capacite_emport_personnel_2
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 42
+  quote: 3 passagers en plus des membres d'équipage.
+  section: DAUPHIN
+kind: threshold
+statement: La capacité d'emport interne en personnel est de 3 passagers supplémentaires
+  par rapport à l'équipage.
+action: Ne pas dépasser la charge de 3 passagers internes au-delà de l'équipage.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

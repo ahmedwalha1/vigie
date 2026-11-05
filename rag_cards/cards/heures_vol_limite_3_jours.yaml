@@ -1,0 +1,22 @@
+id: heures_vol_limite_3_jours
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 24
+  quote: 20 h. en 3 jours
+  section: BE 200
+kind: threshold
+statement: La durée totale de vol ne doit pas dépasser 20 heures sur trois jours.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+  - meteo
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

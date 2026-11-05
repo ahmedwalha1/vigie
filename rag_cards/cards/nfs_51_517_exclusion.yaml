@@ -1,0 +1,25 @@
+id: nfs_51_517_exclusion
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 139
+  quote: Le domaine d'application de la norme NFS 51-517 exclut les camions-citerne
+    ruraux de la lutte contre les feux de forêts.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.2. Le transit
+kind: threshold
+statement: Les camions-citerne ruraux sont exclus du domaine d'application de la norme
+  NFS 51-517.
+action: Ne pas inclure ces engins dans les plans de lutte basés sur cette norme.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  - colonne
+  - prefectoral
+  phase: []
+  topic: []
+warnings: []

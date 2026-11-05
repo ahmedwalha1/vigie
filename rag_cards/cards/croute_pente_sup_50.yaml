@@ -1,0 +1,26 @@
+id: croute_pente_sup_50
+source:
+  doc: dfci_guide_var_complet
+  page: 36
+  quote: dans le cas de très fortes pentes (supérieures à 50 %), le débroussaillement
+    est difficile.
+  section: '2. IMPLANTATION : > 2.2 EN TERRAIN ACCIDENTE'
+kind: threshold
+statement: Pour les pentes supérieures à 50 %, la propagation du feu est ralentie
+  par l'apport d'air frais.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+warnings: []

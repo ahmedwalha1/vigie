@@ -1,0 +1,41 @@
+id: attack_perce_condition
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 11
+  quote: En cas de front de feu violent et ou de difficulté d'accès pour réaliser
+    une attaque de flanc
+  section: Le choix du type d’attaque
+kind: rule
+statement: L'attaque par percée de flancs est mise en œuvre en cas de front de feu
+  violent ou de difficulté d'accès.
+action: Choisir la technique de percée lorsque le front est trop violent ou que l'accès
+  pour une attaque de flanc classique est impossible.
+caveats: Cette manœuvre consiste à réaliser une trouée dans un flanc puis progresser
+  dans la zone brûlée.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings:
+- 'kind threshold without a number: set to rule'

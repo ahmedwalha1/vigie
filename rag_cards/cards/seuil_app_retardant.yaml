@@ -1,0 +1,21 @@
+id: seuil_app_retardant
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 29
+  quote: et 0,8 l/m2 pour une solution retardante.
+  section: Tracker S2F 4 soutes
+kind: threshold
+statement: Le taux d'application de référence pour une solution retardante est de
+  0,8 litre par mètre carré.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings: []

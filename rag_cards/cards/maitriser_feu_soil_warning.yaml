@@ -1,0 +1,24 @@
+id: maitriser_feu_soil_warning
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 106
+  quote: attention particulière peut être apportée au sol notamment lorsque celui-ci
+    est tourbeux.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.1. Les stades de la phase d’attaque
+kind: principle
+statement: Une attention particulière doit être apportée au sol, notamment lorsqu'il
+  est tourbeux.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  - surveillance
+  topic: []
+warnings: []

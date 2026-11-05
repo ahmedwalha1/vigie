@@ -1,0 +1,27 @@
+id: soutenement_talus_instable
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 17
+  quote: Pour les talus instables, de grande hauteur, il convient de prévoir un soutènement
+    à la base (mur, gabions, enrochement).
+  section: 3 Les pistes
+kind: principle
+statement: Tous les talus instables et de grande hauteur doivent être équipés d'un
+  soutènement à la base.
+action: Prévoir l'installation d'un mur, de gabions ou d'un enrochement pour stabiliser
+  ces ouvrages.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - securite
+  - pistes_dfci
+  - terrain
+  - population
+warnings: []

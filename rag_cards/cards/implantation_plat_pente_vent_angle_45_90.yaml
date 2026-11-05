@@ -1,0 +1,25 @@
+id: implantation_plat_pente_vent_angle_45_90
+source:
+  doc: dfci_guide_var_complet
+  page: 35
+  quote: La direction du vent forme avec la piste (ou route) un angle d’incidence
+    compris entre 45 ° et 90 °
+  section: '2. IMPLANTATION : > 2.1 EN TERRAIN PLAT OU PENTE EXPOSÉE AU VENT'
+kind: threshold
+statement: L'angle d'incidence du vent par rapport à la piste ou la route doit être
+  compris entre 45 et 90 degrés.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+warnings: []

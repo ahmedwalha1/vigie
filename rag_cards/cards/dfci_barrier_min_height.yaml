@@ -1,0 +1,22 @@
+id: dfci_barrier_min_height
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 20
+  quote: Chaque piste DFCI est fermée en périphérie de massif, par une barrière métallique
+    de 4 mètres minimum
+  section: 4 Le système de fermeture DFCI
+kind: threshold
+statement: La hauteur minimale d'une barrière métallique pour fermer une piste DFCI
+  en périphérie de massif doit être de 4 mètres.
+action: Vérifier que la barrière installée atteint au moins 4 mètres de hauteur.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

@@ -1,0 +1,26 @@
+id: combined_air_ground_necessity
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 82
+  quote: Leur engagement nécessite systématiquement celui de moyens terrestres, de
+    manière complémentaire et pour terminer l'extinction.
+  section: 4413 Autres règles
+kind: principle
+statement: L'engagement des moyens aériens nécessite systématiquement celui de moyens
+  terrestres.
+action: Planifier toujours une intervention terrestre en complémentarité avec les
+  opérations aériennes.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings: []

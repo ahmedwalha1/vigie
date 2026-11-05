@@ -1,0 +1,24 @@
+id: eg_conditions_favorables_7
+source:
+  doc: dfci_guide_var_complet
+  page: 42
+  quote: L'impact des travaux doit être mis en balance avec le risque de destruction
+    lié à l'incendie (occurrence) afin d'adapter la technique et la possibilité financière
+  section: 1. PRESERVATION DES ESPECES PROTEGEES
+kind: principle
+statement: L'impact des travaux doit être mis en balance avec le risque de destruction
+  lié à l'incendie.
+action: Adapter la technique et la possibilité financière en fonction du bilan entre
+  impact des travaux et risque d'incendie.
+caveats: Ceci s'applique spécifiquement au cas de la Tortue d'Hermann.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic: []
+warnings: []

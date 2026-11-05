@@ -1,0 +1,26 @@
+id: gaar_aircraft_selection
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 76
+  quote: La mission du GAAR est normalement dévolue aux Tracker qui opèrent par binômes,
+    mais peut être réalisée par n'importe quel type de bombardier d'eau.
+  section: TACTIQUES ET TECHNIQUES > TACTIQUES ET TECHNIQUES > Tactique attaque immédiate
+kind: rule
+statement: La mission de GAAR est normalement dévolue aux Tracker opérant en binômes.
+action: Privilégier l'utilisation de Tracker en binômes pour les missions de GAAR.
+caveats: Cette mission peut être réalisée par n'importe quel type de bombardier d'eau
+  si nécessaire.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+warnings: []

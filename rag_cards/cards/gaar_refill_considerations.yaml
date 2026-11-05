@@ -1,0 +1,26 @@
+id: gaar_refill_considerations
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 76
+  quote: Par ailleurs, les possibilités de remplissage à l'intérieur ou à proximité
+    des secteurs à surveiller doivent aussi être prises en compte.
+  section: TACTIQUES ET TECHNIQUES > TACTIQUES ET TECHNIQUES > Tactique attaque immédiate
+kind: principle
+statement: Les possibilités de remplissage à l'intérieur ou à proximité des secteurs
+  à surveiller doivent être prises en compte.
+action: Évaluer les options de ravitaillement avant le départ pour optimiser la mission.
+caveats: Cela inclut les zones situées à l'intérieur ou près des secteurs cibles.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+warnings: []

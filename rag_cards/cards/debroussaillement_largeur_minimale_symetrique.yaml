@@ -1,0 +1,26 @@
+id: debroussaillement_largeur_minimale_symetrique
+source:
+  doc: dfci_guide_var_complet
+  page: 25
+  quote: D'une largeur totale ne pouvant être inférieure à 50 m
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral
+kind: threshold
+statement: La largeur totale du débroussaillement latéral ne doit pas être inférieure
+  à 50 mètres.
+action: S'assurer que la largeur totale atteint au moins 50 mètres avant de commencer
+  les travaux.
+caveats: Cette règle s'applique lorsque le risque est identique des deux côtés de
+  la piste DFCI.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+warnings: []

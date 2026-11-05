@@ -1,0 +1,24 @@
+id: gaar_continuity_requirement
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: La permanence du GAAR impose que lorsque le largage et le reconditionnement
+    sont effectués, l'avion reprenne son GAAR sauf ordre contraire du CIRCOSC.
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: rule
+statement: Lorsque le largage et le reconditionnement sont effectués, l'avion reprend
+  son GAAR.
+action: ''
+caveats: Sauf ordre contraire du CIRCOSC.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings: []

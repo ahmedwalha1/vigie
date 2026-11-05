@@ -1,0 +1,26 @@
+id: principle_minimize_impact
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 13
+  quote: Les caractéristiques (y compris positionnement, contours et formes) des aménagements
+    sont définis de manière à minimiser les impacts potentiels, tout en garantissant
+    une fonctionnalité DFCI
+  section: 2 Principes généraux de réalisation des équipements DFCI dans les Bouches-du-Rhône
+kind: principle
+statement: Les caractéristiques (positionnement, contours et formes) des aménagements
+  doivent être définies pour minimiser les impacts potentiels.
+action: Définir les caractéristiques de tous les aménagements en priorisant la réduction
+  des impacts tout en maintenant la fonctionnalité DFCI.
+caveats: La fonctionnalité DFCI reste une condition obligatoire.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings: []

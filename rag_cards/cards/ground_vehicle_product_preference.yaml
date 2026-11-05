@@ -1,0 +1,24 @@
+id: ground_vehicle_product_preference
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 81
+  quote: Les avions terrestres seront préférentiellement chargés au retardant long
+    terme.
+  section: CHOIX TACTIQUES > CHOIX TACTIQUES > TABLEAU À TITRE STRICTEMENT INDICATIF
+kind: rule
+statement: Les avions terrestres doivent être préférentiellement équipés de retardants
+  à action longue durée.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - vegetation
+warnings: []

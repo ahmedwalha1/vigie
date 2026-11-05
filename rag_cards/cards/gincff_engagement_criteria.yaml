@@ -1,0 +1,34 @@
+id: gincff_engagement_criteria
+source:
+  doc: ip07_fdf_2026
+  page: 36
+  quote: À la demande du COZ un des 2 groupes est engagé par le CODIS 26 suivant la
+    localisation de l'intervention après concertation entre le chef de salle opérationnelle
+    et le chef de site d'appui départemental et validation par l'officier supérieur
+    départemental du SDIS.
+  section: '1 élément de soutien composé de : > 3.8 Les groupes incendie feux de forêts
+    EXTRA – GINCFF'
+kind: rule
+statement: Un groupe incendie feux de forêts (GINCFF) doit être engagé par le CODIS
+  26 sur demande du COZ.
+action: Valider l'engagement d'un GINCFF après concertation entre le chef de salle
+  opérationnelle et le chef de site d'appui départemental, puis obtenir la validation
+  de l'officier supérieur départemental.
+caveats: Le choix du groupe dépend de sa localisation par rapport à l'intervention.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - surveillance
+  topic:
+  - vegetation
+  - soutien
+warnings: []

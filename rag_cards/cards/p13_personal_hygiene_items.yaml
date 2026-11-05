@@ -1,0 +1,28 @@
+id: p13_personal_hygiene_items
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 33
+  quote: un duvet, du linge de rechange (tenue de service et d'intervention, sous-vêtements,
+    chaussettes, polo, etc.), des accessoires de toilette (dentifrice, brosse à dents,
+    savon, serviette), papier toilette, mouchoirs en papier, source lumineuse, piles
+    de rechange, gourde, alimentation énergétique.
+  section: CHAPITRE 1 - Les matériels et les moyens de lutte > 4. Les différents matériels
+    utilisés lors des opérations de lutte > 4.9. Le paquetage G de feu H13
+kind: rule
+statement: Chacun doit pouvoir disposer d'un duvet, de linge de rechange, d'accessoires
+  de toilette, de papier toilette, de mouchoirs en papier, d'une source lumineuse
+  avec piles de rechange, d'une gourde et d'alimentation énergétique.
+action: Fournir ou vérifier la présence de ces articles personnels pour garantir l'hygiène
+  du personnel durant les opérations prolongées.
+caveats: Ces articles sont nécessaires car le personnel peut rester plus de 24 heures
+  sur le terrain.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic: []
+warnings: []

@@ -1,0 +1,39 @@
+id: attack_front_wind_condition
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 12
+  quote: Cette attaque n'est possible que si le vent est nul à modéré
+  section: Le choix du type d’attaque
+kind: rule
+statement: L'attaque de front par l'extérieur est possible uniquement lorsque le vent
+  est nul à modéré.
+action: Valider la manœuvre d'attaque de front seulement si les conditions météorologiques
+  indiquent un vent nul ou modéré.
+caveats: La réussite dépend également de la disponibilité de moyens matériels suffisants.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings:
+- 'kind threshold without a number: set to rule'

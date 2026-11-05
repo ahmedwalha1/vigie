@@ -1,0 +1,25 @@
+id: helicopter_marking_pilot_requirement
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 104
+  quote: La mission de marquage, pour des largages monitorés ou non, ne peut être
+    réalisée que par les pilotes (de la Sécurité Civile ou des départements) qui ont
+    suivi le stage « Pilote Hélicoptère Feux de Forêts » au CIFSC de VALABRE.
+  section: SÉCURITÉ DE LA MISSION
+kind: rule
+statement: La mission de marquage pour largages monitorés ou non ne peut être réalisée
+  que par les pilotes ayant suivi le stage « Pilote Hélicoptère Feux de Forêts ».
+action: Vérifier la présence d'un pilote certifié au CIFSC de VALABRE avant d'engager
+  une mission de marquage.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,29 @@
+id: heli_marking_priority
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 137
+  quote: La participation d'un hélicoptère lors de la constitution d'une ligne d'appui
+    au retardant revêt un caractère prioritaire.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.4. Les hélicoptères de la sécurité civile
+kind: rule
+statement: L'hélicoptère doit participer prioritairement à la constitution d'une ligne
+  d'appui au retardant.
+action: ''
+caveats: Cette priorité s'applique lorsque des moyens aériens sont engagés ou que
+  du retardant est utilisé.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

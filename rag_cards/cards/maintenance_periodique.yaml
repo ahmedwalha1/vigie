@@ -1,0 +1,22 @@
+id: maintenance_periodique
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 41
+  quote: Toutes les 25 heures de vol
+  section: ÉCUREUIL
+kind: threshold
+statement: La visite périodique de maintenance doit être effectuée toutes les 25 heures
+  de vol.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

@@ -1,0 +1,25 @@
+id: pfi_difficulty_reporting
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 37
+  quote: rendre compte à l'échelon hiérarchique immédiatement supérieur en cas de
+    difficulté, de problème
+  section: 1. La sécurité individuelle
+kind: rule
+statement: En cas de difficulté ou de problème, rendre compte immédiatement à l'échelon
+  hiérarchique supérieur.
+action: Signaler sans délai toute difficulté ou problème à son chef hiérarchique immédiat.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - soutien
+  - fumees
+warnings: []

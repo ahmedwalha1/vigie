@@ -1,0 +1,27 @@
+id: drone_notification_emiz
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 102
+  quote: ainsi qu'à l'EMIZ en cas de demande d'aéronefs bombardiers d'eau nationaux
+    en renfort
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.2. La reconnaissance
+kind: rule
+statement: La présence d'un aéronef télépiloté doit être signalée à l'EMIZ en cas
+  de demande d'aéronefs bombardiers d'eau nationaux en renfort.
+action: Notifier l'EMIZ si une demande de renfort par aéronefs bombardiers d'eau est
+  formulée.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - vegetation
+  - commandement
+warnings: []

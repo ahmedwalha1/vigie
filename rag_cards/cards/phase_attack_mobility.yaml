@@ -1,0 +1,28 @@
+id: phase_attack_mobility
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 104
+  quote: Le dispositif déployé doit conserver une certaine mobilité et rapidité de
+    déplacement (liberté d’accès, établissement, etc.) afin de s’adapter à l’évolution
+    du sinistre. Pour ce faire les accès devront être maintenus disponibles pour la
+    circulation des moyens.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque
+kind: rule
+statement: Le dispositif déployé doit conserver une certaine mobilité et rapidité
+  de déplacement.
+action: Maintenir les accès disponibles pour la circulation des moyens.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  topic:
+  - tactique
+  - pistes_dfci
+  - commandement
+warnings: []

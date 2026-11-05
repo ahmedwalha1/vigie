@@ -1,0 +1,29 @@
+id: ege_reinforcement_coordination
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 142
+  quote: d'engager conjointement les moyens de renfort avec les dispositifs départementaux.
+    Les renforts s'inscrivent dans l'organisation tactique du SIS bénéficiaire incluant
+    les règles et procédures de transmission,
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.4. L’engagement
+kind: rule
+statement: Les moyens de renfort doivent être engagés conjointement avec les dispositifs
+  départementaux.
+action: Intégrer les renforts dans l'organisation tactique du SIS bénéficiaire en
+  respectant ses règles et procédures de transmission.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - commandement
+  - soutien
+warnings: []

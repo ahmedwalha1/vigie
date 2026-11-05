@@ -1,0 +1,30 @@
+id: sncf_rail_crossing_procedure
+source:
+  doc: ip07_fdf_2026
+  page: 18
+  quote: Pour traverser les voies, les chefs d'agrès feront passer leurs établissements
+    sous les rails dans le ballast afin de pouvoir rétablir la circulation des trains
+    en vitesse lente.
+  section: 1. LA SECURITÉ > 1.7 Les lignes électriques, voies routières et ferroviaires
+    > 1.7.3 La sécurité sur des feux en bordure de voies ferrées
+kind: rule
+statement: Les véhicules doivent être placés entièrement sous les rails dans le ballast
+  pour permettre le passage.
+action: ''
+caveats: Cette procédure est nécessaire pour rétablir la circulation en vitesse lente.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - pistes_dfci
+  - commandement
+  - electricite
+warnings: []
