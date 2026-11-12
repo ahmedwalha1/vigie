@@ -23,7 +23,7 @@ from rasterio.transform import Affine
 from rasterio.windows import Window, from_bounds
 from shapely.geometry import shape
 
-from cell.config import compute_config_hash, load_config
+from cell.config import compute_config_hash, dept_cache_path, load_config
 
 # Internal Taxonomy Mapping (05 §3, 07 §A.1)
 FUEL_CLASS_CODES: dict[str, int] = {
@@ -175,11 +175,7 @@ def build_fuel_cache(
     """Build categorical fuel raster and continuity cache for a département (FR-15, FR-20)."""
     cfg = load_config()
 
-    if cache_dir is None:
-        data_root = os.environ.get("CELL_DATA_DIR", "data")
-        dept_cache_dir = Path(data_root) / "cache" / str(dept_code)
-    else:
-        dept_cache_dir = Path(cache_dir) / str(dept_code)
+    dept_cache_dir = dept_cache_path(dept_code, cache_dir)
 
     fuel_dir = dept_cache_dir / "fuel"
     fuel_dir.mkdir(parents=True, exist_ok=True)

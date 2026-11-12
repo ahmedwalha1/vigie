@@ -239,7 +239,7 @@ class ToAGrid:
         return target
 
 
-def build_toa_raster(
+def compute_toa(
     incident: ValidatedIncident,
     resolution_m: float = 25.0,
     buffer_m: float = 100.0,
@@ -326,22 +326,6 @@ def build_toa_raster(
     )
 
 
-def arrival_time(
-    grid: ToAGrid,
-    geometry: BaseGeometry | dict[str, Any],
-    crs: str = "EPSG:2154",
-) -> ArrivalResult:
-    """Convenience function querying fire arrival time on geometry via ToAGrid (FR-9)."""
-    return grid.arrival_time(geometry, crs=crs)
-
-
-# Alias matching implementation plan naming
-compute_toa = build_toa_raster
-
-
-def export_toa_geotiff(grid: ToAGrid, out_path: str | Path) -> Path:
-    """Export ToAGrid to GeoTIFF file."""
-    return grid.save_geotiff(out_path)
 
 
 

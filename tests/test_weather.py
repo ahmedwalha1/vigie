@@ -196,3 +196,25 @@ def test_spread_weather_consistency_notes() -> None:
         wind_consistency_angle_deg=60.0,
     )
     assert len(updated_aligned.consistency_notes) == 0
+
+
+def test_past_fire_hourly_weather_comes_from_archive() -> None:
+    """A past t0 (Ribaute, 5 Aug 2025) has no forecast data: hourly weather must come from the archive."""
+    from cell.layers.weather import OPEN_METEO_ARCHIVE_URL, OPEN_METEO_FORECAST_URL
+
+    class Recorder:
+        model = "test"
+
+        def __init__(self) -> None:
+            self.urls: list[str] = []
+
+        def fetch(self, endpoint: str, params: dict) -> dict:
+            self.urls.append(endpoint)
+            return {"hourly": {}, "daily": {"precipitation_sum": [0.0] * 15, "temperature_2m_max": [30.0] * 15}}
+
+    past, now = Recorder(), Recorder()
+    paris = ZoneInfo("Europe/Paris")
+    build_weather_object(lon=2.67, lat=43.09, t0=datetime.datetime(2025, 8, 5, 16, 16, tzinfo=paris), duration_min=720.0, client=past)
+    build_weather_object(lon=2.67, lat=43.09, t0=datetime.datetime.now(paris), duration_min=720.0, client=now)
+    assert past.urls[0] == OPEN_METEO_ARCHIVE_URL
+    assert now.urls[0] == OPEN_METEO_FORECAST_URL

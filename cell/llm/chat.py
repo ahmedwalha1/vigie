@@ -7,7 +7,7 @@ import json
 import logging
 import re
 import uuid
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -167,18 +167,6 @@ class ChatService:
             save_chat_history(self.history, self.chat_path)
 
         return user_msg, assistant_msg
-
-    def stream_answer(
-        self,
-        question: str,
-        focus: dict[str, Any] | None = None,
-    ) -> Iterator[str]:
-        """Stream answer tokens synchronously."""
-        if self.provider is None:
-            raise RuntimeError("LLMProvider is required for chat streaming")
-
-        messages, _ = self.prepare_chat_prompt(question, focus=focus)
-        yield from self.provider.stream(messages)
 
     async def stream_answer_async(
         self,

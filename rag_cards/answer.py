@@ -70,10 +70,6 @@ def other_mission(question: str) -> str | None:
     return names[int(so.argmax())] if float((vw @ v).max() - so.max()) < SCOPE_MARGIN else None
 
 
-def in_domain(question: str) -> bool:
-    return other_mission(question) is None
-
-
 def ask(question: str, filters: dict | None = None, k: int = 5, rerank: bool = True) -> dict:
     t0 = time.perf_counter()
     other = other_mission(question)

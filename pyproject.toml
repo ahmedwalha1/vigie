@@ -41,7 +41,7 @@ cell = "cell.cli:cli"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["cell*"]
+include = ["cell*", "rag_cards*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

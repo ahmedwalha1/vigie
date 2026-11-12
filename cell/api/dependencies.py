@@ -3,28 +3,28 @@
 from __future__ import annotations
 
 import logging
-import re
 from pathlib import Path
 from typing import Any
 
 from fastapi import HTTPException
 
 from cell.config import AppConfig, load_config
+from cell.doctrine.cards_retriever import RagCardsRetriever
 from cell.doctrine.retriever import DoctrineRetriever, DoctrineRetrieverProtocol, FakeRetriever
 from cell.llm.provider import LLMProvider, get_llm_provider
-from cell.store import IncidentStore
-
-INCIDENT_ID_REGEX = re.compile(r"^[0-9a-f]{32}$")
+from cell.store import IncidentStore, InvalidIncidentIdError
+from cell.store import validate_incident_id as validate_store_id
 
 
 def validate_incident_id(incident_id: str) -> str:
     """Validate 32-hex incident ID strictly (FR-59, 05 §5)."""
-    if not INCIDENT_ID_REGEX.match(incident_id):
+    try:
+        return validate_store_id(incident_id)
+    except InvalidIncidentIdError:
         raise HTTPException(
             status_code=400,
             detail={"error": {"code": "invalid_id", "message": f"Identifiant d'incident invalide : {incident_id}"}},
-        )
-    return incident_id
+        ) from None
 
 
 def resolve_incident_file(inc_dir: Any, filename: str) -> Any:
@@ -41,6 +41,8 @@ def resolve_incident_file(inc_dir: Any, filename: str) -> Any:
 def build_retriever(config: AppConfig) -> DoctrineRetrieverProtocol:
     """Real RAG worker (started lazily) unless disabled or the repo is missing."""
     rag = config.rag
+    if rag.enabled and rag.backend == "cards":
+        return RagCardsRetriever(rerank=rag.rerank)
     if not rag.enabled or not Path(rag.repo_path).exists():
         logging.getLogger(__name__).warning("RAG disabled or repo missing: using FakeRetriever (canned doctrine)")
         return FakeRetriever()

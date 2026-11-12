@@ -79,14 +79,6 @@ class StatusTracker:
                 s["message"] = message
         self._write()
 
-    def fail_step(self, step_name: str, error_msg: str) -> None:
-        self.state = "failed"
-        for s in self.steps:
-            if s["name"] == step_name:
-                s["state"] = "failed"
-                s["message"] = error_msg
-        self._write()
-
     def finish(self) -> None:
         self.state = "done"
         self._write()

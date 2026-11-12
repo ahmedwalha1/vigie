@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 
 
 class RagConfig(BaseModel):
+    backend: str = "cards"  # "cards" = in-repo rag_cards index; "firefighter" = legacy engine in repo_path
     repo_path: str = "D:/DATA/firefighter-rag"
     python: str | None = None
     qdrant_dir: str | None = None
@@ -131,6 +132,7 @@ class WeatherThresholds(BaseModel):
     gust_peak_kmh: float = 50.0
     stale_hours: float = 3.0
     grid_trigger_bbox_km: float = 10.0
+    archive_after_days: float = 5.0  # windows that ended earlier use the Open-Meteo archive (forecast API has no past)
     dryness: DrynessThresholds = Field(default_factory=DrynessThresholds)
 
 
@@ -206,12 +208,14 @@ def compute_config_hash(config_or_dict: AppConfig | dict[str, Any]) -> str:
     return hashlib.sha256(normalized_json.encode("utf-8")).hexdigest()
 
 
-def get_data_dir() -> Path:
-    """Return the base data directory (default ./data)."""
-    env_dir = os.environ.get("CELL_DATA_DIR")
-    if env_dir:
-        return Path(env_dir)
-    return Path("./data")
+def data_dir() -> Path:
+    """Base data directory: $CELL_DATA_DIR, default ./data."""
+    return Path(os.environ.get("CELL_DATA_DIR") or "data")
+
+
+def dept_cache_path(dept_code: str, cache_dir: str | Path | None = None) -> Path:
+    """Per-département cache directory under `cache_dir` (default <data>/cache)."""
+    return Path(cache_dir if cache_dir is not None else data_dir() / "cache") / str(dept_code)
 
 
 def load_config(config_path: str | Path | None = None) -> AppConfig:

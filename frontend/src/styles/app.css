@@ -1493,3 +1493,9 @@ button.chip[aria-pressed="true"] {
 .pw-rules li.ok svg {
   opacity: 1;
 }
+
+/* ---------- doctrine tab ---------- */
+.dtitle { font-size: 13px; margin: 14px 0 8px; }
+.dcard { cursor: default; display: flex; flex-direction: column; gap: 6px; }
+.dquote { margin: 0; padding-left: 10px; border-left: 3px solid var(--border); font-size: 12.5px; }
+.dmeta { font-size: 12px; color: var(--text-muted); }

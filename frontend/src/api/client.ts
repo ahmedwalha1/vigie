@@ -3,6 +3,8 @@ import type {
   Brief,
   BuildStatus,
   ChatMessage,
+  DoctrineCard,
+  DoctrineReport,
   Finding,
   Focus,
   Health,
@@ -63,6 +65,8 @@ export const api = {
   eta: (id: string, lon: number, lat: number) =>
     get<{ eta_min: number | null }>(`/incidents/${id}/eta?lon=${lon}&lat=${lat}`),
   briefs: (id: string) => get<Brief[]>(`/incidents/${id}/briefs`),
+  cards: (id: string) => get<{ cards: DoctrineCard[] }>(`/incidents/${id}/cards`),
+  doctrine: (id: string) => get<DoctrineReport>(`/incidents/${id}/doctrine`),
   saveBrief: (id: string, markdown: string) => send<Brief>(`/incidents/${id}/briefs`, 'PUT', { markdown }),
   chatHistory: (id: string) => get<ChatMessage[]>(`/incidents/${id}/chat`),
   clearChat: (id: string) => send<unknown>(`/incidents/${id}/chat`, 'DELETE'),

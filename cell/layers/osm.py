@@ -18,7 +18,7 @@ from typing import Any
 import geopandas as gpd
 import pyproj
 
-from cell.config import compute_config_hash, load_config
+from cell.config import compute_config_hash, dept_cache_path, load_config
 
 transformer_4326_to_2154 = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:2154", always_xy=True)
 
@@ -158,11 +158,7 @@ def build_osm_cache(
     else:
         osm_root = Path(osm_dir)
 
-    if cache_dir is None:
-        data_root = os.environ.get("CELL_DATA_DIR", "data")
-        dept_cache_dir = Path(data_root) / "cache" / str(dept_code)
-    else:
-        dept_cache_dir = Path(cache_dir) / str(dept_code)
+    dept_cache_dir = dept_cache_path(dept_code, cache_dir)
 
     out_osm_dir = dept_cache_dir / "osm"
     out_osm_dir.mkdir(parents=True, exist_ok=True)

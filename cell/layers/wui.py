@@ -18,7 +18,7 @@ import numpy as np
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.ops import unary_union
 
-from cell.config import compute_config_hash, load_config
+from cell.config import compute_config_hash, dept_cache_path, load_config
 
 
 def fuel_distance_from_raster(buildings: gpd.GeoDataFrame, fuel_tif: Path | str, max_m: float) -> np.ndarray:
@@ -176,12 +176,7 @@ def build_wui_cache(
 ) -> Path:
     """Build and cache WUI layer for a département (FR-18, FR-20)."""
     cfg = load_config()
-    data_root = os.environ.get("CELL_DATA_DIR", "data")
-
-    if cache_dir is None:
-        dept_cache_dir = Path(data_root) / "cache" / str(dept_code)
-    else:
-        dept_cache_dir = Path(cache_dir) / str(dept_code)
+    dept_cache_dir = dept_cache_path(dept_code, cache_dir)
 
     bldg_path = dept_cache_dir / "osm" / "buildings.gpkg"
     continuity_path = dept_cache_dir / "fuel" / "continuity.gpkg"
