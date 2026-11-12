@@ -1,0 +1,28 @@
+id: drone_with_departmental_regulation
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 102
+  quote: en présence d'un aéronef départemental auquel cas il appartient au SIS de
+    fixer les règles de cohabitation et/ou de séparation temporelle ou géographique
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.2. La reconnaissance
+kind: rule
+statement: En présence d'un aéronef départemental, le SIS doit fixer les règles de
+  cohabitation et/ou de séparation temporelle ou géographique.
+action: Le SIS établit les protocoles de cohabitation ou de séparation avec l'aéronef
+  départemental.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - vegetation
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,23 @@
+id: eau_capacite_enterree_max
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 21
+  quote: Certaines citernes peuvent avoir une capacité de 120m3 dans des conditions
+    très favorable notamment en bordure de route.
+  section: 5 Les points d’eau
+kind: threshold
+statement: Une capacité de 120 mètres cubes est possible dans des conditions favorables.
+action: ''
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - eau
+  - pistes_dfci
+warnings: []

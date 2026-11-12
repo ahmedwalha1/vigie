@@ -1,0 +1,28 @@
+id: cabine_point_recueil
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 83
+  quote: La cabine de l'engin, quel que soit son équipement de protection passive
+    et active, demeure le point de recueil pour la mise en sécurité du personnel
+  section: Chapitre 3 - La sécurité des intervenants > 1. La sécurité collective des
+    équipages 52
+kind: principle
+statement: La cabine du véhicule reste le lieu unique de regroupement pour la sécurisation
+  du personnel.
+action: Tous les intervenants doivent se rendre dans la cabine dès que possible.
+caveats: Cette règle s'applique indépendamment du niveau d'équipement en protection
+  passive ou active.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - eau
+warnings: []

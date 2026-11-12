@@ -1,0 +1,30 @@
+id: d_broussaillement_objectif
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 47
+  quote: Le principal objectif du débroussaillement est donc de réduire la quantité
+    de combustible végétal, afin de diminuer l'intensité des incendies et limiter
+    leur propagation
+  section: CHAPITRE 1 – Connaissances générales > 3. Les acteurs > 3.1. Le citoyen
+kind: principle
+statement: Le débroussaillement vise à réduire la quantité de combustible végétal
+  pour diminuer l'intensité et limiter la propagation des incendies.
+action: Planifier le débroussaillement en fonction de la nature des risques identifiés.
+caveats: Ces opérations assurent une rupture suffisante de la continuité du couvert
+  végétal.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - securite
+  - interface
+  - population
+warnings: []

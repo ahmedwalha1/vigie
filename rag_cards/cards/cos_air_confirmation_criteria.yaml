@@ -1,0 +1,27 @@
+id: cos_air_confirmation_criteria
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 90
+  quote: en regard des SEULS CRITÈRES AÉRONAUTIQUES.
+  section: RÈGLES DE COMMUNICATION > À l’arrivée à proximité du département
+kind: principle
+statement: La confirmation ou l'infirmation de la possibilité d'exécution de la mission
+  ne doit reposer que sur les critères aéronautiques.
+action: Ne pas valider ni invalider une mission basée sur des facteurs non aéronautiques
+  (comme le risque incendie).
+caveats: Si les critères aéronautiques ne sont pas réunis, il faut changer d'objectif
+  ou désengager le dispositif.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

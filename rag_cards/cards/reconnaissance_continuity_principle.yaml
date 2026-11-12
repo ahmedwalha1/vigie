@@ -1,0 +1,30 @@
+id: reconnaissance_continuity_principle
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 5
+  quote: Cette étape forcément incomplète doit être dynamique et continue ; elle doit
+    se poursuivre tout au long du sinistre afin de nourrir l'anticipation.
+  section: La Marche Générale des Opérations
+kind: principle
+statement: La reconnaissance doit être dynamique et continue tout au long du sinistre.
+action: Mettre à jour les informations en permanence pour nourrir l'anticipation tactique.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - site
+  - anticipation
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - vegetation
+  - population
+  - commandement
+warnings: []

@@ -1,0 +1,34 @@
+id: doute_largage
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 134
+  quote: Dans le doute, le pilote diffère impérativement le largage. Le COS (ou l'AERO)
+    en sera informé par le commandant de bord d'un avion isolé ou le chef de noria.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.3. Les avions bombardiers d’eau de la
+    sécurité civile
+kind: rule
+statement: Dans le doute, le pilote diffère impérativement le largage. Le COS (ou
+  l'AERO) en sera informé par le commandant de bord d'un avion isolé ou le chef de
+  noria.
+action: Différer impérativement le largage et informer le COS ou l'AERO.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings:
+- 'statement was a fragment (only the condition): replaced by the quote'

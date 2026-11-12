@@ -1,0 +1,29 @@
+id: miscanthus_risque_calorique
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 96
+  quote: compte tenu du potentiel calorifique que présente cette graminée destinée
+    à la production de biomasse (comparable à celui d'une garrigue haute), on y appliquera
+    les mêmes règles que pour les feux d'espaces naturels.
+  section: 1. Les feux dans les espaces agricoles > 1.4. Les cas particuliers
+kind: rule
+statement: Le Miscanthus possède un potentiel calorifique comparable à celui d'une
+  garrigue haute.
+action: Appliquer les mêmes règles de lutte que pour les feux d'espaces naturels sur
+  le Miscanthus.
+caveats: Cette règle s'applique compte tenu du potentiel calorifique élevé.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - tactique
+  - vegetation
+warnings: []

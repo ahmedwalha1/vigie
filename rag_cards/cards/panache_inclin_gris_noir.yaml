@@ -1,0 +1,28 @@
+id: panache_inclin_gris_noir
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 73
+  quote: Incliné, gris tournant au noir de temps en temps, le panache est consistant
+    et augmente de volume à vue d'œil.
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.4.
+    La lecture du feu > 1.4.1. La vue
+kind: rule
+statement: Si le panache est incliné, gris tournant au noir de temps en temps, consistant
+  et augmentant de volume à vue d'œil.
+action: Considérer qu'il s'agit d'un feu en phase de croissance.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+  - fumees
+warnings:
+- 'kind threshold without a number: set to rule'

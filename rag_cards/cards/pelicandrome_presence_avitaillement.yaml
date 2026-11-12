@@ -1,0 +1,31 @@
+id: pelicandrome_presence_avitaillement
+source:
+  doc: ip07_fdf_2026
+  page: 31
+  quote: Pendant toute la durée de l'activation du pélicandrome les équipiers PELICANDROME
+    restent physiquement présents sur l'aéroport afin de ne pas retarder les opérations
+    d'avitaillement.
+  section: 3. LA LUTTE > 3.5 Le pélicandrome
+kind: rule
+statement: Les équipiers PELICANDROME doivent rester physiquement présents sur l'aéroport
+  pendant toute la durée de l'activation.
+action: Assurer la présence physique des équipiers sur l'aéroport pour éviter tout
+  retard d'avitaillement.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - moyens_aeriens
+  - eau
+  - pistes_dfci
+  - transmissions
+warnings: []

@@ -1,0 +1,23 @@
+id: surveillance_dissuasive_eclosion
+source:
+  doc: guide_strategie_generale
+  page: 8
+  quote: L'éclosion du feu marque le début de l'échec du dispositif.
+  section: 1. EMPECHER LES FEUX > 1.4. SURVEILLANCE DISSUASIVE
+kind: rule
+statement: L'éclosion d'un incendie indique que le dispositif de surveillance dissuasive
+  a échoué.
+action: ''
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - surveillance
+  topic:
+  - meteo
+warnings:
+- 'kind threshold without a number: set to rule'

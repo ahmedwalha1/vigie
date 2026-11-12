@@ -1,0 +1,26 @@
+id: sis_antares_analogique
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 140
+  quote: Lorsque des groupes d'une colonne sont fournis par un SIS uniquement équipé
+    de moyens de transmissions numériques de type F ANTARES G.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.2. Le transit
+kind: rule
+statement: Si un groupe d'une colonne est fourni par un SIS uniquement équipé de moyens
+  de transmissions numériques de type F ANTARES G.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  - colonne
+  - prefectoral
+  phase: []
+  topic: []
+warnings:
+- 'kind threshold without a number: set to rule'

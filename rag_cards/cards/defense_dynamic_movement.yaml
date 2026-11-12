@@ -1,0 +1,40 @@
+id: defense_dynamic_movement
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 13
+  quote: les engins progressent en colonne, espacés sur ordre, et utilisent les lances
+    en roulant
+  section: Le choix du type d’attaque
+kind: rule
+statement: Pour une ligne d'appui dynamique, les engins doivent progresser en colonne,
+  espacés sur ordre.
+action: Utiliser des lances en roulant (lance canon ou lance depuis la cabine) pendant
+  le déplacement.
+caveats: Cette technique permet de combattre le sinistre sur une zone reconnue et
+  préparée à l'avance.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings: []

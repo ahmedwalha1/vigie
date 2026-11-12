@@ -1,0 +1,31 @@
+id: sncf_water_mist_warning
+source:
+  doc: ip07_fdf_2026
+  page: 18
+  quote: Les chefs d'agrès seront vigilants afin que les portes lances ne dirigent
+    pas le jet de leur lance en direction des caténaires même si le courant est coupé.
+    Il sera fait attention au brouillard d'eau et aux amorçages d'arc par brumisation.
+  section: 1. LA SECURITÉ > 1.7 Les lignes électriques, voies routières et ferroviaires
+    > 1.7.3 La sécurité sur des feux en bordure de voies ferrées
+kind: rule
+statement: Les risques de brouillard d'eau et d'amorçage d'arc persistent même lorsque
+  le courant de traction est coupé.
+action: Interdire systématiquement la direction du jet des portes-lances vers les
+  caténaires.
+caveats: La vigilance est requise indépendamment de l'état du courant électrique.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - pistes_dfci
+  - commandement
+  - electricite
+warnings: []

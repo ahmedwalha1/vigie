@@ -1,0 +1,24 @@
+id: eau_capacite_enterree_min
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 21
+  quote: Il s'agit de citernes en béton ou préfabriquées d'une capacité minimum de
+    60 m3 avec impluvium.
+  section: 5 Les points d’eau
+kind: threshold
+statement: Les citernes enterrées doivent avoir une capacité minimale de 60 mètres
+  cubes.
+action: Confirmer que la citerne dispose d'un volume d'au moins 60 m³.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - eau
+  - pistes_dfci
+warnings: []

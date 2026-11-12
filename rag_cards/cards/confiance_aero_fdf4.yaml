@@ -1,0 +1,28 @@
+id: confiance_aero_fdf4
+source:
+  doc: ip07_fdf_2026
+  page: 44
+  quote: Il est primordial qu'un contact radio s'établisse entre l'officier AERO et
+    les avions bombardiers d'eau attestant d'une manière claire que le personnel est
+    à l'abri.
+  section: 5. LES MOYENS NATIONAUX > 5.1 Les moyens aériens > 5.1.2 Les avions bombardiers
+    d’eau en intervention
+kind: rule
+statement: Un contact radio clair doit s'établir entre l'officier AERO et les avions
+  bombardiers d'eau pour attester que le personnel est à l'abri.
+action: Établir ce contact radio avant toute intervention.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings: []

@@ -1,0 +1,27 @@
+id: cos_air_wind_info
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 90
+  quote: éventuellement donner une indication de l'intensité du vent (si elle est
+    mesurée) et de la direction.
+  section: RÈGLES DE COMMUNICATION > À l’arrivée à proximité du département
+kind: principle
+statement: Le COS (Aéro) doit fournir une indication de l'intensité et de la direction
+  du vent si ces paramètres ont été mesurés.
+action: Transmettre les mesures d'intensité et de direction du vent au COS (Aéro)
+  dès qu'elles sont disponibles.
+caveats: Cette information est conditionnelle à la mesure préalable du vent.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

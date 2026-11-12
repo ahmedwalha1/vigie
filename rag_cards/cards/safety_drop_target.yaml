@@ -1,0 +1,27 @@
+id: safety_drop_target
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 56
+  quote: La difficulté réside dans l'identification et le repérage du véhicule ou
+    du groupe.
+  section: 4. L’autodéfense des unités organiques > 4.5. Le largage de sécurité
+kind: principle
+statement: L'identification et le repérage du véhicule ou du groupe constituent la
+  principale difficulté opérationnelle.
+action: Une identification précise est indispensable pour cibler l'intervention sans
+  danger.
+caveats: Le risque d'erreur de cible est élevé si le repérage est imparfait.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

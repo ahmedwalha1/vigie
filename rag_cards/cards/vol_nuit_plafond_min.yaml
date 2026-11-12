@@ -1,0 +1,27 @@
+id: vol_nuit_plafond_min
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 43
+  quote: 'VOL DE NUIT
+
+    4 000 m.
+
+    450 m.'
+  section: DAUPHIN
+kind: threshold
+statement: Le vol de nuit est limité à un plafond minimum de 4 000 mètres et une visibilité
+  minimale de 450 mètres.
+action: Ne pas effectuer de vol de nuit si le plafond météorologique est inférieur
+  à 4 000 mètres ou si la visibilité est inférieure à 450 mètres.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

@@ -1,0 +1,29 @@
+id: surveillance_objectif_prevention_reprise
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 7
+  quote: Cette phase est destinée à prévenir toute reprise de feu.
+  section: LES FEUX DE FORÊTS > des opérations
+kind: principle
+statement: La surveillance a pour objectif principal la prévention de toute reprise
+  de feu.
+action: Maintenir une observation continue des zones éteintes en fonction des risques
+  météo.
+caveats: La durée de la surveillance varie selon les conditions météorologiques.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - population
+warnings: []

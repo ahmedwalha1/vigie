@@ -292,7 +292,7 @@ def get_eta_point(
     if not toa_tif.exists():
         raise HTTPException(status_code=404, detail={"error": {"code": "no_toa", "message": "Surface ToA non construite"}})
     grid = ToAGrid.load(toa_tif)
-    eta = grid.arrival_time(Point(lon, lat), input_crs="EPSG:4326")
+    eta = grid.arrival_time(Point(lon, lat), crs="EPSG:4326").eta_min
     return {
         "coordinates": [lon, lat],
         "eta_min": eta,

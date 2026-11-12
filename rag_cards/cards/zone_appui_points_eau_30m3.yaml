@@ -1,0 +1,27 @@
+id: zone_appui_points_eau_30m3
+source:
+  doc: dfci_guide_var_complet
+  page: 17
+  quote: et de points d'eau de 30 m³ tous les 2 km environ ou de fonction équivalente
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.1 Zones d’appui
+    élémentaires :'
+kind: threshold
+statement: Les zones d'appui élémentaires doivent être équipées de points d'eau d'une
+  capacité minimale de 30 mètres cubes, espacés d'environ 2 kilomètres.
+action: Vérifier la présence et la capacité des réserves d'eau ou des systèmes équivalents
+  dans le périmètre du poste.
+caveats: Les points d'eau peuvent être remplacés par des solutions de fonction équivalente
+  selon les chapitres « Débroussaillement » et « Conception des ouvrages ».
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings:
+- 'condition dropped: water_point_distance_m: the quote does not mention it'

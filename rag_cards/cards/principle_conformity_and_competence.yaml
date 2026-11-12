@@ -1,0 +1,27 @@
+id: principle_conformity_and_competence
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 13
+  quote: L’adoption de modalités de réalisation à la fois conformes aux normes en
+    vigueur, réalistes et applicables par des équipes compétentes et intégrant les
+    enjeux écologiques et paysagers
+  section: 2 Principes généraux de réalisation des équipements DFCI dans les Bouches-du-Rhône
+kind: principle
+statement: Les modalités de réalisation doivent être conformes aux normes en vigueur,
+  réalistes et applicables par des équipes compétentes.
+action: Adopter uniquement des modalités de réalisation qui respectent les normes,
+  sont réalistes et peuvent être exécutées par des équipes compétentes.
+caveats: Les modalités retenues doivent également intégrer les enjeux écologiques
+  et paysagers.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings: []

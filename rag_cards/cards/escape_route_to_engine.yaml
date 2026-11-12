@@ -1,0 +1,28 @@
+id: escape_route_to_engine
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 42
+  quote: l'itinéraire de repli jusqu'à l'engin
+  section: 2. La protection des personnels à pieds > 2.1. Généralités
+kind: rule
+statement: Définir un itinéraire de repli vers l'engin.
+action: Informer les personnels de cet itinéraire lors des phases d'établissement
+  ou de lutte.
+caveats: Cette information doit être fournie par les chefs d'agrès.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - groupe
+  - colonne
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - tactique
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

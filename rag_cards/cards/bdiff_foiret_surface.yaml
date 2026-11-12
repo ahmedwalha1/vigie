@@ -1,0 +1,33 @@
+id: bdiff_foiret_surface
+source:
+  doc: ip07_fdf_2026
+  page: 72
+  quote: La surface parcourue par le feu est celle située en forêt uniquement.
+  section: UIFF
+kind: principle
+statement: Pour un feu de forêt, la surface d'intervention ne doit inclure que les
+  zones situées en forêt.
+action: Exclure toutes les surfaces non forestières du calcul de la surface parcourue
+  pour ce type d'incendie.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+  - vegetation
+  - commandement
+  - transmissions
+  - electricite
+warnings: []

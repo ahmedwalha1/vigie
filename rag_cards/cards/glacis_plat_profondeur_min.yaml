@@ -1,0 +1,25 @@
+id: glacis_plat_profondeur_min
+source:
+  doc: dfci_guide_var_complet
+  page: 27
+  quote: Sur terrain plat, le glacis devra être traité à partir du bord de la voie
+    sur une profondeur de 2 mètres au moins.
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.2 Glacis et gabarit de sécurité
+    > 3.2.1 Glacis
+kind: threshold
+statement: Le glacis doit avoir une profondeur minimale de 2 mètres.
+action: Traiter la zone depuis le bord de la voie jusqu'à atteindre cette profondeur.
+caveats: S'applique uniquement aux terrains plats.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - securite
+  - pistes_dfci
+warnings:
+- 'condition dropped: terrain_form == plateau not supported by the quote'

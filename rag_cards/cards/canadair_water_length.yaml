@@ -1,0 +1,24 @@
+id: canadair_water_length
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 21
+  quote: 'Longueur : 2 000 m, largeur = 100 m, Profondeur = 2 m'
+  section: CANADAIR CL 415
+kind: threshold
+statement: Le plan d'eau doit mesurer au moins 2 000 mètres de longueur, 100 mètres
+  de largeur et 2 mètres de profondeur.
+action: Vérifier que le site d'atterrissage sur eau respecte ces dimensions minimales.
+caveats: Assistance demandée systématiquement sur plan d'eau fermé.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings: []

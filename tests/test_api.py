@@ -128,6 +128,12 @@ def test_incident_lifecycle_and_situation(client: TestClient, tmp_path: Path):
     assert resp_sit.status_code == 200
     assert resp_sit.json()["incident"]["name"] == "Feu Test API"
 
+    # 4b. Doctrine cards are matched by code from situation.json (no LLM, no network)
+    resp_cards = client.get(f"/incidents/{inc_id}/cards")
+    assert resp_cards.status_code == 200
+    assert set(resp_cards.json()) == {"cards", "markdown"}
+    assert "Doctrine applicable" in resp_cards.json()["markdown"]
+
     # 5. Get findings
     resp_findings = client.get(f"/incidents/{inc_id}/findings")
     assert resp_findings.status_code == 200

@@ -1,0 +1,27 @@
+id: temp_35_c_aggravant
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 35
+  quote: Les températures supérieures à 35°C sont un facteur aggravant.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.3. La météorologie > 2.3.1. La température
+kind: threshold
+when:
+- term: air_temperature_c
+  op: '>='
+  value: 35
+statement: Les températures supérieures à 35 °C constituent un facteur aggravant.
+action: ''
+caveats: Cette mesure correspond à la température sous abri ; en cas d'exposition
+  directe, elle peut être très largement supérieure.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - meteo
+status: reviewed

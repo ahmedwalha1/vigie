@@ -1,0 +1,25 @@
+id: zone_appui_piste_2eme_cat
+source:
+  doc: dfci_guide_var_complet
+  page: 17
+  quote: Elles sont desservies par une piste ou route de 2ème catégorie au moins
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.1 Zones d’appui
+    élémentaires :'
+kind: threshold
+statement: Une zone d'appui élémentaire doit être desservie par une piste ou route
+  de 2ème catégorie.
+action: Vérifier la catégorie de la piste ou route avant l'installation du poste d'appui.
+caveats: Voir chapitre « Pistes et routes à usage de DFCI » pour les spécifications
+  techniques.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings: []

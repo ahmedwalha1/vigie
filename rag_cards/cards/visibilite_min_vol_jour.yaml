@@ -1,0 +1,22 @@
+id: visibilite_min_vol_jour
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 41
+  quote: 800 m.
+  section: ÉCUREUIL
+kind: threshold
+statement: La visibilité minimale pour le vol de jour est de 800 mètres.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'condition dropped: water_point_distance_m: the quote does not mention it'
+- 'spec-sheet line (short quote without a verb): low review priority'

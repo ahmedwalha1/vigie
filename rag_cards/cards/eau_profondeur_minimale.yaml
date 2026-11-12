@@ -1,0 +1,20 @@
+id: eau_profondeur_minimale
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: La profondeur requise est de 2 mètres.
+  section: PUMA > Zone à contrôler
+kind: threshold
+statement: La profondeur minimale requise pour la zone à contrôler sur un plan d'eau
+  est de 2 mètres.
+action: Vérifier que la zone de contrôle possède une profondeur d'au moins 2 mètres.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic: []
+warnings: []

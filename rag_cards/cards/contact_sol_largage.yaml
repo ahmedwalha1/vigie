@@ -1,0 +1,36 @@
+id: contact_sol_largage
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 134
+  quote: Pour chaque largage le chef de noria ou le coordonnateur doit être en contact
+    radio avec le sol (sauf exception prévue par les paragraphes concernant le GAAr
+    et le F déroutement G).
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.3. Les avions bombardiers d’eau de la
+    sécurité civile
+kind: rule
+statement: Le nombre de largages effectués.
+action: Pour chaque largage, le chef de noria ou le coordonnateur doit être en contact
+  radio avec le sol.
+caveats: Sauf exception prévue par les paragraphes concernant le GAAr et le F déroutement
+  G.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

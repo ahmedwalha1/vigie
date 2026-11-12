@@ -1,0 +1,23 @@
+id: eg_conditions_favorables_3
+source:
+  doc: dfci_guide_var_complet
+  page: 42
+  quote: il est généralement admis que, à condition que le débroussaillement ne porte
+    que sur la partie aérienne des végétaux, l'atteinte portée aux espèces est mineure
+  section: 1. PRESERVATION DES ESPECES PROTEGEES
+kind: rule
+statement: L'atteinte portée aux espèces est mineure si le débroussaillement ne porte
+  que sur la partie aérienne des végétaux.
+action: ''
+caveats: Ceci ne s'applique pas aux exceptions comme la Tortue d'Hermann.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic: []
+warnings: []

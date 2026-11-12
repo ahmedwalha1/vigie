@@ -1,0 +1,25 @@
+id: crise_gere_transparence_info_population
+source:
+  doc: guide_strategie_generale
+  page: 14
+  quote: Elle passe aussi par la qualité de la coordination réalisée par le représentant
+    de l'Etat et la transparence de l'information due à la population.
+  section: 3. LIMITER LES DEVELOPPEMENTS CATASTROPHIQUES > 3.3. LA GESTION DE LA SITUATION
+    DE CRISE
+kind: principle
+statement: La gestion de la crise passe par la transparence de l'information donnée
+  à la population.
+action: Assurer une information transparente pour la population.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - population
+  - commandement
+warnings: []

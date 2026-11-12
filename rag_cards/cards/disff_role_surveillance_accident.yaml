@@ -1,0 +1,33 @@
+id: disff_role_surveillance_accident
+source:
+  doc: ip07_fdf_2026
+  page: 29
+  quote: Surveiller le bon déroulement de la manœuvre commando afin de limiter le
+    risque d'accident accentué par ce genre d'intervention
+  section: 3. LA LUTTE > 3.4 Le détachement d’intervention spécialisée feux de forêts
+    – DISFF
+kind: rule
+statement: Le DISFF surveille le bon déroulement de la manœuvre commando.
+action: Cette surveillance vise à limiter le risque d'accident accentué par ce genre
+  d'intervention.
+caveats: L'équipage de l'hélicoptère est autonome pour les phases d'accrochage/décrochage,
+  néanmoins l'organisation de la zone d'emport et de la zone de posé est du ressort
+  du COS
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - equipe
+  - groupe
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - surveillance
+  topic:
+  - tactique
+  - commandement
+warnings: []

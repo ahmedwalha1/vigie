@@ -1,0 +1,28 @@
+id: vent_limit_ground_movement
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 30
+  quote: À éviter dès que la force du vent atteint 96 km/h (52 noeuds), (mesure préconisée
+    par la BASC).
+  section: FOKKER 27
+kind: threshold
+when:
+- term: wind_speed_kmh
+  op: '>='
+  value: 96
+statement: Le roulage au sol est interdit lorsque la force du vent dépasse 96 km/h.
+action: Arrêter tout mouvement au sol dès que le vent atteint 96 km/h.
+caveats: Cette mesure est préconisée par la BASC.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+status: reviewed

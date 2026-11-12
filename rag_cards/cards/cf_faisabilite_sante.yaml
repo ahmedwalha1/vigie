@@ -1,0 +1,27 @@
+id: cf_faisabilite_sante
+source:
+  doc: les-feux-tactiques
+  page: 2
+  quote: Parfois, il s'agit de renoncer à toute proposition lorsque les conditions
+    ne sont pas favorables, notamment celles relatives à la sécurité.
+  section: La technique du contre feu
+kind: rule
+statement: Le cadre feux tactiques doit renoncer à proposer une opération de contre-feu
+  si les conditions ne sont pas favorables.
+action: Signaler au COS le refus d'allumage en cas de conditions défavorables, notamment
+  celles relatives à la sécurité.
+tags:
+  tier: 1
+  authority: national (DGSCGC)
+  date: 2020
+  type: fiche
+  title: Fiche thématique - Les feux tactiques
+  level: []
+  phase: []
+  topic:
+  - securite
+  - feux_tactiques
+  - meteo
+  - vegetation
+  - commandement
+warnings: []

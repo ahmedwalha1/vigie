@@ -1,0 +1,28 @@
+id: panneau_fermeture_massif
+source:
+  doc: dfci_guide_var_complet
+  page: 39
+  quote: Un B0 + le panneau portant la mention "en période de fermeture des massifs
+    conformément à l'arrêté préfectoral"
+  section: '2. SIGNALISATION DES PISTES DE DFCI 2.1 Règles de numérotation et dénomination
+    des pistes > 2.2 Types de panneaux > 2.2.2 Signalisation principale : panneaux
+    de signalisation pour les voies'
+kind: rule
+statement: La signalisation principale doit comporter un B0 et un panneau indiquant
+  la fermeture des massifs selon l'arrêté préfectoral.
+action: Installer le panneau de fermeture conforme à l'arrêté préfectoral aux extrémités
+  de la piste.
+caveats: Cette règle s'applique à chaque extrémité de la piste.
+needs_local_data:
+- arrêté_prefectoral_valide
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

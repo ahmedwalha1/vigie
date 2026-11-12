@@ -27,3 +27,6 @@ frontend/public/maplibre/
 # tool output
 .playwright-mcp/
 *.log
+
+# rag_cards generated data (pages, sections, chunks, vectors, candidates): rebuilt by `python -m rag_cards.cli ...`
+rag_cards/work/

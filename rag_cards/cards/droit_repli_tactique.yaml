@@ -1,0 +1,33 @@
+id: droit_repli_tactique
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 134
+  quote: Lorsque qu'un commandant de bord juge que les demandes d'intervention ne
+    sont pas conformes à la sécurité, ou techniquement irréalisables, il dispose du
+    droit d'effectuer un repli tactique de l'action engagée.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.3. Les avions bombardiers d’eau de la
+    sécurité civile
+kind: rule
+statement: Si le commandant de bord juge que les demandes d'intervention ne sont pas
+  conformes à la sécurité ou techniquement irréalisables.
+action: Effectuer un repli tactique de l'action engagée.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

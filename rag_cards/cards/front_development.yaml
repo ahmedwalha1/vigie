@@ -1,0 +1,36 @@
+id: front_development
+source:
+  doc: dfci_guide_var_complet
+  page: 14
+  quote: Nous avons vu que, poussé par le vent, le front se déplace rapidement en
+    s'élargissant. C'est son développement qui est la cause de la majeure partie de
+    la surface brûlée.
+  section: 3. SIGNALISATION DES EQUIPEMENTS 4. DISPOSITIF D'OUVERTURE / FERMETURE
+kind: principle
+statement: Le développement du front de feu sous l'effet du vent est responsable de
+  la majorité de la surface brûlée.
+action: Prioriser l'arrêt du front avant toute autre action pour limiter les dégâts
+  globaux.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - population
+  - soutien
+  - fumees
+warnings: []

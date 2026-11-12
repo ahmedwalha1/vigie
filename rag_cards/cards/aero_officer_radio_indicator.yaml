@@ -1,0 +1,28 @@
+id: aero_officer_radio_indicator
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 110
+  quote: En écoute permanente sur la fréquence Air/Sol du chantier il a pour indicatif
+    Aéro + nom du feu (indicatif exclusivement réservé à cette fonction).
+  section: D’INVESTIGATION
+kind: rule
+statement: L'officier aéro utilise l'indicatif 'Aéro' suivi du nom du feu sur la fréquence
+  Air/Sol.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+  - commandement
+  - transmissions
+warnings: []

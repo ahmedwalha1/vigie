@@ -1,0 +1,33 @@
+id: ege_safety_principle
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 79
+  quote: En l'absence d'enjeu majeur (vie humaine, habitations directement menacée…),
+    il convient de ne pas exposer en première action les personnels au sol et de renforcer
+    le port des EPI.
+  section: CHAPITRE 2 - Les risques > 2. Les risques pour les personnes > 2.2. L’embrasement
+    généralisé éclair en plein air
+kind: principle
+statement: En l'absence d'enjeu majeur tel que la vie humaine ou des habitations directement
+  menacées, il ne faut pas exposer les personnels au sol en première action.
+action: Renforcer le port des équipements de protection individuelle (EPI) dès la
+  détection d'un EGE potentiel.
+caveats: Cette règle s'applique spécifiquement lorsque l'enjeu majeur n'est pas présent.
+needs_local_data:
+- enjeu_majeur
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+warnings: []

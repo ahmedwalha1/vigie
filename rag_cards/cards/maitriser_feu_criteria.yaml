@@ -1,0 +1,26 @@
+id: maitriser_feu_criteria
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 105
+  quote: Les moyens sont suffisants pour que le feu ne progresse plus. Il baisse d'intensité
+    et les intervenants s'attachent à éteindre les foyers secondaires et traiter les
+    lisières.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.1. Les stades de la phase d’attaque
+kind: rule
+statement: Le feu doit baisser d'intensité grâce à des moyens suffisants pour passer
+  de la phase de fixation à la maîtrise.
+action: Éteindre les foyers secondaires et traiter les lisières tout en allégeant
+  le dispositif de tête pour renforcer les flancs.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  - surveillance
+  topic: []
+warnings: []

@@ -1,0 +1,27 @@
+id: guidage_passages_difficiles
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 84
+  quote: assurer le guidage de l'engin dans les passages difficiles ou manœuvres du
+    groupe
+  section: Chapitre 3 - La sécurité des intervenants > 1. La sécurité collective des
+    équipages 52
+kind: rule
+statement: Assurer la direction et le pilotage des engins lors des traversées complexes
+  ou des manœuvres collectives.
+action: Déléguer ou exécuter personnellement le guidage nécessaire pour sécuriser
+  les mouvements en zone difficile.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - eau
+warnings: []

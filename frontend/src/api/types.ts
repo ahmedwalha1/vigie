@@ -105,3 +105,33 @@ export interface SituationLite {
   data_gaps: string[]
   weather?: Weather
 }
+
+export interface DoctrineCard {
+  citation_id: string
+  id: string
+  applies: boolean
+  reviewed: boolean
+  statement: string
+  doc: string
+  page: number
+  quote: string
+  action: string | null
+  why: string
+  via: string | null
+  missing: string[]
+}
+
+export interface DoctrinePassage {
+  citation_id: string
+  text: string
+  source_file: string
+  title: string
+  section: string
+  query: string
+  finding_ids: string[]
+}
+
+export interface DoctrineReport {
+  passages: DoctrinePassage[]
+  queries: { rule_id: string; query: string; passage_ids: string[] }[]
+}

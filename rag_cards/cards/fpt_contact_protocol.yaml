@@ -1,0 +1,31 @@
+id: fpt_contact_protocol
+source:
+  doc: ip07_fdf_2026
+  page: 37
+  quote: 'Le COZ indique les modalités de contact avec le département bénéficiaire.
+    Indicatif chef de groupe 26 : CHEF GINCFF 26'
+  section: '1 élément de soutien composé de : > 3.8 Les groupes incendie feux de forêts
+    EXTRA – GINCFF'
+kind: rule
+statement: Les modalités de contact avec le département bénéficiaire doivent être
+  indiquées par le COZ.
+action: Utiliser l'indicatif CHEF GINCFF 26 pour les communications avec le département
+  bénéficiaire.
+caveats: Ceci s'applique aux échanges entre le COZ et les autorités locales.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - surveillance
+  topic:
+  - vegetation
+  - soutien
+warnings: []

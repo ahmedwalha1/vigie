@@ -1,0 +1,24 @@
+id: ege_equipment_safety_principle
+source:
+  doc: guide_strategie_generale
+  page: 13
+  quote: Les progrès réalisés en matière d'équipements ne doivent pas avoir pour conséquence
+    de rapprocher excessivement les combattants des foyers, jusqu'à rendre par là
+    même leur engagement encore plus dangereux.
+  section: 3. LIMITER LES DEVELOPPEMENTS CATASTROPHIQUES > 3.2. LA SECURITE DES PERSONNES
+    ET DES BIENS
+kind: principle
+statement: L'amélioration des équipements ne doit pas rapprocher excessivement les
+  combattants des foyers.
+action: Éviter toute configuration d'équipement qui augmenterait le danger de l'engagement.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase: []
+  topic:
+  - population
+warnings: []

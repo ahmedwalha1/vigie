@@ -1,0 +1,21 @@
+id: capacite_emport_material
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 38
+  quote: INTERNE en MATÉRIEL = 500 kg
+  section: ALOUETTE III
+kind: threshold
+statement: La capacité d'emport interne en matériel est de 500 kg.
+action: Ne pas dépasser la limite de 500 kg pour le chargement interne.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

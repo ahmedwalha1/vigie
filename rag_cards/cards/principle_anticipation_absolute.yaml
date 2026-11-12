@@ -1,0 +1,21 @@
+id: principle_anticipation_absolute
+source:
+  doc: guide_strategie_generale
+  page: 5
+  quote: Tout milite donc pour ériger le principe d'anticipation en règle absolue.
+  section: LL ’’ II N > N CC EE N N D D II EE
+kind: principle
+statement: Le principe d'anticipation est une règle absolue.
+action: ''
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level:
+  - anticipation
+  phase: []
+  topic:
+  - tactique
+warnings: []

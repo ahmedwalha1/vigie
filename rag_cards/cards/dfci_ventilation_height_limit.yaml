@@ -1,0 +1,27 @@
+id: dfci_ventilation_height_limit
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 27
+  quote: Les élagages devront s'effectuer sur un tiers de la hauteur jusqu'à 4 mètres.
+  section: 7 Eclaircies à caractère DFCI
+kind: rule
+statement: L'élagage doit être effectué sur un tiers de la hauteur des arbres.
+action: ''
+caveats: Ceci s'applique sauf dans les peuplements aux conditions stationnelles particulières
+  (zones minérales ou très ventées, crêtes frange littorale) où les tiges peuvent
+  être exemptées.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - vegetation
+  - interface
+warnings:
+- 'kind threshold without a number: set to rule'

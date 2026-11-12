@@ -1,0 +1,27 @@
+id: aero_officer_authorization
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 110
+  quote: '- donne l''autorisation de largage ;'
+  section: D’INVESTIGATION
+kind: rule
+statement: L'officier aéro doit donner l'autorisation de largage.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+  - commandement
+  - transmissions
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

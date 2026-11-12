@@ -1,0 +1,28 @@
+id: tactique_parametres_rotation
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 80
+  quote: D'autres facteurs peuvent jouer sur ce choix, notamment le temps de rotation
+    des aéronefs par rapport au lieu de remplissage (plan d'eau, pélicandrome), mais
+    aussi, la présence de points sensibles à protéger ou une combinaison stratégique
+    avec les moyens au sol.
+  section: CHOIX TACTIQUES > CHOIX TACTIQUES > Paramètres influençant les choix tactiques
+kind: principle
+statement: Le temps de rotation des aéronefs, la présence de points sensibles et la
+  stratégie avec les moyens au sol influencent le choix tactique.
+action: Intégrer le temps de rotation, les points sensibles et la combinaison stratégique
+  dans le choix tactique.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

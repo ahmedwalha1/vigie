@@ -1,4 +1,4 @@
-"""Tests for WUI polygons and WaterPointProvider (T-13; FR-18, FR-19, A-7)."""
+"""Tests for WUI polygons and OSMWaterPointProvider (T-13; FR-18, FR-19, A-7)."""
 
 from pathlib import Path
 
@@ -6,7 +6,7 @@ import geopandas as gpd
 import pytest
 from shapely.geometry import LineString, Point, Polygon, box
 
-from cell.layers.water import OSMWaterPointProvider, WaterPointProvider
+from cell.layers.water import OSMWaterPointProvider
 from cell.layers.wui import (
     build_wui_cache,
     classify_wui_buildings,
@@ -89,7 +89,7 @@ def test_wui_derivation_and_buffering() -> None:
 
 
 def test_water_point_provider() -> None:
-    """Test WaterPointProvider protocol, classifications, and geometries."""
+    """Test water point classifications, and geometries."""
     # Water polygon (Lake)
     lake = Polygon([(1000, 1000), (1200, 1000), (1200, 1200), (1000, 1200)])
     # Waterway (River line)
@@ -110,7 +110,6 @@ def test_water_point_provider() -> None:
     )
 
     provider = OSMWaterPointProvider(water_source=raw_water)
-    assert isinstance(provider, WaterPointProvider)
 
     pts = provider.get_water_points()
     assert len(pts) == 3

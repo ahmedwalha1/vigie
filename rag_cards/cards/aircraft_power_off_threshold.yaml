@@ -1,0 +1,27 @@
+id: aircraft_power_off_threshold
+source:
+  doc: ip07_fdf_2026
+  page: 17
+  quote: Avant toute intervention prévue de moyens aériens, il sera demandé la mise
+    hors tension de la ligne au CODIS. Celle-ci peut prendre jusqu'à plusieurs heures
+    pour les lignes 400 000 V
+  section: 1. LA SECURITÉ > 1.7 Les lignes électriques, voies routières et ferroviaires
+    > 1.7.1 Les interventions à proximité de lignes électriques
+kind: threshold
+statement: La mise hors tension d'une ligne à 400 000 V peut nécessiter plusieurs
+  heures.
+action: Demander la mise hors tension au CODIS avant toute intervention aérienne et
+  informer les moyens aériens de l'état de la ligne (mise hors tension ou non).
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - electricite
+warnings: []

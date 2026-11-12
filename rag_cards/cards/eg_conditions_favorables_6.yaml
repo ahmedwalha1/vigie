@@ -1,0 +1,24 @@
+id: eg_conditions_favorables_6
+source:
+  doc: dfci_guide_var_complet
+  page: 42
+  quote: L'évaluation préalable doit devenir une règle systématique pour ces zones
+    à fort enjeu
+  section: 1. PRESERVATION DES ESPECES PROTEGEES
+kind: rule
+statement: L'évaluation préalable est une règle systématique pour les zones à fort
+  enjeu.
+action: Effectuer systématiquement une évaluation préalable dans les zones à fort
+  enjeu.
+caveats: Ceci s'applique spécifiquement au cas de la Tortue d'Hermann.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic: []
+warnings: []

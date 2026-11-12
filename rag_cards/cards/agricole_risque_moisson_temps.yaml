@@ -1,0 +1,34 @@
+id: agricole_risque_moisson_temps
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 25
+  quote: La récolte est la phase la plus sensible si elle a lieu lorsque les températures
+    dépassent les 30 °C et que l'hygrométrie de l'air est inférieure à 30 %.
+  section: CHAPITRE 1 – Connaissances générales > 1. L’environnement > 1.2. Les différents
+    milieux > 1.2.2. Les espaces cultivés dits F agricoles G
+kind: threshold
+when:
+- each:
+  - term: air_temperature_c
+    op: '>='
+    value: 30
+  - term: relative_humidity_pct
+    op: <
+    value: 30
+statement: Le risque d'incendie agricole augmente significativement lorsque la température
+  dépasse 30 °C.
+action: Surveiller les zones de récolte lors des périodes chaudes et sèches.
+caveats: Ce risque est exacerbé par une hygrométrie inférieure à 30 %.
+needs_local_data:
+- temperature
+- humidity
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic: []
+status: reviewed

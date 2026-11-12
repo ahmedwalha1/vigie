@@ -1,0 +1,29 @@
+id: ege_indicateurs_meteo
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 93
+  quote: la compréhension et l'interprétation des indicateurs météorologiques et leur
+    association avec l'activité opérationnelle et la vulnérabilité des enjeux.
+  section: Chapitre 4 - La réponse opérationnelle > 1. La stratégie générale
+kind: rule
+statement: Comprendre et interpréter les indicateurs météorologiques en les associant
+  à l'activité opérationnelle et la vulnérabilité des enjeux.
+action: Associer systématiquement l'interprétation des indicateurs météorologiques
+  à l'activité opérationnelle et la vulnérabilité des enjeux.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - anticipation
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  topic:
+  - securite
+  - population
+warnings: []

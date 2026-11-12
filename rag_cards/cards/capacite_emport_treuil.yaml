@@ -1,0 +1,21 @@
+id: capacite_emport_treuil
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 38
+  quote: 'TREUIL : 135 à 175 kg selon le type de treuil monté'
+  section: ALOUETTE III
+kind: threshold
+statement: La capacité d'emport par treuil se situe entre 135 et 175 kg.
+action: Adapter la charge au type de treuil monté pour rester dans les limites de
+  135 à 175 kg.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

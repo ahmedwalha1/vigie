@@ -1,0 +1,25 @@
+id: vehicle_positioning_thermal_protection
+source:
+  doc: ip07_fdf_2026
+  page: 11
+  quote: Les véhicules sont positionnés de façon à protéger les cabines du flux thermique.
+  section: 1. LA SECURITÉ > 1.2 La sécurité collective > 1.2.4 Les mesures d’autoprotection
+    et d’autodéfense
+kind: rule
+statement: La position des véhicules doit assurer la protection des cabines contre
+  le flux thermique.
+action: Positionner les véhicules pour qu'ils protègent leurs cabines du flux thermique.
+caveats: Le chef de groupe doit adapter son dispositif de défense à la situation du
+  moment.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  phase: []
+  topic:
+  - securite
+warnings: []

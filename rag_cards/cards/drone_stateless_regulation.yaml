@@ -1,0 +1,27 @@
+id: drone_stateless_regulation
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 102
+  quote: sans présence d'autres aéronefs et dans ce cas l'emploi relève de la règlementation
+    générale
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.2. La reconnaissance
+kind: rule
+statement: Lorsqu'un aéronef télépiloté évolue sans présence d'autres aéronefs, son
+  emploi relève de la règlementation générale.
+action: Se conformer à la règlementation générale pour le déploiement.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - vegetation
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

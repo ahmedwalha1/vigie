@@ -1,0 +1,30 @@
+id: autorisation_largage_contact_sol
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 102
+  quote: Tout largage ou série de largages ( NORIAS) doit être effectué après autorisation,
+    faisant suite à un contact avec le sol.
+  section: LA ZONE DE PROTECTION
+kind: rule
+statement: Tout largage ou série de largages doit être effectué après autorisation
+  et un contact avec le sol.
+action: Ne pas effectuer de largage sans autorisation préalable et sans avoir établi
+  un contact radio avec le sol.
+caveats: L'autorisation est obligatoire avant tout largage, même en cas d'urgence
+  immédiate.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

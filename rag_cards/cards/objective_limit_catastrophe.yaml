@@ -1,0 +1,27 @@
+id: objective_limit_catastrophe
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 4
+  quote: LIMITER LES DÉVELOPPEMENTS CATASTROPHIQUES
+  section: Principes fondamentaux et objectifs principaux de la DFCI
+kind: rule
+statement: Il faut limiter les développements catastrophiques.
+action: ''
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - population
+warnings: []

@@ -1,0 +1,59 @@
+# Doctrine vocabulary, independent of the app's data fields.
+# - level/phase/topic: keyword lists that tag sections and chunks (lower case, accents kept; matched as substrings).
+# - terms: the only words a card condition may use. adapter.py maps them to whatever data source exists.
+# Edit freely: tags are recomputed by `python -m rag_cards.cli sections all`.
+
+level:  # command level the text is written for
+  equipe: [équipier, chef d'agrès, binôme, porte-lance, établissement, lance, claie, tuyau]
+  groupe: [chef de groupe, groupe d'intervention, gif, giff, groupe d'attaque, cdg]
+  colonne: [chef de colonne, colonne, cdc, groupement, chef de site, secteur]
+  site: [commandant des opérations de secours, cos, poste de commandement, pc de site, sectorisation, chef de site]
+  anticipation: [cellule anticipation, anticipation, cellule renseignement, cellule moyens, situation tactique, prévision, sitac]
+  prefectoral: [préfet, cod, codis, cogic, coz, ordre d'opérations, renfort national, colonne de renfort, emiz]
+
+phase:
+  prevision: [prévision, prévention, débroussaillement, ofd, pdpfci, risque météorologique, niveau de danger, ifm, pré-positionnement, préventif]
+  alerte_engagement: [alerte, engagement, départ, déclenchement, mobilisation, premier appel]
+  attaque: [attaque initiale, attaque, feux naissants, intervention rapide, attaque massive, attaque de flanc, attaque de front]
+  feu_etabli: [feu établi, grand feu, extension, propagation, front de feu, lisière, sautes de feu]
+  maitrise: [fixé, fixation, maîtrise, maitrise, circonscrit, contrôle]
+  surveillance: [surveillance, noyage, reprise, ronde, extinction, éteint]
+  retex: [retour d'expérience, retex, pex, enseignements, bilan]
+
+topic:
+  securite: [sécurité, ege, embrasement généralisé, itinéraire de repli, zone refuge, autoprotection, autodéfense, piège, accident]
+  tactique: [type d'attaque, manœuvre, attaque de flanc, attaque de front, ancrage, point d'appui, lance, établissement]
+  feux_tactiques: [feu tactique, contre-feu, brûlage dirigé, allumage]
+  moyens_aeriens: [avion, hélicoptère, bombardier d'eau, largage, canadair, dash, retardant, gaaR, gaar, pélicandrome, hbe]
+  eau: [point d'eau, pei, hydrant, citerne, dfci eau, réserve d'eau, ravitaillement en eau, poteau]
+  pistes_dfci: [piste, dfci, voie, accès, impasse, place de retournement, bande débroussaillée]
+  meteo: [vent, température, humidité, hygrométrie, météo, ifm, sécheresse, orage]
+  terrain: [relief, pente, talweg, thalweg, crête, versant, cheminée, fond de vallon]
+  vegetation: [végétation, garrigue, maquis, pin, chêne, combustible, strate, inflammabilité, combustibilité]
+  interface: [interface, habitat, habitations, bâti, lotissement, protection des points sensibles, défense de point sensible, obligations légales de débroussaillement]
+  population: [évacuation, confinement, mise à l'abri, population, rassemblement, sauvegarde]
+  commandement: [commandement, cos, sectorisation, organigramme, sitac, raisonnement tactique, saoiecl, ordre initial, idée de manœuvre]
+  transmissions: [transmissions, radio, ordre de base des transmissions, obt, fréquence, canal]
+  soutien: [relève, ravitaillement, soutien, hydratation, fatigue, chaleur, santé]
+  fumees: [fumée, toxicité, monoxyde, particules, appareil respiratoire]
+  electricite: [ligne électrique, haute tension, électricité, enedis, rte]
+
+terms:  # card condition vocabulary; `note` is shown to the extraction LLM so a number is not mapped to the wrong meaning
+  # unit_rx: how the unit is written right after the number in a quote; range: plausible values (others are another quantity)
+  air_temperature_c: {fr: "température", unit: "°C", unit_rx: "° ?c|degrés", range: [-20, 50], per: hour, note: air temperature at the fire (weather)}
+  relative_humidity_pct: {fr: "hygrométrie", unit: "%", unit_rx: "%|pour ?cent", range: [0, 100], per: hour, note: relative humidity of the air at the fire (weather)}
+  wind_speed_kmh: {fr: "vent moyen", unit: "km/h", unit_rx: "km ?/ ?h|km\\.h|kilomètres", range: [0, 200], per: hour, note: mean wind speed at the fire (weather)}
+  wind_gust_kmh: {fr: "rafales", unit: "km/h", unit_rx: "km ?/ ?h|km\\.h|kilomètres", range: [0, 250], per: hour, note: wind gusts at the fire (weather)}
+  fire_danger_level: {fr: "niveau de danger météo", quote_rx: "danger|risque m[ée]t[ée]o|vigilance|journ[ée]e", values: [faible, léger, modéré, sévère, très sévère, exceptionnel], note: official weather fire-danger level of the day}
+  ifm: {fr: "IFM", unit: index, per: hour, quote_rx: "\\bifm\\b|indice for[eê]t", note: Indice Forêt Météo value}
+  vegetation_type: {fr: "végétation", values: [garrigue, maquis, pin d'alep, chêne vert, chêne kermès, romarin, thym, ciste, résineux, feuillus, landes, cultures], note: vegetation where the fire is or goes}
+  terrain_form: {fr: "relief", values: [fond de talweg, talweg, crête, plateau, versant, cheminée, col], note: landform where the fire or the crews are}
+  slope_deg: {fr: "pente (°)", unit: "°", unit_rx: "°|degrés", range: [0, 90], note: ground slope in degrees where the fire spreads}
+  slope_pct: {fr: "pente (%)", unit: "%", unit_rx: "%|pour ?cent", range: [0, 300], note: ground slope in percent (100 % = 45°)}
+  fire_arrival_min: {fr: "arrivée du feu (min)", quote_rx: "feu|front|incendie|flamme", not_rx: "transit|rotation|vol\b|d[ée]collage|avion|a[ée]ronef|h[ée]lico|largage|[ée]copage", unit: min, unit_rx: "min|mn|minutes|h\\b|heures?", range: [0, 1440], note: minutes until the FIRE reaches a place (never an aircraft or vehicle delay)}
+  fire_spread_direction: {fr: "sens de propagation", values: [montante, descendante, à plat], note: fire spreading uphill, downhill or on flat ground}
+  dead_end_road: {fr: "voie en impasse", values: [true, false], note: a road or track that is a dead end, threatened by the fire}
+  escape_route_available: {fr: "itinéraire de repli", values: [true, false], note: whether crews have an escape route}
+  buildings_exposed: {fr: "bâtiments exposés", unit: count, unit_rx: "bâtiments?|habitations?|maisons?|constructions?|logements?", range: [0, 100000], note: number of buildings the fire threatens}
+  water_point_distance_m: {quote_rx: "point d.eau|hydrant|\\bpei\\b|citerne|r[ée]serve|bassin|poteau", fr: "distance au point d'eau", unit: m, unit_rx: "m\\b|mètres|km", range: [0, 50000], note: distance from the fire to the nearest water point}
+  power_line_in_fire_path: {fr: "ligne électrique", not_rx: "zone de poser|atterriss|h[ée]lisurface|d[ée]collage|piste d.envol", values: [true, false], note: an electric line is in or near the fire}

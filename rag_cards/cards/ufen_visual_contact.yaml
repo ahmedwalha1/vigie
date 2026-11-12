@@ -1,0 +1,26 @@
+id: ufen_visual_contact
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 79
+  quote: Il doit toujours garder un contact visuel sur les deux engins de l'unité
+    qui ne doivent pas être dissocié pendant l'engagement.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.2. Les manœuvres de l’unité feu d’espace naturel
+kind: rule
+statement: Le chef de l'UFEN doit maintenir un contact visuel constant sur les deux
+  engins de l'unité.
+action: Assurer que les deux engins restent en contact visuel et ne soient jamais
+  dissociés durant l'engagement.
+caveats: La dissociation des engins est interdite pendant toute la durée de l'engagement.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - surveillance
+  topic:
+  - tactique
+warnings: []

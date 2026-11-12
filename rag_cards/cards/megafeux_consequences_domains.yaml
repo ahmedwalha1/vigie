@@ -1,0 +1,27 @@
+id: megafeux_consequences_domains
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 146
+  quote: un passage de la seule lutte contre le feu à la gestion de la lutte contre
+    les conséquences directes et indirectes du feu dans divers domaines
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 4. La gestion des
+    feux complexes > 4.1. Les marqueurs des E mégafeux F
+kind: principle
+statement: La réponse aux méga-feux doit passer de la seule lutte contre le feu à
+  la gestion de la lutte contre les conséquences directes et indirectes du feu.
+action: Gérer les conséquences directes et indirectes du feu dans divers domaines.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - meteo
+  - vegetation
+  - interface
+  - population
+  - soutien
+warnings: []

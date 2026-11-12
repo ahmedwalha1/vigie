@@ -1,0 +1,27 @@
+id: renforts_ad_hoc
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 137
+  quote: détachement ad-hoc ou spécialisés pourront utilement être engagés (DIH, DIS,
+    modules interfaces urbains, feux tactiques...)
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres
+kind: principle
+statement: Des détachements ad-hoc ou spécialisés tels que DIH, DIS, modules interfaces
+  urbains ou feux tactiques peuvent être engagés pour s'adapter aux particularités
+  du terrain.
+action: Évaluer l'engagement de ces types de détachements en fonction des spécificités
+  opérationnelles.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - soutien
+warnings: []

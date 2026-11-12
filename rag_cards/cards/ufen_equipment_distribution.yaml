@@ -1,0 +1,27 @@
+id: ufen_equipment_distribution
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 79
+  quote: Le personnel se reparti les seaux pompes battes feu, outils de pionnier,
+    râteaux Rich et matériel de forestage de façon judicieuse en fonction de la nature
+    du terrain.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.2. Les manœuvres de l’unité feu d’espace naturel
+kind: rule
+statement: La répartition des seaux pompes, battes à feu, outils de pionnier, râteaux
+  Rich et matériel de forestage doit être faite de manière judicieuse selon la nature
+  du terrain.
+action: ''
+caveats: La distribution doit être adaptée aux conditions du sol et de la végétation.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - surveillance
+  topic:
+  - tactique
+warnings: []

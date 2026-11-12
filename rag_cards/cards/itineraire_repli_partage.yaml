@@ -1,0 +1,28 @@
+id: itineraire_repli_partage
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 84
+  quote: prévoir un itinéraire ou zone de repli pour les véhicules et/ou personnels
+    et partager le formalisme des ordres de repli en collectif selon la fonction de
+    chef d'agrès et/ou de groupe
+  section: Chapitre 3 - La sécurité des intervenants > 1. La sécurité collective des
+    équipages 52
+kind: rule
+statement: Établir et communiquer un itinéraire ou une zone de repli spécifique pour
+  les véhicules et le personnel.
+action: Partager les procédures formelles de repli collectivement entre les chefs
+  d'agrès et de groupe.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - eau
+warnings: []

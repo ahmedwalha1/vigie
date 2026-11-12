@@ -1,0 +1,22 @@
+id: maintenance_periode
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 43
+  quote: 'VISITE PÉRIODIQUE DE MAINTENANCE : Toutes les 25 heures de vol'
+  section: DAUPHIN
+kind: threshold
+statement: Une visite périodique de maintenance est obligatoire toutes les 25 heures
+  de vol.
+action: Planifier et exécuter la visite de maintenance avant l'accumulation de 25
+  heures de vol total.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

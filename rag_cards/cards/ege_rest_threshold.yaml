@@ -1,0 +1,28 @@
+id: ege_rest_threshold
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 142
+  quote: Sauf circonstances exceptionnelles, toute période d'activité de 16 heures
+    est suivie d'un temps de repos (8H00 par période de 24 H00).
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.4. L’engagement
+kind: threshold
+statement: Toute période d'activité supérieure ou égale à 16 heures doit être suivie
+  d'une période de repos.
+action: ''
+caveats: Cette règle ne s'applique pas en cas de circonstances exceptionnelles.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - commandement
+  - soutien
+warnings: []

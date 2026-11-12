@@ -1,0 +1,31 @@
+id: debroussaillement_espaces_pins_parasols
+source:
+  doc: dfci_guide_var_complet
+  page: 26
+  quote: 'Dans les futaies matures de pins parasols, on peut déroger à la mise à distance
+    des houppiers dans la mesure où: - la discontinuité horizontale est respectée
+    en bordure du peuplement non débroussaillé; - la discontinuité verticale est strictement
+    respectée par élimination du sous-étage.'
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral >
+    3.1.1 Intervention sur le peuplement arboré
+kind: principle
+statement: Déroger à la mise à distance des houppiers dans les futaies matures de
+  pins parasols.
+action: Appliquer cette dérogation uniquement si la discontinuité horizontale est
+  respectée en bordure du peuplement non débroussaillé et si la discontinuité verticale
+  est strictement respectée par élimination du sous-étage.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

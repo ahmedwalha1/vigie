@@ -1,0 +1,22 @@
+id: warning_light_usage_urgent
+source:
+  doc: ip07_fdf_2026
+  page: 8
+  quote: Les avertisseurs spéciaux doivent être actionnés de façon non discontinue
+    bien avant d'aborder le carrefour, en approchant et en le traversant.
+  section: 1. LA SECURITÉ > 1.2 La sécurité collective > 1.2.1 Pendant le trajet
+kind: rule
+statement: Les avertisseurs spéciaux doivent être actionnés de façon non discontinue.
+action: ''
+caveats: Cette règle s'applique aux situations urgentes.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

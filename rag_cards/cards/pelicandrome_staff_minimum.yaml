@@ -1,0 +1,28 @@
+id: pelicandrome_staff_minimum
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 47
+  quote: Le personnel nécessaire au fonctionnement d'une station de remplissage est
+    de 3 personnes au minimum.
+  section: PÉLICANDROMES
+kind: threshold
+statement: Un minimum de 3 personnes est requis pour le fonctionnement d'une station
+  de remplissage.
+action: ''
+caveats: Le personnel doit être formé pour le type de station et le type d'aéronef
+  concernés.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - equipe
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings: []

@@ -1,0 +1,27 @@
+id: piste_dfc_i_closed_risk_days
+source:
+  doc: dfci_guide_var_complet
+  page: 39
+  quote: publiques à usage de DFCI fermées uniquement les jours à risque
+  section: '2. SIGNALISATION DES PISTES DE DFCI 2.1 Règles de numérotation et dénomination
+    des pistes > 2.2 Types de panneaux > 2.2.2 Signalisation principale : panneaux
+    de signalisation pour les voies'
+kind: rule
+statement: Les pistes publiques à usage de DFCI doivent être fermées uniquement les
+  jours à risque.
+action: Fermer la piste dès la déclaration d'un jour à risque.
+caveats: La fermeture ne s'applique qu'aux jours identifiés comme à risque.
+needs_local_data:
+- identification_jour_risque
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings:
+- 'kind threshold without a number: set to rule'

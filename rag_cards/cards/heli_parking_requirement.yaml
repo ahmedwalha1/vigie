@@ -1,0 +1,29 @@
+id: heli_parking_requirement
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 137
+  quote: Les COS doivent impérativement prévoir une zone de poser à proximité de leur
+    PC opérationnel.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.4. Les hélicoptères de la sécurité civile
+kind: rule
+statement: Les COS doivent prévoir une zone de poser située à proximité immédiate
+  de leur PC opérationnel.
+action: Allouer un espace de pose sécurisé près du poste de commandement opérationnel
+  avant l'arrivée des hélicoptères.
+caveats: L'absence de cette zone compromet la sécurité et la logistique des opérations.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

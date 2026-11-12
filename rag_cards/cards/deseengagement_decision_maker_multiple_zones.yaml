@@ -1,0 +1,29 @@
+id: deseengagement_decision_maker_multiple_zones
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 62
+  quote: si plusieurs zones sont concernées, l'arbitrage et la bascule sont effectués
+    par le COAD.
+  section: ARBITRAGES ET BASCULES
+kind: rule
+statement: Si plusieurs zones sont simultanément concernées par les arbitrages entre
+  feux, l'arbitrage et la bascule sont effectués par le COAD.
+action: ''
+caveats: Cette règle s'applique uniquement lorsque plusieurs zones distinctes sont
+  impliquées.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase:
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

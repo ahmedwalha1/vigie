@@ -1,0 +1,32 @@
+id: attack_phase_equipment_access_principle
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 7
+  quote: Pour ce faire le chef d'agrès veillera à ce que son engin laisse les accès
+    aux autres CCF si besoin.
+  section: La Marche Générale des Opérations
+kind: principle
+statement: L'engin de l'unité doit laisser libre accès aux autres Centres de Commandement
+  et de Feu (CCF) selon les besoins.
+action: S'assurer que le véhicule ne bloque pas les voies d'accès pour les autres
+  unités.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - site
+  - anticipation
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - vegetation
+  - population
+  - commandement
+warnings: []

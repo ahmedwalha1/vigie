@@ -1,0 +1,26 @@
+id: indirecte_charge_placement
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 77
+  quote: La charge larguée doit être placée parallèlement à la lisière en feu, voire
+    légèrement dans la zone menacée (distance voisine d'une envergure d'avion <30
+    m.).
+  section: Autres techniques > Attaque indirecte
+kind: rule
+statement: Placer la charge larguée parallèlement à la lisière en feu ou légèrement
+  dans la zone menacée.
+action: ''
+caveats: La distance de sécurité ne doit pas dépasser une envergure d'avion moins
+  30 mètres.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  topic:
+  - moyens_aeriens
+warnings: []

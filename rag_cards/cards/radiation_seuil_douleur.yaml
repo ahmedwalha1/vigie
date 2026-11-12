@@ -1,0 +1,20 @@
+id: radiation_seuil_douleur
+source:
+  doc: dfci_guide_var_complet
+  page: 16
+  quote: Or, le seuil de la douleur pour une personne non protégée est de 0,2 w/cm²,
+    un sapeur-pompier équipé peut « tolérer » 0,7 w/cm².
+  section: 1. UNE NÉCESSITÉ INCONTOURNABLE
+kind: threshold
+statement: Le seuil de douleur pour une personne non protégée est de 0,2 W/cm².
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic: []
+warnings: []

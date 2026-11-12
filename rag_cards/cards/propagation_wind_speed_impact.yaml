@@ -1,0 +1,30 @@
+id: propagation_wind_speed_impact
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 37
+  quote: La vitesse de propagation d'un incendie est étroitement corrélée à la vitesse
+    du vent. Celle-ci conditionne l'ampleur potentielle du sinistre en conjonction
+    avec les paramètres des paragraphes précédents.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.3. La météorologie > 2.3.3. Le vent
+kind: principle
+statement: La vitesse du vent conditionne directement l'ampleur potentielle du sinistre.
+action: Surveiller étroitement la vitesse du vent pour anticiper l'évolution de l'intensité
+  du feu.
+caveats: Cette corrélation doit être analysée en conjonction avec l'hygrométrie et
+  le type de végétation.
+needs_local_data:
+- Vitesse du vent
+- Hygrométrie
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+warnings: []

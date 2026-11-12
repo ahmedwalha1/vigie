@@ -1,0 +1,26 @@
+id: imminent_danger_protocol
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 102
+  quote: En cas de péril imminent, le COS prend les mesures nécessaires à la protection
+    de la population et à la sécurité des personnels engagés
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.3. Les mises en sécurité
+kind: rule
+statement: Le COS doit prendre immédiatement des mesures en cas de péril imminent.
+action: Le planning doit exécuter sans délai les actions de protection et signaler
+  au DOS.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - population
+  - commandement
+warnings: []

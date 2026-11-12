@@ -1,0 +1,39 @@
+id: dih_mission_scope
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 16
+  quote: pour mettre en oeuvre les techniques opérationnelles sur des zones inaccessibles
+    aux moyens de lutte terrestres
+  section: Le choix du type d’attaque
+kind: rule
+statement: Les détachements d'intervention héliportés (DIH) agissent sur des zones
+  inaccessibles aux moyens de lutte terrestres.
+action: Projeter personnels et matériels par vecteur aérien pour exécuter des techniques
+  opérationnelles spécifiques.
+caveats: Ces unités sont spécialisées dans la projection au moyen d'un héliporté.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings: []

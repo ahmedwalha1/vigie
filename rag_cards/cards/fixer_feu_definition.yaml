@@ -1,0 +1,26 @@
+id: fixer_feu_definition
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 105
+  quote: Fixer le feu est une action considérée comme accomplie quand la propagation
+    du sinistre est arrêtée ou significativement réduite.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.1. Les stades de la phase d’attaque
+kind: rule
+statement: L'action de fixer le feu est considérée comme accomplie lorsque la propagation
+  du sinistre est arrêtée ou significativement réduite.
+action: Arrêter ou réduire significativement la propagation du sinistre pour atteindre
+  l'état de fixation.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  - surveillance
+  topic: []
+warnings:
+- 'kind threshold without a number: set to rule'

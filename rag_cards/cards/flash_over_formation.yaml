@@ -1,0 +1,37 @@
+id: flash_over_formation
+source:
+  doc: dfci_guide_var_complet
+  page: 13
+  quote: Sous certaines conditions, les gaz produits par la distillation des végétaux
+    peuvent être piégés dans un mouvement de terrain et s'accumuler dans le fond de
+    vallons, thalwegs, cuvettes.
+  section: 3. SIGNALISATION DES EQUIPEMENTS 4. DISPOSITIF D'OUVERTURE / FERMETURE
+kind: principle
+statement: Les gaz pyrogènes issus de la distillation végétale peuvent s'accumuler
+  dans les fonds de vallons ou thalwegs.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - population
+  - soutien
+  - fumees
+warnings:
+- 'condition dropped: terrain_form == fond de talweg not supported by the quote'
+- 'condition dropped: value cuvette not allowed for terrain_form'

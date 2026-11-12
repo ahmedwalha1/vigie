@@ -1,0 +1,31 @@
+id: priorite_liaisons
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 134
+  quote: Toutefois, les liaisons radio entre le COS (ou l'AERO) et les avions restant
+    prioritaires, l'OSII veillera à ne pas les perturber.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.3. Les avions bombardiers d’eau de la
+    sécurité civile
+kind: principle
+statement: Les liaisons radio entre le COS (ou l'AERO) et les avions restant prioritaires.
+action: L'OSII veille à ne pas les perturber.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

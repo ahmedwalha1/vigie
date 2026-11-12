@@ -1,0 +1,32 @@
+id: tactique_parametres_influence
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 80
+  quote: Le choix tactique est influencé par la localisation du feu, le relief, le
+    type de végétation, et les conditions météo sur site.
+  section: CHOIX TACTIQUES > CHOIX TACTIQUES > Paramètres influençant les choix tactiques
+kind: principle
+statement: Le choix tactique est influencé par la localisation du feu, le relief,
+  le type de végétation et les conditions météo.
+action: Prendre en compte la localisation du feu, le relief, la végétation et la météo
+  lors du choix tactique.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - terrain
+  - vegetation
+warnings:
+- 'condition dropped: unknown term relief (add it to vocabulary.yaml if the doctrine
+  needs it)'
+- 'condition dropped: unknown term type de végétation (add it to vocabulary.yaml if
+  the doctrine needs it)'
+- 'condition dropped: unknown term conditions météo sur site (add it to vocabulary.yaml
+  if the doctrine needs it)'

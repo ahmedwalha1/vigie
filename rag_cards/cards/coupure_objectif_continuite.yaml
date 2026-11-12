@@ -1,0 +1,29 @@
+id: coupure_objectif_continuite
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 23
+  quote: Présenter une rupture végétale à la fois horizontale et verticale, tout en
+    conservant une partie de la végétation pour ralentir la vitesse du vent et donc
+    la progression du feu
+  section: 6 Coupures de combustibles > 6.2.1 Les coupures de combustible
+kind: rule
+statement: Une coupure de combustible doit présenter une rupture végétale horizontale
+  et verticale.
+action: Concevoir la coupure en conservant une partie de la végétation pour ralentir
+  le vent et limiter la progression du feu.
+caveats: Le traitement doit être réalisé en plusieurs étapes successives si nécessaire.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - securite
+  - pistes_dfci
+  - vegetation
+warnings: []

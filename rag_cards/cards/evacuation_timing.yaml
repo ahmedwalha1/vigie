@@ -1,0 +1,24 @@
+id: evacuation_timing
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 102
+  quote: Cette décision impose naturellement un minimum d'anticipation et de préparation
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.3. Les mises en sécurité
+kind: principle
+statement: Toute décision d'évacuation nécessite un minimum d'anticipation et de préparation.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - population
+  - commandement
+warnings: []

@@ -1,0 +1,34 @@
+id: bdiff_other_spaces
+source:
+  doc: ip07_fdf_2026
+  page: 73
+  quote: Surface parcourue par le feu dans un milieu naturel ne répondant pas à la
+    définition de la forêt.
+  section: UIFF
+kind: principle
+statement: Les feux d'autres espaces naturels concernent les surfaces naturelles hors
+  forêt.
+action: Classer l'incendie comme 'Autres feux d'espaces naturels' si le milieu ne
+  remplit pas les critères forestiers définis.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+  - vegetation
+  - commandement
+  - transmissions
+  - electricite
+warnings: []

@@ -1,0 +1,32 @@
+id: attack_phase_impact_limitation
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 7
+  quote: 'Le chef d''agrès 1er COS s''attachera à : limiter l''impact du feu sur les
+    personnes, les animaux et les biens ; éviter l''élargissement du front de feu
+    ; fixer le feu.'
+  section: La Marche Générale des Opérations
+kind: rule
+statement: L'objectif est de limiter l'impact sur les personnes, les animaux et les
+  biens tout en évitant l'élargissement du front.
+action: Agir pour contenir la progression et protéger les cibles sensibles.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - site
+  - anticipation
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - vegetation
+  - population
+  - commandement
+warnings: []

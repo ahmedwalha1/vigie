@@ -1,0 +1,21 @@
+id: rendement_retardant
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 37
+  quote: et 0,8 l/m2 pour une solution retardante
+  section: Hercules C130 1/2 vol, level 6
+kind: threshold
+statement: Le taux d'application de référence pour une solution retardante est de
+  0,8 litre par mètre carré.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings: []

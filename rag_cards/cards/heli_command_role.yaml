@@ -1,0 +1,30 @@
+id: heli_command_role
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 136
+  quote: L'hélicoptère de commandement est un acteur essentiel du feu de forêt à partir
+    du moment où celui-ci prend de l'importance et/ou lorsque des moyens aériens différents
+    évoluent sur ce chantier.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.4. Les hélicoptères de la sécurité civile
+kind: rule
+statement: Un hélicoptère de commandement doit être déployé dès que le feu atteint
+  une importance significative ou lorsque plusieurs types de moyens aériens sont présents.
+action: ''
+caveats: Le déploiement est conditionné par l'importance du feu ou la présence de
+  multiples moyens aériens.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

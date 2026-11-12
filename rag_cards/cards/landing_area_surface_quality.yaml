@@ -1,0 +1,27 @@
+id: landing_area_surface_quality
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 49
+  quote: '- surface dure, unie et plate (devers limités ) sans obstacles au sol, (piquets,
+    souches...)'
+  section: PÉLICANDROMES
+kind: rule
+statement: L'aire de poser doit présenter une surface dure, unie et plate avec des
+  devers limités.
+action: S'assurer l'absence d'obstacles au sol tels que piquets ou souches.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - equipe
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

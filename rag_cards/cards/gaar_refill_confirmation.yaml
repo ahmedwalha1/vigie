@@ -1,0 +1,30 @@
+id: gaar_refill_confirmation
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 76
+  quote: En cas de besoin, l'utilisation d'un pélicandrome ou d'un plan d'eau est
+    confirmée au CODIS concerné, directement par le Commandant de bord, ou par l'intermédiaire
+    du CIRCOSC.
+  section: TACTIQUES ET TECHNIQUES > TACTIQUES ET TECHNIQUES > Tactique attaque immédiate
+kind: rule
+statement: L'utilisation d'un pélicandrome ou d'un plan d'eau doit être confirmée
+  au CODIS concerné.
+action: Confirmer l'utilisation d'un pélicandrome ou d'un plan d'eau au CODIS, soit
+  directement par le Commandant de bord, soit via le CIRCOSC.
+caveats: Cette confirmation est nécessaire en cas de besoin spécifique.
+needs_local_data:
+- CODIS concerné
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+warnings: []

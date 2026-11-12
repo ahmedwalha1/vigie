@@ -1,0 +1,30 @@
+id: ataque_front_condition
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 107
+  quote: Cette attaque n'est possible que si le vent est nul à modéré, sous réserve
+    de moyens matériels suffisants.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.2. Les manœuvres tactiques offensives
+kind: rule
+statement: Le vent doit être nul à modéré pour réaliser une attaque de front.
+action: ''
+caveats: L'objectif est de stopper la propagation du feu le plus rapidement possible
+  afin de le fixer.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - tactique
+  - meteo
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

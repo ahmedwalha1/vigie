@@ -1,0 +1,28 @@
+id: tactique_parametres_principaux
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 80
+  quote: 'Il convient donc de retenir les paramètres principaux qui influenceront
+    le choix tactique : le relief : (plat - vallonné - montagne), la végétation :
+    (densité ,teneur en eau, nature...), la météorologie : (force du vent, hygrométrie,
+    température...), les temps de rotation : (durée).'
+  section: CHOIX TACTIQUES > CHOIX TACTIQUES > Paramètres influençant les choix tactiques
+kind: principle
+statement: Les paramètres principaux influençant le choix tactique sont le relief,
+  la végétation, la météorologie et les temps de rotation.
+action: Retenir le relief, la végétation, la météorologie et les temps de rotation
+  comme paramètres principaux.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

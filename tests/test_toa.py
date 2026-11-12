@@ -7,7 +7,7 @@ import pytest
 import rasterio
 from shapely.geometry import LineString, Point, Polygon
 
-from cell.incident.toa import build_toa_raster
+from cell.incident.toa import compute_toa
 from cell.incident.validate import validate_incident
 
 
@@ -24,7 +24,7 @@ def test_toa_circle_analytic_accuracy(circle_12_validated):
     At 25m cell resolution and ROS 100 m/min, 1 cell / ROS = 25 / 100 = 0.25 min.
     ETA at 3000m must be within [29.75, 30.25] min.
     """
-    toa_grid = build_toa_raster(circle_12_validated, resolution_m=25.0)
+    toa_grid = compute_toa(circle_12_validated, resolution_m=25.0)
 
     # Point at 3 km East of center (x0 = 650000, y0 = 6250000)
     pt_3km = Point(650000.0 + 3000.0, 6250000.0)
@@ -38,7 +38,7 @@ def test_toa_circle_analytic_accuracy(circle_12_validated):
 
 def test_toa_arrival_time_point_types(circle_12_validated):
     """Verify arrival_time on points inside, at perimeter, and outside fire (FR-9)."""
-    toa_grid = build_toa_raster(circle_12_validated, resolution_m=25.0)
+    toa_grid = compute_toa(circle_12_validated, resolution_m=25.0)
 
     # Center point is inside polygon 1 (initial burned area at first_polygon_min = 10.0 min)
     pt_center = Point(650000.0, 6250000.0)
@@ -60,7 +60,7 @@ def test_toa_arrival_time_point_types(circle_12_validated):
 
 def test_toa_arrival_time_line(circle_12_validated):
     """Verify arrival_time on a LineString returning first and last contact (FR-9)."""
-    toa_grid = build_toa_raster(circle_12_validated, resolution_m=25.0)
+    toa_grid = compute_toa(circle_12_validated, resolution_m=25.0)
 
     # Line from 2000m to 4000m East (expected first ~20 min, last ~40 min)
     line = LineString([(650000.0 + 2000.0, 6250000.0), (650000.0 + 4000.0, 6250000.0)])
@@ -75,7 +75,7 @@ def test_toa_arrival_time_line(circle_12_validated):
 
 def test_toa_arrival_time_polygon(circle_12_validated):
     """Verify arrival_time on Polygon returning first contact and area fraction reached (FR-9)."""
-    toa_grid = build_toa_raster(circle_12_validated, resolution_m=25.0)
+    toa_grid = compute_toa(circle_12_validated, resolution_m=25.0)
 
     # Polygon completely inside burned area (box between 2000m and 3000m)
     box_inside = Polygon([
@@ -103,7 +103,7 @@ def test_toa_arrival_time_polygon(circle_12_validated):
 
 def test_toa_save_geotiff(circle_12_validated, tmp_path: Path):
     """Verify atomic GeoTIFF export (NFR-12)."""
-    toa_grid = build_toa_raster(circle_12_validated, resolution_m=50.0)
+    toa_grid = compute_toa(circle_12_validated, resolution_m=50.0)
     out_file = tmp_path / "toa.tif"
     saved = toa_grid.save_geotiff(out_file)
 
@@ -126,7 +126,7 @@ def test_toa_performance_under_10s_on_20km(circle_12_validated):
     val_20km.gdf_cumulative = circle_12_validated.gdf_cumulative.iloc[:3].copy()
 
     t0 = time.time()
-    toa_grid = build_toa_raster(val_20km, resolution_m=25.0)
+    toa_grid = compute_toa(val_20km, resolution_m=25.0)
     elapsed = time.time() - t0
 
     assert elapsed < 10.0, f"ToA build took {elapsed:.2f} s, expected < 10 s"
@@ -143,7 +143,7 @@ def test_real_rebaute_toa_performance():
 
     t_start = time.time()
     val = validate_incident(real_file)
-    toa_grid = build_toa_raster(val, resolution_m=25.0)
+    toa_grid = compute_toa(val, resolution_m=25.0)
     total_time = time.time() - t_start
 
     assert total_time < 60.0, f"Total load, validate and ToA build took {total_time:.2f} s (NFR-1 requires <= 60 s)"

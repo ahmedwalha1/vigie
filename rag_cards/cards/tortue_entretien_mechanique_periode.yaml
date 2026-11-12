@@ -1,0 +1,22 @@
+id: tortue_entretien_mechanique_periode
+source:
+  doc: dfci_guide_var_complet
+  page: 43
+  quote: '- Travaux d’entretien mécaniques à réaliser entre le 15 octobre et le 15
+    mars'
+  section: 1. PRESERVATION DES ESPECES PROTEGEES > 1.2 Sensibilité notable (couleur
+    jaune)
+kind: threshold
+statement: Les travaux d'entretien mécaniques doivent être réalisés dans la période
+  comprise entre le 15 octobre et le 15 mars.
+action: Interdire les interventions mécaniques en dehors de cette fenêtre temporelle.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic: []
+warnings: []

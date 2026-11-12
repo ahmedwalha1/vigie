@@ -1,0 +1,31 @@
+id: bdiff_forest_entry
+source:
+  doc: ip07_fdf_2026
+  page: 72
+  quote: Saisie au fil de l'eau par le Chef De Salle Opérationnelle (CDSO) du CTA-CODIS
+  section: UIFF
+kind: rule
+statement: La saisie BDIFF pour les feux de forêt doit être effectuée au fil de l'eau.
+action: ''
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+  - vegetation
+  - commandement
+  - transmissions
+  - electricite
+warnings: []

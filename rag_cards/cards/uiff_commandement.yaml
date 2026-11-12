@@ -1,0 +1,25 @@
+id: uiff_commandement
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 96
+  quote: Ce module est placé sous le commandement unique d'un chef d'unité d'intervention
+    feux de forêts (chef d'agrès FDF), lorsque les CCF sont armés par deux sapeurs-pompiers.
+  section: Chapitre 4 - La réponse opérationnelle > 2. La préparation de la réponse
+    opérationnelle > 2.5. L’articulation des moyens opérationnels 64
+kind: rule
+statement: Le chef d'unité d'intervention feux de forêts exerce un commandement unique
+  sur l'UIFF.
+action: Assigner un chef d'agrès FDF comme seul commandant de l'UIFF.
+caveats: Cette règle s'applique lorsque les CCF sont armés par deux sapeurs-pompiers.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  phase: []
+  topic:
+  - commandement
+warnings: []

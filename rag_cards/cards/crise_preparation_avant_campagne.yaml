@@ -1,0 +1,24 @@
+id: crise_preparation_avant_campagne
+source:
+  doc: guide_strategie_generale
+  page: 14
+  quote: Elle se prépare avant la campagne dans le cadre de dispositions qui doivent
+    prévoir ce type de situation.
+  section: 3. LIMITER LES DEVELOPPEMENTS CATASTROPHIQUES > 3.3. LA GESTION DE LA SITUATION
+    DE CRISE
+kind: principle
+statement: La préparation de la crise doit être prévue avant la campagne.
+action: Mettre en place des dispositions anticipatoires pour les situations de crise.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - population
+  - commandement
+warnings: []

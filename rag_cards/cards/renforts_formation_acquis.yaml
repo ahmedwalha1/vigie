@@ -1,0 +1,27 @@
+id: renforts_formation_acquis
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 138
+  quote: L'engagement de détachements prévisionnels doit être propice au maintien
+    des acquis grâce à l'exécution de manœuvres sur le terrain. En revanche, il ne
+    peut être l'occasion d'assurer les formations manquantes.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres
+kind: principle
+statement: Les engagements de détachements prévisionnels visent le maintien des acquis
+  par l'exécution de manœuvres et ne doivent pas servir à assurer des formations manquantes.
+action: Organiser les détachements prévisionnels autour du maintien des acquis via
+  des manœuvres, en excluant toute formation nouvelle.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - soutien
+warnings: []

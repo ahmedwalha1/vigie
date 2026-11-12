@@ -1,0 +1,22 @@
+id: capacite_emport_personnel
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 38
+  quote: 'INTERNE en PERSONNEL : 3 à 5 passagers selon la mission en plus des membres
+    d''équipage'
+  section: ALOUETTE III
+kind: threshold
+statement: La capacité d'emport interne en personnel se situe entre 3 et 5 personnes.
+action: Déterminer le nombre de passagers autorisés sur la base du type de mission.
+caveats: Le nombre inclut les membres d'équipage.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

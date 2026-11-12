@@ -1,0 +1,28 @@
+id: eg_conditions_foehn_hygrometrie_inf_10
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 36
+  quote: En régime de foehn, l'humidité atmosphérique peut s'abaisser à moins de 10
+    %, voire de 5 %.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.3. La météorologie > 2.3.2. L’humidité relative de l’air
+kind: threshold
+when:
+- term: relative_humidity_pct
+  op: <=
+  value: 10
+statement: En régime de foehn, l'humidité atmosphérique peut s'abaisser à moins de
+  10 %, voire de 5 %.
+action: L'hygrométrie atmosphérique peut descendre à moins de 10 %, voire 5 %.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+status: reviewed

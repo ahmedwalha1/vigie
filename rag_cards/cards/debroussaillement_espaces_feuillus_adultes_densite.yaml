@@ -1,0 +1,32 @@
+id: debroussaillement_espaces_feuillus_adultes_densite
+source:
+  doc: dfci_guide_var_complet
+  page: 26
+  quote: Si la densité des brins demeure néanmoins trop importante, on procèdera à
+    une éclaircie sélective en conservant un maximum de 5 brins par cépée et en réalisant
+    une mise à distance de 3 mètres entre les brins (les troncs) de cépées voisines,
+    tout en respectant l'objectif de maintien du couvert.
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral >
+    3.1.1 Intervention sur le peuplement arboré
+kind: threshold
+statement: Conserver un maximum de 5 brins par cépée et réaliser une mise à distance
+  de 3 mètres entre les brins (troncs) de cépées voisines.
+action: Procéder à une éclaircie sélective si la densité des brins dans les peuplements
+  feuillus adultes demeure trop importante.
+caveats: Ces règles ne s'appliquent pas aux taillis bas (h < 3 m) qui seront traités
+  selon les règles générales.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

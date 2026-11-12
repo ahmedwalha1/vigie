@@ -1,0 +1,36 @@
+id: disff_composition_ce_disff_plus
+source:
+  doc: ip07_fdf_2026
+  page: 29
+  quote: Un 2ème VT DISFF avec 4 spécialistes dont au moins 1 CE DISFF plus un cadre
+    DISFF sur les feux nécessitant l'emploi du DISFF après validation du cadre d'astreinte
+  section: 3. LA LUTTE > 3.4 Le détachement d’intervention spécialisée feux de forêts
+    – DISFF
+kind: threshold
+statement: Un détachement de 2ème VT DISFF comprend 4 spécialistes dont au moins 1
+  CE DISFF et 1 cadre DISFF.
+action: Ce détachement est engagé sur les feux nécessitant l'emploi du DISFF après
+  validation du cadre d'astreinte.
+caveats: La composition du dispositif DISFF est déterminée à partir de la localisation
+  des personnels disponibles.
+needs_local_data:
+- validation_cadre_astreinte
+- besoin_emploi_DISFF
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - equipe
+  - groupe
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - surveillance
+  topic:
+  - tactique
+  - commandement
+warnings: []

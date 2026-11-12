@@ -1,0 +1,25 @@
+id: dir_operational_continuity
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 28
+  quote: La pose se fait de jour comme de nuit et quelles que soient les conditions
+    météorologiques.
+  section: CHAPITRE 1 - Les matériels et les moyens de lutte > 3. Les moyens opérationnels
+    spécialisés > 3.2. Les moyens opérationnels spécialisés nationaux > 3.2.2. Le
+    détachement d’intervention retardant terrestre
+kind: principle
+statement: La pose de ligne de retardant peut être effectuée de jour comme de nuit.
+action: Planifier des interventions nocturnes sans attendre l'arrivée du jour.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  topic:
+  - moyens_aeriens
+  - commandement
+warnings: []

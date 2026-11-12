@@ -1,0 +1,23 @@
+id: capacite_emport_matiere
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 44
+  quote: INTERNE en MATÉRIEL = 1 500 kg.
+  section: PUMA
+kind: threshold
+statement: La capacité d'emport interne en matériel est de 1 500 kg.
+action: Ne pas dépasser une charge interne de 1 500 kg pour le transport de matériel.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

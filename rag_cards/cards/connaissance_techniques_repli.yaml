@@ -1,0 +1,29 @@
+id: connaissance_techniques_repli
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 84
+  quote: La parfaite connaissance des techniques de repli jusqu'à l'engin et d'autoprotection
+    du groupe est vérifiée à chaque prise de garde ou de groupe préventif par chaque
+    chef d'agrès et/ou d'unité
+  section: Chapitre 3 - La sécurité des intervenants > 1. La sécurité collective des
+    équipages 52
+kind: rule
+statement: La maîtrise parfaite des techniques de repli et d'autoprotection collective
+  doit être validée lors de chaque prise de garde ou de groupe préventif.
+action: Vérifier l'exhaustivité des connaissances du personnel par les chefs d'agrès
+  ou d'unité avant toute opération.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - eau
+warnings:
+- 'kind threshold without a number: set to rule'

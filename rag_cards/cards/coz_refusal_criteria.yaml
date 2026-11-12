@@ -1,0 +1,34 @@
+id: coz_refusal_criteria
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 134
+  quote: Le coordonnateur aérien ou le commandant de bord doivent refuser le largage
+    sur un objectif s'ils jugent les conditions défavorables ou la sécurité des personnels
+    insuffisante.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.3. Les avions bombardiers d’eau de la
+    sécurité civile
+kind: rule
+statement: Le COA ou le CB doivent refuser tout largage si les conditions sont jugées
+  défavorables ou si la sécurité du personnel est insuffisante.
+action: ''
+caveats: Cette décision s'applique indépendamment des plans d'eau répertoriés.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

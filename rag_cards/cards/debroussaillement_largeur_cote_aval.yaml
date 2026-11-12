@@ -1,0 +1,25 @@
+id: debroussaillement_largeur_cote_aval
+source:
+  doc: dfci_guide_var_complet
+  page: 25
+  quote: du côté aval lorsque le risque le plus important peut provenir de la partie
+    située en contrebas
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral
+kind: principle
+statement: La largeur du débroussaillement doit être augmentée du côté aval si le
+  risque majeur provient de la zone en contrebas.
+action: Prévoir une largeur accrue sur le côté aval lorsque l'évaluation indique que
+  le danger principal émane de la partie située en contrebas.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+warnings: []

@@ -1,0 +1,27 @@
+id: iepx_niveau_5
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 43
+  quote: 'niveau 5/5 (rouge) : les conditions sont favorables aux éclosions et aux
+    propagations rapides.'
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.5. Les indices de danger > 2.5.2. L’indice d’éclosion propagation maximum
+kind: threshold
+statement: Lorsque l'indice IEPx atteint le niveau 5 sur 5.
+action: Porter une attention particulière sur les développements rapides des feux.
+caveats: Ces conditions favorables concernent spécifiquement les éclosions et les
+  propagations accélérées.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings:
+- 'condition dropped: fire_danger_level: the quote does not mention it'

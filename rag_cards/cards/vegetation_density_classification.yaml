@@ -1,0 +1,23 @@
+id: vegetation_density_classification
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 80
+  quote: rase ou basse ; moyenne et haute dense ; moyenne et haute non dense ; haute
+    dense sans sous-bois.
+  section: CHOIX TACTIQUES > CHOIX TACTIQUES > Choix du produit ( voir tableau)
+kind: principle
+statement: 'La densité de végétation se classe en quatre catégories : rase ou basse,
+  moyenne et haute dense, moyenne et haute non dense, et haute dense sans sous-bois.'
+action: Utiliser ces catégories pour sélectionner le produit aérosol approprié.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - commandement
+warnings: []

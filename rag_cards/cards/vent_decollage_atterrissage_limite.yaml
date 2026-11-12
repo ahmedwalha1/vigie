@@ -1,0 +1,28 @@
+id: vent_decollage_atterrissage_limite
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 24
+  quote: Vent traversier maximal 45 km/h (25 nœuds)
+  section: BE 200
+kind: threshold
+when:
+- term: wind_speed_kmh
+  op: '>'
+  value: 45
+statement: Le vent traversier ne doit pas dépasser 45 km/h pour le décollage ou l'atterrissage.
+action: Ne pas procéder au décollage ou à l'atterrissage si le vent traversier dépasse
+  45 km/h.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+  - meteo
+needs_local_data:
+- crosswind
+status: reviewed

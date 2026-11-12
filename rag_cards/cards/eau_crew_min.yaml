@@ -1,0 +1,23 @@
+id: eau_crew_min
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: l'équipage est composé d'au moins deux personnes
+  section: PLANS D’EAU > Mise en place des moyens
+kind: rule
+statement: L'équipage du dispositif d'assistance plan d'eau doit être composé d'au
+  moins deux personnes.
+action: S'assurer que l'embarcation ne part pas avec un seul membre d'équipe.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -7,7 +7,6 @@ import rasterio
 
 from cell.layers.terrain import (
     build_terrain_cache,
-    check_chimney_alignment,
     compute_slope_aspect,
     extract_thalwegs_and_ridges,
 )
@@ -55,16 +54,6 @@ def test_synthetic_valley_derivatives(synthetic_dem_path):
     assert main_thalweg.mean_slope_deg >= 25.0
     assert bool(main_thalweg.chimney_candidate) is True
 
-
-    # 4. Wind alignment (axis is nearly 180 deg / 0 deg North-South)
-    # North wind (0 deg) or South wind (180 deg) -> chimney candidate flagged
-    assert check_chimney_alignment(main_thalweg.axis_azimuth_deg, wind_dir_deg=0.0, tolerance_deg=30.0)
-    assert check_chimney_alignment(main_thalweg.axis_azimuth_deg, wind_dir_deg=180.0, tolerance_deg=30.0)
-    assert check_chimney_alignment(main_thalweg.axis_azimuth_deg, wind_dir_deg=15.0, tolerance_deg=30.0)
-
-    # Cross-wind East (90 deg) or West (270 deg) -> not aligned
-    assert not check_chimney_alignment(main_thalweg.axis_azimuth_deg, wind_dir_deg=90.0, tolerance_deg=30.0)
-    assert not check_chimney_alignment(main_thalweg.axis_azimuth_deg, wind_dir_deg=270.0, tolerance_deg=30.0)
 
 
 def test_terrain_cache_and_skip(tmp_path: Path, synthetic_dem_path):

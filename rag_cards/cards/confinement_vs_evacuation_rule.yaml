@@ -1,0 +1,34 @@
+id: confinement_vs_evacuation_rule
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 6
+  quote: Le confinement doit demeurer la règle pour les structures en dur et l'évacuation
+    rester l'exception notamment pour les établissements de loisirs et les campings,
+    de tels mouvements étant à priori dangereux.
+  section: La Marche Générale des Opérations
+kind: rule
+statement: L'évacuation est réservée aux cas exceptionnels, car elle est généralement
+  dangereuse.
+action: Privilégier le confinement des structures en dur plutôt que l'évacuation.
+caveats: Cette règle s'applique particulièrement aux établissements de loisirs et
+  aux campings.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - site
+  - anticipation
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - vegetation
+  - population
+  - commandement
+warnings: []

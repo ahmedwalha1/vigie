@@ -1,0 +1,29 @@
+id: ccf_stop_attack_unit_composition
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 76
+  quote: Leur mise en œuvre se fait sur la base de l'unité d'intervention feu de forêt
+    (1 VLHR, 2 CCF, 5 personnels). Un seul des CCF de l'unité est utilisé pour alimenter
+    l'établissement. Le second CCF complète le dispositif en personnel et en matériel.
+    Il assure la pérennité de l'alimentation.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.1. Les manœuvres de l’unité > 4.1.2. La manœuvre offensive à partir de CCF
+    à l’arrêt
+kind: rule
+statement: La mise en œuvre se fait sur la base d'une unité d'intervention feu de
+  forêt composée de 1 VLHR, 2 CCF et 5 personnels.
+action: Utiliser un seul CCF pour alimenter l'établissement et le second CCF pour
+  assurer la pérennité de l'alimentation en personnel et matériel.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  topic:
+  - tactique
+warnings: []

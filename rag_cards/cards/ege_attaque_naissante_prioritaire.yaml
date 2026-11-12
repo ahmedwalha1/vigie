@@ -1,0 +1,28 @@
+id: ege_attaque_naissante_prioritaire
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 92
+  quote: En toutes circonstances, l'attaque massive des feux naissants reste prioritaire
+    sur toute autre forme d'intervention.
+  section: Chapitre 4 - La réponse opérationnelle > 1. La stratégie générale
+kind: rule
+statement: L'attaque massive des feux naissants est prioritaire en toutes circonstances.
+action: Prioriser systématiquement l'attaque massive des feux naissants sur toute
+  autre forme d'intervention.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - anticipation
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  topic:
+  - securite
+  - population
+warnings: []

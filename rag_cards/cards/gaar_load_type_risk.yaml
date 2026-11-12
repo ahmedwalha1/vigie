@@ -1,0 +1,30 @@
+id: gaar_load_type_risk
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 76
+  quote: 'La nature de la charge à emporter : si les risques d''intervention sont
+    élevés, l''emport de produit RLT est systématique.'
+  section: TACTIQUES ET TECHNIQUES > TACTIQUES ET TECHNIQUES > Tactique attaque immédiate
+kind: rule
+statement: Si les risques d'intervention sont élevés, l'emport de produit RLT est
+  systématique.
+action: Emporter systématiquement du produit RLT lorsque les risques d'intervention
+  sont élevés.
+caveats: C'est une obligation systématique dans ces conditions spécifiques.
+needs_local_data:
+- risques d'intervention
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+warnings:
+- 'kind threshold without a number: set to rule'

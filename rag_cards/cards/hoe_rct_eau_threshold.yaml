@@ -1,0 +1,25 @@
+id: hoe_rct_eau_threshold
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 67
+  quote: de l'ordre de 30 m pour des largages de produit RCT et eau
+  section: LE LARGAGE > LE LARGAGE > LARGAGE DE RLT
+kind: threshold
+statement: La Hauteur Optimale d'Efficacité (H.O.E.) est d'environ 30 mètres pour
+  les produits retardants à court terme (RCT) et l'eau.
+action: Le pilote doit ajuster la hauteur de largage vers cette valeur optimale pour
+  ces types spécifiques de charges.
+caveats: Cette valeur est inférieure à celle des RLT et de l'eau seule.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+warnings: []

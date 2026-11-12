@@ -1,0 +1,22 @@
+id: eau_non_repertoriee_zone_libre
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: La zone dégagée doit être laissée libre jusqu'à une heure après le passage
+    du dernier appareil.
+  section: PLANS D’EAU > Mise en œuvre
+kind: rule
+statement: La zone dégagée doit rester libre pendant une durée d'une heure.
+action: ''
+caveats: Cette règle s'applique aux écopages en mer sur plans d'eau non répertoriés.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings: []

@@ -1,0 +1,28 @@
+id: renforts_soutien_medical
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 142
+  quote: Les éléments de soutien médical des colonnes de renfort restent a priori
+    en contact avec leur colonne. En cas de nécessité opérationnelle, ils peuvent
+    se voir confier une autre mission par le COS.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.4. L’engagement
+kind: principle
+statement: Les éléments de soutien médical restent a priori en contact avec leur colonne.
+action: Conférer une autre mission aux éléments de soutien médical uniquement si le
+  COS juge la nécessité opérationnelle.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - commandement
+  - soutien
+warnings: []

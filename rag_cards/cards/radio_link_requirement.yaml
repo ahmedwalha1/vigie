@@ -1,0 +1,28 @@
+id: radio_link_requirement
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 47
+  quote: Si cette liaison est impossible le plein ne peut être fait.
+  section: PÉLICANDROMES
+kind: rule
+statement: La liaison radio entre le chef d'équipe du pélicandrome et les avions sur
+  la fréquence commune pélicandrome prévue à l'Ordre Particulier des Transmissions
+  doit être établie.
+action: Ne pas procéder au plein si la liaison radio n'est pas possible.
+caveats: La liaison se fait à l'aide d'un matériel ergonomiquement adapté (avec un
+  casque) assurant une entière liberté gestuelle.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - equipe
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings: []

@@ -1,0 +1,33 @@
+id: ifm_level_6_threshold
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 45
+  quote: '| 6 | Extrême (E) | La zone est extrêmement sensible. Le niveau de sécheresse
+    est extrême. Le danger d''éclosion est très élevé. Toute cause de feu risque de
+    donner un feu de très forte intensité, se propageant à une vitesse extrêmement
+    rapide.'
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.5. Les indices de danger > 2.5.3. L’indice forêt météo
+kind: threshold
+statement: Lorsque l'indice atteint le niveau 6 (Extrême), la zone est extrêmement
+  sensible et le niveau de sécheresse est extrême.
+action: Anticiper que toute cause de feu risque de donner un feu de très forte intensité
+  se propageant à une vitesse extrêmement rapide.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings:
+- 'condition dropped: threshold air_temperature_c >= 30 not in the quote'
+- 'condition dropped: threshold relative_humidity_pct <= 25 not in the quote'
+- 'condition dropped: value extrême not allowed for fire_danger_level'

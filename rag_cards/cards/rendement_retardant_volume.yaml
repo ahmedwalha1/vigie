@@ -1,0 +1,22 @@
+id: rendement_retardant_volume
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 29
+  quote: 'rendement en volume (%) : 51,3'
+  section: Tracker S2F 4 soutes
+kind: rule
+statement: Le rendement en volume pour le retardant est de 51,3 %.
+action: Prévoir un volume de retardant supérieur au besoin théorique compte tenu du
+  rendement de 51,3 %.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

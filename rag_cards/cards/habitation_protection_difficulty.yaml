@@ -1,0 +1,35 @@
+id: habitation_protection_difficulty
+source:
+  doc: dfci_guide_var_complet
+  page: 14
+  quote: Elle est rendue plus difficile, voire impossible, lorsque les terrains alentour
+    ne sont pas débroussaillés réglementairement.
+  section: 3. SIGNALISATION DES EQUIPEMENTS 4. DISPOSITIF D'OUVERTURE / FERMETURE
+kind: principle
+statement: La protection des habitations devient impossible si les abords ne sont
+  pas débroussaillés selon la réglementation.
+action: Évaluer l'état de la végétation environnante pour déterminer la faisabilité
+  de la sauvegarde des biens.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - population
+  - soutien
+  - fumees
+warnings: []

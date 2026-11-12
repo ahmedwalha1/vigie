@@ -1,0 +1,27 @@
+id: gpcc_composition_sig
+source:
+  doc: ip07_fdf_2026
+  page: 41
+  quote: l'astreinte du système d'information géographique (SIG)
+  section: 4. L’ORGANISATION DU COMMANDEMENT > 4.6 Les procédures de mise en œuvre
+    des postes de commandement
+kind: principle
+statement: L'astreinte du système d'information géographique (SIG) doit être présente
+  dans tout GPCC.
+action: Maintenir l'astreinte SIG active pour le suivi opérationnel.
+caveats: La présence de cette astreinte est une condition sine qua non du déploiement.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - commandement
+warnings: []

@@ -1,0 +1,23 @@
+id: ceiling_limit
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 20
+  quote: pas d'intervention si le plafond 220 m (750 pieds)
+  section: CANADAIR CL 415
+kind: threshold
+statement: L'interdiction d'intervention s'applique lorsque le plafond nuageux est
+  inférieur ou égal à 220 mètres.
+action: Ne pas effectuer d'intervention si le plafond est sous 220 m.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings: []

@@ -1,0 +1,27 @@
+id: abandon_lance_alimentee
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 83
+  quote: ne jamais abandonner une lance alimentée lors du retour à l'engin en cas
+    de fuite
+  section: Chapitre 3 - La sécurité des intervenants > 1. La sécurité collective des
+    équipages 52
+kind: rule
+statement: Ne jamais laisser une lance alimentée sans surveillance lors du retour
+  vers le véhicule en cas de fuite.
+action: Maintenir la lance alimentée sous contrôle immédiat avant tout mouvement de
+  retrait.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - eau
+warnings: []

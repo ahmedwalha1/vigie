@@ -1,0 +1,24 @@
+id: vent_max_op_2
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 37
+  quote: 'Vent nul ou max. : 25 nds (45 km/h)'
+  section: Hercules C130 1/2 vol, level 6
+kind: threshold
+when:
+- term: wind_speed_kmh
+  op: '>'
+  value: 45
+statement: Le vent doit être nul ou inférieur à 25 nœuds.
+action: Ne pas effectuer de largage si le vent dépasse 25 nœuds.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+status: reviewed

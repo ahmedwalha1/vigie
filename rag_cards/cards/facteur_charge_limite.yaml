@@ -1,0 +1,24 @@
+id: facteur_charge_limite
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 24
+  quote: Limité à 3,17 G en lisse et 2 G volets sortis.
+  section: BE 200
+kind: threshold
+statement: Le facteur de charge ne doit pas dépasser 3,17 G en vol lisse ni 2 G avec
+  les volets sortis.
+action: Respecter strictement la limite de 3,17 G en lisse et 2 G avec volets sortis.
+caveats: Attention aux interventions effectuées sous le vent des reliefs (rabattants
+  et cisaillements de vent).
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+  - meteo
+warnings: []

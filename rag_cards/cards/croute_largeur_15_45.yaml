@@ -1,0 +1,24 @@
+id: croute_largeur_15_45
+source:
+  doc: dfci_guide_var_complet
+  page: 37
+  quote: La largeur du débroussaillement sera de 50 m minimum.
+  section: '2. IMPLANTATION : > 2.2 EN TERRAIN ACCIDENTE'
+kind: threshold
+statement: La largeur du débroussaillement doit être d'au moins 50 mètres.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+warnings: []

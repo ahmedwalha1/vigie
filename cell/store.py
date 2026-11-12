@@ -18,8 +18,9 @@ from typing import Any, Literal
 import geopandas as gpd
 from pydantic import BaseModel, Field, field_validator
 
+from cell.config import data_dir
 from cell.incident.spread import SpreadMetrics
-from cell.incident.toa import ToAGrid, export_toa_geotiff
+from cell.incident.toa import ToAGrid
 from cell.incident.validate import ValidatedIncident
 
 HEX32_REGEX = re.compile(r"^[0-9a-f]{32}$")
@@ -62,11 +63,7 @@ class Incident(BaseModel):
     @field_validator("id")
     @classmethod
     def validate_id_hex32(cls, v: str) -> str:
-        if not isinstance(v, str) or not HEX32_REGEX.match(v):
-            raise InvalidIncidentIdError(
-                f"Incident ID '{v}' is invalid: must be exactly 32 lowercase hexadecimal characters."
-            )
-        return v
+        return validate_incident_id(v)
 
 
 def validate_incident_id(incident_id: str) -> str:
@@ -106,8 +103,7 @@ class IncidentStore:
 
     def __init__(self, base_dir: Path | str | None = None) -> None:
         if base_dir is None:
-            data_root = os.environ.get("CELL_DATA_DIR", "data")
-            self.base_dir = Path(data_root) / "incidents"
+            self.base_dir = data_dir() / "incidents"
         else:
             self.base_dir = Path(base_dir)
         self.base_dir.mkdir(parents=True, exist_ok=True)
@@ -253,7 +249,7 @@ class IncidentStore:
         """Save ToA raster to incident's toa.tif."""
         inc_dir = self._resolve_dir(incident_id)
         out_path = inc_dir / "toa.tif"
-        export_toa_geotiff(grid, out_path)
+        grid.save_geotiff(out_path)
         return out_path
 
     def get_toa_path(self, incident_id: str) -> Path | None:

@@ -1,0 +1,22 @@
+id: eg_conditions_favorables_2
+source:
+  doc: dfci_guide_var_complet
+  page: 42
+  quote: les espèces animales ont en général le réflexe de fuite, et les espèces végétales
+    protégées appartiennent le plus souvent à la strate herbacée
+  section: 1. PRESERVATION DES ESPECES PROTEGEES
+kind: principle
+statement: Les espèces animales possèdent généralement un réflexe de fuite.
+action: ''
+caveats: Ceci ne s'applique pas aux exceptions comme la Tortue d'Hermann.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic: []
+warnings: []

@@ -1,0 +1,30 @@
+id: aero_officer_safety_weather
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 110
+  quote: '- la météo locale (vent au sol) ;'
+  section: D’INVESTIGATION
+kind: rule
+statement: L'officier aéro doit renseigner sur la météo locale, notamment le vent
+  au sol.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+  - commandement
+  - transmissions
+warnings:
+- 'condition dropped: threshold wind_speed_kmh <= 10 not in the quote'
+- 'condition dropped: threshold wind_gust_kmh <= 20 not in the quote'
+- 'spec-sheet line (short quote without a verb): low review priority'

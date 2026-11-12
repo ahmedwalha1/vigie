@@ -1,0 +1,22 @@
+id: rendement_retardant_surface
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 29
+  quote: 'rendement en surface (%) : 30,4'
+  section: Tracker S2F 4 soutes
+kind: rule
+statement: Le rendement en surface pour le retardant est de 30,4 %.
+action: Prévoir une application de surface supérieure au besoin théorique compte tenu
+  du rendement de 30,4 %.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

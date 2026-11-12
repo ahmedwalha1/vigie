@@ -1,0 +1,26 @@
+id: indicateur_percentage_maaitrise
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 149
+  quote: Ce code couleur permet de mieux appréhender l'évolution du sinistre, il est
+    complété par un chiffre indiquant le pourcentage de maîtrise d'un feu.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 4. La gestion des
+    feux complexes > 4.2. Vers une agilité des structures de commandement > 4.2.2.
+    Une représentation différente du sinistre
+kind: rule
+statement: L'indicateur de pourcentage de maîtrise doit être affiché en complément
+  du code couleur.
+action: Afficher le pourcentage de maîtrise du feu pour quantifier l'état du sinistre.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - commandement
+warnings: []

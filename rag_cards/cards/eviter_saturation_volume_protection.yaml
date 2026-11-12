@@ -1,0 +1,31 @@
+id: eviter_saturation_volume_protection
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 101
+  quote: Dans le cas d'un engagement massif d'aéronefs de différents types, il faut
+    éviter la saturation du volume de protection et assurer la séparation de ces moyens
+    en fixant des points d'attente en dehors de la zone d'intervention, ou par étagement
+    en altitude des différentes norias.
+  section: LA ZONE DE PROTECTION
+kind: rule
+statement: En cas d'engagement massif d'aéronefs de différents types, il faut éviter
+  la saturation du volume de protection.
+action: Assurer la séparation des moyens en fixant des points d'attente en dehors
+  de la zone d'intervention ou par étagement en altitude des différentes norias.
+caveats: Cette règle s'applique spécifiquement aux engagements massifs impliquant
+  plusieurs types d'aéronefs.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

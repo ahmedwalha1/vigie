@@ -6,13 +6,11 @@ Provides utilities for inspecting configuration, building caches, and testing.
 from __future__ import annotations
 
 import json
-import os
-from pathlib import Path
 
 import click
 import yaml
 
-from cell.config import compute_config_hash, load_config
+from cell.config import compute_config_hash, dept_cache_path, load_config
 
 
 @click.group()
@@ -106,9 +104,8 @@ def build_cache(dept: str, step: str, force: bool) -> None:
         click.echo(f"Building road graph cache for département {dept}...")
         from cell.layers.roadgraph import build_road_graph_cache
 
-        data_root = os.environ.get("CELL_DATA_DIR", "data")
-        roads_file = Path(data_root) / "cache" / str(dept) / "osm" / "roads.gpkg"
-        bldg_file = Path(data_root) / "cache" / str(dept) / "osm" / "buildings.gpkg"
+        roads_file = dept_cache_path(dept) / "osm" / "roads.gpkg"
+        bldg_file = dept_cache_path(dept) / "osm" / "buildings.gpkg"
 
         if not roads_file.exists():
             click.echo("  roads.gpkg missing, building OSM cache first...")
@@ -134,9 +131,8 @@ def build_cache(dept: str, step: str, force: bool) -> None:
         click.echo(f"Building WUI cache for département {dept}...")
         from cell.layers.wui import build_wui_cache
 
-        data_root = os.environ.get("CELL_DATA_DIR", "data")
-        bldg_file = Path(data_root) / "cache" / str(dept) / "osm" / "buildings.gpkg"
-        fuel_file = Path(data_root) / "cache" / str(dept) / "fuel" / "continuity.gpkg"
+        bldg_file = dept_cache_path(dept) / "osm" / "buildings.gpkg"
+        fuel_file = dept_cache_path(dept) / "fuel" / "continuity.gpkg"
 
         if not bldg_file.exists():
             click.echo("  buildings.gpkg missing, building OSM cache first...")

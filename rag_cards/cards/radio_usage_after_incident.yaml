@@ -1,0 +1,22 @@
+id: radio_usage_after_incident
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 103
+  quote: les intervenants limitent l'utilisation de la radio pour laisser la fréquence
+    au pilote de l'aéronef en difficulté.
+  section: AUX DIFFÉRENTES PANNES
+kind: rule
+statement: En cas d'accident ou d'incident grave d'aéronef, les intervenants doivent
+  limiter l'utilisation de la radio.
+action: Laisser la fréquence disponible au pilote de l'aéronef en difficulté.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

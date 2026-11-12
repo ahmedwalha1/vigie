@@ -1,0 +1,31 @@
+id: presentation_interval_threshold
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 74
+  quote: Mieux vaut des présentations individuelles échelonnées régulièrement dans
+    le temps que des arrivées massives (3/4 minutes semblent correctes et permettent
+    une bonne observation du dernier largage, la visualisation des nouveaux repères
+    frontaux et latéraux, éventuellement des mises en vitesse du DRAGON pour récupération
+    des paramètres de température, etc...).
+  section: LE LARGAGE > LE LARGAGE > Largage monitoré
+kind: threshold
+statement: Les présentations individuelles échelonnées régulièrement sont préférables
+  aux arrivées massives avec un intervalle de 3/4 minutes.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - anticipation
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings: []

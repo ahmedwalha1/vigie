@@ -1,0 +1,30 @@
+id: surface_fire_equipment_risk
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 64
+  quote: Il ne faut pas oublier le risque de propagation du sinistre aux engins agricoles
+    qui peuvent contenir de grande quantité de carburant et d'huile hydraulique nécessitant
+    la mise en œuvre de moyens de production de mousse.
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.2.
+    Les différents types de feux > 1.2.2. Les feux de surface
+kind: rule
+statement: Les engins agricoles contenant de grandes quantités de carburant et d'huile
+  hydraulique sont à risque de propagation du sinistre.
+action: Mettre en œuvre des moyens de production de mousse pour traiter les engins
+  agricoles impliqués dans le feu.
+caveats: Ce risque est accru lors de feux de surfaces agricoles ou de chaumes non
+  broyés.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

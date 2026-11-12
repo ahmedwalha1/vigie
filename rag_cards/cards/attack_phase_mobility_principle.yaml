@@ -1,0 +1,32 @@
+id: attack_phase_mobility_principle
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 7
+  quote: Le dispositif déployé doit conserver une certaine mobilité et rapidité de
+    déplacement (liberté d'accès, établissements etc) afin de s'adapter à l'évolution
+    du sinistre.
+  section: La Marche Générale des Opérations
+kind: principle
+statement: Le dispositif opérationnel doit maintenir une mobilité et une rapidité
+  de déplacement pour s'adapter à l'évolution du sinistre.
+action: Garantir la liberté d'accès aux établissements et au personnel.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - site
+  - anticipation
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - vegetation
+  - population
+  - commandement
+warnings: []

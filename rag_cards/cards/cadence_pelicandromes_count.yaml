@@ -1,0 +1,28 @@
+id: cadence_pelicandromes_count
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 73
+  quote: La gestion des cadences de largages pendant toute la durée de l'intervention
+    est importante et implique l'activation simultanée de DEUX sinon TROIS pélicandromes.
+  section: LE LARGAGE > LE LARGAGE > Largage monitoré
+kind: rule
+statement: Lorsque la gestion des cadences de largages est activée, il faut impliquer
+  l'activation simultanée de deux ou trois pélicandromes.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - anticipation
+  phase:
+  - feu_etabli
+  - maitrise
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings: []

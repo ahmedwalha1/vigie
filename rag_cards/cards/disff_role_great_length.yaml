@@ -1,0 +1,31 @@
+id: disff_role_great_length
+source:
+  doc: ip07_fdf_2026
+  page: 29
+  quote: Parfaire l'extinction à la suite du travail des moyens aériens
+  section: 3. LA LUTTE > 3.4 Le détachement d’intervention spécialisée feux de forêts
+    – DISFF
+kind: rule
+statement: Le DISFF parifie l'extinction à la suite du travail des moyens aériens.
+action: ''
+caveats: La manœuvre d'établissement de grande longueur et/ou sur des pentes à fort
+  dénivelé se fait avec l'appui d'un GIFF affecté spécifiquement pour cette manœuvre
+  par le COS.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - equipe
+  - groupe
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - surveillance
+  topic:
+  - tactique
+  - commandement
+warnings: []

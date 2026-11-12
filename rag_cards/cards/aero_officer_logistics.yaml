@@ -1,0 +1,27 @@
+id: aero_officer_logistics
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 110
+  quote: '- suit le soutien logistique des appareils en liaison avec le responsable
+    de la coordination aérienne ;'
+  section: D’INVESTIGATION
+kind: rule
+statement: L'officier aéro doit suivre le soutien logistique des appareils.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+  - commandement
+  - transmissions
+warnings: []

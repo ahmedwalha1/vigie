@@ -1,0 +1,23 @@
+id: gaar_relay_potential_c130
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: C130 Hercules = 3 H 30
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: threshold
+statement: Le potentiel de l'avion C130 Hercules (du décollage à l'atterrissage) est
+  de 3 heures et 30 minutes.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

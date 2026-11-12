@@ -1,0 +1,24 @@
+id: structural_limit_rest
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 30
+  quote: l'avion ne peut se reposer avec sa charge qu'après s'être délesté d'une soute
+    ou après un certain temps de vol
+  section: FOKKER 27
+kind: principle
+statement: L'avion ne doit pas se poser avec sa charge complète sans avoir préalablement
+  délesté une soute.
+action: Délester au moins une soute avant toute tentative de pose avec charge.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings: []

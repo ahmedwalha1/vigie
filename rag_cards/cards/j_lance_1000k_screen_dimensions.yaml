@@ -1,0 +1,25 @@
+id: j_lance_1000k_screen_dimensions
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 30
+  quote: Celle alimentée par un tuyau souple DN 70, débitant 1000 l/mm, permet de
+    créer un écran d'environ 10 mètres de hauteur et 30 mètres de largeur
+  section: CHAPITRE 1 - Les matériels et les moyens de lutte > 4. Les différents matériels
+    utilisés lors des opérations de lutte > 4.1. Les lances
+kind: rule
+statement: Une lance queue de paon alimentée par un tuyau souple DN 70 et débitant
+  1000 litres par minute crée un écran d'environ 10 mètres de hauteur et 30 mètres
+  de largeur.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - tactique
+warnings: []

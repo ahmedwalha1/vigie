@@ -1,0 +1,33 @@
+id: gincff_equipment_handover
+source:
+  doc: ip07_fdf_2026
+  page: 36
+  quote: 'Le chef de salle opérationnelle remet au chef GINCFF EXTRA : la sacoche
+    GINCFF EXTRA (sacoche colonne extra) et le matériel prévu à cet effet, une somme
+    d''argent en liquide pour les dépenses annexes (régie d''avance délivrée par le
+    chef GSO ou son représentant).'
+  section: '1 élément de soutien composé de : > 3.8 Les groupes incendie feux de forêts
+    EXTRA – GINCFF'
+kind: rule
+statement: Le chef de salle opérationnelle doit remettre au chef GINCFF EXTRA la sacoche
+  colonne extra et le matériel prévu à cet effet.
+action: Délivrer une somme d'argent en liquide pour les dépenses annexes, via une
+  régie d'avance délivrée par le chef GSO ou son représentant.
+caveats: Ces éléments sont requis avant le déploiement du groupe.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - surveillance
+  topic:
+  - vegetation
+  - soutien
+warnings: []

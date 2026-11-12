@@ -1,0 +1,43 @@
+id: egm_feu_mega_paradigme
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 149
+  quote: Le traitement des E méga-feux F engendra certainement un changement de paradigme
+    dans certains aspects de l'école française de la lutte contre les feux de forêts
+    et d'espaces naturels.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 4. La gestion des
+    feux complexes > 4.2. Vers une agilité des structures de commandement > 4.2.3.
+    La dimension internationale de l’action opérationnelle
+kind: principle
+statement: Le traitement des méga-feux engendre un changement de paradigme dans l'école
+  française de la lutte contre les feux.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - maitrise
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - feux_tactiques
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - vegetation
+  - interface
+  - commandement
+  - soutien
+  - electricite
+warnings: []

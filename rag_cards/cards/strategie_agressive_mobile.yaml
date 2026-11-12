@@ -1,0 +1,24 @@
+id: strategie_agressive_mobile
+source:
+  doc: guide_strategie_generale
+  page: 13
+  quote: C'est une stratégie plus agressive et plus mobile que le commandant des opérations
+    de secours et le CODIS doivent privilégier dans leur choix.
+  section: 3. LIMITER LES DEVELOPPEMENTS CATASTROPHIQUES > 3.1. L'EFFICACITE DE LA
+    LUTTE
+kind: principle
+statement: Le commandant des opérations de secours et le CODIS doivent privilégier
+  une stratégie plus agressive et plus mobile.
+action: Choisir cette approche pour casser ou désorganiser la propagation du feu.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - alerte_engagement
+  - feu_etabli
+  topic: []
+warnings: []

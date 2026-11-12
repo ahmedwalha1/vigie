@@ -1,0 +1,28 @@
+id: helicopter_alert_hours
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 15
+  quote: Pour répondre au mieux à l'exigence de la rapidité d'intervention en mission
+    de secours, une permanence est assurée sur toutes les bases ou détachements d'hélicoptères
+    de 09 h. 00 à l'heure du coucher du soleil (pour au moins un équipage).
+  section: Les détachements d’avion > Hélicoptères
+kind: rule
+statement: Assurer une permanence minimale d'un équipage sur les bases d'hélicoptères
+  entre 09 h et le coucher du soleil.
+action: Maintenir la disponibilité opérationnelle des hélicoptères dans les horaires
+  définis.
+caveats: L'équipage d'alerte reste joignable en dehors de ces horaires.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - moyens_aeriens
+  - vegetation
+warnings: []

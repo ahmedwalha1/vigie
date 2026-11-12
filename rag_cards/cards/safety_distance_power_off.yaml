@@ -1,0 +1,26 @@
+id: safety_distance_power_off
+source:
+  doc: ip07_fdf_2026
+  page: 17
+  quote: En particulier, une distance de sécurité de 5 ou 10m par rapport aux lignes
+    devra toujours être conservée, même après leur mise hors tension
+  section: 1. LA SECURITÉ > 1.7 Les lignes électriques, voies routières et ferroviaires
+    > 1.7.1 Les interventions à proximité de lignes électriques
+kind: threshold
+statement: Une distance de sécurité de 5 mètres à 10 mètres doit être conservée par
+  rapport aux lignes électriques.
+action: Respecter systématiquement la distance de sécurité de 5 à 10 mètres par rapport
+  aux lignes, même après leur mise hors tension.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - electricite
+warnings: []

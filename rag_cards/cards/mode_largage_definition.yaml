@@ -1,0 +1,27 @@
+id: mode_largage_definition
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 78
+  quote: le mode de largage doit être défini en fonction de la nature de la végétation,
+    de l'importance du foyer et de l'intensité du vent.
+  section: MODES DE LARGAGES > MODES DE LARGAGES
+kind: principle
+statement: Le mode de largage dépend de la nature de la végétation, de l'importance
+  du foyer et de l'intensité du vent.
+action: Définir le mode de largage en fonction des paramètres environnementaux et
+  tactiques.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase:
+  - attaque
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings: []

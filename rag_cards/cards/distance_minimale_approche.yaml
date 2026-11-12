@@ -1,0 +1,22 @@
+id: distance_minimale_approche
+source:
+  doc: dfci_guide_var_complet
+  page: 16
+  quote: Il lui est donc impossible de s'approcher à moins de 25 m d'un tel front
+    de feu.
+  section: 1. UNE NÉCESSITÉ INCONTOURNABLE
+kind: threshold
+statement: Les personnels équipés ne peuvent pas s'approcher à moins de 25 mètres
+  d'un tel front de feu.
+action: Maintenir une distance minimale de 25 mètres par rapport au front de feu sous
+  les conditions décrites.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic: []
+warnings: []

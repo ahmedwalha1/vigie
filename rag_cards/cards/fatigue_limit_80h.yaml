@@ -1,0 +1,31 @@
+id: fatigue_limit_80h
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 57
+  quote: La limitation de 80 heures étant atteinte, l'intéressé bénéficie d'un repos
+    d'au moins 4 jours.
+  section: MISE EN PLACE DU DISPOSITIF PRÉVENTIF AÉRIEN
+kind: threshold
+statement: Le cumul des heures de vol par les personnels navigants ne doit pas dépasser
+  80 heures.
+action: Imposer un repos obligatoire d'au moins 4 jours dès que la limite de 80 heures
+  est atteinte.
+caveats: Une dérogation individuelle peut être accordée par le Commandant de la Base
+  en cas de situation exceptionnelle.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - anticipation
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - meteo
+  - commandement
+  - soutien
+warnings: []

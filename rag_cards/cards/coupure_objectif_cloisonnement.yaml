@@ -1,0 +1,28 @@
+id: coupure_objectif_cloisonnement
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 23
+  quote: Elles ont pour objectifs de faciliter l'accès, la circulation et l'engagement
+    des moyens de lutte et elles permettent le cloisonnement des massifs
+  section: 6 Coupures de combustibles > 6.2.1 Les coupures de combustible
+kind: rule
+statement: Les coupures de combustible doivent permettre le cloisonnement des massifs.
+action: Utiliser les coupures pour isoler les zones forestières afin de faciliter
+  l'accès, la circulation et l'engagement des moyens.
+caveats: Ces ouvrages ne concernent généralement qu'un faible pourcentage de la superficie
+  forestière (moins de 10%).
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - securite
+  - pistes_dfci
+  - vegetation
+warnings: []

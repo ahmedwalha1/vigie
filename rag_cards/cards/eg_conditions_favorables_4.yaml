@@ -1,0 +1,22 @@
+id: eg_conditions_favorables_4
+source:
+  doc: dfci_guide_var_complet
+  page: 42
+  quote: on veillera donc à ce que les travaux n'impactent pas la partie superficielle
+    du sol
+  section: 1. PRESERVATION DES ESPECES PROTEGEES
+kind: rule
+statement: Les travaux doivent ne pas impacter la partie superficielle du sol.
+action: Vérifier que le broyeur utilisé ne travaille pas trop bas.
+caveats: Ceci s'applique aux interventions classiques de débroussaillage.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic: []
+warnings: []

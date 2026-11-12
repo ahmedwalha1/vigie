@@ -1,0 +1,24 @@
+id: rotation_duration_classification
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 80
+  quote: faible < 15 mn ; moyenne 15 à 30 mn ; longue > 30 mn.
+  section: CHOIX TACTIQUES > CHOIX TACTIQUES > Choix du produit ( voir tableau)
+kind: threshold
+statement: La durée de la rotation est classée en faible (<15 minutes), moyenne (15
+  à 30 minutes) et longue (>30 minutes).
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - commandement
+warnings:
+- 'condition dropped: fire_arrival_min: the quote does not mention it'
+- 'condition dropped: fire_arrival_min: the quote does not mention it'

@@ -1,0 +1,38 @@
+id: giff_threshold_3_units
+source:
+  doc: ip07_fdf_2026
+  page: 89
+  quote: Suppression de la notion que le GIL complètera le dispositif préventif dès
+    lors que l'évaluation des dangers conduit à mobiliser 3 GIFF ou plus
+  section: Défavorable 
+kind: threshold
+statement: Le dispositif préventif est activé par le GIL lorsque l'évaluation des
+  dangers conduit à mobiliser 3 GIFF ou plus.
+action: ''
+caveats: La notion de seuil de 3 unités a été supprimée.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - equipe
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - commandement
+  - transmissions
+  - soutien
+warnings: []

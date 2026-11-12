@@ -1,0 +1,26 @@
+id: pfi_equipment_compliance
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 37
+  quote: 'L''ensemble des intervenants doit : porter les équipements de protection
+    individuelle définis par le chef de détachement'
+  section: 1. La sécurité individuelle
+kind: rule
+statement: Tous les intervenants doivent porter les équipements de protection individuelle
+  définis par le chef de détachement.
+action: Vérifier que chaque personnel porte son équipement avant d'intervenir sur
+  le terrain.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - soutien
+  - fumees
+warnings: []

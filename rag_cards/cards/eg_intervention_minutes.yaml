@@ -1,0 +1,30 @@
+id: eg_intervention_minutes
+source:
+  doc: guide_strategie_generale
+  page: 11
+  quote: L’intervention doit être faite dans les premières minutes pour avoir les
+    meilleures chances de succès.
+  section: 2. MAITRISER LES ECLOSIONS AU STADE INITIAL > 2.2. L'ATTAQUE DES FEUX NAISSANTS
+kind: rule
+statement: L'intervention doit être effectuée dans les premières minutes pour avoir
+  les meilleures chances de succès.
+action: ''
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - commandement
+warnings:
+- 'condition dropped: fire_arrival_min: the quote does not mention it'
+- 'kind threshold without a number: set to rule'

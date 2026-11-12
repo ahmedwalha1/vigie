@@ -1,0 +1,27 @@
+id: cos_posture_tactics_elements
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 123
+  quote: Les idées de manœuvre liées aux objectifs doivent tenir compte de la confrontation
+    des éléments favorables et défavorables
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 1. Le commandement
+    des opérations de secours > 1.2. La posture du chef
+kind: rule
+statement: Les idées de manœuvre doivent tenir compte de la confrontation des éléments
+  favorables et défavorables.
+action: Tenir compte des éléments favorables et défavorables pour définir les tactiques.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  - colonne
+  - site
+  phase: []
+  topic:
+  - tactique
+  - commandement
+warnings: []

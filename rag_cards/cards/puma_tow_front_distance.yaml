@@ -1,0 +1,25 @@
+id: puma_tow_front_distance
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 46
+  quote: ( 30 m)
+  section: PUMA > Consignes
+kind: threshold
+statement: Pour le remorquage en mer, un remorqueur doit être positionné sur l'avant
+  à une distance de 30 mètres.
+action: ''
+caveats: Cela s'applique également à la présence d'un autre remorqueur sur l'arrière
+  à 50 mètres.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings:
+- 'condition dropped: water_point_distance_m: the quote does not mention it'
+- 'spec-sheet line (short quote without a verb): low review priority'

@@ -1,0 +1,27 @@
+id: gaar_preventive_deployment
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: Le CIRCOSC ( le CCASC en Corse) en liaison avec le ou les CODIS, la BASC
+    ou les détachements concernés met préventivement en vol, des avions bombardiers
+    d'eau, généralement chargés avec du retardant, avec mission d'effectuer une investigation
+    sur toute fumée suspecte et d'intervenir si besoin est.
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: rule
+statement: Le CIRCOSC, le CCASC (en Corse), les CODIS, la BASC ou les détachements
+  concernés doivent mettre préventivement en vol des avions bombardiers d'eau chargés
+  de retardant.
+action: Déclencher une mission GAAR pour l'investigation de toute fumée suspecte et
+  l'intervention si nécessaire.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings: []

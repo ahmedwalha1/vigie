@@ -1,0 +1,30 @@
+id: wind_limit_takeoff_landing
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 20
+  quote: Vent traversier maximal 40 km/h (terrestre) et 22 km/h (hydravion)
+  section: CANADAIR CL 415
+kind: threshold
+when:
+- term: wind_speed_kmh
+  op: '>'
+  value: 40
+statement: Le vent traversier ne doit pas dépasser 40 km/h pour les aéronefs terrestres
+  ni 22 km/h pour les hydravions.
+action: Annuler le décollage ou l'atterrissage si la vitesse du vent transversal dépasse
+  ces limites.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+needs_local_data:
+- crosswind
+status: reviewed

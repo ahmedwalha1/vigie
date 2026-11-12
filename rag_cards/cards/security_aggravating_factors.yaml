@@ -1,0 +1,25 @@
+id: security_aggravating_factors
+source:
+  doc: ip07_fdf_2026
+  page: 8
+  quote: Les dangers dans un contexte de fumées, de relief accidenté, d'un sinistre
+    bénin d'aspect trompeur, de pistes ou impasses difficiles, de vallons profonds
+    et boisés, de « rouleaux » de vents changeants sont autant d'éléments aggravants
+    et dangereux souvent mal appréciés dans l'émulation de l'action par les intervenants.
+  section: 1. LA SECURITÉ > 1.1 Généralités
+kind: rule
+statement: Les dangers liés aux fumées, au relief accidenté, aux sinistres bénins
+  trompeurs, aux impasses, aux vallons profonds/boisés et aux vents changeants sont
+  des éléments aggravants souvent mal appréciés.
+action: Veiller en permanence à ces dangers spécifiques lors de l'intervention.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

@@ -1,0 +1,23 @@
+id: warning_light_usage_non_urgent
+source:
+  doc: ip07_fdf_2026
+  page: 8
+  quote: Hors urgence, seuls les feux de croisement doivent être actionnés.
+  section: 1. LA SECURITÉ > 1.2 La sécurité collective > 1.2.1 Pendant le trajet
+kind: rule
+statement: Seuls les feux de croisement doivent être actionnés hors urgence.
+action: Ne pas utiliser d'avertisseurs spéciaux ni de gyrophares lors d'un simple
+  transit.
+caveats: Un simple transit pour rejoindre un point de regroupement ne présente pas
+  de degré d'urgence.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

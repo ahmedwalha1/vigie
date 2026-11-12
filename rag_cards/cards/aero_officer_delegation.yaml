@@ -1,0 +1,29 @@
+id: aero_officer_delegation
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 110
+  quote: Elle est confiée, à l'initiative du COS, ou sur demande du CODIS ou du CIRCOSC
+    concerné, à un cadre sapeur-pompier qui agit par délégation du COS et en application
+    de ses instructions.
+  section: D’INVESTIGATION
+kind: rule
+statement: La mission d'officier aéro est confiée à un cadre sapeur-pompier par délégation
+  du COS.
+action: Le cadre doit agir conformément aux instructions du COS.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+  - commandement
+  - transmissions
+warnings: []

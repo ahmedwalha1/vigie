@@ -1,0 +1,25 @@
+id: evolution_pneumatique_degradation
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 72
+  quote: Une exposition prolongée à la chaleur (même d'intensité modérée) peut provoquer
+    des réactions chimiques diminuant de façon irréversible les propriétés mécaniques
+    du pneumatique.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 3. Les règles d’évolution
+    en terrain accidenté
+kind: rule
+statement: Une exposition prolongée à la chaleur, même d'intensité modérée, diminue
+  de façon irréversible les propriétés mécaniques du pneumatique.
+action: Garder à l'esprit ce phénomène de dégradation thermique lorsque les moyens
+  se situent dans la zone brulée.
+caveats: La dégradation est causée par des réactions chimiques et est permanente.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic: []
+warnings: []

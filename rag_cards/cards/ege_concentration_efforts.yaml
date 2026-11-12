@@ -1,0 +1,32 @@
+id: ege_concentration_efforts
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 92
+  quote: L'efficacité de la lutte en privilégiant, lorsque cela est possible, une
+    stratégie mobile, agressive et une concentration des efforts à un moment et un
+    endroit donnés, où l'action massive et combinée des moyens terrestres et aériens
+    aura un impact sur la propagation de l'incendie.
+  section: Chapitre 4 - La réponse opérationnelle > 1. La stratégie générale
+kind: rule
+statement: Privilégier une stratégie mobile, agressive et une concentration des efforts
+  à un moment et un endroit donnés pour que l'action massive et combinée ait un impact
+  sur la propagation.
+action: Concentrer les efforts terrestres et aériens massivement à un moment et un
+  endroit donnés.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - anticipation
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  topic:
+  - securite
+  - population
+warnings: []

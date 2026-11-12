@@ -1,0 +1,24 @@
+id: maitriser_feu_special_cases
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 105
+  quote: Les souches et fumerolles dans le brûlé sont traitées de la même manière.
+    La totalité des lisières est noyée.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.1. Les stades de la phase d’attaque
+kind: rule
+statement: Les souches et fumerolles dans le brûlé doivent être traitées comme les
+  points incandescents.
+action: Noyer la totalité des lisières en incluant les souches et fumerolles.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  - surveillance
+  topic: []
+warnings: []

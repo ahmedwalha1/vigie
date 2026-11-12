@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-from cell.config import load_config
+from cell.config import data_dir, load_config
 
 OPEN_METEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 OPEN_METEO_ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
@@ -124,8 +124,7 @@ class WeatherClient:
         offline: bool = False,
     ) -> None:
         if cache_dir is None:
-            data_root = os.environ.get("CELL_DATA_DIR", "data")
-            self.cache_dir = Path(data_root) / "cache" / "weather"
+            self.cache_dir = data_dir() / "cache" / "weather"
         else:
             self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -330,7 +329,8 @@ def build_weather_object(
             "start_date": t0_date_str,
             "end_date": tend_date_str,
         }
-        res = client.fetch(OPEN_METEO_FORECAST_URL, forecast_params)
+        past = t_end < datetime.datetime.now(datetime.UTC) - datetime.timedelta(days=cfg.thresholds.weather.archive_after_days)
+        res = client.fetch(OPEN_METEO_ARCHIVE_URL if past else OPEN_METEO_FORECAST_URL, forecast_params)
         forecast_resp = res.get("response", res)
         cache_hit = bool(res.get("_cache_hit", False))
         fetched_at = res.get("_fetched_at") or datetime.datetime.now(datetime.UTC).isoformat()

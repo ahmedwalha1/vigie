@@ -1,0 +1,28 @@
+id: propagation_wind_strength_factor
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 39
+  quote: Plus le vent sera violent, plus l'axe de propagation du sinistre sera influencé,
+    plus le feu sera rapide.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.3. La météorologie > 2.3.3. Le vent
+kind: principle
+statement: Plus la violence du vent est grande, plus l'axe de propagation et la rapidité
+  du feu sont accentués.
+action: ''
+caveats: Le feu devient alors un feu F wind driven G où le vent est le facteur principal.
+needs_local_data:
+- Violence du vent
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+warnings:
+- 'condition dropped: threshold wind_speed_kmh >= 0 not in the quote'

@@ -1,0 +1,28 @@
+id: phase_attack_fire_fixation_conditions
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 104
+  quote: 'Les conditions à réunir pour fixer le feu passent par : des moyens suffisants
+    ; des aménagements adaptés (pistes et points d’eau DFCI, zones d’appui à la lutte
+    …) ; un positionnement des moyens en lien avec la cinétique du feu.'
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque
+kind: rule
+statement: 'Les conditions à réunir pour fixer le feu sont : des moyens suffisants,
+  des aménagements adaptés et un positionnement des moyens en lien avec la cinétique
+  du feu.'
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  topic:
+  - tactique
+  - pistes_dfci
+  - commandement
+warnings: []

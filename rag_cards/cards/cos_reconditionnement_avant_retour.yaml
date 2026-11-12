@@ -1,0 +1,25 @@
+id: cos_reconditionnement_avant_retour
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 87
+  quote: De même, cette période de reconditionnement est nécessaire après le désengagement
+    d'un détachement et avant son transit retour.
+  section: Chapitre 3 - La sécurité des intervenants > 4. La sécurité lors des déplacements
+kind: rule
+statement: Une période de reconditionnement est nécessaire après le désengagement
+  d'un détachement et avant son transit retour.
+action: Organiser un temps de repos pour les équipes lors du retour après la fin de
+  leur mission.
+caveats: Ce principe s'applique également aux transits routiers faisant partie du
+  dispositif opérationnel.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

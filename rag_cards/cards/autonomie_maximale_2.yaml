@@ -1,0 +1,24 @@
+id: autonomie_maximale_2
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 44
+  quote: maximale = jusqu'à 6 h 00
+  section: PUMA
+kind: threshold
+statement: L'autonomie maximale est de jusqu'à 6 heures.
+action: Ne pas planifier de mission dont la durée dépasse 6 heures sans retour au
+  sol ou réapprovisionnement.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

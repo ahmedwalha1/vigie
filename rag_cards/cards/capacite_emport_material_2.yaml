@@ -1,0 +1,21 @@
+id: capacite_emport_material_2
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 42
+  quote: INTERNE en MATÉRIEL = 250 kg.
+  section: DAUPHIN
+kind: threshold
+statement: La capacité d'emport interne en matériel est de 250 kilogrammes.
+action: Ne pas dépasser une charge interne de 250 kg pour le matériel.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

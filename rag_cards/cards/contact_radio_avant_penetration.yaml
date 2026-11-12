@@ -1,0 +1,31 @@
+id: contact_radio_avant_penetration
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 101
+  quote: 'Tout avion ou hélicoptère d''intervention arrivant en vue du feu doit, avant
+    de pénétrer le volume de protection, avoir établi un contact radio et obtenu des
+    informations sur la présence d''autres appareils avec : - le COS / AÉRO sur fréquence
+    AIR/SOL, - le Coordinateur (commandant de bord, chef de noria ou ICARE) sur la
+    fréquence AIR/AIR affectée au sinistre.'
+  section: LA ZONE DE PROTECTION
+kind: rule
+statement: Tout avion ou hélicoptère d'intervention doit établir un contact radio
+  et obtenir des informations avant de pénétrer le volume de protection.
+action: Obtenir les informations du COS/AÉRO sur la fréquence AIR/SOL et du Coordinateur
+  sur la fréquence AIR/AIR affectée au sinistre.
+caveats: Cette procédure s'applique à tous les aéronefs arrivant en vue du feu.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

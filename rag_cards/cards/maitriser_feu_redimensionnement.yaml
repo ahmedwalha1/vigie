@@ -1,0 +1,27 @@
+id: maitriser_feu_redimensionnement
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 106
+  quote: En fonction de l'étendue du sinistre, il conviendra de privilégier les zones
+    susceptibles de générer une reprise de feu, car toutes les surfaces ne pourront
+    faire l'objet d'un noyage. C'est dans cette phase que le dispositif pourra être
+    redimensionné.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.1. Les stades de la phase d’attaque
+kind: rule
+statement: Toutes les surfaces ne peuvent pas être noyées ; il faut privilégier les
+  zones susceptibles de générer une reprise de feu.
+action: Redimensionner le dispositif en fonction de l'étendue du sinistre et des zones
+  prioritaires à traiter.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  - surveillance
+  topic: []
+warnings: []

@@ -1,0 +1,32 @@
+id: renforts_phase_accueil
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 138
+  quote: Le déploiement de ces moyens sera fixé en tenant compte d'une phase d'accueil
+    et de préparation à la mission réalisée par le département bénéficiaire ainsi
+    que d'une éventuelle phase de repos préalable à l'engagement.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres
+kind: rule
+statement: Le déploiement des renforts doit tenir compte de la phase d'accueil et
+  de préparation réalisée par le département bénéficiaire ainsi qu'une phase de repos
+  préalable.
+action: Planifier le déploiement en intégrant les phases d'accueil, de préparation
+  et de repos du département bénéficiaire.
+needs_local_data:
+- phase_accueil
+- phase_preparation
+- phase_repos
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - soutien
+warnings: []

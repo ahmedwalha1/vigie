@@ -1,0 +1,27 @@
+id: renfort_autonomie_heures
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 138
+  quote: et être logistiquement autonomes pendant les 48 premières heures
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.1. Les colonnes de renfort
+kind: threshold
+statement: Les moyens extra-zonaux mobilisés doivent être logistiquement autonomes
+  pendant les 48 premières heures.
+action: Préparer l'autonomie logistique pour une période de 48 heures avant toute
+  intervention.
+caveats: Cette autonomie est nécessaire avant d'obtenir des liaisons avec le SIS d'accueil.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  phase:
+  - alerte_engagement
+  topic:
+  - securite
+  - soutien
+warnings: []

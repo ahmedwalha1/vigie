@@ -1,0 +1,23 @@
+id: retournement_adaptation_urgence
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 71
+  quote: En cas d'urgence, le chef de détachement adapte la manœuvre en fonction de
+    la situation et de la configuration des lieux.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 2. Les différents déplacements
+    > 2.2. La manœuvre de retournement
+kind: principle
+statement: Le chef de détachement adapte la manœuvre de retournement en cas d'urgence.
+action: Adapter la manœuvre selon la situation et la configuration des lieux.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - tactique
+  - pistes_dfci
+warnings: []

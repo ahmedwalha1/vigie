@@ -1,0 +1,28 @@
+id: dih_meteorological_conditions
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 25
+  quote: Lors de conditions météorologiques défavorables ou d'une propagation trop
+    violente, la mission du DIH peut être différée.
+  section: CHAPITRE 1 - Les matériels et les moyens de lutte > 3. Les moyens opérationnels
+    spécialisés > 3.1. Les moyens opérationnels spécialisés départementaux > 3.1.4.
+    Le détachement d’intervention héliporté
+kind: rule
+statement: La mission du détachement d'intervention héliporté doit être différée en
+  cas de conditions météorologiques défavorables ou d'une propagation trop violente.
+action: Différer l'engagement des hélicoptères si les conditions ne sont pas aéronautiques
+  et que la propagation est intense.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - attaque
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,29 @@
+id: chaume_vitesse_propagation
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 97
+  quote: compte-tenu de la vitesse de propagation de ce type de feu, les engins doivent
+    être engagés au fur et à mesure de leur arrivée (il est inutile de vouloir procéder
+    à une attaque en groupe constitué)
+  section: 1. Les feux dans les espaces agricoles > 1.4. Les cas particuliers
+kind: rule
+statement: Compte tenu de la vitesse de propagation de ce type de feu, les engins
+  doivent être engagés au fur et à mesure de leur arrivée.
+action: Engager les engins au fur et à mesure de leur arrivée sans attendre un groupe
+  constitué.
+caveats: Il est inutile de vouloir procéder à une attaque en groupe constitué.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - tactique
+  - vegetation
+warnings: []

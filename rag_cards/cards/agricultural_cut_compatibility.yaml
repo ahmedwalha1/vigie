@@ -1,0 +1,26 @@
+id: agricultural_cut_compatibility
+source:
+  doc: dfci_guide_var_complet
+  page: 20
+  quote: Le type de culture et les pratiques culturales doivent être compatibles avec
+    un objectif de faible combustibilité pendant la période estivale
+  section: 3. LES OUVRAGES DE DFCI > 3.2 Autres coupures > 3.2.2 Les coupures agricoles
+kind: principle
+statement: Les cultures et leurs pratiques doivent garantir une faible combustibilité
+  durant l'été.
+action: 'Sélectionner des types de culture (ex: viticulture, oléiculture) et pratiques
+  compatibles avec cet objectif.'
+caveats: Des pratiques culturales inadaptées peuvent augmenter le risque d'embrasement
+  généralisé éclair.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings:
+- 'condition dropped: vegetation_type == cultures not supported by the quote'

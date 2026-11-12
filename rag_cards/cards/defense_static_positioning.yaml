@@ -1,0 +1,41 @@
+id: defense_static_positioning
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 13
+  quote: les engins sont espaces sur ordre, en position statique, positionnes sur
+    une zone préalablement choisie pour ses qualités naturelles favorisant l'arrêt
+    du feu
+  section: Le choix du type d’attaque
+kind: rule
+statement: Pour une ligne d'appui statique, les engins doivent être espacés sur ordre
+  et en position statique.
+action: Placer les engins dans une zone pré-choisie dont les caractéristiques naturelles
+  favorisent l'arrêt du feu.
+caveats: Cette configuration est utilisée pour combattre le sinistre sur une zone
+  reconnue et préparée à l'avance.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings: []

@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { AlertTriangle, FileText, MessageSquare } from 'lucide-react'
+import { AlertTriangle, BookOpen, FileText, MessageSquare } from 'lucide-react'
 import type { Brief, Finding, Focus } from '../api/types'
 import { BriefTab } from '../features/brief/BriefTab'
 import { ChatTab } from '../features/chat/ChatTab'
+import { DoctrineTab } from '../features/doctrine/DoctrineTab'
 import { FindingsTab } from '../features/findings/FindingsTab'
 
 interface Props {
@@ -15,8 +16,8 @@ interface Props {
   focus: Focus | null
   onClearFocus: () => void
   onBriefsChanged: () => void
-  tab: 'findings' | 'brief' | 'chat'
-  onTab: (t: 'findings' | 'brief' | 'chat') => void
+  tab: 'findings' | 'doctrine' | 'brief' | 'chat'
+  onTab: (t: 'findings' | 'doctrine' | 'brief' | 'chat') => void
 }
 
 export function SidePanel(p: Props) {
@@ -33,6 +34,9 @@ export function SidePanel(p: Props) {
         <button className="tab" role="tab" aria-selected={p.tab === 'findings'} onClick={() => select('findings')}>
           <AlertTriangle size={16} /> Constats <span className="badge">{p.findings.length}</span>
         </button>
+        <button className="tab" role="tab" aria-selected={p.tab === 'doctrine'} onClick={() => select('doctrine')}>
+          <BookOpen size={16} /> Doctrine
+        </button>
         <button className="tab" role="tab" aria-selected={p.tab === 'brief'} onClick={() => select('brief')}>
           <FileText size={16} /> Note SAOIECL
         </button>
@@ -43,6 +47,11 @@ export function SidePanel(p: Props) {
       <div style={show('findings')}>
         <FindingsTab findings={p.findings} dataGaps={p.dataGaps} selected={p.selected} onSelect={p.onSelect} />
       </div>
+      {mounted.doctrine && (
+        <div style={show('doctrine')}>
+          <DoctrineTab incidentId={p.incidentId} briefs={p.briefs} />
+        </div>
+      )}
       {mounted.brief && (
         <div style={show('brief')}>
           <BriefTab incidentId={p.incidentId} briefs={p.briefs} onChanged={p.onBriefsChanged} />

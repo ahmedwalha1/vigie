@@ -1,0 +1,20 @@
+id: route_max_speed_60
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 69
+  quote: Sur route, vitesse maximale 60 km/h, et adaptée.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 2. Les différents déplacements
+    > 2.1. Les formations > 2.1.1. La formation de transit
+kind: threshold
+statement: La vitesse maximale sur route est de 60 km/h.
+action: Adapter la vitesse selon les conditions routières.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic: []
+warnings: []

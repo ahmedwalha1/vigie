@@ -1,0 +1,24 @@
+id: placement_engins_sens_depart
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 53
+  quote: De 50 à 300 mètres. Avant toute manœuvre, le chef de groupe met ses engins
+    dans le sens du départ.
+  section: 4. L’autodéfense des unités organiques > 4.4. L’autodéfense du GIFF > 4.4.1.
+    L’autodéfense active du GIFF
+kind: threshold
+statement: Le déplacement des engins doit se faire entre 50 et 300 mètres.
+action: Avant toute manœuvre, placer les engins dans le sens du départ.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  phase: []
+  topic:
+  - securite
+  - tactique
+warnings: []

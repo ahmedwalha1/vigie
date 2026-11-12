@@ -1,0 +1,28 @@
+id: ataque_flanc_condition
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 106
+  quote: L'attaque de flanc est la manœuvre offensive principalement utilisée
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.2. Les manœuvres tactiques offensives
+kind: rule
+statement: Utiliser l'attaque de flanc comme manœuvre offensive principale.
+action: ''
+caveats: Cette technique est utilisée quand il n'est pas possible de traiter la totalité
+  de la surface brulée.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - tactique
+  - meteo
+  - commandement
+warnings: []

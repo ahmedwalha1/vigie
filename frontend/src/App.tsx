@@ -49,7 +49,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
   const [brightness, setBrightness] = useState(100)
   const [focus, setFocus] = useState<Focus | null>(null)
   const [selected, setSelected] = useState<Finding | null>(null)
-  const [tab, setTab] = useState<'findings' | 'brief' | 'chat'>('findings')
+  const [tab, setTab] = useState<'findings' | 'doctrine' | 'brief' | 'chat'>('findings')
   const [modal, setModal] = useState(false)
 
   useEffect(() => {

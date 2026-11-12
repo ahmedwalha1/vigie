@@ -1,0 +1,29 @@
+id: marking_with_lances
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 42
+  quote: le jalonnement le long de l'établissement au moyen de lances de 20/7 et de
+    tuyaux de 20 mètres judicieusement disposés
+  section: 2. La protection des personnels à pieds > 2.1. Généralités
+kind: rule
+statement: Jalonner le long de l'établissement avec des lances de 20/7 et des tuyaux
+  de 20 mètres.
+action: ''
+caveats: Cet établissement permet de protéger le personnel en cas de dégradation de
+  la situation entre l'engin et le point d'attaque.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - groupe
+  - colonne
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - tactique
+warnings: []

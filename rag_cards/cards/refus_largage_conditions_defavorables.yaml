@@ -1,0 +1,29 @@
+id: refus_largage_conditions_defavorables
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 102
+  quote: Le coordinateur aérien ou le Commandant de Bord doit refuser le largage sur
+    un objectif, s'il juge les conditions défavorables ou la sécurité des personnels
+    insuffisante.
+  section: LA ZONE DE PROTECTION
+kind: rule
+statement: Le Coordinateur aérien ou le Commandant de Bord doit refuser le largage
+  si les conditions sont jugées défavorables ou la sécurité insuffisante.
+action: Refuser immédiatement tout largage sur un objectif lorsque les conditions
+  environnementales ou la sécurité des personnels sont compromises.
+caveats: Le refus est une obligation du Coordinateur aérien et du Commandant de Bord.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

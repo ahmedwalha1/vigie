@@ -1,0 +1,28 @@
+id: relief_exposition_nord
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 33
+  quote: les expositions Nord sont soumises en journée à un rayonnement solaire plus
+    faible et portent une végétation généralement moins sèche.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.2. Le relief
+kind: rule
+statement: Les expositions Nord subissent un rayonnement solaire plus faible et portent
+  une végétation moins sèche.
+action: Anticiper une combustibilité réduite sur les versants exposés au Nord.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

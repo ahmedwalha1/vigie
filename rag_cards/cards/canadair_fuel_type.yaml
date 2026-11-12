@@ -1,0 +1,25 @@
+id: canadair_fuel_type
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 21
+  quote: du type JET A1 ou TRØ.
+  section: CANADAIR CL 415
+kind: threshold
+statement: Le carburant doit être du type JET A1 ou TRØ.
+action: Vérifier la disponibilité de ces types de carburant avant le remplissage.
+caveats: Selon disponibilité des services livrailleurs, délai d'immobilisation de
+  30 mn à 45 mm.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

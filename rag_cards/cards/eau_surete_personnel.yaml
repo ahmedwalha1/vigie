@@ -1,0 +1,25 @@
+id: eau_surete_personnel
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 21
+  quote: La mise en sécurité du personnel utilisant les points d'eau se fera conformément
+    à l'arrêté préfectoral en vigueur relatif aux obligations légales de débroussaillement
+    (50m de rayon).
+  section: 5 Les points d’eau
+kind: rule
+statement: Le personnel doit respecter un débroussaillement de 50 mètres autour des
+  points d'eau.
+action: Assurer la zone dégagée de 50 m avant l'approche du point d'eau.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - eau
+  - pistes_dfci
+warnings: []

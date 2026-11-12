@@ -1,0 +1,26 @@
+id: glacis_ouvrage_liaison_houppiers
+source:
+  doc: dfci_guide_var_complet
+  page: 27
+  quote: Pour les ouvrages de liaison, les houppiers des arbres surplombant la voie
+    pourront être conservés à condition d'être situés à une hauteur de 4 m au moins
+    au-dessus de la bande roulante
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.2 Glacis et gabarit de sécurité
+    > 3.2.2 Gabarit de sécurité
+kind: threshold
+statement: La hauteur minimale des houppiers au-dessus de la bande roulante pour les
+  ouvrages de liaison est de 4 mètres.
+action: ''
+caveats: Cette règle s'applique spécifiquement aux ouvrages de liaison.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - securite
+  - pistes_dfci
+warnings: []

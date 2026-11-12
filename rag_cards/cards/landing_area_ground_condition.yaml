@@ -1,0 +1,25 @@
+id: landing_area_ground_condition
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 49
+  quote: '- terrain non poussiéreux (sinon prévoir arrosage)'
+  section: PÉLICANDROMES
+kind: rule
+statement: Le terrain de l'aire de poser ne doit pas être poussiéreux.
+action: Prévoir un arrosage si le terrain est poussiéreux.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - equipe
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

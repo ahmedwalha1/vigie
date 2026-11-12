@@ -1,0 +1,32 @@
+id: feux_sol_reunion_epoque
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 24
+  quote: La période à risque s'étend d'octobre à décembre.
+  section: CHAPITRE 1 – Connaissances générales > 1. L’environnement > 1.2. Les différents
+    milieux > 1.2.1. Les massifs forestiers
+kind: rule
+statement: La période de risque pour les feux de sol sur l'île de la Réunion s'étend
+  d'octobre à décembre.
+action: Renforcer la vigilance et la préparation des personnels durant cette période.
+caveats: Les effets conjugués de la sécheresse, d'une faible teneur en eau des sols
+  et parfois la présence d'une population touristique peu sensibilisée au danger favorisent
+  l'éclosion d'incendies.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  - surveillance
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - soutien
+warnings:
+- 'kind threshold without a number: set to rule'

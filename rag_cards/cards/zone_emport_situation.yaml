@@ -1,0 +1,21 @@
+id: zone_emport_situation
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 49
+  quote: à proximité du feu (gain de temps) mais sur un site judicieusement choisi
+    pour ne pas engager la sécurité.
+  section: HÉLICOPTÈRES
+kind: rule
+statement: La zone d'emport doit être proche du feu pour gagner du temps.
+action: ''
+caveats: Le choix du site ne doit jamais compromettre la sécurité.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic: []
+warnings: []

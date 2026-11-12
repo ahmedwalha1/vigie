@@ -1,0 +1,22 @@
+id: ege_urgence_physiologique
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 115
+  quote: Une relève devra être effectuée avant tout autre engagement si le besoin
+    d'un repos physiologique est avéré.
+  section: Chapitre 4 - La réponse opérationnelle > 6. Le retour à une situation normale
+    > 6.1. Les mesures concernant les personnels
+kind: rule
+statement: Effectuer une relève avant tout autre engagement.
+action: Arrêter l'intervention du personnel épuisé pour assurer son repos physiologique.
+caveats: Cette règle s'applique lorsque le besoin de repos physiologique est avéré.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic: []
+warnings: []

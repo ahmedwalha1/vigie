@@ -1,0 +1,29 @@
+id: debroussaillement_houppiers_general
+source:
+  doc: dfci_guide_var_complet
+  page: 25
+  quote: La discontinuité horizontale sera obtenue en maintenant les houppiers à 3
+    m les uns des autres, dans le cas général.
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral >
+    3.1.1 Intervention sur le peuplement arboré
+kind: threshold
+statement: Maintenir une distance de 3 mètres entre les houppiers pour obtenir la
+  discontinuité horizontale.
+action: Conserver cette densité d'arbres adultes dans les bandes débroussaillées sauf
+  exceptions liées au relief ou à la nature de la végétation.
+caveats: La topographie moins favorable peut porter cette distance à 5 mètres.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

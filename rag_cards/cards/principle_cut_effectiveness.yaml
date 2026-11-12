@@ -1,0 +1,29 @@
+id: principle_cut_effectiveness
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 4
+  quote: Une coupure n'est efficace que lorsqu'elle est « tenue » par des moyens de
+    défense.
+  section: Principes fondamentaux et objectifs principaux de la DFCI
+kind: rule
+statement: Une coupure n'est efficace que lorsqu'elle est tenue.
+action: ''
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - population
+warnings:
+- 'kind threshold without a number: set to rule'

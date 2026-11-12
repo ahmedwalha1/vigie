@@ -1,0 +1,24 @@
+id: cos_reconditionnement_avant_engagement
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 87
+  quote: Le COS doit prévoir, si possible, une période de reconditionnement avant
+    tout engagement.
+  section: Chapitre 3 - La sécurité des intervenants > 4. La sécurité lors des déplacements
+kind: rule
+statement: Le Commandant Opérationnel (COS) doit prévoir une période de reconditionnement
+  avant tout engagement.
+action: Planifier un temps de repos pour le personnel avant le début des opérations.
+caveats: La fatigue engendrée par les longs trajets ou l'affectation sur d'autres
+  chantiers augmente ce risque.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

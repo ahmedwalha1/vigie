@@ -1,0 +1,27 @@
+id: chaume_porte_lance_cabine
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 97
+  quote: le porte-lance remonte obligatoirement dans la cabine de l'engin lorsque
+    celui-ci se rend au point d'eau
+  section: 1. Les feux dans les espaces agricoles > 1.4. Les cas particuliers
+kind: rule
+statement: Le porte-lance remonte obligatoirement dans la cabine de l'engin.
+action: Remonter le porte-lance dans la cabine de l'engin lors du déplacement vers
+  le point d'eau.
+caveats: Cette règle s'applique lorsque l'engin se rend au point d'eau.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - tactique
+  - vegetation
+warnings: []

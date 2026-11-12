@@ -1,0 +1,23 @@
+id: gaar_tracker_double_aircraft
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: Les Tracker effectuent la mission GAAR à 2 avions en cas d'indisponibilité
+    technique à un seul appareil.
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: rule
+statement: Les Tracker effectuent la mission GAAR avec deux appareils.
+action: ''
+caveats: Cela s'applique en cas d'indisponibilité technique à un seul appareil.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings: []

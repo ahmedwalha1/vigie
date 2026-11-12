@@ -1,0 +1,23 @@
+id: eau_diametre_conduite
+source:
+  doc: dfci_guide_var_complet
+  page: 31
+  quote: conduite d'un diamètre de 100 mm minimum
+  section: 2. LES RESSOURCES EN EAU > 2.2 Réseau de distribution
+kind: threshold
+statement: Les conduites d'alimentation des poteaux d'incendie doivent avoir un diamètre
+  minimal de 100 millimètres.
+action: Vérifier que le diamètre des tuyaux est au moins de 100 mm pour assurer la
+  capacité de débit requise.
+caveats: Cette règle s'applique aux zones urbaines et périurbaines desservies par
+  un réseau existant.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic: []
+warnings: []

@@ -1,0 +1,21 @@
+id: altitude_vol_min_2
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 37
+  quote: 'Altitude : 150 ft (45 m)'
+  section: Hercules C130 1/2 vol, level 6
+kind: threshold
+statement: L'altitude de vol est fixée à 150 pieds.
+action: Maintenir l'altitude de 150 ft pendant le vol.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

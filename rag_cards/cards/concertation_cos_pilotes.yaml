@@ -1,0 +1,24 @@
+id: concertation_cos_pilotes
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 79
+  quote: (Ce choix est fait par le COS en concertation avec les pilotes)
+  section: MODES DE LARGAGES > MODES DE LARGAGES
+kind: rule
+statement: Le choix d'une tactique est fait par le COS en concertation avec les pilotes.
+action: Le COS et les pilotes concertent pour arrêter la décision tactique.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase:
+  - attaque
+  topic:
+  - moyens_aeriens
+  - meteo
+  - commandement
+warnings: []

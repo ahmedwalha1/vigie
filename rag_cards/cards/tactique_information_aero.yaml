@@ -1,0 +1,29 @@
+id: tactique_information_aero
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 104
+  quote: l'information du feu tactique autorisé par le COS aux chefs de secteurs et
+    à l'officier J AERO K pour communication aux avions bombardiers d'eau.
+  section: CHAPITRE 6 – Les feux tactiques
+kind: rule
+statement: L'information du feu tactique autorisé doit être communiquée aux chefs
+  de secteurs et à l'officier Aéro.
+action: Transmettre les informations sur le feu tactique autorisé aux chefs de secteurs
+  et à l'officier J AERO pour la coordination avec les avions bombardiers d'eau.
+caveats: L'information est nécessaire pour permettre aux avions de communiquer efficacement.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - feu_etabli
+  - surveillance
+  topic:
+  - feux_tactiques
+  - vegetation
+  - commandement
+warnings: []

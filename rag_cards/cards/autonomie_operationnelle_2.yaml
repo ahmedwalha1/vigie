@@ -1,0 +1,23 @@
+id: autonomie_operationnelle_2
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 44
+  quote: opérationnelle = 2 h 15
+  section: PUMA
+kind: threshold
+statement: L'autonomie opérationnelle est de 2 heures et 15 minutes.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

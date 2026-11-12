@@ -1,0 +1,41 @@
+id: mission_report_deadline
+source:
+  doc: ip07_fdf_2026
+  page: 88
+  quote: Ce compte rendu doit être transmis en version informatique au service CTA/CODIS
+    sur la messagerie du chef de salle opérationnelle odg.codis26@sdis26.fr dans un
+    délai maximal de deux semaines après le retour du détachement.
+  section: Défavorable 
+kind: rule
+statement: Le compte-rendu de mission doit être transmis dans un délai maximal de
+  deux semaines après le retour du détachement.
+action: Transmettre le compte-rendu de mission en version informatique au service
+  CTA/CODIS sur odg.codis26@sdis26.fr avant l'expiration des deux semaines suivant
+  le retour.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - equipe
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - commandement
+  - transmissions
+  - soutien
+warnings:
+- 'kind threshold without a number: set to rule'

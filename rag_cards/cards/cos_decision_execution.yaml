@@ -1,0 +1,29 @@
+id: cos_decision_execution
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 6
+  quote: Par contre , lorsque les décisions ont été arrêtées par l'autorité opérationnelle,
+    chacun a le devoir de les exécuter de son mieux sauf, et c'est la seule exception
+    admissible, si les ordres donnés ne permettent pas le respect des règles de sécurité.
+  section: INTÉGRATION DES MOYENS AÉRIENS DANS LA STRATÉGIE GÉNÉRALE > acteurs au
+    sol
+kind: rule
+statement: Les acteurs doivent exécuter les décisions arrêtées par l'autorité opérationnelle.
+action: Seul le non-respect des règles de sécurité justifie de ne pas exécuter un
+  ordre.
+caveats: L'exception est limitée au cas où les ordres menacent la sécurité.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - commandement
+warnings: []

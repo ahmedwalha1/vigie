@@ -1,0 +1,29 @@
+id: landing_area_air_obstacles
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 49
+  quote: '- absence d''obstacle aérien (ligne électrique, câble, antenne, ou autre,
+    dans la zone de poser)'
+  section: PÉLICANDROMES
+kind: rule
+statement: Il doit y avoir absence d'obstacle aérien dans la zone de poser.
+action: Vérifier l'absence de lignes électriques, câbles ou antennes dans la zone
+  de pose.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - equipe
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - moyens_aeriens
+  - transmissions
+warnings:
+- 'condition dropped: power_line_in_fire_path: the quote is about something else (zone
+  de poser)'
+- 'kind threshold without a number: set to rule'

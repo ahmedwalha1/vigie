@@ -1,0 +1,27 @@
+id: uiff_composition
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 96
+  quote: L'unité d'intervention feux de forêts (UIFF) est constituée de 2 CCF de classe
+    M ou S complétée au besoin et en fonction de l'organisation départementale d'une
+    VLHR.
+  section: Chapitre 4 - La réponse opérationnelle > 2. La préparation de la réponse
+    opérationnelle > 2.5. L’articulation des moyens opérationnels 64
+kind: rule
+statement: Une unité d'intervention feux de forêts doit être composée de deux CCF
+  de classe M ou S.
+action: Former une UIFF avec 2 CCF de classe M ou S et une VLHR si nécessaire.
+caveats: La composition peut varier selon l'organisation départementale.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  phase: []
+  topic:
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

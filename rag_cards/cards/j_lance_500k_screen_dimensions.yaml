@@ -1,0 +1,24 @@
+id: j_lance_500k_screen_dimensions
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 30
+  quote: La lance queue de paon 500 l/min, alimentée par un tuyau souple DN 45, permet
+    de créer un écran d'environ 7 mètres de hauteur et 25 mètres de largeur
+  section: CHAPITRE 1 - Les matériels et les moyens de lutte > 4. Les différents matériels
+    utilisés lors des opérations de lutte > 4.1. Les lances
+kind: rule
+statement: Une lance queue de paon 500 l/min avec un tuyau souple DN 45 crée un écran
+  d'environ 7 mètres de hauteur et 25 mètres de largeur.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - tactique
+warnings: []

@@ -1,0 +1,26 @@
+id: croute_houppiers
+source:
+  doc: dfci_guide_var_complet
+  page: 36
+  quote: Les houppiers des arbres situés en contrebas seront suffisamment espacés
+    pour éviter qu'un feu de cime n'atteigne la piste.
+  section: '2. IMPLANTATION : > 2.2 EN TERRAIN ACCIDENTE'
+kind: principle
+statement: Les houppiers doivent être espacés pour empêcher un feu de cime d'atteindre
+  la piste.
+action: Vérifier régulièrement l'état des arbres en contrebas.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  - feu_etabli
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+warnings: []

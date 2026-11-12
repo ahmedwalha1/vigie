@@ -1,0 +1,31 @@
+id: mesures_securite_sol
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 134
+  quote: Le COS ou l'AERO s'assurent que les mesures appropriées relatives à la sécurité
+    des personnes au sol - qui doivent être visibles - ont été prises pour les largages.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.2. Les moyens aériens nationaux > 2.2.3. Les avions bombardiers d’eau de la
+    sécurité civile
+kind: rule
+statement: Les mesures appropriées relatives à la sécurité des personnes au sol.
+action: Doivent être visibles et avoir été prises par le COS ou l'AERO avant les largages.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

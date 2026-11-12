@@ -1,0 +1,24 @@
+id: j_lance_500k_debit_max
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 30
+  quote: les lances à débit variable alimentées par un tuyau souple DN 45 offrant
+    un débit maximal de 500 litres par minute
+  section: CHAPITRE 1 - Les matériels et les moyens de lutte > 4. Les différents matériels
+    utilisés lors des opérations de lutte > 4.1. Les lances
+kind: threshold
+statement: Le débit maximal d'une lance J lance 500 K alimentée par un tuyau souple
+  DN 45 est de 500 litres par minute.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - tactique
+warnings: []

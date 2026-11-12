@@ -1,0 +1,26 @@
+id: limit_intense_effort
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 88
+  quote: Le chef d’agrès doit garder en tête que l’effort intense doit être limité
+    dans le temps afin de préserver les organismes et permettre la récupération.
+  section: Chapitre 3 - La sécurité des intervenants > 7. Les relèves
+kind: rule
+statement: L'effort intense doit être limité dans le temps.
+action: Prévoir des pauses ou des relèves pour préserver les organismes et permettre
+  la récupération.
+caveats: Le chef d'agrès est responsable de cette limitation.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - commandement
+  - soutien
+warnings: []

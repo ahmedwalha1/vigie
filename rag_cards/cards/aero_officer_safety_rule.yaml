@@ -1,0 +1,29 @@
+id: aero_officer_safety_rule
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 110
+  quote: Pour des raisons de sécurité il est impératif de ne pas modifier l'objectif
+    lorsque la présentation est amorcée.
+  section: D’INVESTIGATION
+kind: rule
+statement: Il est interdit de modifier l'objectif d'un aéronef une fois sa présentation
+  amorcée.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+  - commandement
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

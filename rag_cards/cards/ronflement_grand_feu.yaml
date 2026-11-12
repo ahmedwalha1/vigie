@@ -1,0 +1,39 @@
+id: ronflement_grand_feu
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 22
+  quote: 'un ronflement puissant : c''est un grand feu, il crée son propre vent local
+    en raison de son puissant tirage.'
+  section: Le choix du type d’attaque
+kind: rule
+statement: Un ronflement puissant caractérise un grand feu qui génère son propre vent
+  local.
+action: Anticiper la création d'un vent local intense dû au puissant tirage du feu
+  lors d'un ronflement puissant.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings:
+- 'kind threshold without a number: set to rule'

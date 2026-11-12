@@ -1,0 +1,27 @@
+id: eg_conditions_favorables
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 71
+  quote: Elles sont d'autant plus nombreuses que le vent est fort et/ou que le taux
+    d'humidité est faible.
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.3.
+    Les modes de propagation > 1.3.4. Les sautes de feu
+kind: rule
+statement: Le nombre de sautes de feu augmente lorsque le vent est fort ou que l'hygrométrie
+  est faible.
+action: Surveiller les conditions météorologiques pour anticiper une multiplication
+  des foyers secondaires.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - fumees
+warnings:
+- 'kind threshold without a number: set to rule'

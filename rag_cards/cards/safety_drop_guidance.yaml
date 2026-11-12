@@ -1,0 +1,26 @@
+id: safety_drop_guidance
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 56
+  quote: Son pilote, comme le commandant de bord du bombardier d'eau devra se faire
+    guider par l'appelant (méthodes du code horaire, azimut distance, guidage visuel).
+  section: 4. L’autodéfense des unités organiques > 4.5. Le largage de sécurité
+kind: rule
+statement: Le pilote ou le commandant de bord doit être guidé par l'appelant.
+action: Les méthodes de guidage incluent le code horaire, l'azimut-distance et le
+  guidage visuel.
+caveats: C'est une condition sine qua non pour la précision du largage.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

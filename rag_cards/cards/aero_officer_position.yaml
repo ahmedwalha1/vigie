@@ -1,0 +1,28 @@
+id: aero_officer_position
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 110
+  quote: Ce cadre peut exercer cette mission à partir du sol ou depuis un vecteur
+    aérien non bombardier d'eau.
+  section: D’INVESTIGATION
+kind: rule
+statement: L'officier aéro peut exercer sa mission depuis le sol ou depuis un vecteur
+  aérien non bombardier.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - meteo
+  - commandement
+  - transmissions
+warnings: []

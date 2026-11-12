@@ -1,0 +1,29 @@
+id: profondeur_fosse_recommandee
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 17
+  quote: Une profondeur de 25 (vingt-cinq) centimètres coté amont et 40 (quarante)
+    centimètres coté aval.
+  section: 3 Les pistes
+kind: threshold
+statement: La profondeur d'un fossé doit être de 25 cm au niveau du côté amont et
+  de 40 cm au niveau du côté aval.
+action: Construire le fossé avec ces dimensions spécifiques pour l'écoulement des
+  eaux de ruissellement.
+caveats: Les matériaux prélevés doivent être disposés en aval pour obtenir une hauteur
+  de bourrelet maximale de 40 cm.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - securite
+  - pistes_dfci
+  - terrain
+  - population
+warnings: []

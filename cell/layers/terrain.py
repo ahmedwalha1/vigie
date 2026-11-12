@@ -13,7 +13,6 @@ import json
 import math
 import os
 import uuid
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -27,20 +26,7 @@ from rasterio.windows import from_bounds
 from scipy.ndimage import label
 from shapely.geometry import LineString
 
-from cell.config import Config, compute_config_hash, load_config
-
-
-@dataclass
-class TerrainDerivatives:
-    """In-memory terrain surface rasters and metadata."""
-
-    dem: np.ndarray  # Elevation (m)
-    slope: np.ndarray  # Slope (degrees, 0-90)
-    aspect: np.ndarray  # Aspect (degrees clockwise from North, 0-360; -1 flat)
-    transform: Affine
-    crs: str = "EPSG:2154"
-    resolution_m: float = 30.0
-    nodata: float = -9999.0
+from cell.config import Config, compute_config_hash, dept_cache_path, load_config
 
 
 def compute_slope_aspect(
@@ -241,20 +227,6 @@ def extract_thalwegs_and_ridges(
     return gdf_thalwegs, gdf_ridges
 
 
-def check_chimney_alignment(
-    valley_azimuth_deg: float,
-    wind_dir_deg: float,
-    tolerance_deg: float = 30.0,
-) -> bool:
-    """Check if valley orientation is aligned with wind direction within +-tolerance (FR-14)."""
-    # Valley axis is bidirectional in [0, 180)
-    wind_axis = wind_dir_deg % 180.0
-    valley_axis = valley_azimuth_deg % 180.0
-    diff = abs(valley_axis - wind_axis)
-    min_diff = min(diff, 180.0 - diff)
-    return bool(min_diff <= tolerance_deg)
-
-
 def atomic_write_raster(
     data: np.ndarray,
     out_path: Path,
@@ -308,11 +280,7 @@ def build_terrain_cache(
     if config is None:
         config = load_config()
 
-    if cache_dir is None:
-        data_root = os.environ.get("CELL_DATA_DIR", "data")
-        dept_cache_dir = Path(data_root) / "cache" / str(dept_code)
-    else:
-        dept_cache_dir = Path(cache_dir) / str(dept_code)
+    dept_cache_dir = dept_cache_path(dept_code, cache_dir)
 
     dem_dir = dept_cache_dir / "dem"
     dem_dir.mkdir(parents=True, exist_ok=True)

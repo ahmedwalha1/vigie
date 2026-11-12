@@ -1,0 +1,27 @@
+id: principle_anticipate_ecological_issues
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 13
+  quote: Pour chaque aménagement, les principaux enjeux paysagers et écologiques sont
+    identifiés en amont, ce qui facilitera leur prise en compte anticipée dès les
+    premières étapes des projets
+  section: 2 Principes généraux de réalisation des équipements DFCI dans les Bouches-du-Rhône
+kind: principle
+statement: Les principaux enjeux paysagers et écologiques doivent être identifiés
+  en amont.
+action: Identifier systématiquement les enjeux paysagers et écologiques avant le début
+  de tout projet d'aménagement.
+caveats: Cette identification doit permettre une prise en compte anticipée dès les
+  premières étapes des projets.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings: []

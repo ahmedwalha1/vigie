@@ -1,0 +1,31 @@
+id: risk_decision_commander
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 57
+  quote: Si l'ENGAGEMENT est confirmé, la décision d'INTERVENTION reste du ressort
+    des Commandants de bord concernés
+  section: MISE EN PLACE DU DISPOSITIF PRÉVENTIF AÉRIEN
+kind: rule
+statement: Une fois l'engagement confirmé, la décision finale d'intervention appartient
+  aux commandants de bord.
+action: Conserver le pouvoir de décider ou non de l'intervention réelle au commandant
+  de bord concerné.
+caveats: Le commandant de bord doit tenir compte des conditions du moment et assurer
+  une juste adéquation entre les risques consentis et les résultats à obtenir.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - anticipation
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - meteo
+  - commandement
+  - soutien
+warnings: []

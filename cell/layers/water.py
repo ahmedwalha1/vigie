@@ -1,44 +1,22 @@
 """Water points provider and OSM implementation (F-3; FR-19).
 
-Provides a WaterPointProvider protocol and OSMWaterPointProvider implementation
-covering water polygons (lakes, reservoirs), waterways, and swimming pools
+Provides OSMWaterPointProvider, covering water polygons (lakes, reservoirs), waterways, and swimming pools
 (flagged low-confidence and private when access=private).
 """
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
-from typing import Any, Protocol, runtime_checkable
+from typing import Any
 
 import geopandas as gpd
 from shapely.geometry import box
 
-
-@runtime_checkable
-class WaterPointProvider(Protocol):
-    """Protocol for fire service water point sources (FR-19)."""
-
-    def get_water_points(
-        self,
-        bbox: tuple[float, float, float, float] | None = None,
-    ) -> gpd.GeoDataFrame:
-        """Return water points within optional bounding box (minx, miny, maxx, maxy) in EPSG:2154.
-
-        Columns:
-            water_id: unique identifier
-            name: optional name
-            source_type: 'water_polygon' | 'waterway' | 'swimming_pool' | 'hydrant'
-            confidence: 'high' | 'medium' | 'low'
-            is_private: bool
-            usable_for_draft: bool
-            geometry: shapely Point in EPSG:2154
-        """
-        ...
+from cell.config import dept_cache_path
 
 
 class OSMWaterPointProvider:
-    """OSM implementation of WaterPointProvider (FR-19).
+    """Fire service water point source built from OSM (FR-19).
 
     Derives usable drafting/scooping water points from:
     - Water polygons (lakes, reservoirs, ponds): high confidence
@@ -59,8 +37,7 @@ class OSMWaterPointProvider:
         elif water_source is not None:
             self.source_path = Path(water_source)
         elif self.dept_code is not None:
-            data_root = os.environ.get("CELL_DATA_DIR", "data")
-            self.source_path = Path(data_root) / "cache" / self.dept_code / "osm" / "water.gpkg"
+            self.source_path = dept_cache_path(self.dept_code) / "osm" / "water.gpkg"
         else:
             self.source_path = None
 

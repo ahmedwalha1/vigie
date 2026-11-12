@@ -1,0 +1,31 @@
+id: propagation_risk_humidity
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 36
+  quote: A plus de 50 % d'hygrométrie, le risque d'éclosion est faible et la propagation
+    est ralentie.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.3. La météorologie > 2.3.2. L’humidité relative de l’air
+kind: threshold
+when:
+- term: relative_humidity_pct
+  op: '>='
+  value: 50
+statement: Lorsque l'hygrométrie dépasse 50 %, le risque d'éclosion du feu est faible
+  et sa propagation est ralentie.
+action: ''
+caveats: Ce seuil s'applique en conjonction avec la température et le vent.
+needs_local_data:
+- Hygrométrie
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+status: reviewed

@@ -1,0 +1,29 @@
+id: rotation_engins
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 107
+  quote: Aussi est-il primordial de prévoir la rotation des engins pour éviter toute
+    rupture dans l'alimentation et/ou l'attaque.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.2. Les manœuvres tactiques offensives
+kind: rule
+statement: Prévoir la rotation des engins pour éviter toute rupture dans l'alimentation
+  et/ou l'attaque.
+action: ''
+caveats: Cela est capital pour la réalisation de l'idée de manœuvre du COS.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - tactique
+  - meteo
+  - commandement
+warnings: []

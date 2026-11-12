@@ -1,0 +1,23 @@
+id: surveillance_dissuasive_priorite
+source:
+  doc: guide_strategie_generale
+  page: 8
+  quote: La SURVEILLANCE DISSUASIVE fait partie intégrante et prioritaire du dispositif
+    général de mobilisation préventive dont elle constitue le premier maillon.
+  section: 1. EMPECHER LES FEUX > 1.4. SURVEILLANCE DISSUASIVE
+kind: principle
+statement: La surveillance dissuasive est une composante prioritaire du dispositif
+  de mobilisation préventive.
+action: ''
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - surveillance
+  topic:
+  - meteo
+warnings: []

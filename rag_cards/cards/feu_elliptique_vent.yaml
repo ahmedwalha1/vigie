@@ -1,0 +1,40 @@
+id: feu_elliptique_vent
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 19
+  quote: En présence de vent et/ou de pente, la forme majoritaire des feux est elliptique,
+    l'axe principal est induit essentiellement par la direction et la force du vent
+    (wind driven).
+  section: Le choix du type d’attaque
+kind: rule
+statement: La forme majoritaire des feux devient elliptique lorsque le vent et/ou
+  la pente sont présents.
+action: Identifier l'axe principal de propagation en fonction de la direction et de
+  la force du vent.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings:
+- 'condition dropped: threshold slope_deg >= 0 not in the quote'

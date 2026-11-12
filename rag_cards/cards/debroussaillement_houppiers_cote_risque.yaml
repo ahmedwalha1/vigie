@@ -1,0 +1,29 @@
+id: debroussaillement_houppiers_cote_risque
+source:
+  doc: dfci_guide_var_complet
+  page: 25
+  quote: Afin de limiter les feux de cimes, il est nécessaire de conserver une bande
+    dont les houppiers sont maintenus à 5 m au moins du peuplement non débroussaillé
+    du côté où le risque est le plus important.
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral >
+    3.1.1 Intervention sur le peuplement arboré
+kind: threshold
+statement: Maintenir les houppiers à une distance minimale de 5 mètres du peuplement
+  non débroussaillé.
+action: Appliquer cette règle sur le côté où le risque d'embrasement est le plus élevé
+  pour limiter les feux de cimes.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

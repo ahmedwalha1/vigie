@@ -1,0 +1,30 @@
+id: ege_sensory_indicators
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 79
+  quote: vision trouble ; sensation de forte coloration (tout est orange) ; sensation
+    de compression d'air ; sons assourdis
+  section: CHAPITRE 2 - Les risques > 2. Les risques pour les personnes > 2.2. L’embrasement
+    généralisé éclair en plein air
+kind: rule
+statement: Les signes sensoriels d'un embrasement généralisé éclair incluent une vision
+  trouble, une forte coloration orange, une sensation de compression d'air et des
+  sons assourdis.
+action: ''
+caveats: Ces symptômes peuvent apparaître avant que le feu ne devienne visible à distance.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - securite
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+warnings: []

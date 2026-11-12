@@ -1,0 +1,29 @@
+id: piste_rayon_courbure_minimal
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 16
+  quote: En tout état de cause, le rayon de courbure intérieure minimal à retenir
+    est de 11 mètres.
+  section: 3 Les pistes
+kind: threshold
+statement: Le rayon de courbure intérieur minimal pour les pistes en zone à forte
+  pente ou lacets doit être de 11 mètres.
+action: Concevoir la géométrie des virages avec un rayon minimum de 11 mètres pour
+  assurer la sécurité des véhicules.
+caveats: Des sur-largeurs peuvent être établies dans ces zones pour éviter une dégradation
+  rapide des accotements.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - securite
+  - pistes_dfci
+  - terrain
+  - population
+warnings: []

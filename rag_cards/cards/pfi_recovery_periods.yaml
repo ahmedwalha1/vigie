@@ -1,0 +1,23 @@
+id: pfi_recovery_periods
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 37
+  quote: Mettre à profit les périodes de récupération
+  section: 1. La sécurité individuelle
+kind: rule
+statement: Il faut mettre à profit les périodes de récupération.
+action: Organiser des pauses pour permettre la récupération physique et mentale.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - moyens_aeriens
+  - soutien
+  - fumees
+warnings: []

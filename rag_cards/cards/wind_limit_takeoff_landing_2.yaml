@@ -1,0 +1,29 @@
+id: wind_limit_takeoff_landing_2
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 30
+  quote: Vent traversier maximal 55 km/h (30 nœuds)
+  section: FOKKER 27
+kind: threshold
+when:
+- term: wind_speed_kmh
+  op: '>'
+  value: 55
+statement: Le vent traversier ne doit pas dépasser 55 km/h pour le décollage ou l'atterrissage.
+action: Annuler la tentative de décollage ou d'atterrissage si le vent transversal
+  dépasse 55 km/h.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+needs_local_data:
+- crosswind
+status: reviewed

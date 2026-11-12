@@ -1,0 +1,28 @@
+id: retardant_use_near_habitations
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 82
+  quote: La présence d'habitations ou bâtiments en limite forestière ne peut être
+    un critère d'interdiction d'utilisation des produits retardants (RLT) lorsqu'il
+    existe un risque de propagation ou que les personnes, les biens sont directement
+    menacés.
+  section: 4413 Autres règles
+kind: rule
+statement: L'utilisation de retardants à long terme n'est pas interdite par la présence
+  d'habitations si le risque de propagation est présent.
+action: Autoriser l'emploi des produits retardants même en limite forestière lorsque
+  les biens ou personnes sont menacés.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings: []

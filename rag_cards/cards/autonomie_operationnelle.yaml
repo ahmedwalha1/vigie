@@ -1,0 +1,21 @@
+id: autonomie_operationnelle
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 38
+  quote: opérationnelle = 1h30
+  section: ALOUETTE III
+kind: threshold
+statement: L'autonomie opérationnelle est de 1 heure 30.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

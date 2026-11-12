@@ -1,0 +1,29 @@
+id: ataque_front_violence
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 108
+  quote: Il convient d'envisager cette technique d'attaque lorsque le front de feu
+    est peu violent.
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.4. La phase d’attaque > 4.4.2. Les manœuvres tactiques offensives
+kind: rule
+statement: Le front de feu doit être peu violent pour envisager l'attaque de front.
+action: ''
+caveats: Cela suppose des moyens matériels suffisants.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - tactique
+  - meteo
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,26 @@
+id: dfci_phase_duration_limit
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 28
+  quote: une réalisation de ces ouvrages en deux ou trois phases maximum, espacées
+    de trois à cinq ans pour parvenir aux densités souhaitées
+  section: 7 Eclaircies à caractère DFCI
+kind: rule
+statement: Les éclaircies doivent être réalisées en un maximum de deux ou trois phases.
+action: Planifier les travaux ultérieurs avec des intervalles de trois à cinq ans
+  entre les phases.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - vegetation
+  - interface
+warnings:
+- 'kind threshold without a number: set to rule'

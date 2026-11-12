@@ -1,0 +1,23 @@
+id: gaar_all_aircraft_engaged_risk
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: 'NB : à l''occasion d''un grand feu, ou de simultanéité de feux, il n''est
+    pas rare de trouver tous les avions bombardiers d''eau engagés dans la lutte.'
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: principle
+statement: À l'occasion d'un grand feu ou de simultanéité de feux, il est fréquent
+  que tous les avions bombardiers d'eau soient engagés.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings: []

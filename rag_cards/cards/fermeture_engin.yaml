@@ -1,0 +1,27 @@
+id: fermeture_engin
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 84
+  quote: veiller à la fermeture des vitres, portières et des volets de ventilation
+    de l'engin
+  section: Chapitre 3 - La sécurité des intervenants > 1. La sécurité collective des
+    équipages 52
+kind: rule
+statement: Assurer la fermeture hermétique des vitres, portes et volets de ventilation
+  du véhicule.
+action: Vérifier systématiquement que toutes les ouvertures sont closes avant le départ
+  ou le repli.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase: []
+  topic:
+  - securite
+  - tactique
+  - eau
+warnings: []

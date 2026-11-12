@@ -1,0 +1,23 @@
+id: flight_time_limit_3days
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 20
+  quote: 20 h en 3 jours
+  section: CANADAIR CL 415
+kind: threshold
+statement: La durée totale de vol ne doit pas dépasser 20 heures sur trois jours.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

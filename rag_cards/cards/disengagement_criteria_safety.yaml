@@ -1,0 +1,24 @@
+id: disengagement_criteria_safety
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 61
+  quote: 'au vu de la sécurité aérienne : par le commandant de bord, par le Chef de
+    noria ; par ICARE.'
+  section: DÉSENGAGEMENT
+kind: rule
+statement: La décision de désengagement basée sur la sécurité aérienne peut être prise
+  par le commandant de bord, le chef de noria ou ICARE.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

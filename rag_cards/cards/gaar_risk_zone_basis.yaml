@@ -1,0 +1,22 @@
+id: gaar_risk_zone_basis
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: Les zones sont établies en fonction de la géographie du risque.
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: principle
+statement: Les zones de mission GAAR doivent être établies en fonction de la géographie
+  du risque.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings: []

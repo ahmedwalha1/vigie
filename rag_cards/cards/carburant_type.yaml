@@ -1,0 +1,21 @@
+id: carburant_type
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 43
+  quote: 'CARBURANT : du type Jet A1 ou TRØ.'
+  section: DAUPHIN
+kind: principle
+statement: Le carburant doit être du type Jet A1 ou TRØ.
+action: Utiliser exclusivement du carburant de type Jet A1 ou TRØ.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

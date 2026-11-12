@@ -1,0 +1,25 @@
+id: seuil_bruleur_distance
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 61
+  quote: '50 – 55 mètres : brûlure de la peau en l''absence d''EPI'
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.1.
+    Les feux de forêts et d’espaces naturels > 1.1.2. La puissance du feu
+kind: threshold
+statement: Une brûlure de la peau peut survenir à une distance comprise entre 50 et
+  55 mètres du front de flamme en l'absence d'équipements de protection individuelle.
+action: Interdire toute approche inférieure à 55 mètres du front de feu pour les personnels
+  non protégés.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - vegetation
+  - fumees
+warnings: []

@@ -1,0 +1,24 @@
+id: niveau_6_surface_inf
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 60
+  quote: Exceptionnel 6 | Surface menacée 1000 – 10 000 ha
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.1.
+    Les feux de forêts et d’espaces naturels > 1.1.2. La puissance du feu
+kind: threshold
+statement: Le niveau de puissance est classé exceptionnel lorsque la surface menacée
+  par le feu dépasse 10 000 hectares.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - vegetation
+  - fumees
+warnings: []

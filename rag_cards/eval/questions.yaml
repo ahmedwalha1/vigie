@@ -1,0 +1,93 @@
+# Retrieval eval. A question is answered at k when one of its top-k chunks comes from `doc`
+# and contains `gold` (a short verbatim phrase of the answer page, compared after norm()).
+# Drafted by Claude from the PDFs; to be corrected by the planning cell (wording, gold page, missing questions).
+- q: Quelles conditions météo et de végétation favorisent l'embrasement généralisé éclair ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: fortes températures
+- q: Faut-il confiner ou évacuer la population menacée par un feu de forêt ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: le confinement doit rester la règle
+- q: Combien de repas chauds prévoir pour le personnel en opération de longue durée ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: au moins un repas chaud par 24 heures
+- q: Quand faut-il désengager les avions bombardiers d'eau ?
+  doc: Guide-emploi-moyens-aeriens
+  gold: les avions doivent être désengagés lorsque le feu est maîtrisé
+- q: Un largage peut-il être fait sans contact avec le sol ?
+  doc: Guide-emploi-moyens-aeriens
+  gold: doit être effectué après autori
+- q: Sur un très grand feu, comment organiser le travail des moyens aériens avec les secteurs ?
+  doc: Guide-emploi-moyens-aeriens
+  gold: le cos doit sectoriser et attribuer une zone de travail aux moyens aériens
+- q: Le Fokker doit-il larguer de l'eau ou du retardant ?
+  doc: Guide-emploi-moyens-aeriens
+  gold: utilisation préférentielle, voire exclusive, au retardant
+- q: Qu'est-ce qu'une manœuvre tactique défensive ?
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  gold: attendre le feu
+- q: Comment mener la phase d'attaque ?
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  gold: la phase d'attaque doit se mener de la manière la plus efficace
+- q: Quand annuler une mission de guet aérien armé ?
+  doc: ONO FDF 2024
+  gold: les missions de gaar doivent être annulées
+- q: Comment demander le concours des armées pour un feu de forêt ?
+  doc: ONO FDF 2024
+  gold: demande de concours aux armées
+- q: Quelle largeur de bande débroussaillée de sécurité le long d'une piste DFCI ?
+  doc: 230111_GuideequipementDFCI-v4
+  gold: 25 mètres par côté
+- q: Qui peut être chef d'agrès d'un véhicule feux de forêts dans la Drôme ?
+  doc: ip07_fdf_2026
+  gold: un chef d'agrès titulaire du fdf2
+- q: Comment établir une lance sur un feu inaccessible aux véhicules ?
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  gold: feux inaccessibles aux véhicules
+- q: La VLHR est-elle un engin de lutte ?
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  gold: engin de lutte à part entière
+- q: Où placer les engins à l'arrivée quand il y a des fumées ?
+  doc: GDO-Prevention-Risques-Toxicite-Fumees (1)
+  gold: vitres et ventilations fermées
+- q: Quand entrer dans une fosse avec des câbles électriques souterrains ?
+  doc: GDO-Operations-Presence-Electricite (1)
+  gold: sans l'autorisation du technicien habilité
+- q: Quel est le rôle du cadre feux tactiques ?
+  doc: les-feux-tactiques
+  gold: le cadre feux tactiques doit anticiper la situation
+- q: Comment gérer le sommeil et le repos des intervenants ?
+  doc: SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1)
+  gold: les rythmes et quantités de sommeil
+- q: Pourquoi les moyens aériens ont-ils manqué sur les chantiers de Gironde en 2022 ?
+  doc: RETEX incendies - Gironde et Landes - octobre 2022
+  gold: systématiquement détournés des deux chantiers
+- q: Comment l'indice forêt météo (IFM) évalue-t-il l'état hydrique des végétaux ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: 3 indices issus de la méthode canadienne
+- q: Qu'est-ce qu'un feu tactique et un contre-feu ?
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  gold: c'est un feu secondaire allumé de façon contrôlée
+- q: Comment le chef de détachement défend-il un point sensible menacé par le feu ?
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  gold: le chef du détachement adapte sa manœuvre
+- q: Quels composés toxiques trouve-t-on dans les fumées d'incendie ?
+  doc: GDO-Prevention-Risques-Toxicite-Fumees (1)
+  gold: monoxyde de carbone, carbonates
+- q: Quelles conséquences a un feu sous une ligne électrique ?
+  doc: GDO-Operations-Presence-Electricite (1)
+  gold: un feu sous une ligne électrique peut avoir des conséquences
+- q: Comment détermine-t-on le niveau de risque opérationnel départemental ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: niveau de danger météo + appréciation + analyse
+- q: Quel est le rôle de la cellule anticipation au poste de commandement ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: cellule anticipation
+- q: Comment vérifier que les équipes maîtrisent le repli et l'autoprotection du groupe ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: vérifiée à chaque prise de garde
+- q: Qu'est-ce que le pré-positionnement de moyens les jours de risque ?
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  gold: pré-positionnement
+- q: Que faire des déchets après l'intervention ?
+  doc: ip07_fdf_2026
+  gold: tous les déchets

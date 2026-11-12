@@ -1,0 +1,39 @@
+id: attack_front_objective
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 12
+  quote: L'objectif est de stopper la propagation du feu le plus rapidement possible
+    afin de le fixer
+  section: Le choix du type d’attaque
+kind: rule
+statement: L'objectif de l'attaque de front est de stopper la propagation du feu le
+  plus rapidement possible.
+action: Exécuter la manœuvre pour atteindre une fixation rapide du foyer.
+caveats: La pérennité de l'alimentation en eau et la sécurité doivent être assurées
+  par l'adaptation des moyens aux capacités de l'engin.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - equipe
+  - colonne
+  - site
+  phase:
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - interface
+  - commandement
+  - fumees
+warnings: []

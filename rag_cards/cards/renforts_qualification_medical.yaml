@@ -1,0 +1,31 @@
+id: renforts_qualification_medical
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 138
+  quote: Il est indispensable que les sapeurs-pompiers concourant aux opérations de
+    renfort feux de forêts et d'espaces naturels soient médicalement aptes et titulaires
+    des qualifications adaptées à leur emploi au sein de chaque détachement.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres
+kind: rule
+statement: Les sapeurs-pompiers concourant aux opérations de renfort doivent être
+  médicalement aptes et titulaires des qualifications adaptées.
+action: Vérifier l'aptitude médicale et les qualifications adaptées de tous les sapeurs-pompiers
+  avant leur engagement.
+needs_local_data:
+- aptitude_medicale
+- qualification
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - soutien
+warnings:
+- 'kind threshold without a number: set to rule'

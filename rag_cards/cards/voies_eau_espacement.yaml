@@ -1,0 +1,28 @@
+id: voies_eau_espacement
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 15
+  quote: Leur espacement sera de 50 mètres sur les secteurs pentus, selon la pente
+    en long.
+  section: 3 Les pistes
+kind: threshold
+statement: L'espacement des voies d'eau dans la chaussée doit être de 50 mètres sur
+  les secteurs pentus.
+action: ''
+caveats: Ces éléments doivent former un angle de 45° par rapport à l'axe de la piste
+  et mesurer entre 6 et 8 mètres linéaires.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - securite
+  - pistes_dfci
+  - terrain
+  - population
+warnings: []

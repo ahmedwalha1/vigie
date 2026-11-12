@@ -1,0 +1,26 @@
+id: drone_radio_link
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 102
+  quote: le télépilote devra dès lors conserver une liaison radio permanente avec
+    le COS ou l'AERO
+  section: Chapitre 4 - La réponse opérationnelle > 4. La marche générale des opérations
+    > 4.2. La reconnaissance
+kind: rule
+statement: Le télépilote doit maintenir une liaison radio permanente avec le COS ou
+  l'AERO.
+action: Vérifier la continuité de la communication radio avant et pendant toute mission.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - vegetation
+  - commandement
+warnings: []

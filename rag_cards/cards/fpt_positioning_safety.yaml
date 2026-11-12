@@ -1,0 +1,33 @@
+id: fpt_positioning_safety
+source:
+  doc: ip07_fdf_2026
+  page: 37
+  quote: Une vigilance sera apportée sur le positionnement des FPT car les échappements
+    de ces engins peuvent générer un départ d'incendie s'ils sont stationnés sur de
+    la végétation haute (échappement passant en partie basse du châssis).
+  section: '1 élément de soutien composé de : > 3.8 Les groupes incendie feux de forêts
+    EXTRA – GINCFF'
+kind: rule
+statement: Le positionnement des véhicules polyvalents de surveillance et d'intervention
+  (VPSI) doit éviter les zones à végétation haute.
+action: S'assurer que les échappements ne passent pas en partie basse du châssis sur
+  la végétation pour prévenir tout départ d'incendie.
+caveats: Ce risque est spécifique aux FPT stationnés sur des surfaces boisées ou herbeuses
+  élevées.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - surveillance
+  topic:
+  - vegetation
+  - soutien
+warnings: []

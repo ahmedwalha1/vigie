@@ -1,0 +1,32 @@
+id: renforts_reconstitution_heure
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 142
+  quote: Les groupes d'intervention feux de forêts peuvent exceptionnellement être
+    mobilisés sur des sites différents d'un même département, mais suffisamment proches
+    pour que la colonne soit reconstituée dans son intégralité en moins d'une heure
+    et engagée dans un autre département sur demande de l'état-major de zone (avec
+    les autres éléments de commandement et de soutien).
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.4. L’engagement
+kind: rule
+statement: La colonne doit être reconstituée dans son intégralité en moins d'une heure
+  pour être engagée dans un autre département.
+action: Vérifier que la distance entre les sites permet une reconstitution complète
+  sous l'heure avant le déploiement inter-départemental.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - site
+  phase:
+  - alerte_engagement
+  topic:
+  - commandement
+  - soutien
+warnings:
+- 'kind threshold without a number: set to rule'

@@ -1,0 +1,25 @@
+id: visibilite_min_vol_jour_2
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 43
+  quote: 'VISIBILITÉ MINI
+
+    PLAFOND MINI'
+  section: DAUPHIN
+kind: rule
+statement: La visibilité minimale pour le vol de jour n'est pas spécifiée numériquement
+  dans ce document.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'
+- 'kind threshold without a number: set to rule'

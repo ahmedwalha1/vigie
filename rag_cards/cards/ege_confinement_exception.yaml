@@ -1,0 +1,28 @@
+id: ege_confinement_exception
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 92
+  quote: le confinement doit rester la règle et l'évacuation devenir l'exception,
+    limitée aux cas où le site menacé présente une vulnérabilité spécifique.
+  section: Chapitre 4 - La réponse opérationnelle > 1. La stratégie générale
+kind: rule
+statement: Le confinement doit rester la règle et l'évacuation ne devient exception
+  que si le site menacé présente une vulnérabilité spécifique.
+action: Éviter l'évacuation sauf en cas de vulnérabilité spécifique du site menacé.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - anticipation
+  phase:
+  - prevision
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  topic:
+  - securite
+  - population
+warnings: []

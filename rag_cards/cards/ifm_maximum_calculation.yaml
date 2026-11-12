@@ -1,0 +1,28 @@
+id: ifm_maximum_calculation
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 43
+  quote: Au regard de l’extrême variabilité des conditions météorologiques au cours
+    d’une journée cet indice a été adapté afin de pouvoir être calculé au moment le
+    plus défavorable.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.5. Les indices de danger > 2.5.3. L’indice forêt météo
+kind: principle
+statement: L'indice forêt météo doit être calculé au moment le plus défavorable de
+  la journée.
+action: Utiliser l'IFM maximum (IFMx) pour évaluer le danger météorologique.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - prevision
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - meteo
+  - vegetation
+warnings: []

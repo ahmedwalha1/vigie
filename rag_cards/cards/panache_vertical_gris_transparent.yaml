@@ -1,0 +1,26 @@
+id: panache_vertical_gris_transparent
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 73
+  quote: Le panache est vertical, gris voire transparent.
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.4.
+    La lecture du feu > 1.4.1. La vue
+kind: rule
+statement: Si le panache de fumée est vertical, gris voire transparent.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+  - fumees
+warnings:
+- 'kind threshold without a number: set to rule'

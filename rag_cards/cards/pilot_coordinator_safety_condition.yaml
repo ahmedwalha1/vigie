@@ -1,0 +1,30 @@
+id: pilot_coordinator_safety_condition
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 108
+  quote: Il refuse, ou fait modifier l'idée de manoeuvre, si celle ci lui parait incompatible
+    avec le respect des règles de sécurité.
+  section: FICHE DE TACHES DU CHEF DE NORIA
+kind: rule
+statement: Le pilote coordonnateur doit refuser ou faire modifier une manœuvre si
+  elle est incompatible avec les règles de sécurité.
+action: Refuser ou faire modifier l'idée de manoeuvre si celle-ci lui paraît incompatible
+  avec le respect des règles de sécurité.
+caveats: Cette action s'applique également lorsque l'aérologie rend aléatoire la précision
+  des largages.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase:
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+warnings: []

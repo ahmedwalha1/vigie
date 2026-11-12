@@ -1,0 +1,27 @@
+id: deseengagement_decision_maker_departement
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 62
+  quote: Dans ce cas là, c'est le CODIS concerné qui décide de l'affectation des avions.
+  section: ARBITRAGES ET BASCULES
+kind: rule
+statement: Lorsqu'un feu se déclare dans un département où des moyens aériens sont
+  déjà attribués à un autre feu, le CODIS concerné décide de l'affectation.
+action: ''
+caveats: Le CIRCOSC peut récupérer les aéronefs pour les engager dans un autre département.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase:
+  - attaque
+  topic:
+  - securite
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

@@ -1,0 +1,28 @@
+id: pyro_resistance_zone_priority
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 42
+  quote: La zone brûlée reste à privilégier, la présence de cabanon, maison, piscine
+    ou point d'eau peut être exploité
+  section: 2. La protection des personnels à pieds > 2.1. Généralités
+kind: rule
+statement: Privilégier la zone brûlée pour l'établissement ou la lutte.
+action: Exploiter les structures existantes (cabanon, maison, piscine) ou les points
+  d'eau si présents à proximité.
+caveats: La présence de ces éléments doit être vérifiée avant leur utilisation.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - groupe
+  - colonne
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - tactique
+warnings: []

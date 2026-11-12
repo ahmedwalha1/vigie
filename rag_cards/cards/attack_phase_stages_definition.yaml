@@ -1,0 +1,34 @@
+id: attack_phase_stages_definition
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 8
+  quote: 'Fixer le feu : le feu ne progresse plus à l''extérieur du contour actuel;
+    Maitriser le feu : les moyens sont suffisants pour que le feu ne progresse plus.
+    Il baisse d''intensité.'
+  section: La Marche Générale des Opérations
+kind: rule
+statement: Le feu est fixé lorsque la progression s'arrête à l'extérieur du contour
+  actuel.
+action: Considérer le feu comme fixé si aucune extension n'est observée au-delà de
+  la ligne actuelle.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - site
+  - anticipation
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - vegetation
+  - population
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

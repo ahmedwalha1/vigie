@@ -22,7 +22,7 @@ import pandas as pd
 import shapely
 from shapely.geometry import Point
 
-from cell.config import compute_config_hash, load_config
+from cell.config import compute_config_hash, dept_cache_path, load_config
 
 # Default truck-usable road classes per A-5 and config
 DEFAULT_TRUCK_FCLASSES: set[str] = {
@@ -388,11 +388,7 @@ def build_road_graph_cache(
     """Build and persist road network graph and derivatives in cache (FR-17, FR-20)."""
     cfg = load_config()
 
-    if cache_dir is None:
-        data_root = os.environ.get("CELL_DATA_DIR", "data")
-        dept_cache_dir = Path(data_root) / "cache" / str(dept_code)
-    else:
-        dept_cache_dir = Path(cache_dir) / str(dept_code)
+    dept_cache_dir = dept_cache_path(dept_code, cache_dir)
 
     graph_dir = dept_cache_dir / "graph"
     osm_dir = dept_cache_dir / "osm"

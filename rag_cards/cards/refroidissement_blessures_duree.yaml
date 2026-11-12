@@ -1,0 +1,25 @@
+id: refroidissement_blessures_duree
+source:
+  doc: ip07_fdf_2026
+  page: 12
+  quote: Les brûlures même légères bénéficieront toutes d'un refroidissement par arrosage
+    à l'eau pendant au moins 5 minutes.
+  section: 1. LA SECURITÉ > 1.3 La sécurité individuelle > 1.3.4 La protection des
+    mains
+kind: threshold
+statement: Tout blessé présentant des brûlures, quelle que soit leur gravité, doit
+  recevoir un refroidissement par arrosage d'au moins 5 minutes.
+action: Procéder immédiatement à l'arrosage du blessé pendant une durée minimale de
+  5 minutes avant le transport médical.
+caveats: Ce protocole s'applique aux brûlures légères comme graves.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings: []

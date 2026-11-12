@@ -1,0 +1,25 @@
+id: renforts_logistiques
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 137
+  quote: moyens logistiques et de soutien (mécanique, hébergement, alimentation)
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres
+kind: rule
+statement: Les demandes de renforts extérieurs peuvent couvrir les moyens logistiques
+  et de soutien mécaniques, d'hébergement et d'alimentation.
+action: Intégrer ces besoins logistiques dans la demande de renfort si le contexte
+  opérationnel l'exige.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - soutien
+warnings: []

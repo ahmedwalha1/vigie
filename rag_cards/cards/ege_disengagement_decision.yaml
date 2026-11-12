@@ -1,0 +1,28 @@
+id: ege_disengagement_decision
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 142
+  quote: L'EMIZ décide de son désengagement et suit le détachement pendant tout le
+    transit retour.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 3. Les renforts
+    terrestres > 3.6. Le désengagement
+kind: rule
+statement: Le département bénéficiaire remet à disposition de l'EMIZ dont il relève
+  les détachements de renfort.
+action: L'EMIZ doit décider du désengagement et suivre le détachement jusqu'à la fin
+  du transit retour.
+caveats: Le chef de détachement informe son COZ de rattachement en parallèle.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - colonne
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - soutien
+warnings: []

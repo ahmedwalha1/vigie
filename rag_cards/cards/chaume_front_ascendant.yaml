@@ -1,0 +1,28 @@
+id: chaume_front_ascendant
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 97
+  quote: ne jamais attaquer un front de feu ascendant en position haute.
+  section: 1. Les feux dans les espaces agricoles > 1.4. Les cas particuliers
+kind: rule
+statement: Ne jamais attaquer un front de feu ascendant en position haute.
+action: Éviter toute attaque sur un front de feu qui est ascendant et situé en position
+  haute.
+caveats: Ceci s'applique à tout front de feu ascendant en position haute.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  - feu_etabli
+  topic:
+  - tactique
+  - vegetation
+warnings:
+- 'condition dropped: fire_spread_direction == montante not supported by the quote'
+- 'condition dropped: terrain_form == crête not supported by the quote'

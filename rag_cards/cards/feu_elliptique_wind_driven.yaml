@@ -1,0 +1,29 @@
+id: feu_elliptique_wind_driven
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 74
+  quote: En présence de vent et/ou de pente, la forme majoritaire des feux est elliptique,
+    l'axe principal est induit essentiellement par la direction et la force du vent
+    (wind driven).
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.4.
+    La lecture du feu > 1.4.1. La vue
+kind: principle
+statement: Si le feu se développe en présence de vent et/ou de pente.
+action: Considérer que la forme majoritaire du feu est elliptique avec un axe principal
+  induit par la direction et la force du vent.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+  - fumees
+warnings:
+- 'condition dropped: threshold slope_deg >= 0 not in the quote'

@@ -1,0 +1,26 @@
+id: debroussaillement_largeur_minimale_asymetrique
+source:
+  doc: dfci_guide_var_complet
+  page: 25
+  quote: sans que la plus petite largeur soit inférieure à 10 m
+  section: 3. DEBROUSSAILLEMENT A OBJECTIF DFCI > 3.1 Débroussaillement latéral
+kind: threshold
+statement: Lorsqu'un débroussaillement est dissymétrique, la plus petite largeur ne
+  doit pas être inférieure à 10 mètres.
+action: Ajuster les largeurs des deux côtés pour que le minimum reste supérieur ou
+  égal à 10 mètres.
+caveats: Cette règle s'applique lorsque le risque provient surtout d'un seul côté,
+  nécessitant une augmentation de la largeur sur ce côté et une diminution sur l'autre.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+warnings: []

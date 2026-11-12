@@ -1,0 +1,24 @@
+id: implantation_plat_pente_mise_distance_houppiers
+source:
+  doc: dfci_guide_var_complet
+  page: 35
+  quote: La mise à distance des houppiers sera portée à 5 m
+  section: '2. IMPLANTATION : > 2.1 EN TERRAIN PLAT OU PENTE EXPOSÉE AU VENT'
+kind: threshold
+statement: La mise à distance des houppiers doit être portée à 5 mètres.
+action: Respecter cette distance de sécurité pour tous les types d'implantation sur
+  terrain plat ou pente exposée au vent.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+warnings: []

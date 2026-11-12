@@ -1,0 +1,30 @@
+id: pelicandrome_access_badge
+source:
+  doc: ip07_fdf_2026
+  page: 31
+  quote: Compte tenu des règles d'accès aux pistes de l'aéroport de Valence Chabeuil,
+    les spécialistes PEL disposent individuellement d'un badge d'accès au site.
+  section: 3. LA LUTTE > 3.5 Le pélicandrome
+kind: rule
+statement: Les spécialistes PEL doivent disposer d'un badge d'accès individuel pour
+  l'aéroport de Valence Chabeuil.
+action: Vérifier la possession d'un badge d'accès valide par chaque spécialiste PEL
+  avant leur entrée sur le site.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - prefectoral
+  phase:
+  - alerte_engagement
+  topic:
+  - moyens_aeriens
+  - eau
+  - pistes_dfci
+  - transmissions
+warnings: []

@@ -1,0 +1,27 @@
+id: surveillance_dissuasive_deploiement
+source:
+  doc: guide_strategie_generale
+  page: 8
+  quote: Ce dispositif, dont les caractéristiques sont la légèreté, la mobilité et
+    la souplesse, est en mesure d'être déployé dès que les conditions de danger prévues
+    sont remplies.
+  section: 1. EMPECHER LES FEUX > 1.4. SURVEILLANCE DISSUASIVE
+kind: principle
+statement: Le dispositif de surveillance dissuasive doit être déployé dès que les
+  conditions de danger sont remplies.
+action: ''
+caveats: Le dispositif est rapidement redéployable ou renforcé en temps réel selon
+  l'évolution.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - surveillance
+  topic:
+  - meteo
+warnings:
+- 'condition dropped: fire_danger_level == léger not supported by the quote'

@@ -1,0 +1,37 @@
+id: mir_distance_principle
+source:
+  doc: ip07_fdf_2026
+  page: 89
+  quote: Suppression du principe de ne pas éloigner les MIR de plus de 15 km
+  section: Défavorable 
+kind: principle
+statement: Il n'existe plus le principe interdisant l'éloignement des MIR au-delà
+  de 15 km.
+action: Les MIR peuvent être positionnés à plus de 15 km de leur base.
+caveats: Ce principe a été supprimé.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - equipe
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - commandement
+  - transmissions
+  - soutien
+warnings: []

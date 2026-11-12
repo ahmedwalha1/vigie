@@ -1,0 +1,22 @@
+id: vitesse_moyens_aeriens
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 38
+  quote: 180 km/h (3 km/mn)
+  section: ALOUETTE III
+kind: threshold
+statement: La vitesse des moyens aériens est de 180 km/h.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'condition dropped: wind_speed_kmh == 180: a measurement takes <, >, <= or >='
+- 'spec-sheet line (short quote without a verb): low review priority'

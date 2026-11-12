@@ -1,0 +1,29 @@
+id: gpcc_upgrade_onf
+source:
+  doc: ip07_fdf_2026
+  page: 41
+  quote: Afin de renforcer la fonction anticipation dans un PCS, il est possible de
+    solliciter l'astreinte ONF.
+  section: 4. L’ORGANISATION DU COMMANDEMENT > 4.6 Les procédures de mise en œuvre
+    des postes de commandement
+kind: principle
+statement: Il est possible de solliciter l'astreinte ONF pour renforcer la fonction
+  anticipation dans un PCS.
+action: Solliciter l'astreinte ONF si le besoin de renforcement de l'anticipation
+  se manifeste.
+caveats: Cette mesure vise spécifiquement à améliorer la fonction anticipation.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase: []
+  topic:
+  - commandement
+warnings: []

@@ -1,0 +1,27 @@
+id: cos_ensure_engagement_compatibility
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 88
+  quote: Le COS veille, dans la mesure du possible, à s’assurer de la compatibilité
+    des durées d’engagement des personnels avec l’intensité des missions à accomplir.
+  section: Chapitre 3 - La sécurité des intervenants > 7. Les relèves
+kind: rule
+statement: Le COS doit veiller à ce que les durées d'engagement des personnels soient
+  compatibles avec l'intensité des missions.
+action: Vérifier la compatibilité entre le temps de mission et l'intensité du travail
+  avant chaque relève.
+caveats: Cette vérification doit être faite dans la mesure du possible.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - site
+  phase: []
+  topic:
+  - securite
+  - commandement
+  - soutien
+warnings: []

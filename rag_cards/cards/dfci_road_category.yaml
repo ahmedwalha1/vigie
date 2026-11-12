@@ -1,0 +1,23 @@
+id: dfci_road_category
+source:
+  doc: dfci_guide_var_complet
+  page: 18
+  quote: La voie de circulation doit avoir les caractéristiques d'une piste de 2ème
+    catégorie.
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.3 Ouvrages
+    de liaison :'
+kind: threshold
+statement: La voie de circulation doit respecter les caractéristiques d'une piste
+  de 2ème catégorie.
+action: Vérifier que la construction correspond aux normes d'une piste de 2ème catégorie.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

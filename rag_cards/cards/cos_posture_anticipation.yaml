@@ -1,0 +1,26 @@
+id: cos_posture_anticipation
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 122
+  quote: placer son raisonnement dans le cadre d'une anticipation suffisante permettant
+    la réactivité nécessaire
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 1. Le commandement
+    des opérations de secours > 1.2. La posture du chef
+kind: principle
+statement: Le COS doit placer son raisonnement dans le cadre d'une anticipation suffisante.
+action: Assurer une anticipation permettant la réactivité nécessaire.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level:
+  - groupe
+  - colonne
+  - site
+  phase: []
+  topic:
+  - tactique
+  - commandement
+warnings: []

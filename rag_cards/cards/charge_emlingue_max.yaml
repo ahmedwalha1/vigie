@@ -1,0 +1,21 @@
+id: charge_emlingue_max
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 42
+  quote: Charge maximum à l'élingue = 900 kg.
+  section: DAUPHIN
+kind: threshold
+statement: La charge maximum à l'élingue est de 900 kilogrammes.
+action: Ne pas dépasser une charge d'élingue de 900 kg.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

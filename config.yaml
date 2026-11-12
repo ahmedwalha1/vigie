@@ -2,6 +2,7 @@
 # All thresholds live here; no magic numbers in code (FR-60, A-4..A-8, A-14..A-16)
 
 rag:
+  backend: cards  # cards (rag_cards index, Ollama) | firefighter (legacy engine at repo_path)
   repo_path: "D:/DATA/firefighter-rag"
   python: null
   qdrant_dir: null
@@ -113,6 +114,7 @@ thresholds:
     gust_peak_kmh: 50.0
     stale_hours: 3.0
     grid_trigger_bbox_km: 10.0
+    archive_after_days: 5.0  # past fires (e.g. Ribaute 2025) take hourly weather from the archive
     dryness:
       rain_event_min_mm: 2.0
       tmax_high_c: 30.0

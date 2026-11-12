@@ -1,0 +1,23 @@
+id: eau_pression_minimale
+source:
+  doc: dfci_guide_var_complet
+  page: 31
+  quote: pression minimum de 1 bar
+  section: 2. LES RESSOURCES EN EAU > 2.2 Réseau de distribution
+kind: threshold
+statement: La pression d'alimentation des poteaux d'incendie doit être d'au moins
+  1 bar.
+action: ''
+caveats: Cette exigence concerne les installations conformes aux normes NF S 61-213
+  et NF 262-200.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic: []
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

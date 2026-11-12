@@ -1,0 +1,28 @@
+id: eg_rapidite_force
+source:
+  doc: guide_strategie_generale
+  page: 9
+  quote: La réussite d'une telle opération repose sur la RAPIDITE et la FORCE de la
+    frappe.
+  section: 2. MAITRISER LES ECLOSIONS AU STADE INITIAL > 2.2. L'ATTAQUE DES FEUX NAISSANTS
+kind: principle
+statement: La réussite de l'attaque des feux naissants repose sur la rapidité et la
+  force de la frappe.
+action: ''
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - commandement
+warnings: []

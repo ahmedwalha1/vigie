@@ -1,0 +1,29 @@
+id: ccf_stop_attack_configuration
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 76
+  quote: Ce type d'attaque ne peut se faire que sur feu non violent, en binôme et
+    en contact visuel permanent avec le chef d'UIFF.
+  section: CHAPITRE 4 – Les manœuvres en unités organiques > 4. Les manœuvres offensives
+    > 4.1. Les manœuvres de l’unité > 4.1.2. La manœuvre offensive à partir de CCF
+    à l’arrêt
+kind: rule
+statement: L'attaque doit être menée sur feu non violent.
+action: Exécuter l'attaque uniquement si le feu est classé comme non violent.
+caveats: La configuration requiert un binôme et un contact visuel permanent avec le
+  chef d'UIFF.
+needs_local_data:
+- intensité du feu
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  topic:
+  - tactique
+warnings: []

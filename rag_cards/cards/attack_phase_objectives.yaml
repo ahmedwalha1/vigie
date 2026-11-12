@@ -1,0 +1,30 @@
+id: attack_phase_objectives
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 7
+  quote: Cette phase consiste à avoir un action directe sur l'évolution libre du feu.
+  section: La Marche Générale des Opérations
+kind: rule
+statement: La phase d'attaque doit impliquer une action directe sur l'évolution naturelle
+  du feu.
+action: Intervenir directement pour modifier la progression du feu.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - site
+  - anticipation
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - vegetation
+  - population
+  - commandement
+warnings: []

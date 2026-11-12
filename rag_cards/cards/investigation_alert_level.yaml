@@ -1,0 +1,30 @@
+id: investigation_alert_level
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 109
+  quote: Le régime d'alerte de l'équipage d'investigation est défini quotidiennement
+    en fonction des risques et des moyens par le directeur du CIRCOSC.
+  section: FICHE DE TACHES DU PILOTE COORDONNATEUR
+kind: rule
+statement: Le régime d'alerte de l'équipage d'investigation doit être défini quotidiennement.
+action: Définir le régime d'alerte basé sur les risques et les moyens disponibles.
+caveats: La définition est faite par le directeur du CIRCOSC.
+needs_local_data:
+- risques
+- moyens
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  - prefectoral
+  phase:
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

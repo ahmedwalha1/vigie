@@ -1,0 +1,29 @@
+id: eg_produits_retardants
+source:
+  doc: guide_strategie_generale
+  page: 12
+  quote: En l'état actuel des techniques, l'expérience prouve que seuls les PRODUITS
+    RETARDANTS sont susceptibles d'apporter la garantie la plus significative
+  section: 2. MAITRISER LES ECLOSIONS AU STADE INITIAL > 2.2. L'ATTAQUE DES FEUX NAISSANTS
+kind: rule
+statement: Seuls les produits retardants sont susceptibles d'apporter la garantie
+  la plus significative.
+action: ''
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level: []
+  phase:
+  - alerte_engagement
+  - attaque
+  - feu_etabli
+  - surveillance
+  topic:
+  - securite
+  - meteo
+  - commandement
+warnings:
+- 'kind threshold without a number: set to rule'

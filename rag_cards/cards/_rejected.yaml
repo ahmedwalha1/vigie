@@ -1,0 +1,53 @@
+- id: croute_col
+  doc: dfci_guide_var_complet
+  page: 36
+  quote: les cols sont des lieux privilégiés de passage des feux en raison de la convergence
+    des veines de vents et des accélérations qui s'y produisent
+  reason: duplicate of relief_col_danger
+- id: sncf_commander_clarity
+  doc: ip07_fdf_2026
+  page: 18
+  quote: Il est indispensable qu'en présence d'une ligne électrique le 1er commandant
+    des opérations de secours (COS) informe clairement le CODIS 26 et donne toute
+    indication permettant de déterminer SANS CONFUSION la ligne en cause (moyenne
+    tension / haute tension / situation précise).
+  reason: SDIS 26 local instruction, not national doctrine
+- id: vent_thresholds_classification
+  doc: Guide-emploi-moyens-aeriens
+  page: 81
+  quote: VENT FAIBLE < 20 km/h MOYEN < 40 KM/H FORT < 40 km/h < 10 nœuds < 25 nœuds
+    > 25 nœuds
+  reason: classification table, not a rule
+- id: temp_40_frequentisation
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 35
+  quote: Rares jusqu'à la fin du 20ème siècle, les températures supérieures à 40 °C
+    deviennent de plus en plus fréquentes et concernent l'intégralité du territoire
+    national.
+  reason: climate trend statement, not a rule
+- id: agricultural_cut_maintenance
+  doc: dfci_guide_var_complet
+  page: 20
+  quote: il y a lieu de réaliser impérativement l'entretien régulier des zones interstitielles
+    entre les cultures
+  reason: DFCI maintenance (prevention works), not fire time
+- id: debroussaillement_houppiers_cote_aval
+  doc: dfci_guide_var_complet
+  page: 26
+  quote: D'autre part, le long d'un versant, on éloignera les cimes du côté aval de
+    la bande de roulement pour éviter qu'une flamme issue d'un houppier atteigne la
+    piste.
+  reason: DFCI track design rule
+- id: debroussaillement_houppiers_topographie_favorable
+  doc: dfci_guide_var_complet
+  page: 25
+  quote: Cette mise à distance des houppiers pourra être portée à 5 m, notamment lorsque
+    la topographie est moins favorable (ouvrage en terrain plat ou situé sur un versant
+    exposé au vent dominant de pente inférieure à 10 %).
+  reason: DFCI track design rule
+- id: pente_long_durabilite
+  doc: 230111_GuideequipementDFCI-v4
+  page: 16
+  quote: Sous climat méditerranéen, les pistes de pente moyenne comprise entre 3 et
+    8% sont les plus durables, sur tous types de terrain.
+  reason: DFCI track design rule

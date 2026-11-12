@@ -1,0 +1,30 @@
+id: propagation_wind_direction
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 37
+  quote: La direction du vent joue également un rôle important dans la propagation
+    de l'incendie ; elle conditionne la forme finale de la zone brûlée par rapport
+    au point d'éclosion.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.3. La météorologie > 2.3.3. Le vent
+kind: principle
+statement: La direction du vent détermine la forme finale de la zone brûlée par rapport
+  au point d'origine.
+action: Utiliser l'orientation du vent pour prédire le tracé et les limites de la
+  zone d'intervention.
+caveats: Le relief peut également influencer cette orientation.
+needs_local_data:
+- Direction du vent
+- Topographie
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+warnings: []

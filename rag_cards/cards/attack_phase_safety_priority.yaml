@@ -1,0 +1,32 @@
+id: attack_phase_safety_priority
+source:
+  doc: 2021 FDF 2 MGO choix du type dattaque
+  page: 7
+  quote: La phase d'attaque doit se mener de la manière la plus efficace et la plus
+    rapide en gardant à l'esprit l'aspect sécuritaire.
+  section: La Marche Générale des Opérations
+kind: principle
+statement: L'efficacité et la rapidité de la phase d'attaque doivent être menées tout
+  en priorisant l'aspect sécuritaire.
+action: Équilibrer la vitesse d'intervention avec la sécurité des personnes, animaux
+  et biens.
+tags:
+  tier: 1
+  authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+  date: 2021
+  type: training
+  title: FDF2 - MGO et choix du type d'attaque
+  level:
+  - site
+  - anticipation
+  phase:
+  - attaque
+  - surveillance
+  topic:
+  - securite
+  - pistes_dfci
+  - meteo
+  - vegetation
+  - population
+  - commandement
+warnings: []

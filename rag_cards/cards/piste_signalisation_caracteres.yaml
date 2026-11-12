@@ -1,0 +1,22 @@
+id: piste_signalisation_caracteres
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 29
+  quote: (listel blanc de 1 cm côté et hauteur de lettre de 7 cm)
+  section: 8 La signalétique > 8.1 Les pistes
+kind: threshold
+statement: Utiliser des caractères blancs sur fond rouge avec un listel de 1 cm et
+  une hauteur de lettre de 7 cm.
+action: ''
+caveats: Ces spécifications s'appliquent aux plaques scellées sur les bornes.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

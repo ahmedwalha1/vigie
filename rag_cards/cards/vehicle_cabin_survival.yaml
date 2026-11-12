@@ -1,0 +1,30 @@
+id: vehicle_cabin_survival
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 42
+  quote: La cabine du véhicule, avec ses équipements de protection des personnels
+    intrinsèque reste et restera toujours l'unique espace de survie pour les personnels
+    face à un évènement brutal
+  section: 2. La protection des personnels à pieds > 2.1. Généralités
+kind: principle
+statement: La cabine du véhicule est l'unique espace de survie face à un événement
+  brutal.
+action: Utiliser la cabine avec ses équipements de protection intrinsèque comme refuge
+  prioritaire.
+caveats: Aucun autre espace ne garantit la survie dans une situation d'événement brutal.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  - groupe
+  - colonne
+  phase:
+  - alerte_engagement
+  - attaque
+  topic:
+  - tactique
+warnings: []

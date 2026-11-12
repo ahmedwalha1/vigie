@@ -1,0 +1,23 @@
+id: eau_debroussaillement_peripherique
+source:
+  doc: dfci_guide_var_complet
+  page: 32
+  quote: un débroussaillement périphérique de 25 m minimum
+  section: 2. LES RESSOURCES EN EAU > 2.2 Réseau de distribution
+kind: threshold
+statement: L'installation d'un poteau d'incendie sur une route ou piste en massif
+  boisé doit inclure un débroussaillement périphérique d'au moins 25 mètres.
+action: Assurer la création d'une clairance de sécurité minimale de 25 mètres autour
+  du poste pour optimiser l'accès et l'intervention.
+caveats: Cette mesure est souhaitable pour les canalisations longeant des routes ou
+  pistes dans un massif boisé.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic: []
+warnings: []

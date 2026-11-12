@@ -1,0 +1,32 @@
+id: sensibilite_feux_outremer
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 23
+  quote: Situés dans des régions humides en toute saison, ces massifs sont peu sensibles
+    au feu, sauf en cas de sécheresse exceptionnelle
+  section: CHAPITRE 1 – Connaissances générales > 1. L’environnement > 1.2. Les différents
+    milieux > 1.2.1. Les massifs forestiers
+kind: principle
+statement: Les massifs forestiers d'outre-mer situés dans des régions humides en toute
+  saison sont peu sensibles au feu.
+action: Identifier les zones comme à risque uniquement lors de sécheresses exceptionnelles.
+caveats: Cette sensibilité peut évoluer de moyenne à forte lors d'épisodes de forte
+  chaleur.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  - surveillance
+  topic:
+  - pistes_dfci
+  - meteo
+  - terrain
+  - vegetation
+  - soutien
+warnings:
+- 'condition dropped: threshold relative_humidity_pct >= 80 not in the quote'

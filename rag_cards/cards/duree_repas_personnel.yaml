@@ -1,0 +1,24 @@
+id: duree_repas_personnel
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 88
+  quote: au moins un repas chaud par 24 heures
+  section: Chapitre 3 - La sécurité des intervenants > 6. La logistique alimentaire
+kind: threshold
+statement: Le personnel doit prendre au calme au moins un repas chaud toutes les 24
+  heures lors des opérations de longue durée.
+action: Planifier et assurer la prise d'un repas chaud pour chaque intervenant sur
+  une période de 24 heures.
+caveats: Cela s'applique aux opérations de longue durée.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

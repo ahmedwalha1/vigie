@@ -1,0 +1,25 @@
+id: equipements_radio_compatibles
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 127
+  quote: des équipements radio compatibles sont présents et en état de marche dans
+    l'aéronef.
+  section: Chapitre 5 Les feux de grande envergure ou complexes > 2. Les moyens aériens
+    > 2.1. Les moyens aériens départementaux
+kind: rule
+statement: Les aéronefs doivent être équipés de matériel radio compatible et opérationnel.
+action: S'assurer que les équipements radio sont présents et fonctionnels avant le
+  vol.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase: []
+  topic:
+  - securite
+  - transmissions
+warnings:
+- 'kind threshold without a number: set to rule'

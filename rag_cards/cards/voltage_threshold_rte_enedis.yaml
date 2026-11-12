@@ -1,0 +1,30 @@
+id: voltage_threshold_rte_enedis
+source:
+  doc: ip07_fdf_2026
+  page: 17
+  quote: En cas d’incendie à proximité d’une ligne, il convient de respecter les procédures
+    prévues dans les conventions RTE-SDIS26 (> ou = à 42 000 V) et Enedis (ex ErDF)
+    –SDIS26 (<42 000 V)
+  section: 1. LA SECURITÉ > 1.7 Les lignes électriques, voies routières et ferroviaires
+    > 1.7.1 Les interventions à proximité de lignes électriques
+kind: threshold
+statement: Les lignes électriques sont gérées par RTE si la tension est supérieure
+  ou égale à 42 000 V, et par Enedis si elle est inférieure à 42 000 V.
+action: Identifier le gestionnaire du réseau en fonction de la tension pour appliquer
+  les procédures de convention correspondantes.
+caveats: L'identification se fait via le nombre d'isolateurs supportant les câbles.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - securite
+  - electricite
+warnings:
+- 'condition dropped: value 42000 not allowed for power_line_in_fire_path'
+- 'condition dropped: value 42000 not allowed for power_line_in_fire_path'

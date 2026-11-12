@@ -1,0 +1,26 @@
+id: pastoral_fencing_requirements
+source:
+  doc: dfci_guide_var_complet
+  page: 29
+  quote: Clôtures, aire d'abreuvement, parc de contention et soins, bergeries et cabanes
+    pastorales.
+  section: 4. TECHNIQUES ET MODES D’ENTRETIEN DU DEBROUSSAILLEMENT > 4.4 La contribution
+    à l’entretien du sylvopastoralisme
+kind: rule
+statement: Les équipements pastoraux doivent inclure des clôtures, aires d'abreuvement,
+  parcs de contention, soins, bergeries et cabanes.
+action: ''
+caveats: Ces équipements ne doivent pas gêner l'intervention des services de lutte.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+  - vegetation
+warnings:
+- 'kind threshold without a number: set to rule'

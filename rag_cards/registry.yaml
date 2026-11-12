@@ -1,0 +1,415 @@
+# Sorted wildfire corpus (2026-10-30). Only documents listed here are ingested.
+# Root: D:/DATA/RAG_docs. Sorted on content: rule-like sentences, numeric thresholds and samples read per document.
+#
+# tier 1 = can produce a decision or suggestion on a real forest fire (cards and tools)
+# tier 2 = real experience: experience cards and eval scenarios
+# tier 3 = support: chunks for chat, a few targeted cards only
+# becomes: card (if/then rule), tool (table or threshold computed by code), knowledge (chunks), eval (test case), format (brief structure)
+root: D:/DATA/RAG_docs
+
+documents:
+  # --- tier 1 -----------------------------------------------------------
+  - file: GTO/GTO-Lutte-Feux-Forets-Espaces-Naturel.pdf
+    title: GTO Lutte contre les feux de forêts et d'espaces naturels
+    type: GTO
+    authority: national
+    date: 2021-02
+    tier: 1
+    becomes: [card, tool]
+    why: Attack techniques, interface protection groups, tactical fires, fire reading.
+
+  - file: GDO/GDO-Feux-Forets-Espaces-Naturels.pdf
+    title: GDO Feux de forêts et d'espaces naturels
+    type: GDO
+    authority: national
+    date: 2021-02
+    tier: 1
+    becomes: [card]
+    why: Doctrine, crew safety, flash-over conditions (p.79), escape routes (p.84). Draft cards already exist.
+
+  - file: relevant_docs/Guide-emploi-moyens-aeriens.pdf
+    title: Guide d'emploi des moyens aériens
+    type: guide
+    authority: national
+    tier: 1
+    becomes: [card, tool]
+    why: The sections on fire types and recommended attacks (p.88) and on parameters affecting drop efficiency (p.72) form a decision table for aircraft requests.
+
+  - file: document_to_add/2021 FDF 2 MGO choix du type dattaque.pdf
+    title: FDF2 - MGO et choix du type d'attaque
+    type: training
+    authority: training (ENASIS, refs GDO ch.4 / GTO ch.5)
+    date: 2021
+    tier: 1
+    becomes: [card]
+    why: Condensed decision logic for the attack type (offensive vs defensive, flank attack, when to keep hose lays). Slides, 24 p.
+
+  - file: document_to_add/les-feux-tactiques.pdf
+    title: Fiche thématique - Les feux tactiques
+    type: fiche
+    authority: national (DGSCGC)
+    date: 2020
+    tier: 1
+    becomes: [card]
+    why: Conditions and renunciation criteria for backfire and tactical burning, plus the legal frame (code forestier).
+
+  - file: document_to_add/230111_GuideequipementDFCI-v4.pdf
+    title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+    type: dfci
+    authority: local (13, arrêté 2024-01-08)
+    date: 2023-09
+    tier: 1
+    becomes: [tool]
+    why: Track categories, widths, turning areas, water tanks (>= 60 m3). Maps OSM/DFCI track attributes to vehicle access. Mediterranean standard, but not Aude/Var-specific.
+
+  - file: document_to_add/guide_strategie_generale.pdf
+    title: Guide de stratégie générale (Valabre / ECASC)
+    type: guide
+    authority: national (DSC)
+    tier: 1
+    becomes: [card]
+    why: Founding principles, e.g. attack in the first minutes, light and mobile pre-positioning when danger conditions are met.
+
+  - file: document_to_add/ip07_fdf_2026.pdf
+    title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+    type: departmental_instruction
+    authority: local (26)
+    date: 2026-06
+    tier: 1
+    becomes: [card, tool]
+    why: Most recent departmental instruction (93 p) - GIFF constitution, engagement levels, PC and anticipation cell, water sourcing (natural sources before the town network).
+
+  - file: document_to_add/dfci_guide_var_complet.pdf
+    title: Guide des équipements DFCI (Var)
+    type: dfci
+    authority: local (83)
+    tier: 1
+    becomes: [tool, card]
+    why: Var track and water-point standards (matches the dev data); brush-clearing widths (50 m minimum), fuel-break thresholds. Complements the Bouches-du-Rhône v4 guide.
+
+  # --- tier 2 -----------------------------------------------------------
+  - file: document_to_add/44article09.pdf
+    title: IRMa - Gonfaron, un feu hors norme (2021)
+    type: retex
+    authority: expert (DDSIS 83, FDF5 trainer)
+    date: 2022-12
+    tier: 2
+    becomes: [card, eval]
+    why: Var fire (matches the dev data). Do not spread engines across every sensitive point; access widths for evacuation; 93% of burned houses had no brush clearing.
+
+  - file: relevant_docs/PEX_Risques naturels_Feu de forêt et apprentissages_SDIS 60.pdf
+    title: PEX SDIS 60 - feu de forêt et apprentissages
+    type: retex
+    authority: local (60)
+    tier: 2
+    becomes: [eval]
+    why: Short factual case.
+
+  - file: document_to_add/RETEX incendies - Gironde et Landes - octobre 2022.pdf
+    title: RETEX incendies Gironde et Landes 2022
+    type: retex
+    authority: prefecture
+    date: 2022-10
+    tier: 2
+    becomes: [eval, knowledge]
+    why: Mostly crisis governance (access restrictions, vigilance levels, partners). Few tactical rules; useful for large-fire scenarios.
+
+  # --- tier 3 -----------------------------------------------------------
+  - file: relevant_docs/ONO FDF 2024.pdf
+    title: Ordre d'opérations national FDF 2024
+    type: ONO
+    authority: national
+    date: 2024
+    supersedes: relevant_docs/ONO-FDF-2020_v2.pdf
+    tier: 3
+    becomes: [knowledge, card]
+    why: National organisation (national resources, reinforcement columns, weather assistance, COGIC). Cards only for when and how to request reinforcements or aircraft.
+
+  - file: GDO/GDO-Exercice-Commandement-Conduite-Operations-V2 (1).pdf
+    title: GDO Exercice du commandement et conduite des opérations
+    type: GDO
+    authority: national
+    date: 2020-06
+    tier: 3
+    becomes: [format]
+    why: Only source for the SAOIECL / order method. Use it to define the brief structure, not to make cards.
+
+  - file: GDO/GDO-Prevention-Risques-Toxicite-Fumees (1).pdf
+    title: GDO Prévention des risques liés à la toxicité des fumées
+    type: GDO
+    authority: national
+    tier: 3
+    becomes: [card, knowledge]
+    why: Smoke exposure of crews and population (wildfire mentions 71/100p).
+
+  - file: GDO/GDO-Operations-Presence-Electricite (1).pdf
+    title: GDO Opérations en présence d'électricité
+    type: GDO
+    authority: national
+    tier: 3
+    becomes: [card]
+    why: Power lines as a hazard (finding kind `hazard`). Restrict to overhead lines and water near lines.
+
+  - file: GDO/SOUTIEN-DE-L-INTERVENANT 2026.02.06 (1).pdf
+    title: Soutien de l'intervenant
+    type: GDO
+    authority: national
+    date: 2026-02
+    tier: 3
+    becomes: [knowledge]
+    why: Crew relief and heat on long operations. Scanned with no text layer; use D:/DATA/firefighter-rag/output markdown.
+    text_source: firefighter-rag-md
+    md: D:/DATA/firefighter-rag/output/SOUTIEN-DE-L-INTERVENANT 2026.02.06/SOUTIEN-DE-L-INTERVENANT 2026.02.06.md
+
+  - file: document_to_add/od_fdf_ain.pdf
+    title: Ordre départemental d'opérations FDF (Ain, 2023)
+    type: departmental_order
+    authority: local (01)
+    date: 2023
+    tier: 3
+    becomes: [knowledge, tool]
+    why: Shows how a departmental order turns weather danger into engagement levels and COS rules. A pattern to follow until the SDIS 11 and 83 orders are obtained, not a rule source for Aude/Var.
+
+  - file: document_to_add/odo_fdf_2021.pdf
+    title: Ordre départemental d'opérations FDF 2021 (SDIS 42)
+    type: departmental_order
+    authority: local (42)
+    date: 2021-05
+    tier: 3
+    becomes: [knowledge, tool]
+    why: Engagement levels and rules for vegetation fires, daily FDF4 on-call. Same pattern role as the Ain order.
+
+  - file: document_to_add/fmapa_fdf_2025.pdf
+    title: FMAPA FDF 2025 (yearly update)
+    type: training
+    authority: local
+    date: 2025-05
+    tier: 3
+    becomes: [card]
+    why: Current safety reminders (e.g. structural fire boots forbidden on wildfires; COS keeps safety measures over time).
+
+  - file: document_to_add/fdf1_milieu_types_feu.pdf
+    title: FDF1 - Milieu forestier, types de feux, procédés d'extinction
+    type: training
+    authority: training (ENASIS)
+    date: 2021
+    tier: 3
+    becomes: [knowledge]
+    why: Fire types, fuels, slope orientation and narrowing zones. Concepts for chat.
+
+  - file: document_to_add/fdf1_vehicules.pdf
+    title: FDF1 - Véhicules de lutte et matériels de forestage
+    type: training
+    authority: training (ENASIS)
+    date: 2021
+    tier: 3
+    becomes: [tool]
+    why: Engine types and capacities, the source for a resource-capacity table. Check the numbers after extraction (slides, little text).
+
+  - file: document_to_add/livret_stagiaire_fdf1_2013.pdf
+    title: Livret stagiaire FDF1 (2013)
+    type: training
+    authority: training
+    date: 2013
+    tier: 3
+    becomes: [knowledge]
+    why: Map reading, fire phases, crew safety. Older; the text layer has broken ligatures ("exti ncti on"), so normalise before indexing.
+
+  - file: document_to_add/inrae_redurisk_interface.pdf
+    title: Le jardin exemplaire (INRAE, 2020)
+    type: science
+    authority: research (INRAE)
+    date: 2020-02
+    tier: 3
+    becomes: [knowledge]
+    why: Fire behaviour at the house and garden scale (e.g. crown fire flame height about 3x the crown height). Interface knowledge, not tactics. (Downloaded under a misleading id.)
+
+  - file: document_to_add/meteofrance_ifm_limites.pdf
+    title: Météo-France Prévifeu - IFM et limites (2017)
+    type: weather
+    authority: Météo-France
+    date: 2017-11
+    tier: 3
+    becomes: [knowledge]
+    why: How the IFM index is used and why its thresholds are station-specific. Slides, little text.
+
+  - file: document_to_add/pdpfci_83.pdf
+    title: PDPFCI du Var (2008)
+    type: plan
+    authority: local (83)
+    date: 2008-12
+    tier: 3
+    becomes: [knowledge]
+    why: Var prevention plan - access restrictions, sector committees, strategic pre-positioning of patrols by risk level. Old, but local to the dev data.
+
+# Downloaded but not ingested (document_to_add, 2026-10-30):
+# snf_fdf1..5 (2001 training schedules, no operational content), livret_apprenant_fdf2, livret_chef_groupe,
+# livret_fdf4_valabre (evaluation grids and admin only), fdf1_organisation, dcis_chaine_commandement (roles, slides),
+# crise_fdfen_grandest and sdis05_od_fdf_2024_rex2023 (slides with ~200 chars/page), corbieres_2032_aude
+# (territorial resilience: agriculture and water policy, no operational decisions).
+# Not obtained: inrae_modeles_propagation (bot check page), dfci_pistes_var_usage (403).
+#
+# Not ingested (not deleted): ONO FDF 2020 (superseded), tome_comprehension_systeme_feu (structure fires),
+# structure fires, ventilation, extinction techniques, sauvegarde, sauvetages, boats/ships, silos, ULM, gas,
+# roads, SSUAP, mountain, collapsed, dog teams, contaminated areas, drones, agricultural (wildfire 20/100p),
+# RETEX method sheet, administrative inquiry memo, management sheet.
+
+  # --- added 2026-11-05 to close coverage gaps vs SNF FDF4/FDF5 (PC de site, raisonnement tactique, transmissions) ---
+  - file: document_to_add/memento_chef_colonne_enasis.pdf
+    title: Mémento chef de colonne (ENASIS, GOC)
+    type: training
+    authority: training (ENASIS)
+    date: unknown
+    tier: 3
+    becomes: [knowledge]
+    why: Chef de colonne memento, raisonnement tactique and command tasks.
+  - file: document_to_add/sdis34_odff_2019.pdf
+    title: Ordre départemental FDF 2019 (SDIS 34 Hérault)
+    type: ODO
+    authority: departmental (SDIS 34)
+    date: 2019
+    tier: 3
+    becomes: [knowledge]
+    why: Mediterranean neighbour of the Aude; PC de site sizing (anticipation, moyens-renseignement, moyens-logistique), transmissions.
+  - file: document_to_add/sdis43_odo_fdf_2025.pdf
+    title: Ordre départemental FDF 2025 (SDIS 43 Haute-Loire)
+    type: ODO
+    authority: departmental (SDIS 43)
+    date: 2025
+    tier: 3
+    becomes: [knowledge]
+    why: Defines the anticipation, renseignement and moyens cells of the PC.
+  - file: document_to_add/fdf1_transmissions_enasis.pdf
+    title: FDF 1-2 Les transmissions (ENASIS 2021)
+    type: training
+    authority: training (ENASIS)
+    date: 2021
+    tier: 3
+    becomes: [knowledge]
+    why: Radio networks (commandement, opérationnel, accueil, tactiques), air/ground frequency.
+
+  # --- added 2026-11-05 from "new downloaded pdfs" (user-approved): chunks only, no card extraction ---
+  # Not ingested from that folder: exact copies of files above (fdf1_organisation, dcis_chaine_commandement, sdis05,
+  # livret_chef_groupe, memento chef de colonne); Guidat 2018 version (05 kept); image-only slide decks (outils graphiques,
+  # MTO-FR, RI/OI, moyens terrestres et aériens); policy and science reports (CGAAER, mission parlementaire, CNRS ESCo,
+  # INRAE combustible, OLD fiches, Corbières 2032, IHEMI); map-reading leaflets (IGN, OPEN DFCI); SITAC CWA (English,
+  # symbology); Ribaute RETEX kept out on purpose as ground truth for the Ribaute test; 37c12add… truncated download.
+  - file: document_to_add/memento_chef_site_ensosp.pdf
+    title: Mémento chef de site - GOC (ENSOSP)
+    type: training
+    authority: training (ENSOSP)
+    date: unknown
+    tier: 3
+    becomes: [knowledge]
+    why: PC de site reflex sheets (chef PC, anticipation, renseignements, moyens, actions, transmissions), situations envisageables, idées de manœuvre, DTA tables.
+  - file: document_to_add/guidat_methode_anticipation_2022.pdf
+    title: Méthode et outils d'anticipation (R. Guidat, GOC, 2022)
+    type: training
+    authority: training (ENSOSP GOC referent)
+    date: 2022-01
+    tier: 3
+    becomes: [knowledge, format]
+    why: What the officier anticipation produces - analysis, tableau des situations envisageables, centre de gravité, effet majeur, idées de manœuvre.
+  - file: document_to_add/sdis51_transmissions_messages.pdf
+    title: Les transmissions et les messages (SDIS 51)
+    type: training
+    authority: departmental (SDIS 51)
+    date: unknown
+    tier: 3
+    becomes: [knowledge]
+    why: ANTARES, radio procedure, message types (ambiance, compte rendu), OBNSIC references.
+  - file: document_to_add/sdis63_antares_2015.pdf
+    title: Mise en oeuvre des réseaux ANTARES - chaîne de commandement (SDIS 63, 2015)
+    type: training
+    authority: departmental (SDIS 63)
+    date: 2015-11
+    tier: 3
+    becomes: [knowledge]
+    why: Command-chain use of ANTARES talk groups, COS tools, RETEX on transmissions.
+  - file: document_to_add/pdpfci_11_2018_2027.pdf
+    title: PDPFCI de l'Aude 2018-2027
+    type: plan
+    authority: departmental (préfecture 11)
+    date: 2018
+    tier: 3
+    becomes: [knowledge]
+    why: Aude (Ribaute test fire) - territorial risk analysis, massifs, DFCI equipment, prevention organisation.
+  - file: document_to_add/ap_11_debroussaillement_2005.pdf
+    title: Arrêté préfectoral Aude n°2005-11-0388 - débroussaillement
+    type: regulation
+    authority: departmental (préfecture 11)
+    date: 2005-11
+    tier: 3
+    becomes: [knowledge]
+    why: Aude brush-clearing obligations (distances around buildings, roads), relevant to exposure of buildings.
+  - file: document_to_add/sdis84_ooi_fdf_2023.pdf
+    title: Ordre d'opération interservices feux de forêt 2023 (SDIS 84 Vaucluse)
+    type: ODO
+    authority: departmental (SDIS 84)
+    date: 2023
+    tier: 3
+    becomes: [knowledge]
+    why: Mediterranean departmental order - risk levels, prepositioning, command and interservice roles.
+  - file: document_to_add/sdis81_odo_fen_2025.pdf
+    title: Ordre d'opération départemental FEN 2025 (SDIS 81 Tarn)
+    type: ODO
+    authority: departmental (SDIS 81)
+    date: 2025
+    tier: 3
+    becomes: [knowledge]
+    why: Recent departmental order, Occitanie (same zone as the Aude).
+  - file: document_to_add/retex_camelas_sdis66_2024.pdf
+    title: RETEX FEN Camelas 12/09/2024 avec feux tactiques (SDIS 66)
+    type: retex
+    authority: departmental (SDIS 66)
+    date: 2024-09
+    tier: 2
+    becomes: [knowledge, eval]
+    why: Tramontane fire next to the Aude, tactical fires.
+  - file: document_to_add/retex_gonfaron_ddtm83_2022.pdf
+    title: RETEX feu de Gonfaron 16/08/2021 (DDTM 83)
+    type: retex
+    authority: departmental (DDTM 83)
+    date: 2022-06
+    tier: 2
+    becomes: [knowledge, eval]
+    why: Behaviour of fuel breaks and DFCI works, damage to buildings vs brush clearing.
+  - file: document_to_add/synthese_rn_retex_fen_2026.pdf
+    title: Synthèse des rencontres nationales RETEX FDF/FEN 2026 (ENSOSP)
+    type: retex
+    authority: national (ENSOSP CERISC)
+    date: 2026
+    tier: 2
+    becomes: [knowledge]
+    why: National synthesis of wildfire lessons learned.
+  - file: document_to_add/pex_sdis13_accident_thermique_2019.pdf
+    title: PEX FDF/01 accident thermique feu d'espace naturel (SDIS 13, 2019)
+    type: retex
+    authority: departmental (SDIS 13)
+    date: 2019-06
+    tier: 2
+    becomes: [knowledge, eval]
+    why: Burn injury of a crew in a protection mission, 45 °C and 50 km/h gusts.
+  - file: document_to_add/retex_montguers_sdis26_2020.pdf
+    title: RETEX feu de Montguers 26/08/2020 (SDIS 26)
+    type: retex
+    authority: departmental (SDIS 26)
+    date: 2020-08
+    tier: 2
+    becomes: [knowledge, eval]
+    why: Preventive posture on very severe danger day, early air attack, command build-up.
+
+# Other fire-service missions, NOT ingested: indexed only so that gate 0 can say "this question belongs to another GDO".
+# Read-only markdown from the older engine's OCR output; one folder per GDO.
+out_of_scope_root: D:/DATA/firefighter-rag/output
+out_of_scope:
+  - GDO-Interventions-Incendies-Structures
+  - GDO-Engagement-des-equipes-cynotechniques
+  - GDO-Interventions-Milieu-Perilleux-Montagne-V2
+  - GDO-Interventions-Milieux-Effondres-Ou-Instables
+  - GDO-Interventions-Navires-Bateaux-Milieu-Maritime
+  - GDO-Interventions-Silos
+  - GDO-Interventions-Bateaux-Eaux-Intérieures
+  - GDO-Interventions-en-presence-ULM
+  - GDO-SSUAP-V1.1
+  - GDO_OPERATIONS_MILIEU_ROUTIER_2025_DGSCGC

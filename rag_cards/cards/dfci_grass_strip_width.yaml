@@ -1,0 +1,23 @@
+id: dfci_grass_strip_width
+source:
+  doc: dfci_guide_var_complet
+  page: 18
+  quote: Elle est pourvue d'un glacis de végétation qui ne peut avoir une largeur
+    inférieure à 2 m en projection de chaque côté de la voie.
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.3 Ouvrages
+    de liaison :'
+kind: threshold
+statement: Le glacis de végétation doit avoir une largeur minimale de 2 mètres.
+action: Maintenir ou créer un glacis d'au moins 2 mètres de large de chaque côté de
+  la voie.
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase: []
+  topic:
+  - pistes_dfci
+warnings: []

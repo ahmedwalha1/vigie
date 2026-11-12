@@ -1,0 +1,25 @@
+id: p60_claye_portage_optionnelle
+source:
+  doc: GTO-Lutte-Feux-Forets-Espaces-Naturel
+  page: 60
+  quote: Si la claie de portage de 25 n'est pas équipée du tuyau de Ø 45 mm optionnel,
+    l'équipier le prend à l'engin.
+  section: CHAPITRE 3 – Les établissements > 1. Les différents établissements du CCFM
+    > 1.4. Le prolongement d’une lance 500
+kind: rule
+statement: Lorsque la claie de portage de 25 mm ne possède pas le tuyau de 45 mm optionnel.
+action: L'équipier doit récupérer ce tuyau sur l'engin.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GTO
+  title: GTO Lutte contre les feux de forêts et d'espaces naturels
+  level:
+  - equipe
+  phase:
+  - attaque
+  topic:
+  - tactique
+  - commandement
+warnings: []

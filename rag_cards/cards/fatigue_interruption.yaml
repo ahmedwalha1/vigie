@@ -1,0 +1,31 @@
+id: fatigue_interruption
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 57
+  quote: Un Commandant de bord peut décider, en fonction de l'état de fatigue de son
+    équipage, d'interrompre une mission.
+  section: MISE EN PLACE DU DISPOSITIF PRÉVENTIF AÉRIEN
+kind: rule
+statement: Le commandant de bord a le pouvoir de interrompre une mission si l'état
+  de fatigue de son équipage le justifie.
+action: Décider immédiatement l'interruption de la mission lorsque l'équipage présente
+  un état de fatigue préoccupant.
+caveats: Chaque membre d'un équipage doit lui-même arguer de son propre état de fatigue
+  pour demander cette interruption.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - anticipation
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  topic:
+  - meteo
+  - commandement
+  - soutien
+warnings: []

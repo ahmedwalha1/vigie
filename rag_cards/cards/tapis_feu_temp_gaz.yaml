@@ -1,0 +1,28 @@
+id: tapis_feu_temp_gaz
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 171
+  quote: la température des gaz est trop élevée (> à 1000°C)
+  section: rencontrés en feu de forêts et d’espaces naturels 100 > Le tapis de feu
+kind: threshold
+statement: Les éléments combustibles issus de la distillation ne se mélangent pas
+  avec l'air ambiant lorsque la température dépasse 1000 °C.
+action: ''
+caveats: Cette condition est spécifique à la phase critique où la distillation produit
+  des gaz très chauds.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+  - fumees
+warnings: []

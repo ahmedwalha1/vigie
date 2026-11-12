@@ -1,0 +1,29 @@
+id: relief_favorable_lutte
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 34
+  quote: les situations topographiques favorables à la lutte, où les actions sont
+    susceptibles d'être efficaces et réalisées dans des conditions satisfaisantes
+    de sécurité.
+  section: CHAPITRE 1 – Connaissances générales > 2. Les différentes caractéristiques
+    > 2.2. Le relief
+kind: rule
+statement: Les actions de lutte sont efficaces et sûres dans les situations topographiques
+  favorables.
+action: Engager des actions offensives préférentiellement dans ces zones.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - meteo
+  - terrain
+  - vegetation
+warnings: []

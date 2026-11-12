@@ -48,6 +48,33 @@ def get_doctrine_report(incident_id: str) -> dict[str, Any]:
         return json.load(f)
 
 
+@router.get("/{incident_id}/cards")
+def get_applicable_cards(incident_id: str) -> dict[str, Any]:
+    """Doctrine cards that apply to the situation (or lack data), by code only: no LLM, no network."""
+    from rag_cards.adapter import rows as card_rows
+    from rag_cards.brief import _missing, _why, section
+    from rag_cards.match import APPLIES, match
+
+    validate_incident_id(incident_id)
+    inc_dir = app_state.store.get_incident_dir(incident_id)
+    sit_file = resolve_incident_file(inc_dir, "situation.json")
+    if not sit_file.exists():
+        raise HTTPException(status_code=404, detail={"error": {"code": "not_built", "message": "Situation non construite"}})
+    rows = card_rows(json.loads(sit_file.read_text(encoding="utf-8")))
+    cards = []
+    for i, r in enumerate(match(rows), 1):
+        c = r["card"]
+        applies = r["status"] == APPLIES
+        cards.append({
+            "citation_id": f"C{i}", "id": c.id, "applies": applies, "reviewed": c.status == "reviewed",
+            "statement": c.statement, "doc": c.source.doc, "page": c.source.page, "quote": " ".join(c.source.quote.split()),
+            "action": c.action if applies and c.status == "reviewed" else None,  # a draft card's action is LLM wording: not shown
+            "why": _why(c, rows, r["rows"]) if applies else "", "via": r["via"],
+            "missing": [] if applies else _missing(c, rows),
+        })
+    return {"cards": cards, "markdown": section(rows)[0]}
+
+
 @router.get("/{incident_id}/briefs")
 def list_incident_briefs(incident_id: str) -> list[dict[str, Any]]:
     """List all brief versions for incident (05 §6)."""

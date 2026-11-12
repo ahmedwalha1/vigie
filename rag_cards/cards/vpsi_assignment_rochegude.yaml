@@ -1,0 +1,36 @@
+id: vpsi_assignment_rochegude
+source:
+  doc: ip07_fdf_2026
+  page: 88
+  quote: Affectation d'un VPSI au CIS Rochegude
+  section: Défavorable 
+kind: rule
+statement: Un VPSI doit être affecté au CIS Rochegude.
+action: Procéder à l'affectation d'un VPSI au CIS Rochegude.
+tags:
+  tier: 1
+  authority: local (26)
+  date: 2026-06
+  type: departmental_instruction
+  title: IP 07 Feux de forêts et d'espaces naturels 2026 (SDIS 26 Drôme)
+  level:
+  - equipe
+  - groupe
+  - colonne
+  - site
+  - prefectoral
+  phase:
+  - prevision
+  - alerte_engagement
+  - feu_etabli
+  topic:
+  - securite
+  - tactique
+  - moyens_aeriens
+  - pistes_dfci
+  - meteo
+  - commandement
+  - transmissions
+  - soutien
+warnings:
+- 'spec-sheet line (short quote without a verb): low review priority'

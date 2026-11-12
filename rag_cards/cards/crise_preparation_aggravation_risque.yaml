@@ -1,0 +1,25 @@
+id: crise_preparation_aggravation_risque
+source:
+  doc: guide_strategie_generale
+  page: 14
+  quote: Cette préparation se poursuit et s'affine dès que l'aggravation du risque
+    exige la mise en oeuvre des mesures arrêtées au préalable.
+  section: 3. LIMITER LES DEVELOPPEMENTS CATASTROPHIQUES > 3.3. LA GESTION DE LA SITUATION
+    DE CRISE
+kind: rule
+statement: La préparation de la crise doit être affinée dès que l'aggravation du risque
+  exige la mise en œuvre des mesures arrêtées.
+action: Poursuivre et affiner la préparation lorsque le risque s'aggrave.
+tags:
+  tier: 1
+  authority: national (DSC)
+  date: null
+  type: guide
+  title: Guide de stratégie générale (Valabre / ECASC)
+  level:
+  - prefectoral
+  phase: []
+  topic:
+  - population
+  - commandement
+warnings: []

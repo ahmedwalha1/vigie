@@ -1,0 +1,30 @@
+id: turbulence_contraintes_appareil
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 67
+  quote: Elles augmentent les contraintes supportées par les appareils, rendent très
+    difficiles la conduite du vol et le contrôle des trajectoires et très souvent
+    altèrent la précision du largage.
+  section: LE LARGAGE > LE LARGAGE > Paramètres affectant l’efficacité d’un largage
+kind: rule
+statement: Les turbulences augmentent les contraintes sur les appareils et altèrent
+  la précision du largage.
+action: Réduire l'intensité de largage ou annuler le vol si les turbulences sont sévères.
+caveats: Elles sont généralement engendrées par le vent sur et surtout sous le relief.
+needs_local_data:
+- turbulence
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - meteo
+  - terrain
+  - commandement
+warnings: []

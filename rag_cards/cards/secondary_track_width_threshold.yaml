@@ -1,0 +1,24 @@
+id: secondary_track_width_threshold
+source:
+  doc: dfci_guide_var_complet
+  page: 19
+  quote: Une piste d'un gabarit de 4 mètres au moins peut être implantée en aval de
+    la zone d'appui retenue
+  section: '3. LES OUVRAGES DE DFCI > 3.1 Typologie des ouvrages > 3.1.4 Ouvrages
+    stratégiques :'
+kind: threshold
+statement: La largeur minimale d'une piste secondaire implantée en aval d'une zone
+  d'appui est de 4 mètres.
+action: ''
+tags:
+  tier: 1
+  authority: local (83)
+  date: null
+  type: dfci
+  title: Guide des équipements DFCI (Var)
+  level: []
+  phase:
+  - prevision
+  topic:
+  - pistes_dfci
+warnings: []

@@ -1,0 +1,24 @@
+id: gaar_relay_potential_fokker
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 75
+  quote: F27 Fokker = 3 H 00
+  section: LE LARGAGE > LE LARGAGE > Le GAAR
+kind: threshold
+statement: Le potentiel de l'avion F27 Fokker (du décollage à l'atterrissage) est
+  de 3 heures.
+action: ''
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level: []
+  phase: []
+  topic:
+  - moyens_aeriens
+  - soutien
+warnings:
+- 'condition dropped: fire_arrival_min: the quote does not mention it'
+- 'spec-sheet line (short quote without a verb): low review priority'

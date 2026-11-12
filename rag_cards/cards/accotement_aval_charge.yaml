@@ -1,0 +1,27 @@
+id: accotement_aval_charge
+source:
+  doc: 230111_GuideequipementDFCI-v4
+  page: 15
+  quote: L'accotement aval doit être éprouvé à 25 tonnes.
+  section: 3 Les pistes
+kind: threshold
+statement: La charge d'éprouvage minimale pour l'accotement aval est de 25 tonnes.
+action: Concevoir et vérifier la structure des accotements avec une capacité portante
+  de 25 tonnes.
+caveats: Un bourrelet formé par la végétation peut constituer un obstacle à l'évacuation
+  de l'eau si les accotements sont larges.
+tags:
+  tier: 1
+  authority: local (13, arrêté 2024-01-08)
+  date: 2023-09
+  type: dfci
+  title: Guide technique des équipements DFCI - Bouches-du-Rhône v4
+  level: []
+  phase:
+  - prevision
+  topic:
+  - securite
+  - pistes_dfci
+  - terrain
+  - population
+warnings: []

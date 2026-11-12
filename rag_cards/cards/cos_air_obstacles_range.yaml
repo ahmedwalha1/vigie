@@ -1,0 +1,27 @@
+id: cos_air_obstacles_range
+source:
+  doc: Guide-emploi-moyens-aeriens
+  page: 90
+  quote: obstacles artificiels (pylônes - émetteurs - grues, etc..) dans un rayon
+    de 4/5 km,
+  section: RÈGLES DE COMMUNICATION > À l’arrivée à proximité du département
+kind: threshold
+statement: Les obstacles artificiels doivent être signalés si leur présence est connue
+  dans un rayon de 4 à 5 km.
+action: Signaler immédiatement la présence d'obstacles artificiels (pylônes, émetteurs,
+  grues) au COS (Aéro).
+caveats: Cette obligation s'applique quand le COS en a connaissance.
+tags:
+  tier: 1
+  authority: national
+  date: null
+  type: guide
+  title: Guide d'emploi des moyens aériens
+  level:
+  - site
+  phase: []
+  topic:
+  - moyens_aeriens
+  - commandement
+  - transmissions
+warnings: []

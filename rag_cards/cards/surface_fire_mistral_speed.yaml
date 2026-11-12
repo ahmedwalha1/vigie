@@ -1,0 +1,28 @@
+id: surface_fire_mistral_speed
+source:
+  doc: GDO-Feux-Forets-Espaces-Naturels
+  page: 64
+  quote: Cette vitesse peut être rapide dans la partie sud du Pays en raison du Mistral
+    notamment.
+  section: CHAPITRE 2 - Les risques > 1. Les risques liés à l’environnement > 1.2.
+    Les différents types de feux > 1.2.2. Les feux de surface
+kind: principle
+statement: Dans la partie sud du Pays, le vent du Mistral peut rendre la vitesse de
+  propagation des feux de surface rapide.
+action: Surveiller attentivement les feux de surface dans la région sud du Pays lors
+  de l'arrivée du Mistral.
+caveats: Ce facteur majorant influence le développement du sinistre et sa cinétique.
+tags:
+  tier: 1
+  authority: national
+  date: 2021-02
+  type: GDO
+  title: GDO Feux de forêts et d'espaces naturels
+  level: []
+  phase:
+  - feu_etabli
+  topic:
+  - meteo
+  - terrain
+  - vegetation
+warnings: []
