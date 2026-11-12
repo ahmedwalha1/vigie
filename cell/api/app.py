@@ -17,6 +17,8 @@ from cell.api.routes_layers import router as layers_router
 from cell.api.routes_system import router as system_router
 from cell.auth import require_user
 from cell.auth import router as auth_router
+from cell.errors import api_error
+from cell.store import IncidentNotFoundError
 
 app = FastAPI(
     title="Wildfire Planning Cell Assistant API",
@@ -45,6 +47,11 @@ async def custom_http_exception_handler(request: Request, exc: HTTPException) ->
         status_code=exc.status_code,
         content={"error": {"code": "http_error", "message": str(detail)}},
     )
+
+
+@app.exception_handler(IncidentNotFoundError)
+async def incident_not_found_handler(request: Request, exc: IncidentNotFoundError) -> JSONResponse:
+    return await custom_http_exception_handler(request, api_error(404, "not_found", "Incident introuvable"))
 
 
 @app.exception_handler(RequestValidationError)

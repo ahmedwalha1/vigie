@@ -13,14 +13,11 @@ import re
 import shutil
 import uuid
 from pathlib import Path
-from typing import Any, Literal
+from typing import Literal
 
-import geopandas as gpd
 from pydantic import BaseModel, Field, field_validator
 
 from cell.config import data_dir
-from cell.incident.spread import SpreadMetrics
-from cell.incident.toa import ToAGrid
 from cell.incident.validate import ValidatedIncident
 
 HEX32_REGEX = re.compile(r"^[0-9a-f]{32}$")
@@ -116,6 +113,15 @@ class IncidentStore:
         if incident_dir.parent != resolved_base:
             raise InvalidIncidentIdError(f"Path traversal detected in incident ID '{incident_id}'")
         return incident_dir
+
+    @property
+    def root(self) -> Path:
+        """Data root that holds `incidents/`, `cache/` and the account files."""
+        return self.base_dir.parent
+
+    def cache_root(self, incident: Incident) -> Path:
+        """Département cache directory of an incident."""
+        return self.root / "cache" / str(incident.departement)
 
     def get_incident_dir(self, incident_id: str) -> Path:
         """Get verified directory path for an incident."""
@@ -236,56 +242,3 @@ class IncidentStore:
         if not inc_dir.exists():
             raise IncidentNotFoundError(f"Incident '{incident_id}' not found.")
         shutil.rmtree(inc_dir)
-
-    def get_polygons(self, incident_id: str, layer: str = "cumulative") -> gpd.GeoDataFrame:
-        """Read polygons layer from polygons.gpkg ('steps' or 'cumulative')."""
-        inc_dir = self._resolve_dir(incident_id)
-        gpkg_path = inc_dir / "polygons.gpkg"
-        if not gpkg_path.exists():
-            raise FileNotFoundError(f"polygons.gpkg missing for incident '{incident_id}'")
-        return gpd.read_file(gpkg_path, layer=layer)
-
-    def save_toa(self, incident_id: str, grid: ToAGrid) -> Path:
-        """Save ToA raster to incident's toa.tif."""
-        inc_dir = self._resolve_dir(incident_id)
-        out_path = inc_dir / "toa.tif"
-        grid.save_geotiff(out_path)
-        return out_path
-
-    def get_toa_path(self, incident_id: str) -> Path | None:
-        """Get path to toa.tif if it exists."""
-        inc_dir = self._resolve_dir(incident_id)
-        p = inc_dir / "toa.tif"
-        return p if p.exists() else None
-
-    def save_spread(self, incident_id: str, metrics: SpreadMetrics) -> Path:
-        """Save SpreadMetrics to spread.json."""
-        inc_dir = self._resolve_dir(incident_id)
-        out_path = inc_dir / "spread.json"
-        atomic_write(out_path, metrics.model_dump_json(indent=2))
-        return out_path
-
-    def get_spread(self, incident_id: str) -> SpreadMetrics | None:
-        """Get SpreadMetrics if spread.json exists."""
-        inc_dir = self._resolve_dir(incident_id)
-        p = inc_dir / "spread.json"
-        if not p.exists():
-            return None
-        return SpreadMetrics.model_validate_json(p.read_text(encoding="utf-8"))
-
-    def save_status(self, incident_id: str, status_data: dict[str, Any]) -> Path:
-        """Save build status to status.json."""
-        import json
-        inc_dir = self._resolve_dir(incident_id)
-        out_path = inc_dir / "status.json"
-        atomic_write(out_path, json.dumps(status_data, indent=2))
-        return out_path
-
-    def get_status(self, incident_id: str) -> dict[str, Any] | None:
-        """Get build status from status.json if it exists."""
-        import json
-        inc_dir = self._resolve_dir(incident_id)
-        p = inc_dir / "status.json"
-        if not p.exists():
-            return None
-        return json.loads(p.read_text(encoding="utf-8"))

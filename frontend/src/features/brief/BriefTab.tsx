@@ -100,7 +100,7 @@ export function BriefTab({ incidentId, briefs, onChanged }: Props) {
         </button>
       </div>
       {latest?.outdated && <div className="notice" style={{ margin: 12 }}>Cette note est obsolète : la situation a changé depuis sa rédaction.</div>}
-      {error && <div className="notice" style={{ margin: 12, color: 'var(--critical)' }}>{error}</div>}
+      {error && <div className="notice error" style={{ margin: 12 }}>{error}</div>}
       {warnings.length > 0 && (
         <div className="notice" style={{ margin: 12 }}>
           {warnings.map((w) => (

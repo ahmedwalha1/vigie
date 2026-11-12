@@ -316,6 +316,9 @@ button.chip[aria-pressed="true"] {
   font-size: 12.5px;
   margin-bottom: 12px;
 }
+.notice.error {
+  color: var(--critical);
+}
 .notice ul {
   margin: 4px 0 0;
   padding-left: 18px;
@@ -437,11 +440,6 @@ button.chip[aria-pressed="true"] {
   border-color: var(--primary);
   color: var(--on-primary);
 }
-.msg-meta {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin: 3px 4px 0;
-}
 .focus-bar {
   display: flex;
   align-items: center;
@@ -503,14 +501,6 @@ button.chip[aria-pressed="true"] {
   backdrop-filter: blur(6px);
   z-index: 5;
 }
-.layer-panel {
-  top: 12px;
-  left: 12px;
-  width: 300px;
-  max-height: calc(100% - 150px);
-  overflow-y: auto;
-}
-.layer-panel summary,
 .legend summary {
   padding: 9px 12px;
   font-weight: 700;
@@ -518,49 +508,6 @@ button.chip[aria-pressed="true"] {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-.layer-group {
-  padding: 4px 12px 8px;
-  border-top: 1px solid var(--border);
-}
-.layer-group h4 {
-  margin: 6px 0 4px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-.layer-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 3px 0;
-  font-size: 13px;
-}
-.layer-row.off {
-  opacity: 0.5;
-}
-.layer-row small {
-  color: var(--text-muted);
-}
-.segmented {
-  display: flex;
-  gap: 4px;
-  padding: 8px 12px;
-}
-.segmented button {
-  flex: 1;
-  padding: 5px 4px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  border-radius: var(--r-sm);
-  font-size: 12px;
-  font-weight: 600;
-}
-.segmented button[aria-pressed="true"] {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
 }
 .legend {
   right: 12px;
@@ -682,28 +629,6 @@ button.chip[aria-pressed="true"] {
     transform: rotate(360deg);
   }
 }
-.tool-bar {
-  top: 12px;
-  right: 56px;
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-}
-.tool-bar button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border: 0;
-  background: transparent;
-  border-radius: var(--r-sm);
-  font-weight: 600;
-  font-size: 12px;
-}
-.tool-bar button:hover {
-  background: var(--surface-3);
-}
-
 /* maplibre popup */
 .maplibregl-popup-content {
   background: var(--surface);
@@ -926,9 +851,6 @@ button.chip[aria-pressed="true"] {
 }
 
 /* ---- finding subject icon */
-.finding .row {
-  gap: 8px;
-}
 .subject-icon {
   display: inline-grid;
   place-items: center;

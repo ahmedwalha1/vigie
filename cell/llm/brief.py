@@ -10,12 +10,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from cell.config import AppConfig, load_config
+from cell.config import AppConfig
 from cell.doctrine.triggers import DoctrineReport
-from cell.llm.prompts import build_brief_messages
-from cell.llm.provider import LLMProvider, get_llm_provider
 from cell.situation.model import SituationObject
-from cell.situation.render import render_for_llm
 
 
 class Brief(BaseModel):
@@ -47,35 +44,24 @@ def compute_doctrine_hash(report: DoctrineReport) -> str:
     return hash_string(raw)
 
 
-def generate_brief(
+def build_brief(
+    markdown: str,
     situation: SituationObject,
     doctrine_report: DoctrineReport,
-    provider: LLMProvider | None = None,
-    config: AppConfig | None = None,
+    rendered: str,
+    config: AppConfig,
 ) -> Brief:
-    """Generate a new operational SAOIECL brief."""
-    cfg = config or load_config()
-    llm = provider or get_llm_provider(cfg.llm)
-
-    rendered = render_for_llm(situation)
-    rendition_tokens = len(rendered) // 4  # approx tokens
-
-    messages = build_brief_messages(rendered, doctrine_report.passages)
-    content = llm.generate(messages)
-
-    sit_hash = compute_situation_hash(situation)
-    doc_hash = compute_doctrine_hash(doctrine_report)
-
+    """A freshly generated brief (version 1) for a rendered situation and its doctrine."""
     return Brief(
         version=1,
         source="generated",
-        markdown=content,
-        model=cfg.llm.model,
-        provider=cfg.llm.provider,
-        situation_hash=sit_hash,
-        doctrine_hash=doc_hash,
+        markdown=markdown,
+        model=config.llm.model,
+        provider=config.llm.provider,
+        situation_hash=compute_situation_hash(situation),
+        doctrine_hash=compute_doctrine_hash(doctrine_report),
         outdated=False,
-        rendition_tokens=rendition_tokens,
+        rendition_tokens=len(rendered) // 4,
     )
 
 

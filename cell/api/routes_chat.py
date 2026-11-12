@@ -7,11 +7,12 @@ import re
 from collections.abc import AsyncIterator
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 
-from cell.api.dependencies import app_state, resolve_incident_file, validate_incident_id
+from cell.api.dependencies import IncidentId, app_state, resolve_incident_file
 from cell.doctrine.triggers import DoctrineReport
+from cell.errors import api_error
 from cell.llm.chat import ChatMessage, ChatService, load_chat_history, save_chat_history
 from cell.llm.validate import check_output
 from cell.situation.model import SituationObject
@@ -21,9 +22,8 @@ router = APIRouter(prefix="/incidents", tags=["chat"])
 
 
 @router.get("/{incident_id}/chat")
-def get_chat_history(incident_id: str) -> list[dict[str, Any]]:
+def get_chat_history(incident_id: IncidentId) -> list[dict[str, Any]]:
     """Get chat message history for incident (05 §6, FR-52)."""
-    validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
     chat_path = inc_dir / "chat.json"
     messages = load_chat_history(chat_path)
@@ -31,9 +31,8 @@ def get_chat_history(incident_id: str) -> list[dict[str, Any]]:
 
 
 @router.delete("/{incident_id}/chat")
-def clear_chat_history(incident_id: str) -> dict[str, str]:
+def clear_chat_history(incident_id: IncidentId) -> dict[str, str]:
     """Clear chat history (05 §6)."""
-    validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
     chat_path = inc_dir / "chat.json"
     if chat_path.exists():
@@ -43,21 +42,20 @@ def clear_chat_history(incident_id: str) -> dict[str, str]:
 
 @router.post("/{incident_id}/chat")
 async def chat_sse_endpoint(
-    incident_id: str,
+    incident_id: IncidentId,
     payload: dict[str, Any],
 ) -> StreamingResponse:
     """Chat Q&A streaming answer via SSE with spatial focus (05 §6, FR-50..FR-53)."""
-    validate_incident_id(incident_id)
     question = payload.get("question", "").strip()
     if not question:
-        raise HTTPException(status_code=422, detail={"error": {"code": "invalid_payload", "message": "Question requise"}})
+        raise api_error(422, "invalid_payload", "Question requise")
 
     focus = payload.get("focus")
 
     inc_dir = app_state.store.get_incident_dir(incident_id)
     sit_file = resolve_incident_file(inc_dir, "situation.json")
     if not sit_file.exists():
-        raise HTTPException(status_code=404, detail={"error": {"code": "not_built", "message": "Situation non construite"}})
+        raise api_error(404, "not_built", "Situation non construite")
 
     sit = SituationObject.model_validate_json(sit_file.read_text(encoding="utf-8"))
 

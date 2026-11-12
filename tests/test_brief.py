@@ -2,16 +2,16 @@
 
 from pathlib import Path
 
+from cell.config import load_config
 from cell.doctrine.retriever import DoctrinePassage
 from cell.doctrine.triggers import DoctrineReport
 from cell.export.markdown import export_brief_markdown, render_brief_markdown
 from cell.llm.brief import (
+    build_brief,
     create_edited_brief,
-    generate_brief,
     list_briefs,
     save_brief,
 )
-from cell.llm.provider import FakeLLMProvider
 from cell.situation.model import SituationObject
 
 
@@ -53,8 +53,7 @@ PC de colonne établi à la croisée des chemins.
 Alimentation sur citerne DFCI.
 """
 
-    provider = FakeLLMProvider(canned_brief)
-    brief = generate_brief(sit, doc_report, provider=provider)
+    brief = build_brief(canned_brief, sit, doc_report, "rendu", load_config())
 
     assert brief.version == 1
     assert brief.source == "generated"

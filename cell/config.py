@@ -21,6 +21,7 @@ class RagConfig(BaseModel):
     repo_path: str = "D:/DATA/firefighter-rag"
     python: str | None = None
     qdrant_dir: str | None = None
+    url: str | None = None  # base URL of the rag service (container mode); set -> backend is ignored
     enabled: bool = True  # false -> canned FakeRetriever (tests, CPU-only dev)
     rerank: bool = True
     start_timeout_s: float = 180.0
@@ -218,8 +219,32 @@ def dept_cache_path(dept_code: str, cache_dir: str | Path | None = None) -> Path
     return Path(cache_dir if cache_dir is not None else data_dir() / "cache") / str(dept_code)
 
 
+def _remap_paths(node: Any, prefix_map: str) -> Any:
+    """Rewrite host path prefixes to container ones: "//nas/data=/nas;D:/osm=/osm" (first match wins)."""
+    pairs = [p.split("=", 1) for p in prefix_map.split(";") if "=" in p]
+    if isinstance(node, dict):
+        return {k: _remap_paths(v, prefix_map) for k, v in node.items()}
+    if isinstance(node, str):
+        for src, dst in pairs:
+            if node.startswith(src):
+                return dst + node[len(src):]
+    return node
+
+
+def _apply_env(cfg: AppConfig) -> AppConfig:
+    """Deployment settings come from the environment so one image runs anywhere; the YAML keeps the doctrine/thresholds."""
+    env = os.environ
+    if env.get("OLLAMA_URL"):
+        cfg.llm.ollama_host = env["OLLAMA_URL"]
+    if env.get("RAG_URL"):
+        cfg.rag.url = env["RAG_URL"]
+    if env.get("CELL_PATH_PREFIX_MAP"):
+        cfg.paths = PathsConfig.model_validate(_remap_paths(cfg.paths.model_dump(), env["CELL_PATH_PREFIX_MAP"]))
+    return cfg
+
+
 def load_config(config_path: str | Path | None = None) -> AppConfig:
-    """Load and validate application configuration from YAML file or defaults."""
+    """Load and validate application configuration from YAML file or defaults, then apply environment overrides."""
     target_path: Path
     if config_path is not None:
         target_path = Path(config_path)
@@ -231,6 +256,6 @@ def load_config(config_path: str | Path | None = None) -> AppConfig:
     if target_path.exists():
         with open(target_path, encoding="utf-8") as f:
             raw_data = yaml.safe_load(f) or {}
-        return AppConfig.model_validate(raw_data)
+        return _apply_env(AppConfig.model_validate(raw_data))
 
-    return AppConfig()
+    return _apply_env(AppConfig())

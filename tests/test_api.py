@@ -129,7 +129,11 @@ def test_incident_lifecycle_and_situation(client: TestClient, tmp_path: Path):
     assert resp_sit.json()["incident"]["name"] == "Feu Test API"
 
     # 4b. Doctrine cards are matched by code from situation.json (no LLM, no network)
+    from cell.doctrine.cards_retriever import RagCardsRetriever
+
+    fake, app_state.retriever = app_state.retriever, RagCardsRetriever()
     resp_cards = client.get(f"/incidents/{inc_id}/cards")
+    app_state.retriever = fake
     assert resp_cards.status_code == 200
     assert set(resp_cards.json()) == {"cards", "markdown"}
     assert "Doctrine applicable" in resp_cards.json()["markdown"]
@@ -241,3 +245,28 @@ def test_validate_endpoint_returns_report(client: TestClient):
     res = client.post("/incidents/validate", files={"file": ("p.geojson", json.dumps(fc), "application/geo+json")})
     assert res.status_code == 200, res.text
     assert res.json()["is_valid"] is True
+
+
+def test_unknown_incident_is_404(client: TestClient):
+    unknown = "0" * 32
+    for resp in (client.get(f"/incidents/{unknown}"), client.delete(f"/incidents/{unknown}"), client.post(f"/incidents/{unknown}/build")):
+        assert resp.status_code == 404
+        assert resp.json()["error"]["code"] == "not_found"
+
+
+def test_eta_point_and_geometry(client: TestClient):
+    from cell.incident.toa import compute_toa
+    from cell.incident.validate import validate_incident
+
+    validated = validate_incident(Path("fixtures/synthetic/fires/circle_12_cumulative.geojson"))
+    inc = app_state.store.create(name="ETA", departement="11", validated=validated)
+    lon, lat = validated.ignition["lon"], validated.ignition["lat"]
+
+    assert client.get(f"/incidents/{inc.id}/eta", params={"lon": lon, "lat": lat}).json()["error"]["code"] == "no_toa"
+
+    compute_toa(validated, resolution_m=50.0).save_geotiff(app_state.store.get_incident_dir(inc.id) / "toa.tif")
+    point = client.get(f"/incidents/{inc.id}/eta", params={"lon": lon, "lat": lat})
+    assert point.status_code == 200 and point.json()["eta_min"] is not None
+
+    geom = client.post(f"/incidents/{inc.id}/eta", json={"type": "Point", "coordinates": [lon, lat]})
+    assert geom.status_code == 200 and geom.json()["first_contact_min"] is not None

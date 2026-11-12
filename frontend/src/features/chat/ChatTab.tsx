@@ -115,7 +115,7 @@ export function ChatTab({ incidentId, focus, onClearFocus }: Props) {
             <div className="bubble">{live ? <Markdown text={live} streaming /> : <span className="thinking" role="status"><span className="thinking-orb" /><span className="thinking-text">Vigie analyse la situation</span><span className="thinking-dots"><i /><i /><i /></span></span>}</div>
           </div>
         )}
-        {error && <div className="notice" style={{ color: 'var(--critical)' }}>{error}</div>}
+        {error && <div className="notice error">{error}</div>}
         {warnings.length > 0 && (
           <div className="notice">
             {warnings.map((w) => (

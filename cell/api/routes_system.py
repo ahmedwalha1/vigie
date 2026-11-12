@@ -28,7 +28,7 @@ def health_check() -> dict[str, Any]:
         ollama_ok = False
 
     # Check cached départements
-    cache_root = app_state.store.base_dir.parent / "cache"
+    cache_root = app_state.store.root / "cache"
     cached_depts = []
     if cache_root.exists():
         for d in cache_root.iterdir():

@@ -1,7 +1,9 @@
 """Hybrid search over chunks: tag prefilter, BM25 + dense (qwen3-embedding via Ollama), reciprocal rank fusion."""
 import json
 import math
+import os
 import re
+import threading
 import unicodedata
 from collections import Counter
 from functools import lru_cache
@@ -12,7 +14,7 @@ import numpy as np
 
 from . import pdf_pages
 
-OLLAMA = "http://127.0.0.1:11434"
+OLLAMA = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 EMBED_MODEL = "qwen3-embedding:0.6b"
 LLM_CTX = 6144  # one context size for every LLM call: Ollama reloads the model when num_ctx changes
 QUERY_PREFIX = "Instruct: Étant donné une question opérationnelle feux de forêts, retrouver les passages de doctrine qui y répondent\nQuery: "
@@ -244,3 +246,15 @@ def parent_text(hit: dict, cap: int = 8000) -> str:
         return text
     i = max(0, text.find(hit["text"][:200]) - cap // 3)  # centre the cap on the matched chunk
     return text[i:i + cap]
+
+
+_gpu = threading.Lock()  # one Ollama call chain at a time on a 6 GB GPU
+
+
+def retrieve(query: str, k: int = 3, rerank_hits: bool = True, pool: int = 8) -> list[dict]:
+    """Production search: fused top-`pool`, LLM-reranked, cut to k. Shared by the in-process retriever and the rag service."""
+    with _gpu:
+        hits = search(query, k=max(k, pool) if rerank_hits else k)
+        if rerank_hits and len(hits) > 1:
+            hits = rerank(query, hits)
+    return hits[:k]

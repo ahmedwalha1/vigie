@@ -135,7 +135,7 @@ def build_situation(
     toa_grid = compute_toa(validated, resolution_m=grid_res)
     # Save toa.tif
     toa_path = incident_dir / "toa.tif"
-    toa_grid.save(toa_path)
+    toa_grid.save_geotiff(toa_path)
     provenance.append({
         "layer": "toa",
         "file": str(toa_path.name),
@@ -161,7 +161,7 @@ def build_situation(
     t_start = time.perf_counter()
     tracker.start_step("static_layers")
     dept_code = str(incident_meta.departement)
-    cache_root = store.base_dir.parent / "cache" / dept_code
+    cache_root = store.root / "cache" / dept_code
 
     # Read manifest for static layer data gaps
     manifest_file = cache_root / "manifest.json"
@@ -204,7 +204,7 @@ def build_situation(
     # 5. Step: Weather
     t_start = time.perf_counter()
     tracker.start_step("weather")
-    weather_client = WeatherClient(cache_dir=store.base_dir.parent / "cache" / "weather")
+    weather_client = WeatherClient(cache_dir=store.root / "cache" / "weather")
     t0_dt = incident_meta.t0
     ign = {"lon": incident_meta.ignition.lon, "lat": incident_meta.ignition.lat}
 

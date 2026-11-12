@@ -2,12 +2,11 @@
 
 from pathlib import Path
 
+import geopandas as gpd
 import pytest
 from click.testing import CliRunner
 
 from cell.cli import cli
-from cell.incident.spread import compute_spread_metrics
-from cell.incident.toa import compute_toa
 from cell.incident.validate import validate_incident
 from cell.store import (
     IncidentNotFoundError,
@@ -75,10 +74,8 @@ def test_incident_store_crud(tmp_path: Path, circle_12_validated):
     assert (inc_dir / "source" / src_file.name).exists()
 
     # Verify GPKG layers
-    gdf_steps = store.get_polygons(inc.id, layer="steps")
-    assert len(gdf_steps) == 12
-    gdf_cumul = store.get_polygons(inc.id, layer="cumulative")
-    assert len(gdf_cumul) == 12
+    assert len(gpd.read_file(inc_dir / "polygons.gpkg", layer="steps")) == 12
+    assert len(gpd.read_file(inc_dir / "polygons.gpkg", layer="cumulative")) == 12
 
     # 2. Get incident
     fetched = store.get(inc.id)
@@ -110,37 +107,6 @@ def test_incident_store_crud(tmp_path: Path, circle_12_validated):
         store.get(inc.id)
     with pytest.raises(IncidentNotFoundError):
         store.delete(inc.id)
-
-
-def test_incident_store_artifacts(tmp_path: Path, circle_12_validated):
-    """Verify storing and retrieving ToA, SpreadMetrics, and Status."""
-    store = IncidentStore(base_dir=tmp_path / "incidents")
-    inc = store.create(
-        name="Artifacts Test Fire",
-        departement="11",
-        validated=circle_12_validated,
-    )
-
-    # ToA
-    toa_grid = compute_toa(circle_12_validated, resolution_m=50.0)
-    toa_path = store.save_toa(inc.id, toa_grid)
-    assert toa_path.exists()
-    assert store.get_toa_path(inc.id) == toa_path
-
-    # Spread
-    spread_metrics = compute_spread_metrics(circle_12_validated)
-    spread_path = store.save_spread(inc.id, spread_metrics)
-    assert spread_path.exists()
-    loaded_spread = store.get_spread(inc.id)
-    assert loaded_spread is not None
-    assert len(loaded_spread.step) == 12
-
-    # Status
-    status_data = {"state": "running", "step": "toa", "progress": 0.5}
-    status_path = store.save_status(inc.id, status_data)
-    assert status_path.exists()
-    loaded_status = store.get_status(inc.id)
-    assert loaded_status == status_data
 
 
 def test_path_traversal_rejection(tmp_path: Path):

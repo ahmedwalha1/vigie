@@ -10,19 +10,19 @@ import unicodedata
 from collections.abc import AsyncIterator
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query, Response
+from fastapi import APIRouter, Query, Response
 from fastapi.responses import FileResponse, StreamingResponse
 
-from cell.api.dependencies import app_state, resolve_incident_file, validate_incident_id
+from cell.api.dependencies import IncidentId, app_state, resolve_incident_file
 from cell.doctrine.retriever import DoctrinePassage, DoctrineUnavailable
 from cell.doctrine.triggers import DoctrineReport, TriggerEngine
+from cell.errors import api_error
 from cell.export.docx import ReportContext, export_brief_docx
 from cell.export.markdown import export_brief_markdown
 from cell.export.report import build_report_context
 from cell.llm.brief import (
     Brief,
-    compute_doctrine_hash,
-    compute_situation_hash,
+    build_brief,
     create_edited_brief,
     list_briefs,
     save_new_version,
@@ -36,9 +36,8 @@ router = APIRouter(prefix="/incidents", tags=["briefs"])
 
 
 @router.get("/{incident_id}/doctrine")
-def get_doctrine_report(incident_id: str) -> dict[str, Any]:
+def get_doctrine_report(incident_id: IncidentId) -> dict[str, Any]:
     """Get triggered queries and passages from doctrine.json (05 §6)."""
-    validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
     doc_file = resolve_incident_file(inc_dir, "doctrine.json")
     if not doc_file.exists():
@@ -49,36 +48,24 @@ def get_doctrine_report(incident_id: str) -> dict[str, Any]:
 
 
 @router.get("/{incident_id}/cards")
-def get_applicable_cards(incident_id: str) -> dict[str, Any]:
-    """Doctrine cards that apply to the situation (or lack data), by code only: no LLM, no network."""
-    from rag_cards.adapter import rows as card_rows
-    from rag_cards.brief import _missing, _why, section
-    from rag_cards.match import APPLIES, match
-
-    validate_incident_id(incident_id)
+def get_applicable_cards(incident_id: IncidentId) -> dict[str, Any]:
+    """Doctrine cards that apply to the situation, matched by code in the doctrine engine (no LLM)."""
     inc_dir = app_state.store.get_incident_dir(incident_id)
     sit_file = resolve_incident_file(inc_dir, "situation.json")
     if not sit_file.exists():
-        raise HTTPException(status_code=404, detail={"error": {"code": "not_built", "message": "Situation non construite"}})
-    rows = card_rows(json.loads(sit_file.read_text(encoding="utf-8")))
-    cards = []
-    for i, r in enumerate(match(rows), 1):
-        c = r["card"]
-        applies = r["status"] == APPLIES
-        cards.append({
-            "citation_id": f"C{i}", "id": c.id, "applies": applies, "reviewed": c.status == "reviewed",
-            "statement": c.statement, "doc": c.source.doc, "page": c.source.page, "quote": " ".join(c.source.quote.split()),
-            "action": c.action if applies and c.status == "reviewed" else None,  # a draft card's action is LLM wording: not shown
-            "why": _why(c, rows, r["rows"]) if applies else "", "via": r["via"],
-            "missing": [] if applies else _missing(c, rows),
-        })
-    return {"cards": cards, "markdown": section(rows)[0]}
+        raise api_error(404, "not_built", "Situation non construite")
+    cards = getattr(app_state.retriever, "cards", None)  # the legacy engine and the fake have no cards
+    if cards is None:
+        return {"cards": [], "markdown": ""}
+    try:
+        return cards(json.loads(sit_file.read_text(encoding="utf-8")))
+    except DoctrineUnavailable as e:
+        raise api_error(503, "doctrine_unavailable", f"Doctrine indisponible : {e}") from e
 
 
 @router.get("/{incident_id}/briefs")
-def list_incident_briefs(incident_id: str) -> list[dict[str, Any]]:
+def list_incident_briefs(incident_id: IncidentId) -> list[dict[str, Any]]:
     """List all brief versions for incident (05 §6)."""
-    validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
     briefs_dir = inc_dir / "briefs"
     briefs = list_briefs(briefs_dir)
@@ -86,25 +73,23 @@ def list_incident_briefs(incident_id: str) -> list[dict[str, Any]]:
 
 
 @router.get("/{incident_id}/briefs/{version}")
-def get_brief_version(incident_id: str, version: int) -> dict[str, Any]:
+def get_brief_version(incident_id: IncidentId, version: int) -> dict[str, Any]:
     """Get a specific brief version."""
-    validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
     briefs_dir = inc_dir / "briefs"
     target = briefs_dir / f"{version}.json"
     if not target.exists():
-        raise HTTPException(status_code=404, detail={"error": {"code": "not_found", "message": "Version introuvable"}})
+        raise api_error(404, "not_found", "Version introuvable")
     with open(target, encoding="utf-8") as f:
         return json.load(f)
 
 
 @router.put("/{incident_id}/briefs")
-def update_brief_content(incident_id: str, payload: dict[str, str]) -> dict[str, Any]:
+def update_brief_content(incident_id: IncidentId, payload: dict[str, str]) -> dict[str, Any]:
     """Create a new 'edited' version of the brief (FR-46)."""
-    validate_incident_id(incident_id)
     markdown = payload.get("markdown", "").strip()
     if not markdown:
-        raise HTTPException(status_code=422, detail={"error": {"code": "invalid_payload", "message": "Markdown requis"}})
+        raise api_error(422, "invalid_payload", "Markdown requis")
     inc_dir = app_state.store.get_incident_dir(incident_id)
     briefs_dir = inc_dir / "briefs"
     edited = create_edited_brief(briefs_dir, markdown)
@@ -112,13 +97,12 @@ def update_brief_content(incident_id: str, payload: dict[str, str]) -> dict[str,
 
 
 @router.post("/{incident_id}/brief/generate")
-async def generate_brief_sse(incident_id: str) -> StreamingResponse:
+async def generate_brief_sse(incident_id: IncidentId) -> StreamingResponse:
     """Generate brief via SSE streaming (05 §6, FR-44)."""
-    validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
     sit_file = resolve_incident_file(inc_dir, "situation.json")
     if not sit_file.exists():
-        raise HTTPException(status_code=404, detail={"error": {"code": "not_built", "message": "Situation non construite"}})
+        raise api_error(404, "not_built", "Situation non construite")
 
     sit = SituationObject.model_validate_json(sit_file.read_text(encoding="utf-8"))
 
@@ -162,21 +146,7 @@ async def generate_brief_sse(incident_id: str) -> StreamingResponse:
             return
 
         final_text = "".join(full_content)
-        sit_hash = compute_situation_hash(sit)
-        doc_hash = compute_doctrine_hash(doc_report)
-
-        new_brief = Brief(
-            version=1,
-            source="generated",
-            markdown=final_text,
-            model=app_state.config.llm.model,
-            provider=app_state.config.llm.provider,
-            situation_hash=sit_hash,
-            doctrine_hash=doc_hash,
-            outdated=False,
-            rendition_tokens=len(rendered) // 4,
-        )
-        saved = save_new_version(briefs_dir, new_brief)
+        saved = save_new_version(briefs_dir, build_brief(final_text, sit, doc_report, rendered, app_state.config))
 
         warnings = check_output(
             final_text,
@@ -198,7 +168,7 @@ def _file_stem(name: str, version: int) -> str:
     return f"{slug}_note_v{version}"
 
 
-def _report_context(incident_id: str, inc_dir: Any) -> ReportContext | None:
+def _report_context(incident_id: IncidentId, inc_dir: Any) -> ReportContext | None:
     """Map, weather and key figures for the Word report; None when the situation is not built."""
     sit_file = inc_dir / "situation.json"
     if not sit_file.exists():
@@ -207,7 +177,7 @@ def _report_context(incident_id: str, inc_dir: Any) -> ReportContext | None:
         inc = app_state.store.get(incident_id)
         situation = json.loads(sit_file.read_text(encoding="utf-8"))
         findings = SituationObject.model_validate(situation).all_findings()
-        cache_root = app_state.store.base_dir.parent / "cache" / str(inc.departement)
+        cache_root = app_state.store.cache_root(inc)
         return build_report_context(
             name=inc.name, departement=str(inc.departement), t0=inc.t0, duration_min=inc.duration_min,
             inc_dir=inc_dir, cache_root=cache_root, situation=situation, findings=findings,
@@ -219,17 +189,16 @@ def _report_context(incident_id: str, inc_dir: Any) -> ReportContext | None:
 
 @router.get("/{incident_id}/briefs/{version}/export")
 def export_brief(
-    incident_id: str,
+    incident_id: IncidentId,
     version: int,
     format: str = Query("md"),
 ) -> Response:
     """Download brief as Markdown or Word (.docx) (05 §6, FR-47, FR-48)."""
-    validate_incident_id(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
     briefs_dir = inc_dir / "briefs"
     target = briefs_dir / f"{version}.json"
     if not target.exists():
-        raise HTTPException(status_code=404, detail={"error": {"code": "not_found", "message": "Brief introuvable"}})
+        raise api_error(404, "not_found", "Brief introuvable")
 
     brief = Brief.model_validate_json(target.read_text(encoding="utf-8"))
 

@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 
-from fastapi import HTTPException
+from fastapi import Depends
 
 from cell.config import AppConfig, load_config
-from cell.doctrine.cards_retriever import RagCardsRetriever
+from cell.doctrine.cards_retriever import RagCardsRetriever, RagHttpRetriever
 from cell.doctrine.retriever import DoctrineRetriever, DoctrineRetrieverProtocol, FakeRetriever
+from cell.errors import api_error
 from cell.llm.provider import LLMProvider, get_llm_provider
 from cell.store import IncidentStore, InvalidIncidentIdError
 from cell.store import validate_incident_id as validate_store_id
@@ -21,10 +22,10 @@ def validate_incident_id(incident_id: str) -> str:
     try:
         return validate_store_id(incident_id)
     except InvalidIncidentIdError:
-        raise HTTPException(
-            status_code=400,
-            detail={"error": {"code": "invalid_id", "message": f"Identifiant d'incident invalide : {incident_id}"}},
-        ) from None
+        raise api_error(400, "invalid_id", f"Identifiant d'incident invalide : {incident_id}") from None
+
+
+IncidentId = Annotated[str, Depends(validate_incident_id)]
 
 
 def resolve_incident_file(inc_dir: Any, filename: str) -> Any:
@@ -41,6 +42,8 @@ def resolve_incident_file(inc_dir: Any, filename: str) -> Any:
 def build_retriever(config: AppConfig) -> DoctrineRetrieverProtocol:
     """Real RAG worker (started lazily) unless disabled or the repo is missing."""
     rag = config.rag
+    if rag.enabled and rag.url:
+        return RagHttpRetriever(rag.url, rerank=rag.rerank)
     if rag.enabled and rag.backend == "cards":
         return RagCardsRetriever(rerank=rag.rerank)
     if not rag.enabled or not Path(rag.repo_path).exists():

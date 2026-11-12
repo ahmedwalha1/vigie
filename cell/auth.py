@@ -17,8 +17,10 @@ import threading
 import time
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel
+
+from cell.errors import api_error
 
 COOKIE = "vigie_session"
 SESSION_SECONDS = 12 * 3600
@@ -33,14 +35,10 @@ _failures: dict[str, list[float]] = {}
 _signups: dict[str, list[float]] = {}
 
 
-def _err(status: int, code: str, message: str) -> HTTPException:
-    return HTTPException(status_code=status, detail={"error": {"code": code, "message": message}})
-
-
 def _data_dir() -> Path:
     from cell.api.dependencies import app_state  # deferred: cell.api imports this module
 
-    return app_state.store.base_dir.parent
+    return app_state.store.root
 
 
 # ---------------------------------------------------------------- storage
@@ -62,6 +60,41 @@ def _save_users(users: dict[str, dict[str, str]]) -> None:
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(users, f, indent=2)
     os.replace(tmp, p)  # atomic
+
+
+# Accounts live in PostgreSQL when $DATABASE_URL is set (containers), else in data/users.json (local dev, tests).
+# ponytail: one short connection per call, no pool; fine for a single-team tool, add psycopg_pool if it ever matters.
+_USERS_DDL = "CREATE TABLE IF NOT EXISTS users (username text PRIMARY KEY, hash text NOT NULL, created_at text NOT NULL)"
+
+
+def _db_connect():  # noqa: ANN202 - psycopg is an optional dependency, imported only when a database is configured
+    import psycopg
+
+    conn = psycopg.connect(os.environ["DATABASE_URL"], autocommit=True)
+    conn.execute(_USERS_DDL)
+    return conn
+
+
+def user_get(username: str) -> dict[str, str] | None:
+    if "DATABASE_URL" in os.environ:
+        with _db_connect() as conn:
+            row = conn.execute("SELECT hash, created_at FROM users WHERE username = %s", (username,)).fetchone()
+        return {"hash": row[0], "created_at": row[1]} if row else None
+    return _load_users().get(username)
+
+
+def user_add(username: str, password_hash: str, created_at: str) -> bool:
+    """False when the username is taken."""
+    if "DATABASE_URL" in os.environ:
+        with _db_connect() as conn:
+            cur = conn.execute("INSERT INTO users VALUES (%s, %s, %s) ON CONFLICT DO NOTHING", (username, password_hash, created_at))
+        return cur.rowcount == 1
+    users = _load_users()
+    if username in users:
+        return False
+    users[username] = {"hash": password_hash, "created_at": created_at}
+    _save_users(users)
+    return True
 
 
 def _secret() -> bytes:
@@ -120,10 +153,10 @@ def require_user(request: Request) -> str:
     if request.method not in ("GET", "HEAD", "OPTIONS"):
         origin = request.headers.get("origin")
         if origin and origin.split("://", 1)[-1] != request.headers.get("host"):
-            raise _err(403, "bad_origin", "Origine de la requête refusée")
+            raise api_error(403, "bad_origin", "Origine de la requête refusée")
     user = read_token(request.cookies.get(COOKIE, ""))
-    if user is None or user not in _load_users():
-        raise _err(401, "unauthenticated", "Connexion requise")
+    if user is None or user_get(user) is None:
+        raise api_error(401, "unauthenticated", "Connexion requise")
     return user
 
 
@@ -155,17 +188,14 @@ def _set_cookie(response: Response, username: str) -> None:
 def register(body: Credentials, request: Request, response: Response) -> dict[str, str]:
     username = body.username.strip().lower()
     if not USERNAME_RE.match(username):
-        raise _err(422, "bad_username", "Identifiant : 3 à 64 caractères, sans espace ni accent (lettres, chiffres, . _ - @ +)")
+        raise api_error(422, "bad_username", "Identifiant : 3 à 64 caractères, sans espace ni accent (lettres, chiffres, . _ - @ +)")
     if len(body.password) < MIN_PASSWORD:
-        raise _err(422, "weak_password", f"Mot de passe : {MIN_PASSWORD} caractères minimum")
+        raise api_error(422, "weak_password", f"Mot de passe : {MIN_PASSWORD} caractères minimum")
     with _lock:
         if len(_recent(_signups, _ip(request), 3600)) >= SIGNUPS_PER_HOUR:
-            raise _err(429, "too_many_signups", "Trop de créations de compte, réessayez plus tard")
-        users = _load_users()
-        if username in users:
-            raise _err(409, "username_taken", "Cet identifiant existe déjà")
-        users[username] = {"hash": hash_password(body.password), "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
-        _save_users(users)
+            raise api_error(429, "too_many_signups", "Trop de créations de compte, réessayez plus tard")
+        if not user_add(username, hash_password(body.password), time.strftime("%Y-%m-%dT%H:%M:%S%z")):
+            raise api_error(409, "username_taken", "Cet identifiant existe déjà")
         _signups[_ip(request)].append(time.time())
     _set_cookie(response, username)
     return {"username": username}
@@ -177,12 +207,12 @@ def login(body: Credentials, request: Request, response: Response) -> dict[str, 
     key = f"{_ip(request)}|{username}"
     with _lock:
         if len(_recent(_failures, key, LOCK_WINDOW_S)) >= LOCK_AFTER:
-            raise _err(429, "locked", "Trop de tentatives : réessayez dans quelques minutes")
-        user = _load_users().get(username)
+            raise api_error(429, "locked", "Trop de tentatives : réessayez dans quelques minutes")
+        user = user_get(username)
         ok = verify_password(body.password, user["hash"]) if user else (hash_password(body.password) and False)
         if not ok:
             _failures[key].append(time.time())
-            raise _err(401, "bad_credentials", "Identifiant ou mot de passe incorrect")
+            raise api_error(401, "bad_credentials", "Identifiant ou mot de passe incorrect")
         _failures.pop(key, None)
     _set_cookie(response, username)
     return {"username": username}

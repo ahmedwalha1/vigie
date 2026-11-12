@@ -9,7 +9,7 @@ def _fact(row: dict) -> str:
     return f"H+{row['_hour']}" if "_hour" in row else str(row.get("_finding", "lieu"))
 
 
-def _why(card: Card, rows: list[dict], hit_rows: list[int]) -> str:
+def why(card: Card, rows: list[dict], hit_rows: list[int]) -> str:
     """'vent moyen 33.4 > 27 (H+3)': the first triggering row, values from the data, thresholds from the doctrine."""
     if not hit_rows:
         return ""
@@ -20,7 +20,7 @@ def _why(card: Card, rows: list[dict], hit_rows: list[int]) -> str:
     return f"{', '.join(parts)} ({_fact(r)}{more})"
 
 
-def _missing(card: Card, rows: list[dict]) -> list[str]:
+def missing(card: Card, rows: list[dict]) -> list[str]:
     seen = {k for r in rows for k in r}
     return sorted({TERMS[c.term]["fr"] for c in card.conditions() if c.term not in seen})
 
@@ -37,12 +37,12 @@ def section(rows: list[dict], cards: list[Card] | None = None, cap: int = 12) ->
         quote = " ".join(c.source.quote.split())
         where = f" ({c.source.section.split(' > ')[-1]})" if c.source.section else ""  # which aircraft, which phase
         if r["status"] == APPLIES:  # the doctrine is the verbatim quote; the action is the tool's wording, to validate
-            why = f"Déclenché par : {_why(c, rows, r['rows'])}." if r["rows"] else (f"Requis par {r['via']}." if r["via"] else "")
-            applies.append(f"- **{c.statement}** {why} [{cid}]{draft}\n  - Doctrine{where} : « {quote} »" + (f"\n  - Piste d'action (relue) : {c.action}" if c.action and c.status == "reviewed" else ""))
+            reason = f"Déclenché par : {why(c, rows, r['rows'])}." if r["rows"] else (f"Requis par {r['via']}." if r["via"] else "")
+            applies.append(f"- **{c.statement}** {reason} [{cid}]{draft}\n  - Doctrine{where} : « {quote} »" + (f"\n  - Piste d'action (relue) : {c.action}" if c.action and c.status == "reviewed" else ""))
             # a draft card's action is LLM wording: two automatic checks (yes/no, new-term) could not separate added content from
             # fair paraphrase, so only the verbatim doctrine is shown until a person reviews the card
         else:
-            unknown.append(f"- {c.statement} — données manquantes : {', '.join(_missing(c, rows)) or 'à préciser'} [{cid}]{draft}")
+            unknown.append(f"- {c.statement} — données manquantes : {', '.join(missing(c, rows)) or 'à préciser'} [{cid}]{draft}")
     out = ["### Doctrine applicable (aide à la décision)", ""]
     out += applies or ["- Aucune règle conditionnelle déclenchée par les données disponibles."]
     if unknown:
