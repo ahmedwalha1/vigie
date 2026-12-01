@@ -107,6 +107,21 @@ def test_render_for_llm_full():
     assert "Pas de cadastre haute résolution" in rendered
 
 
+def test_render_gives_building_totals_so_the_llm_does_not_add():
+    """The brief needs totals; code computes them (the LLM summed 31 + 12 + ... into invented numbers)."""
+    sit = _make_dummy_situation()
+
+    def wui(i: int, zone: str, n: int, eta: float) -> Finding:
+        return Finding(id=f"exp:wui:{i}", kind="exposure", severity="critical", title=f"Quartier {i}", eta_min=eta,
+                       geometry_ref=GeometryRef(type="point", coordinates=[2.5, 43.1]),
+                       details={"zone_type": zone, "building_count": n})
+
+    sit.exposure += [wui(1, "inner", 31, 0.0), wui(2, "inner", 12, 0.0), wui(3, "inner", 4, 90.0), wui(4, "outer", 7, 0.0)]
+    rendered = render_for_llm(sit)
+    assert "Bilan habitat à moins de 50 m du combustible : 3 quartiers, 47 bâtiments au total, dont 43 atteints dès le début" in rendered
+    assert "Bilan habitat à 50-100 m du combustible : 1 quartier, 7 bâtiments au total, dont 7 atteints dès le début" in rendered
+
+
 def test_render_for_llm_spatial_focus():
     sit = _make_dummy_situation()
     # Focus around [2.5, 43.1] with 2km radius

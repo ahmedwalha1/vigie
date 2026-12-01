@@ -149,6 +149,16 @@ def render_for_llm(
     if focus is not None:
         lines.append(f"*(Focalisation spatiale active : rayon {int(focus_radius)}m — {excluded_count} constats hors secteur omis)*")
 
+    # Totals computed here, so the LLM never adds up building counts itself
+    wui = [f for f in in_scope_findings if f.id.startswith("exp:wui")]
+    for zone, label in (("inner", "à moins de 50 m"), ("outer", "à 50-100 m")):
+        zs = [f for f in wui if f.details.get("zone_type") == zone]
+        if zs:
+            n_all = sum(int(f.details.get("building_count", 0)) for f in zs)
+            n_t0 = sum(int(f.details.get("building_count", 0)) for f in zs if f.eta_min is not None and f.eta_min <= 0)
+            lines.append(f"- Bilan habitat {label} du combustible : {len(zs)} quartier{'s' if len(zs) > 1 else ''}, {n_all} bâtiments au total, "
+                         f"dont {n_t0} atteints dès le début de la simulation")
+
     if not in_scope_findings:
         lines.append("- Aucun enjeu menacé ou constat critique identifié dans la zone.")
     else:
