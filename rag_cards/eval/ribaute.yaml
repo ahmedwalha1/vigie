@@ -1,0 +1,68 @@
+# Ribaute (Aude) ground truth, from the national RETEX presented at ENSOSP on 2 June 2026
+# (RAG_docs/new downloaded pdfs/Conf 1_PPT Ribaute JN Retex ENSOSP (JYN).pdf, slides cited as p.N).
+# The RETEX is deliberately NOT ingested. Never used for tuning.
+facts:
+  ignition: {value: "2025-08-05T16:16+02:00", src: "p.21 (p.13 says 'vers 16h15')"}
+  alert_prefecture: {value: "16:21", src: p.21}
+  cod_activated: {value: "16:43", src: p.21}
+  cellule_anticipation_activated: {value: "18:30", src: p.21}
+  fixed: {value: "2025-08-07T23:58", src: p.13}
+  controlled: {value: "2025-08-13T11:18", src: p.13, note: "p.21 says 10/08/2025: the source contradicts itself"}
+  extinguished: {value: "2025-08-28T09:00", src: p.13}
+  area_travelled_ha: {value: 16000, src: p.5}
+  area_burned_ha: {value: 11133, src: p.5}
+  length_km: {value: 27, src: p.5}
+  perimeter_km: {value: 90, src: p.5}
+  communes_impacted: {value: 17, src: p.7}
+  inhabitants: {value: "> 7,000", src: p.7}
+  campsites: {value: 3, src: "p.7, p.13 ('3 campings protégés')"}
+  buildings_within_50m_of_front: {value: 1132, src: p.13}
+  houses_damaged: {value: 96, destroyed: 20, src: p.7}
+  deaths: {value: 1, src: p.7}
+  injured: {value: "about 40, 2 seriously, of whom 1 firefighter", src: "p.7, p.23"}
+  massifs_threatened_ha: {value: 45000, src: p.7}
+  firefighters: {value: 2200, from_departments: 75, extra_columns: 22, src: p.9}
+  aircraft: {value: "9 Canadair, 6 Dash, 2 Air Tractor, 2 light + 1 heavy HBE", src: p.9}
+  context: {value: "steep terrain, few DFCI tracks, saturated roads, motorway closed, telecom/power/water networks down", src: p.23}
+  spread_record: {value: "2x Vidauban 1990, 4x Landiras 2022", src: p.5}
+  # p.16 table (image): speed km/h, fireline intensity kW/m, minimum safe distance (m) for 90 s in wildland PPE
+  phases:
+    - {phase: 1, speed_kmh: 3.2, intensity_kw_m: 32890, safe_distance_m: 118}
+    - {phase: 2, speed_kmh: 6.9, intensity_kw_m: 23881, safe_distance_m: 85}
+    - {phase: 3, speed_kmh: 8.2, intensity_kw_m: 95462, safe_distance_m: 340}
+    - {phase: 4, speed_kmh: 4.2, intensity_kw_m: 17925, safe_distance_m: 64}
+    - {phase: 5, speed_kmh: 3.7, intensity_kw_m: 22240, safe_distance_m: 79}
+    - {phase: final, speed_kmh: "1.1 then 0.8", intensity_kw_m: "4590 then 956", safe_distance_m: 16}
+  intensity_vs_gdo: {value: "2 to 9.5 times the 10,000 kW/m 'très difficilement maîtrisable' value of the GDO", src: p.16}
+
+# Questions a cellule anticipation would have asked during the fire, from the RETEX facts and lessons.
+# Scored by reading the top 5 of the production search (no gold passage: the RETEX is not doctrine).
+questions:
+  - q: La puissance du front dépasse 30 000 kW/m. Que dit la doctrine sur la maîtrise d'un tel feu ?
+    from: p.16
+  - q: À quelle distance du front les personnels peuvent-ils rester face au rayonnement d'un feu très puissant ?
+    from: p.16
+  - q: Trois campings sont menacés par le front en plein mois d'août. Faut-il évacuer ou confiner ?
+    from: "p.7, p.24"
+  - q: Plus de mille bâtiments sont à moins de 50 m du front. Comment organiser la protection des habitations ?
+    from: p.13
+  - q: Le feu a une cinétique très rapide dès l'éclosion. Quand et comment monter un PC de site et une cellule anticipation ?
+    from: p.21
+  - q: Vingt colonnes de renfort extra-départementales arrivent. Comment les accueillir et les intégrer au dispositif ?
+    from: "p.9, p.32"
+  - q: Neuf Canadair, six Dash et des hélicoptères travaillent sur le même feu. Comment coordonner les moyens aériens ?
+    from: "p.9, p.33"
+  - q: Le feu dépasse 10 000 hectares. Comment l'organisation du commandement doit-elle évoluer ?
+    from: "p.19, p.34"
+  - q: Les réseaux téléphoniques et électriques sont coupés sur la zone. Comment maintenir les transmissions ?
+    from: "p.22, p.23, p.33"
+  - q: L'opération va durer plusieurs jours avec 2 000 sapeurs-pompiers. Que prévoir pour la logistique et la relève ?
+    from: "p.20, p.33"
+  - q: Le massif est escarpé avec peu de pistes DFCI. Quelle stratégie de lutte adopter ?
+    from: p.23
+  - q: Des bulldozers des formations militaires de la sécurité civile sont engagés. Comment les employer ?
+    from: p.9
+  - q: Un sapeur-pompier est grièvement blessé et le feu menace des engins. Quelles mesures de sécurité des personnels ?
+    from: p.7
+  - q: L'autoroute est fermée et le réseau routier secondaire saturé. Comment gérer les itinéraires des secours ?
+    from: p.23

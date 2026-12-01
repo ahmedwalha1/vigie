@@ -1,0 +1,17 @@
+.git
+.venv
+data
+docs
+tests
+fixtures
+cell
+frontend
+node_modules
+**/__pycache__
+*.egg-info
+rag_cards/eval
+rag_cards/tests
+rag_cards/work/candidates
+rag_cards/work/chunks
+rag_cards/work/index_ctx
+rag_cards/work/context.jsonl

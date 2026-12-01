@@ -1,0 +1,13 @@
+.git
+.venv
+data
+docs
+tests
+fixtures
+node_modules
+frontend/node_modules
+frontend/dist
+rag_cards
+rag_service
+**/__pycache__
+*.egg-info

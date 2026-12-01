@@ -28,6 +28,7 @@ dependencies = [
     "python-docx>=1.1.0",
     "matplotlib>=3.8.0",
     "pillow>=10.0.0",
+    "python-multipart>=0.0.9",  # FastAPI form uploads (incident creation); the app does not start without it
 ]
 
 [project.optional-dependencies]
