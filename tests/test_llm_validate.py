@@ -12,3 +12,9 @@ def test_flags_unknown_citation_and_unseen_number():
 
 def test_clean_output_has_no_warnings():
     assert check_output("Front à 45 min [D1].", "T+45min", {"D1"}) == []
+
+
+def test_french_number_format_and_bold_headings_are_not_flagged():
+    text = "**6. COMMANDEMENT**\nSurface brûlée : 19 959,5 ha.\nH+45\n120 bâtiments"
+    assert check_output(text, "area_ha: 19959.5, eta 45, buildings 120", set()) == []
+    assert check_output("45\n120", "45120", set())  # a line break never joins two numbers

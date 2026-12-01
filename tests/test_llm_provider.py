@@ -17,6 +17,11 @@ def test_get_llm_provider_factory():
     provider_ollama = get_llm_provider(cfg_ollama)
     assert isinstance(provider_ollama, OllamaProvider)
 
+    # Output is capped and thinking is off, so a looping or thinking model cannot run away (data/prompt_eval)
+    payload = provider_ollama._payload([], True, {})
+    assert payload["think"] is False
+    assert payload["options"] == {"num_ctx": cfg_ollama.num_ctx, "num_predict": cfg_ollama.num_predict}
+
     cfg_openai = LLMConfig(provider="openai_compatible", api_base="http://localhost:8000/v1")
     provider_openai = get_llm_provider(cfg_openai)
     assert isinstance(provider_openai, OpenAICompatProvider)

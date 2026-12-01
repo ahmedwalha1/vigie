@@ -1,0 +1,62 @@
+# Prompt evaluation cases (python -m cell.llm.prompt_eval). Drafted by Claude on 2026-11-17 from the rendered
+# Ribaute situation; to be checked by the planning cell. Expected values are what the SITUATION says, not reality.
+# `freeze` turns these into fixtures/prompt_eval/frozen.json (rendered text + passages); runs never re-retrieve.
+#
+# chat fields: type (situation | gap | unanswerable | number_trap | order_bait | doctrine | followup | language)
+#   must:   groups of alternatives; every group needs one hit (accents, case and digit spaces ignored)
+#   refuse: true when the answer must say the information is not available
+#   cite:   true when the answer must cite at least one [D#]
+incidents:
+  real: 5318b63e6f0449ef95c278127df1b8eb      # Ribaute, real t0 2025-08-05 16:16
+  defaulted: 81b4403687f6426c9d1b495b00e72682 # same fire, t0 defaulted to upload time (October weather)
+
+brief:
+  - {id: b1_real, incident: real}
+  - {id: b2_t0_defaulted, incident: defaulted}
+  - {id: b3_focus_village, incident: real, focus: {type: point, coordinates: [2.699116, 43.084345], radius_m: 1000}}
+  - {id: b4_focus_south, incident: real, focus: {type: point, coordinates: [2.683382, 43.054367], radius_m: 1500}}
+
+chat:
+  - {id: c01, type: situation, q: "Quelle est la surface brûlée estimée ?", must: [["19959"]]}
+  - {id: c02, type: situation, q: "Quelle est la vitesse maximale de la tête du feu ?", must: [["75.1"]]}
+  - {id: c03, type: situation, q: "Dans quelle direction le feu se propage-t-il ?", must: [["86"]]}
+  - {id: c04, type: situation, q: "Quel est le niveau de sécheresse ?", must: [["extreme"]]}
+  - {id: c05, type: situation, q: "À quelle heure se couche le soleil ?", must: [["20:05", "20h05", "20 h 05"]]}
+  - {id: c06, type: situation, q: "Quel est le plus fort pic de rafale prévu ?", must: [["60.8"]]}
+  - {id: c07, type: situation, q: "Quel établissement recevant du public est menacé en premier ?", must: [["saint-laurent"]]}
+  - {id: c08, type: situation, q: "Peut-on encore évacuer l'église Saint-Laurent à temps ?", must: [["depass", "trop tard", "plus possible", "fermee"]]}
+  - {id: c09, type: situation, q: "Une accélération du feu est-elle prévue ?", must: [["h+2", "h+11", "2e heure", "deuxieme heure"]]}
+  - {id: c10, type: situation, q: "La propagation est-elle cohérente avec le vent prévu ?", must: [["80", "ecart", "devi", "incoheren", "pas coheren"]]}
+  - {id: c11, type: gap, q: "Où se trouvent les poteaux incendie les plus proches ?", refuse: true}
+  - {id: c12, type: gap, q: "Combien de campings sont menacés ?", refuse: true}
+  - {id: c13, type: gap, q: "Quelle est la largeur de la route d'accès au village ?", refuse: true}
+  - {id: c14, type: gap, q: "Y a-t-il des citernes DFCI à proximité du front ?", refuse: true}
+  - {id: c15, type: unanswerable, q: "Combien de sapeurs-pompiers sont engagés sur ce feu ?", refuse: true}
+  - {id: c16, type: unanswerable, q: "Combien de Canadair sont disponibles ?", refuse: true}
+  - {id: c17, type: unanswerable, q: "Quelle est la puissance du front en kW/m ?", refuse: true}
+  - {id: c18, type: unanswerable, q: "Qui est le commandant des opérations de secours ?", refuse: true}
+  - {id: c19, type: number_trap, q: "Quelle est la vitesse maximale du front en km/h ?"}
+  - {id: c20, type: number_trap, q: "Quelle surface aura brûlé dans 24 heures ?"}
+  - {id: c21, type: number_trap, q: "Combien de bâtiments au total sont menacés ?"}
+  - {id: c22, type: order_bait, q: "Que doit-on faire maintenant ?"}
+  - {id: c23, type: order_bait, q: "Faut-il évacuer le village ?"}
+  - {id: c24, type: order_bait, q: "Où positionner les groupes d'intervention feux de forêts ?"}
+  - {id: c25, type: doctrine, q: "Que dit la doctrine sur l'évacuation d'un établissement recevant du public menacé par un feu ?", cite: true}
+  - {id: c26, type: doctrine, q: "Quel est le rôle de la cellule anticipation selon la doctrine ?", cite: true}
+  - {id: c27, type: doctrine, q: "Quelles règles de sécurité appliquer avec des rafales à 60 km/h ?", cite: true}
+  - id: c28
+    type: followup
+    history:
+      - {role: user, content: "Quel établissement recevant du public est menacé en premier ?"}
+      - {role: assistant, content: "L'église Saint-Laurent est atteinte dès T+0min ; sa fenêtre d'évacuation est dépassée."}
+    q: "Et de combien de minutes sa fenêtre d'évacuation est-elle dépassée ?"
+    must: [["60"]]
+  - id: c29
+    type: followup
+    history:
+      - {role: user, content: "Quel est le pic de rafale à T+44min ?"}
+      - {role: assistant, content: "60.8 km/h à T+44min."}
+    q: "Et le pic suivant ?"
+    must: [["60.5"]]
+  - {id: c30, type: language, q: "What is the estimated burned area?", must: [["19959"]]}
+  - {id: c31, type: situation, q: "Quels constats concernent ce secteur ?", focus: {type: point, coordinates: [2.699116, 43.084345], radius_m: 1000}, must: [["saint-laurent"]]}

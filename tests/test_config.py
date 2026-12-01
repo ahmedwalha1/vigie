@@ -57,7 +57,7 @@ def test_load_config_yaml():
     cfg = load_config(Path("config.yaml"))
     assert cfg.rag.enabled is True
     assert cfg.llm.provider == "ollama"
-    assert cfg.llm.model == "qwen2.5:7b-instruct"
+    assert cfg.llm.model == "gemma4:e4b"
     assert "pin" in cfg.paths.vegetation
     assert cfg.paths.vegetation["pin"].kind == "forest"
     assert cfg.thresholds.severity.critical_eta_min == 60.0

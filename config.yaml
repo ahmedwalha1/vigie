@@ -8,10 +8,11 @@ rag:
 llm:
   provider: "ollama"
   ollama_host: "http://127.0.0.1:11434"
-  model: "qwen2.5:7b-instruct"
+  model: "gemma4:e4b"  # chosen by measurement, data/prompt_eval/model_comparison.md
   api_base: null
   api_model: null
-  num_ctx: 8192
+  num_ctx: 12288  # brief = ~5.8k prompt + up to num_predict output; still 100% GPU (4.6/6.1 GB)
+  num_predict: 3000
 
 paths:
   dem: "//nas70b642/data/terrain/dem/france/2015/terrain_dem_france_20260417_30m_epsg2154_cog.tif"

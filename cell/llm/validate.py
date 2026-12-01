@@ -10,10 +10,12 @@ import re
 _CITE = re.compile(r"\[D(\d+)\]")
 _LIST_MARKER = re.compile(r"^\s*(?:#+\s*)?\d+[.)]\s", re.MULTILINE)
 _NUM = re.compile(r"\d+(?:[.,]\d+)?")
+_THOUSANDS_SPACE = re.compile(r"(?<=\d)[   ](?=\d{3}\b)")  # French '19 959,5' is one number, not 19 and 959.5
 
 
 def _numbers(text: str) -> set[str]:
-    text = _LIST_MARKER.sub("", _CITE.sub("", text))
+    text = _CITE.sub("", text).replace("*", "")  # '**6. COMMANDEMENT' is a list marker, not the number 6
+    text = _LIST_MARKER.sub("", _THOUSANDS_SPACE.sub("", text))
     return {f"{float(n.replace(',', '.')):g}" for n in _NUM.findall(text)}
 
 

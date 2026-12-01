@@ -25,10 +25,11 @@ class RagConfig(BaseModel):
 class LLMConfig(BaseModel):
     provider: str = "ollama"
     ollama_host: str = "http://127.0.0.1:11434"
-    model: str = "qwen2.5:7b-instruct"
+    model: str = "gemma4:e4b"
     api_base: str | None = None
     api_model: str | None = None
-    num_ctx: int = 8192  # Ollama context window; its default truncates rendition + doctrine + prompt
+    num_ctx: int = 12288  # Ollama context window; its default truncates rendition + doctrine + prompt
+    num_predict: int = 3000  # output token cap: a looping model otherwise never stops (qwen2.5 did, data/prompt_eval)
 
 
 class VegetationLayerConfig(BaseModel):

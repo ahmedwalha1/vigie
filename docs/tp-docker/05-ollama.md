@@ -10,7 +10,7 @@ Ollama charge les modèles (plusieurs Go) en mémoire du GPU et répond aux dema
 |---|---|---|
 | `qwen3-embedding:0.6b` | transformer une question en vecteur pour la recherche | RAG |
 | `qwen3.5:4b` | reclasser les passages trouvés (rerank) | RAG |
-| `qwen2.5:7b-instruct` | rédiger la note SAOIECL et répondre au chat | backend |
+| `gemma4:e4b` | rédiger la note SAOIECL et répondre au chat | backend |
 
 Vérifié dans le code : `rag_cards/search.py` (les deux premiers) et `config.yaml` → `llm.model` (le troisième).
 
@@ -46,7 +46,7 @@ Vérifiez avec `docker logs vigie-ollama` : le serveur indique qu'il écoute sur
 ```powershell
 docker exec -it vigie-ollama ollama pull qwen3-embedding:0.6b
 docker exec -it vigie-ollama ollama pull qwen3.5:4b
-docker exec -it vigie-ollama ollama pull qwen2.5:7b-instruct
+docker exec -it vigie-ollama ollama pull gemma4:e4b
 ```
 
 `docker exec -it vigie-ollama ollama pull X` exécute la commande `ollama pull X` **dans** le conteneur ; elle télécharge le modèle dans `/root/.ollama`, donc dans le volume.

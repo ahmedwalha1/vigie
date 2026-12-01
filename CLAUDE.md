@@ -8,7 +8,7 @@
 ## Stack
 Python ≥ 3.11, FastAPI, Pydantic v2, GeoPandas, Shapely 2, rasterio, pyproj, igraph, numpy/scipy, PyYAML, httpx, python-docx, pytest, ruff.
 Frontend: Vite + React + TypeScript + MapLibre GL, plain CSS variables. No database: files under `data/`.
-LLM: provider interface, default Ollama (`qwen2.5:7b-instruct`). Weather: Open-Meteo (cached). RAG: in-repo `rag_cards` index (`RagCardsRetriever`, or the `rag_service` container when `rag.url` is set).
+LLM: provider interface, default Ollama (`gemma4:e4b`). Weather: Open-Meteo (cached). RAG: in-repo `rag_cards` index (`RagCardsRetriever`, or the `rag_service` container when `rag.url` is set).
 
 ## Layout
 `cell/` (incident, layers incl. `layers/export.py` = map layer export, analyses, situation, doctrine, llm, export, api), `tests/`, `fixtures/`, `frontend/` (see `frontend/README.md`: `api/`, `components/`, `features/{map,findings,brief,chat,incidents}`, `lib/`, `styles/`), `config.yaml`, `rules.yaml`, `config/fuel_mapping.yaml`, `data/` (gitignored).

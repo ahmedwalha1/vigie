@@ -23,7 +23,7 @@ L'application transforme une série temporelle de polygones de propagation d'inc
 ## 2. Démarrage rapide (Quickstart)
 
 ### Prérequis
-- Python 3.11 (`.venv`), Node.js ≥ 20, Ollama (`ollama serve`) avec `qwen2.5:7b-instruct`
+- Python 3.11 (`.venv`), Node.js ≥ 20, Ollama (`ollama serve`) avec `gemma4:e4b`
 - Accès au NAS `//nas70b642` pour la construction des caches (une seule fois par département)
 
 ### 1. Construire les caches d'un département (une fois)
