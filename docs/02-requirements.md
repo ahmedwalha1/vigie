@@ -105,7 +105,7 @@ IDs: FR = functional, NFR = non-functional, AC = acceptance criteria. "F-n" refe
 | FR-60 | All thresholds shall live in one `config.yaml` with documented defaults (evacuation times, truck road rules, WUI buffers, wind-shift angle, severity bands, distances, grid resolution, doctrine caps). |
 | FR-61 | The LLM provider (`ollama` \| `openai_compatible`) and model shall be selectable in config, with no code change. |
 | FR-62 | Building a situation shall run as a background job with step-wise progress readable via the status endpoint. |
-| FR-63 | Refreshing weather shall rebuild only the dependent sections and invalidate the stored brief as "outdated". |
+| FR-63 | Refreshing weather shall rebuild only the dependent sections and invalidate the stored brief as "outdated". (v1: the whole situation is rebuilt, see `decisions.md` 2026-12-01.) |
 
 ### F-11 Routes
 | ID | Requirement |

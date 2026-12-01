@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import geopandas as gpd
 from shapely.geometry import Point
 
 from cell.situation.builder import build_situation
@@ -12,11 +13,18 @@ from cell.store import IncidentStore
 from tests.fixtures_gen import ORIGIN_X, ORIGIN_Y, generate_circle_fires, project_geom_to_4326
 
 
+def _small_circle(tmp_path: Path) -> Path:
+    """First 3 steps of the circle fire (radius <= 18 km): enough for the builder, 16x fewer ToA cells than 12 (NFR-5)."""
+    src = generate_circle_fires(tmp_path / "fixtures")["circle_12_cumulative"]
+    out = tmp_path / "circle_3_cumulative.geojson"
+    gpd.read_file(src).iloc[:3].to_file(out, driver="GeoJSON")
+    return out
+
+
 def test_situation_builder_determinism_and_status(tmp_path: Path) -> None:
     """Test building situation twice yields identical JSON and status tracking (T-24; FR-36, NFR-4)."""
     # 1. Setup store and incident
     store = IncidentStore(base_dir=tmp_path / "incidents")
-    fix_paths = generate_circle_fires(tmp_path / "fixtures")
 
     ign_wgs84 = project_geom_to_4326(Point(ORIGIN_X, ORIGIN_Y))
     t0 = datetime.datetime(2026, 7, 15, 14, 0, tzinfo=ZoneInfo("Europe/Paris"))
@@ -24,7 +32,7 @@ def test_situation_builder_determinism_and_status(tmp_path: Path) -> None:
     from cell.incident.validate import validate_incident
 
     validated = validate_incident(
-        fix_paths["circle_12_cumulative"],
+        _small_circle(tmp_path),
         t0=t0,
         ignition={"lon": ign_wgs84.x, "lat": ign_wgs84.y},
     )
@@ -120,10 +128,9 @@ def test_weather_failure_gives_unknown_not_invented(tmp_path: Path, monkeypatch)
 
     monkeypatch.setattr(builder, "build_weather_object", offline)
     store = IncidentStore(base_dir=tmp_path / "incidents")
-    fix_paths = generate_circle_fires(tmp_path / "fixtures")
     ign = project_geom_to_4326(Point(ORIGIN_X, ORIGIN_Y))
     validated = validate_incident(
-        fix_paths["circle_12_cumulative"],
+        _small_circle(tmp_path),
         t0=datetime.datetime(2025, 8, 5, 16, 16, tzinfo=ZoneInfo("Europe/Paris")),
         ignition={"lon": ign.x, "lat": ign.y},
     )

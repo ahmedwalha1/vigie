@@ -1,5 +1,6 @@
 """Tests for ToA raster surface and arrival_time calculations (T-6; FR-8, FR-9, NFR-1, AC F-2)."""
 
+import copy
 import time
 from pathlib import Path
 
@@ -18,13 +19,26 @@ def circle_12_validated():
     return validate_incident(p)
 
 
-def test_toa_circle_analytic_accuracy(circle_12_validated):
+def _first_steps(validated, n: int = 3):
+    """The fire up to step n (r <= 12.9 km): the checks below stay within 7 km, and 12 steps (72 km) take ~40 s (NFR-5)."""
+    small = copy.copy(validated)
+    small.gdf_cumulative = validated.gdf_cumulative.iloc[:n].copy()
+    return small
+
+
+@pytest.fixture(scope="module")
+def toa_25m():
+    """The 25 m ToA of the circle fire's first steps, shared by the read-only tests below."""
+    return compute_toa(_first_steps(validate_incident(Path("fixtures/synthetic/fires/circle_12_cumulative.geojson"))), resolution_m=25.0)
+
+
+def test_toa_circle_analytic_accuracy(toa_25m):
     """Verify AC F-2: Circle fire with r(t) = 100 m/min * t -> ETA at 3 km = 30 min +- 1 cell/ROS.
 
     At 25m cell resolution and ROS 100 m/min, 1 cell / ROS = 25 / 100 = 0.25 min.
     ETA at 3000m must be within [29.75, 30.25] min.
     """
-    toa_grid = compute_toa(circle_12_validated, resolution_m=25.0)
+    toa_grid = toa_25m
 
     # Point at 3 km East of center (x0 = 650000, y0 = 6250000)
     pt_3km = Point(650000.0 + 3000.0, 6250000.0)
@@ -36,9 +50,9 @@ def test_toa_circle_analytic_accuracy(circle_12_validated):
     assert res.fraction_reached == 1.0
 
 
-def test_toa_arrival_time_point_types(circle_12_validated):
+def test_toa_arrival_time_point_types(toa_25m):
     """Verify arrival_time on points inside, at perimeter, and outside fire (FR-9)."""
-    toa_grid = compute_toa(circle_12_validated, resolution_m=25.0)
+    toa_grid = toa_25m
 
     # Center point is inside polygon 1 (initial burned area at first_polygon_min = 10.0 min)
     pt_center = Point(650000.0, 6250000.0)
@@ -58,9 +72,9 @@ def test_toa_arrival_time_point_types(circle_12_validated):
     assert res_outside.fraction_reached == 0.0
 
 
-def test_toa_arrival_time_line(circle_12_validated):
+def test_toa_arrival_time_line(toa_25m):
     """Verify arrival_time on a LineString returning first and last contact (FR-9)."""
-    toa_grid = compute_toa(circle_12_validated, resolution_m=25.0)
+    toa_grid = toa_25m
 
     # Line from 2000m to 4000m East (expected first ~20 min, last ~40 min)
     line = LineString([(650000.0 + 2000.0, 6250000.0), (650000.0 + 4000.0, 6250000.0)])
@@ -73,9 +87,9 @@ def test_toa_arrival_time_line(circle_12_validated):
     assert res_line.fraction_reached == 1.0
 
 
-def test_toa_arrival_time_polygon(circle_12_validated):
+def test_toa_arrival_time_polygon(toa_25m):
     """Verify arrival_time on Polygon returning first contact and area fraction reached (FR-9)."""
-    toa_grid = compute_toa(circle_12_validated, resolution_m=25.0)
+    toa_grid = toa_25m
 
     # Polygon completely inside burned area (box between 2000m and 3000m)
     box_inside = Polygon([
@@ -103,7 +117,7 @@ def test_toa_arrival_time_polygon(circle_12_validated):
 
 def test_toa_save_geotiff(circle_12_validated, tmp_path: Path):
     """Verify atomic GeoTIFF export (NFR-12)."""
-    toa_grid = compute_toa(circle_12_validated, resolution_m=50.0)
+    toa_grid = compute_toa(_first_steps(circle_12_validated), resolution_m=50.0)
     out_file = tmp_path / "toa.tif"
     saved = toa_grid.save_geotiff(out_file)
 
@@ -120,10 +134,7 @@ def test_toa_save_geotiff(circle_12_validated, tmp_path: Path):
 
 def test_toa_performance_under_10s_on_20km(circle_12_validated):
     """Verify NFR-1 target: ToA raster builds in < 10 s for a 20 x 20 km fire."""
-    import copy
-    val_20km = copy.copy(circle_12_validated)
-    # Filter to first 3 steps (r up to 10 km -> 20 x 20 km bounding box)
-    val_20km.gdf_cumulative = circle_12_validated.gdf_cumulative.iloc[:3].copy()
+    val_20km = _first_steps(circle_12_validated)  # r up to ~13 km
 
     t0 = time.time()
     toa_grid = compute_toa(val_20km, resolution_m=25.0)

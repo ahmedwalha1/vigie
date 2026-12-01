@@ -127,25 +127,24 @@ def test_path_traversal_rejection(tmp_path: Path):
             store.delete(tid)
 
 
-def test_cli_demo_eta():
+def test_cli_demo_eta(tmp_path: Path):
     """Verify CLI demo-eta prints valid ETA for points reached and unreached (F-10; FR-59)."""
     runner = CliRunner()
-    file_path = "fixtures/synthetic/fires/circle_12_cumulative.geojson"
+    # first 3 of 12 steps (radius <= 12.9 km): same checks, ~0.1 s per ToA instead of ~7 s (NFR-5)
+    file_path = str(tmp_path / "circle_3.geojson")
+    gpd.read_file("fixtures/synthetic/fires/circle_12_cumulative.geojson").iloc[:3].to_file(file_path, driver="GeoJSON")
 
-    # Point at center of circle fire (lon ~ 2.844, lat ~ 43.149 in WGS84 for EPSG:2154 650000, 6250000)
-    # Origin in 4326 is lon=2.843689, lat=43.148818
-    # Center was already burning at t0 (ETA = 10 min)
+    # Fire centre: EPSG:2154 (650000, 6250000) = lon 2.383659, lat 43.347388; inside the first polygon (ETA 10 min)
     result = runner.invoke(cli, [
         "demo-eta",
         file_path,
-        "--lon", "2.843689",
-        "--lat", "43.148818",
+        "--lon", "2.383659",
+        "--lat", "43.347388",
         "--resolution", "50.0",
     ])
     assert result.exit_code == 0
-    assert "Incident validated: 12 steps" in result.output
-    assert "ETA (Arrival Time):" in result.output
-    assert "min after t0" in result.output
+    assert "Incident validated: 3 steps" in result.output
+    assert "ETA (Arrival Time): 10.0 min after t0" in result.output
 
     # Point far away outside fire bounds (e.g. lon=0.0, lat=40.0)
     result_far = runner.invoke(cli, [

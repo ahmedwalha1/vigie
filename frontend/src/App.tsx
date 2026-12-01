@@ -35,6 +35,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
   const [activeId, setActiveId] = useState<string | null>(store.get('incident'))
   const [incident, setIncident] = useState<Incident | null>(null)
   const [status, setStatus] = useState<BuildStatus | null>(null)
+  const [buildKick, setBuildKick] = useState(0) // bumped when a rebuild is requested, restarts the status loop
 
   const [findings, setFindings] = useState<Finding[]>([])
   const [dataGaps, setDataGaps] = useState<string[]>([])
@@ -60,6 +61,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
   const refreshList = useCallback(async () => {
     const list = await api.incidents().catch(() => [] as Incident[])
     setIncidents(list)
+    setIncident((cur) => (cur ? (list.find((i) => i.id === cur.id) ?? cur) : cur)) // picks up a rename
     setActiveId((cur) => (cur && list.some((i) => i.id === cur) ? cur : (list[0]?.id ?? null)))
   }, [])
 
@@ -128,13 +130,28 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
       if (s?.state === 'running') window.setTimeout(tick, 2000)
       else if (s?.state === 'done') void loadResults(activeId)
     }
-    void tick()
+    // after a requested rebuild, give the background job time to mark itself running
+    const first = window.setTimeout(tick, buildKick ? 1500 : 0)
     return () => {
       stop = true
+      window.clearTimeout(first)
     }
-  }, [activeId, loadResults])
+  }, [activeId, loadResults, buildKick])
 
   const running = status?.state === 'running'
+
+  const refreshWeather = async () => {
+    if (!activeId) return
+    try {
+      await api.refreshWeather(activeId)
+    } catch (e) {
+      window.alert((e as Error).message)
+      return
+    }
+    setStatus({ state: 'running', steps: [] })
+    api.briefs(activeId).then(setBriefs).catch(() => undefined) // shows the "obsolète" banner now
+    setBuildKick((k) => k + 1)
+  }
   const step = status?.steps.find((s) => s.state === 'running')?.name
 
   return (
@@ -178,7 +195,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
               onBrightness={setBrightness}
             />
           )}
-          {incident && <WeatherCard weather={weather} timeMin={timeMin} />}
+          {incident && <WeatherCard weather={weather} timeMin={timeMin} onRefresh={() => void refreshWeather()} refreshing={running} />}
           <Legend enabled={enabled} durationH={(incident?.duration_min ?? 720) / 60} />
           {incident && <TimeSlider durationMin={incident.duration_min} value={timeMin} t0={incident.t0} onChange={setTimeMin} />}
           {running && (

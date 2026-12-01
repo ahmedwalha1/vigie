@@ -59,7 +59,7 @@ def test_invalid_incident_id_rejected(client: TestClient):
     assert err["error"]["code"] == "invalid_id"
 
 
-def test_incident_lifecycle_and_situation(client: TestClient, tmp_path: Path):
+def test_incident_lifecycle_and_situation(client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     from datetime import UTC, datetime
 
     import geopandas as gpd
@@ -182,6 +182,17 @@ def test_incident_lifecycle_and_situation(client: TestClient, tmp_path: Path):
     resp_rename = client.patch(f"/incidents/{inc_id}", json={"name": "Feu Renommé"})
     assert resp_rename.status_code == 200
     assert resp_rename.json()["name"] == "Feu Renommé"
+    assert any(i["name"] == "Feu Renommé" for i in client.get("/incidents").json())
+
+    # 12b. Weather refresh: briefs become outdated and the rebuild is forced (FR-63)
+    import cell.api.routes_incidents as routes_incidents
+
+    builds: list[tuple] = []
+    monkeypatch.setattr(routes_incidents, "_run_build_job", lambda *args: builds.append(args))
+    resp_refresh = client.post(f"/incidents/{inc_id}/weather/refresh")
+    assert resp_refresh.status_code == 200
+    assert builds == [(inc_id, True)]
+    assert all(b["outdated"] for b in client.get(f"/incidents/{inc_id}/briefs").json())
 
     # 13. Delete
     resp_del = client.delete(f"/incidents/{inc_id}")
@@ -268,6 +279,7 @@ def test_eta_point_and_geometry(client: TestClient):
 
     assert client.get(f"/incidents/{inc.id}/eta", params={"lon": lon, "lat": lat}).json()["error"]["code"] == "no_toa"
 
+    validated.gdf_cumulative = validated.gdf_cumulative.iloc[:3]  # 3 of 12 steps: the ToA takes ~0.1 s, not ~10 s (NFR-5)
     compute_toa(validated, resolution_m=50.0).save_geotiff(app_state.store.get_incident_dir(inc.id) / "toa.tif")
     point = client.get(f"/incidents/{inc.id}/eta", params={"lon": lon, "lat": lat})
     assert point.status_code == 200 and point.json()["eta_min"] is not None

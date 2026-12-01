@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FileUp, Flame, Trash2, X } from 'lucide-react'
+import { FileUp, Flame, Pencil, Trash2, X } from 'lucide-react'
 import { api } from '../../api/client'
 import type { Health, Incident, ValidationReport } from '../../api/types'
 import { DEPARTEMENTS, deptLabel, parseDept } from '../../lib/departements'
@@ -72,6 +72,17 @@ export function IncidentModal({ incidents, health, activeId, onSelect, onChanged
     }
   }
 
+  const rename = async (inc: Incident) => {
+    const next = window.prompt('Nouveau nom du sinistre', inc.name)?.trim()
+    if (!next || next === inc.name) return
+    try {
+      await api.rename(inc.id, next)
+      onChanged()
+    } catch (e) {
+      window.alert((e as Error).message)
+    }
+  }
+
   const remove = async (inc: Incident) => {
     if (!window.confirm(`Supprimer « ${inc.name} » ?`)) return
     await api.remove(inc.id)
@@ -118,6 +129,9 @@ export function IncidentModal({ incidents, health, activeId, onSelect, onChanged
                       </span>
                     </span>
                     <Flame size={18} color="var(--accent)" />
+                  </button>
+                  <button className="icon-btn" style={{ color: 'var(--text-muted)', marginBottom: 8 }} onClick={() => rename(i)} aria-label={`Renommer ${i.name}`}>
+                    <Pencil size={16} />
                   </button>
                   <button className="icon-btn" style={{ color: 'var(--text-muted)', marginBottom: 8 }} onClick={() => remove(i)} aria-label={`Supprimer ${i.name}`}>
                     <Trash2 size={16} />

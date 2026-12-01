@@ -66,6 +66,7 @@ export const api = {
   saveBrief: (id: string, markdown: string) => send<Brief>(`/incidents/${id}/briefs`, 'PUT', { markdown }),
   chatHistory: (id: string) => get<ChatMessage[]>(`/incidents/${id}/chat`),
   clearChat: (id: string) => send<unknown>(`/incidents/${id}/chat`, 'DELETE'),
+  refreshWeather: (id: string) => send<unknown>(`/incidents/${id}/weather/refresh`, 'POST'),
   rename: (id: string, name: string) => send<Incident>(`/incidents/${id}`, 'PATCH', { name }),
   remove: (id: string) => send<unknown>(`/incidents/${id}`, 'DELETE'),
   validate: (fd: FormData) => fetch('/incidents/validate', { method: 'POST', body: fd }).then((r) => json<ValidationReport>(r)),

@@ -92,9 +92,9 @@ async def validate_incident_file(
         tmp_path.unlink(missing_ok=True)
 
 
-def _run_build_job(incident_id: str) -> None:
+def _run_build_job(incident_id: str, force: bool = False) -> None:
     """Synchronous worker function to run the full SituationBuilder pipeline."""
-    build_situation(incident_id=incident_id, data_dir=app_state.store.root)
+    build_situation(incident_id=incident_id, data_dir=app_state.store.root, force=force)
 
 
 @router.post("")
@@ -292,8 +292,9 @@ def refresh_weather(incident_id: IncidentId, background_tasks: BackgroundTasks) 
             except Exception:
                 pass
 
-    # Trigger rebuild
-    background_tasks.add_task(_run_build_job, incident_id)
+    # force: an unforced build returns the cached situation (same config hash) and never refetches weather
+    # ponytail: rebuilds every section, not only the weather-dependent ones (FR-63); split the builder if it is too slow
+    background_tasks.add_task(_run_build_job, incident_id, True)
     return {"status": "refreshing"}
 
 

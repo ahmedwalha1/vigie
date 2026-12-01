@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, Droplets, Sunset, Thermometer, Wind } from 'lucide-react'
+import { ChevronDown, ChevronUp, Droplets, RefreshCw, Sunset, Thermometer, Wind } from 'lucide-react'
 import type { Weather } from '../../api/types'
 import { fmtElapsed } from '../../lib/format'
 
@@ -11,6 +11,17 @@ const hhmm = (iso: string) => iso.slice(11, 16).replace(':', 'h')
 interface Props {
   weather: Weather | undefined
   timeMin: number
+  /** Refetch weather and rebuild the situation (FR-63); disabled while a build runs. */
+  onRefresh: () => void
+  refreshing: boolean
+}
+
+function RefreshButton({ onRefresh, refreshing }: Pick<Props, 'onRefresh' | 'refreshing'>) {
+  return (
+    <button className="btn wx-refresh" onClick={onRefresh} disabled={refreshing}>
+      <RefreshCw size={12} /> {refreshing ? 'Actualisation…' : 'Actualiser la météo'}
+    </button>
+  )
 }
 
 function Chart({ hours, now }: { hours: Weather['hourly']; now: number }) {
@@ -42,7 +53,7 @@ function Chart({ hours, now }: { hours: Weather['hourly']; now: number }) {
   )
 }
 
-export function WeatherCard({ weather, timeMin }: Props) {
+export function WeatherCard({ weather, timeMin, onRefresh, refreshing }: Props) {
   const [open, setOpen] = useState(false)
   const hours = weather?.hourly ?? []
   if (!hours.length) {
@@ -50,6 +61,9 @@ export function WeatherCard({ weather, timeMin }: Props) {
       <div className="map-card weather-card">
         <div className="wx-main muted">
           <Wind size={16} /> Météo indisponible
+        </div>
+        <div className="wx-detail">
+          <RefreshButton onRefresh={onRefresh} refreshing={refreshing} />
         </div>
       </div>
     )
@@ -123,6 +137,7 @@ export function WeatherCard({ weather, timeMin }: Props) {
               {fetched ? ` · récupérée le ${new Date(fetched).toLocaleString('fr-FR')}` : ''}
             </dd>
           </dl>
+          <RefreshButton onRefresh={onRefresh} refreshing={refreshing} />
         </div>
       )}
     </div>
