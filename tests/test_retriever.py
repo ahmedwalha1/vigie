@@ -1,4 +1,4 @@
-"""Tests for DoctrineRetriever and FakeRetriever (T-2, FR-39, FR-40)."""
+"""Tests for the doctrine retrievers and citation ids (T-2, FR-39, FR-40)."""
 
 from cell.doctrine.retriever import CitationRegistry
 from tests.fakes import FakeRetriever

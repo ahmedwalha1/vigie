@@ -65,7 +65,7 @@ IDs: FR = functional, NFR = non-functional, AC = acceptance criteria. "F-n" refe
 ### F-6 Doctrine and triggers
 | ID | Requirement |
 |---|---|
-| FR-39 | `DoctrineRetriever.retrieve(query, k) -> list[DoctrinePassage]` shall wrap `FirefighterRAGEngine.retrieve()` without modifying it. A `FakeRetriever` shall exist for tests. |
+| FR-39 | A doctrine retriever `retrieve(query, k) -> list[DoctrinePassage]` shall query the `rag_cards` index (in-process or via the rag service). A `FakeRetriever` shall exist for tests only. |
 | FR-40 | `DoctrinePassage` shall carry `citation_id` (stable `D<n>` per source_file + title + section within a run), `text`, `source_file`, `title`, `section`, `cosine_score`, `rerank_score`. |
 | FR-41 | Trigger rules shall be declared in `rules.yaml`: `id`, `when` (selector + condition over the Situation Object), `query` (French template), `priority`, optional `topic_filter` (ignored when the RAG has no filters; currently it has none). |
 | FR-42 | The engine shall evaluate all rules, deduplicate identical queries, cap at A-16, order by priority then finding severity, call the retriever, and attach citation ids to the triggering findings. |

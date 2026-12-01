@@ -17,15 +17,9 @@ from pydantic import BaseModel, Field
 
 
 class RagConfig(BaseModel):
-    backend: str = "cards"  # "cards" = in-repo rag_cards index; "firefighter" = legacy engine in repo_path
-    repo_path: str = "D:/DATA/firefighter-rag"
-    python: str | None = None
-    qdrant_dir: str | None = None
-    url: str | None = None  # base URL of the rag service (container mode); set -> backend is ignored
-    enabled: bool = True  # false -> canned FakeRetriever (tests, CPU-only dev)
+    url: str | None = None  # base URL of the rag service (container mode); unset -> in-process rag_cards
+    enabled: bool = True  # false -> doctrine reported as unavailable
     rerank: bool = True
-    start_timeout_s: float = 180.0
-    query_timeout_s: float = 60.0
 
 
 class LLMConfig(BaseModel):
@@ -52,14 +46,6 @@ class PathsConfig(BaseModel):
     sensitive_sites: str | None = None
     test_incidents: str | None = "fixtures/real/rebaute_real_inHeight_MNH_mean.geojson"
     eval_incidents: str | None = "//nas70b642/data/other/historic_fire"
-
-
-class BrandingConfig(BaseModel):
-    name: str = "Assistant cellule de planification"
-    logo_light: str = "brand/logo-light.svg"
-    logo_dark: str = "brand/logo-dark.svg"
-    icon: str = "brand/icon.svg"
-    footer_text: str = ""
 
 
 class SeverityThresholds(BaseModel):
@@ -191,7 +177,6 @@ class AppConfig(BaseModel):
     rag: RagConfig = Field(default_factory=RagConfig)
     llm: LLMConfig = Field(default_factory=LLMConfig)
     paths: PathsConfig = Field(default_factory=PathsConfig)
-    branding: BrandingConfig = Field(default_factory=BrandingConfig)
     thresholds: ThresholdsConfig = Field(default_factory=ThresholdsConfig)
 
 
@@ -199,12 +184,9 @@ Config = AppConfig
 
 
 
-def compute_config_hash(config_or_dict: AppConfig | dict[str, Any]) -> str:
-    """Compute a deterministic SHA-256 hash of configuration settings."""
-    if isinstance(config_or_dict, AppConfig):
-        data = config_or_dict.model_dump(mode="json")
-    else:
-        data = config_or_dict
+def compute_config_hash(cfg: AppConfig) -> str:
+    """SHA-256 of what cached layers and situations depend on (paths, thresholds): switching llm/rag keeps caches valid."""
+    data = cfg.model_dump(mode="json", include={"paths", "thresholds"})
     normalized_json = json.dumps(data, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(normalized_json.encode("utf-8")).hexdigest()
 

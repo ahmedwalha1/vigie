@@ -85,7 +85,7 @@ python -m cell.cli build <incident_id>
 - **Q-1 (Gabarit de note)** : Format réglementaire français SAOIECL implémenté (Situation, Anticipation, Objectifs, Idée de manœuvre, Exécution, Commandement, Logistique).
 - **Q-2 (Formats des polygones)** : Détection automatique des formats GeoJSON, GPKG, Shapefile zippé ; sémantiques cumulatives ou front détectées et réparées automatiquement.
 - **Q-3 (Seuils de configuration)** : Tous les seuils centralisés dans `config.yaml` sans aucun nombre magique dans le code.
-- **Q-4 (Verrou Qdrant et RAG)** : Base vectorielle `firefighter-rag` isolée avec accès sérialisé et fallback `FakeRetriever` pour l'exécution hors-ligne et les tests rapides.
+- **Q-4 (RAG)** : Index `rag_cards` du dépôt (in-process ou service `rag_service`) ; `rag.enabled: false` signale la doctrine comme indisponible ; `FakeRetriever` réservé aux tests.
 - **Q-5 (Incendie de Rebaute)** : 235 étapes sur 12 heures intégrées dans `fixtures/real/rebaute_real_inHeight_MNH_mean.geojson`.
 
 ---

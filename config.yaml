@@ -2,14 +2,8 @@
 # All thresholds live here; no magic numbers in code (FR-60, A-4..A-8, A-14..A-16)
 
 rag:
-  backend: cards  # cards (rag_cards index, Ollama) | firefighter (legacy engine at repo_path)
-  repo_path: "D:/DATA/firefighter-rag"
-  python: null
-  qdrant_dir: null
   enabled: true
   rerank: true
-  start_timeout_s: 180.0
-  query_timeout_s: 60.0
 
 llm:
   provider: "ollama"
@@ -50,13 +44,6 @@ paths:
   sensitive_sites: null
   test_incidents: "fixtures/real/rebaute_real_inHeight_MNH_mean.geojson"
   eval_incidents: "//nas70b642/data/other/historic_fire"
-
-branding:
-  name: "Assistant cellule de planification"
-  logo_light: "brand/logo-light.svg"
-  logo_dark: "brand/logo-dark.svg"
-  icon: "brand/icon.svg"
-  footer_text: ""
 
 thresholds:
   severity:

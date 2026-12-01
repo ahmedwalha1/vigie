@@ -2,7 +2,7 @@
 
 ## 1. Architecture summary
 - One FastAPI process (127.0.0.1:8001), Python package `cell`. No database, no auth (A-12).
-- The RAG engine is imported in-process from `rag.repo_path` (config) and held by one `DoctrineRetriever`; it owns the Qdrant lock (R-1). All RAG and LLM GPU calls pass through one `asyncio.Lock`.
+- Doctrine comes from the in-repo `rag_cards` index: in-process `RagCardsRetriever`, or `RagHttpRetriever` to the `rag_service` container when `rag.url` is set. `rag.enabled: false` gives `DisabledRetriever` (doctrine reported unavailable). All RAG and LLM GPU calls pass through one `asyncio.Lock`.
 - State is files under `CELL_DATA_DIR` (default `./data`). Writes are atomic (temp file + rename) and serialized per incident.
 - Analyses are pure functions; only `layers/weather.py`, `doctrine/`, and `llm/` do I/O at build/answer time.
 

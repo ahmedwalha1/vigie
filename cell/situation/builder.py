@@ -337,7 +337,7 @@ def build_situation(
         water=water_analysis,
         hazards=hazards_findings,
         safety=[],
-        data_gaps=list(set(data_gaps)),
+        data_gaps=list(dict.fromkeys(data_gaps)),  # dedupe, keep order: set order varies per run (NFR-4)
         config_hash=cfg_hash,
         software_version="0.1.0",
     )

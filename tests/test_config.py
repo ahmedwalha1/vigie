@@ -55,7 +55,7 @@ def test_default_config_thresholds():
 def test_load_config_yaml():
     """Verify loading from the root config.yaml."""
     cfg = load_config(Path("config.yaml"))
-    assert cfg.rag.repo_path == "D:/DATA/firefighter-rag"
+    assert cfg.rag.enabled is True
     assert cfg.llm.provider == "ollama"
     assert cfg.llm.model == "qwen2.5:7b-instruct"
     assert "pin" in cfg.paths.vegetation
@@ -77,6 +77,12 @@ def test_config_hash_deterministic():
     cfg_modified.thresholds.severity.critical_eta_min = 45.0
     hash_modified = compute_config_hash(cfg_modified)
     assert hash_modified != hash1
+
+    # Switching the LLM or RAG must not invalidate layer/situation caches
+    cfg_llm = cfg1.model_copy(deep=True)
+    cfg_llm.llm.model = "other-model"
+    cfg_llm.rag.rerank = not cfg_llm.rag.rerank
+    assert compute_config_hash(cfg_llm) == hash1
 
 
 def test_cli_show_config():

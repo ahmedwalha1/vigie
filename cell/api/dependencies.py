@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import logging
-from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import Depends
 
 from cell.config import AppConfig, load_config
 from cell.doctrine.cards_retriever import RagCardsRetriever, RagHttpRetriever
-from cell.doctrine.retriever import DisabledRetriever, DoctrineRetriever, DoctrineRetrieverProtocol
+from cell.doctrine.retriever import DisabledRetriever, DoctrineRetrieverProtocol
 from cell.errors import api_error
 from cell.llm.provider import LLMProvider, get_llm_provider
 from cell.store import IncidentStore, InvalidIncidentIdError
@@ -40,22 +39,14 @@ def resolve_incident_file(inc_dir: Any, filename: str) -> Any:
 
 
 def build_retriever(config: AppConfig) -> DoctrineRetrieverProtocol:
-    """Real RAG worker (started lazily) unless disabled or the repo is missing."""
+    """rag service over HTTP when `rag.url` is set (containers), else the in-process rag_cards index."""
     rag = config.rag
-    if rag.enabled and rag.url:
-        return RagHttpRetriever(rag.url, rerank=rag.rerank)
-    if rag.enabled and rag.backend == "cards":
-        return RagCardsRetriever(rerank=rag.rerank)
-    if not rag.enabled or not Path(rag.repo_path).exists():
-        logging.getLogger(__name__).warning("RAG disabled or repo missing: doctrine reported as unavailable")
+    if not rag.enabled:
+        logging.getLogger(__name__).warning("RAG disabled: doctrine reported as unavailable")
         return DisabledRetriever()
-    return DoctrineRetriever(
-        repo_path=rag.repo_path,
-        python_path=rag.python,
-        rerank=rag.rerank,
-        start_timeout_s=rag.start_timeout_s,
-        query_timeout_s=rag.query_timeout_s,
-    )
+    if rag.url:
+        return RagHttpRetriever(rag.url, rerank=rag.rerank)
+    return RagCardsRetriever(rerank=rag.rerank)
 
 
 class AppState:

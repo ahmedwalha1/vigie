@@ -8,7 +8,7 @@
 ## Stack
 Python ≥ 3.11, FastAPI, Pydantic v2, GeoPandas, Shapely 2, rasterio, pyproj, igraph, numpy/scipy, PyYAML, httpx, python-docx, pytest, ruff.
 Frontend: Vite + React + TypeScript + MapLibre GL, plain CSS variables. No database: files under `data/`.
-LLM: provider interface, default Ollama (`qwen2.5:7b-instruct`). Weather: Open-Meteo (cached). RAG: `FirefighterRAGEngine` imported in-process from `rag.repo_path` in `config.yaml`.
+LLM: provider interface, default Ollama (`qwen2.5:7b-instruct`). Weather: Open-Meteo (cached). RAG: in-repo `rag_cards` index (`RagCardsRetriever`, or the `rag_service` container when `rag.url` is set).
 
 ## Layout
 `cell/` (incident, layers incl. `layers/export.py` = map layer export, analyses, situation, doctrine, llm, export, api), `tests/`, `fixtures/`, `frontend/` (see `frontend/README.md`: `api/`, `components/`, `features/{map,findings,brief,chat,incidents}`, `lib/`, `styles/`), `config.yaml`, `rules.yaml`, `config/fuel_mapping.yaml`, `data/` (gitignored).
@@ -30,8 +30,7 @@ LLM: provider interface, default Ollama (`qwen2.5:7b-instruct`). Weather: Open-M
 - Small functions, one test per analysis on a hand-checkable geometry.
 
 ## Rules
-- NEVER modify `D:\DATA\firefighter-rag`; wrap it behind `DoctrineRetriever`.
-- Only one process may hold its Qdrant DB: do not run the prototype backend at the same time.
+- NEVER modify `D:\DATA\firefighter-rag` (read-only reference; the app no longer uses it).
 - Ask before changing the schema (doc 05) or adding a dependency; never commit secrets or `data/`.
 - Doctrine must be cited by `citation_id`; never invent doctrine; frame output as decision support.
 - Update `/docs` when a decision changes; log unplanned decisions in `docs/decisions.md`.
