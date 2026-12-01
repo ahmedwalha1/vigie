@@ -36,13 +36,6 @@ def test_fake_llm_generate():
     assert provider.calls[0] == messages
 
 
-def test_fake_llm_stream_sync():
-    provider = FakeLLMProvider("Ordre de mission")
-    tokens = list(provider.stream([{"role": "user", "content": "Test"}]))
-    assert len(tokens) >= 2
-    assert "".join(tokens) == "Ordre de mission"
-
-
 @pytest.mark.anyio
 async def test_fake_llm_stream_async():
     provider = FakeLLMProvider("Alerte immédiate")

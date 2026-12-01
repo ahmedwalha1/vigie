@@ -7,14 +7,12 @@ by the fire front (with ETA), attaching specific operational safety notes (FR-34
 from __future__ import annotations
 
 import geopandas as gpd
-import pyproj
 from shapely.geometry import box
 
+from cell.analyses import TO_4326, to_2154
 from cell.config import load_config
 from cell.incident.toa import ToAGrid
 from cell.situation.model import Finding, GeometryRef, determine_severity
-
-transformer_2154_to_4326 = pyproj.Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
 
 
 def analyze_hazards(
@@ -25,9 +23,7 @@ def analyze_hazards(
 ) -> list[Finding]:
     """Analyze high-risk hazard infrastructure in the fire path (FR-34)."""
     cfg = load_config()
-    crit_eta = cfg.thresholds.severity.critical_eta_min
-    high_eta = cfg.thresholds.severity.high_eta_min
-    med_eta = cfg.thresholds.severity.medium_eta_min
+    sev_cfg = cfg.thresholds.severity
 
     burned_bounds = toa_grid.bounds
     burned_box = box(*burned_bounds)
@@ -36,11 +32,7 @@ def analyze_hazards(
 
     # 1. Electric power lines & substations
     if power_lines is not None and len(power_lines) > 0:
-        pw_2154 = power_lines
-        if pw_2154.crs is None:
-            pw_2154 = pw_2154.set_crs("EPSG:2154")
-        elif pw_2154.crs.to_string() != "EPSG:2154":
-            pw_2154 = pw_2154.to_crs("EPSG:2154")
+        pw_2154 = to_2154(power_lines)
 
         candidate_pw = pw_2154[pw_2154.intersects(burned_box)]
 
@@ -56,9 +48,7 @@ def analyze_hazards(
             eta_min = round(float(arr_res.first_contact), 1)
             sev = determine_severity(
                 eta_min=eta_min,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
 
             voltage = str(row.get("voltage") or "haute tension")
@@ -66,7 +56,7 @@ def analyze_hazards(
             title = f"{name} atteinte à T+{int(eta_min)}min"
 
             pt_repr = geom.representative_point()
-            lon, lat = transformer_2154_to_4326.transform(pt_repr.x, pt_repr.y)
+            lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
 
             safety_note = (
                 "Risque d'arc électrique dans les fumées : interdiction de jet droit "
@@ -95,11 +85,7 @@ def analyze_hazards(
 
     # 2. Gas pipelines and stations
     if gas_infrastructure is not None and len(gas_infrastructure) > 0:
-        gas_2154 = gas_infrastructure
-        if gas_2154.crs is None:
-            gas_2154 = gas_2154.set_crs("EPSG:2154")
-        elif gas_2154.crs.to_string() != "EPSG:2154":
-            gas_2154 = gas_2154.to_crs("EPSG:2154")
+        gas_2154 = to_2154(gas_infrastructure)
 
         candidate_gas = gas_2154[gas_2154.intersects(burned_box)]
 
@@ -115,16 +101,14 @@ def analyze_hazards(
             eta_min = round(float(arr_res.first_contact), 1)
             sev = determine_severity(
                 eta_min=eta_min,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
 
             name = str(row.get("name") or "Canalisation de gaz")
             title = f"{name} menacée à T+{int(eta_min)}min"
 
             pt_repr = geom.representative_point()
-            lon, lat = transformer_2154_to_4326.transform(pt_repr.x, pt_repr.y)
+            lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
 
             safety_note = (
                 "Risque d'explosion/rupture : établir un périmètre de sécurité de 500m, "
@@ -152,11 +136,7 @@ def analyze_hazards(
 
     # 3. Fuel stations
     if fuel_stations is not None and len(fuel_stations) > 0:
-        fs_2154 = fuel_stations
-        if fs_2154.crs is None:
-            fs_2154 = fs_2154.set_crs("EPSG:2154")
-        elif fs_2154.crs.to_string() != "EPSG:2154":
-            fs_2154 = fs_2154.to_crs("EPSG:2154")
+        fs_2154 = to_2154(fuel_stations)
 
         candidate_fs = fs_2154[fs_2154.intersects(burned_box)]
 
@@ -172,16 +152,14 @@ def analyze_hazards(
             eta_min = round(float(arr_res.first_contact), 1)
             sev = determine_severity(
                 eta_min=eta_min,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
 
             name = str(row.get("name") or "Station-service carburant")
             title = f"{name} menacée à T+{int(eta_min)}min"
 
             pt_repr = geom.representative_point() if geom.geom_type != "Point" else geom
-            lon, lat = transformer_2154_to_4326.transform(pt_repr.x, pt_repr.y)
+            lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
 
             safety_note = (
                 "Risque d'explosion de cuves et BLEVE : évacuation immédiate du public, "

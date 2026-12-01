@@ -8,9 +8,9 @@ isolated before the configured horizon (default 120 min).
 from __future__ import annotations
 
 import geopandas as gpd
-import pyproj
 from shapely.geometry import box
 
+from cell.analyses import TO_4326, to_2154
 from cell.config import load_config
 from cell.incident.toa import ToAGrid
 from cell.situation.model import (
@@ -22,8 +22,6 @@ from cell.situation.model import (
     when_fr,
 )
 
-transformer_2154_to_4326 = pyproj.Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
-
 
 def analyze_access(
     toa_grid: ToAGrid,
@@ -34,9 +32,7 @@ def analyze_access(
     """Analyze roads cut, dead ends, and single-access zones (FR-29)."""
     cfg = load_config()
     cut_horizon_min = cfg.thresholds.app.single_access_cut_horizon_min
-    crit_eta = cfg.thresholds.severity.critical_eta_min
-    high_eta = cfg.thresholds.severity.high_eta_min
-    med_eta = cfg.thresholds.severity.medium_eta_min
+    sev_cfg = cfg.thresholds.severity
 
     burned_bounds = toa_grid.bounds
     burned_box = box(*burned_bounds)
@@ -46,11 +42,7 @@ def analyze_access(
 
     # 1. Roads Cut (FR-29)
     if edges_gdf is not None and len(edges_gdf) > 0:
-        edges_2154 = edges_gdf
-        if edges_2154.crs is None:
-            edges_2154 = edges_2154.set_crs("EPSG:2154")
-        elif edges_2154.crs.to_string() != "EPSG:2154":
-            edges_2154 = edges_2154.to_crs("EPSG:2154")
+        edges_2154 = to_2154(edges_gdf)
 
         candidate_roads = edges_2154[edges_2154.intersects(burned_box)]
         # footpaths, steps and rough tracks are not routes for fire trucks
@@ -72,9 +64,7 @@ def analyze_access(
 
             sev = determine_severity(
                 eta_min=cut_time_min,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
 
             fclass = str(road.get("fclass") or "unclassified")
@@ -83,7 +73,7 @@ def analyze_access(
             title = f"{label}{f' {road_name}' if road_name else ''} coupée {when_fr(cut_time_min)}"
 
             pt_repr = geom.representative_point()
-            lon, lat = transformer_2154_to_4326.transform(pt_repr.x, pt_repr.y)
+            lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
 
             roads_cut_findings.append(Finding(
                 id=f"access:road_cut:{road.get('osm_id') or edge_id or len(roads_cut_findings) + 1}",
@@ -109,11 +99,7 @@ def analyze_access(
     # 2. Dead Ends Affected (FR-29)
     dead_end_findings: list[Finding] = []
     if dead_ends is not None and len(dead_ends) > 0:
-        de_2154 = dead_ends
-        if de_2154.crs is None:
-            de_2154 = de_2154.set_crs("EPSG:2154")
-        elif de_2154.crs.to_string() != "EPSG:2154":
-            de_2154 = de_2154.to_crs("EPSG:2154")
+        de_2154 = to_2154(dead_ends)
 
         candidate_de = de_2154[de_2154.intersects(burned_box)]
 
@@ -137,9 +123,7 @@ def analyze_access(
             # Elevate severity if buildings are trapped
             sev = determine_severity(
                 eta_min=cut_time,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
             if bldgs > 0 and sev in ("medium", "low"):
                 sev = "high"
@@ -147,7 +131,7 @@ def analyze_access(
             de_name = str(de.get("name") or "Impasse sans nom")
             title = f"Impasse {de_name} atteinte à T+{int(cut_time)}min ({bldgs} bâtiments piégés)"
 
-            lon, lat = transformer_2154_to_4326.transform(geom.x, geom.y)
+            lon, lat = TO_4326.transform(geom.x, geom.y)
 
             dead_end_findings.append(Finding(
                 id=f"access:dead_end:{de.get('dead_end_id') or len(dead_end_findings) + 1}",
@@ -172,11 +156,7 @@ def analyze_access(
     # 3. Single-Access Zones (FR-29)
     single_access_findings: list[Finding] = []
     if single_access_zones is not None and len(single_access_zones) > 0:
-        saz_2154 = single_access_zones
-        if saz_2154.crs is None:
-            saz_2154 = saz_2154.set_crs("EPSG:2154")
-        elif saz_2154.crs.to_string() != "EPSG:2154":
-            saz_2154 = saz_2154.to_crs("EPSG:2154")
+        saz_2154 = to_2154(single_access_zones)
 
         for _, saz in saz_2154.iterrows():
             bridge_edge_id = saz.get("bridge_edge_id")
@@ -194,14 +174,12 @@ def analyze_access(
             bldgs = int(saz.get("buildings_count") or 0)
             sev = determine_severity(
                 eta_min=cut_time,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
 
             # Flag if unique access cut before horizon (default 120 min)
             if cut_time <= cut_horizon_min:
-                sev = "critical" if cut_time <= crit_eta else "high"
+                sev = "critical" if cut_time <= sev_cfg.critical_eta_min else "high"
 
             bridge_name = str(saz.get("bridge_name") or "Pont / Goulet d'étranglement")
             title = (
@@ -210,7 +188,7 @@ def analyze_access(
             )
 
             pt_repr = saz.geometry.representative_point() if saz.geometry else None
-            lon, lat = transformer_2154_to_4326.transform(pt_repr.x, pt_repr.y) if pt_repr else (0.0, 0.0)
+            lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y) if pt_repr else (0.0, 0.0)
 
             single_access_findings.append(Finding(
                 id=f"access:single_access:{saz.get('zone_id') or len(single_access_findings) + 1}",

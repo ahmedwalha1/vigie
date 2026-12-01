@@ -10,12 +10,11 @@ from typing import Any
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 
-from cell.api.dependencies import IncidentId, app_state, resolve_incident_file
+from cell.api.dependencies import IncidentId, app_state, load_doctrine, load_situation
 from cell.doctrine.triggers import DoctrineReport
 from cell.errors import api_error
 from cell.llm.chat import ChatMessage, ChatService, load_chat_history, save_chat_history
 from cell.llm.validate import check_output
-from cell.situation.model import SituationObject
 from cell.situation.render import render_for_llm
 
 router = APIRouter(prefix="/incidents", tags=["chat"])
@@ -52,24 +51,16 @@ async def chat_sse_endpoint(
 
     focus = payload.get("focus")
 
+    sit = load_situation(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
-    sit_file = resolve_incident_file(inc_dir, "situation.json")
-    if not sit_file.exists():
-        raise api_error(404, "not_built", "Situation non construite")
-
-    sit = SituationObject.model_validate_json(sit_file.read_text(encoding="utf-8"))
-
-    doc_file = resolve_incident_file(inc_dir, "doctrine.json")
-    doc_report = DoctrineReport.model_validate_json(doc_file.read_text(encoding="utf-8")) if doc_file.exists() else DoctrineReport()
-
     chat_path = inc_dir / "chat.json"
     service = ChatService(
         situation=sit,
-        doctrine_report=doc_report,
+        doctrine_report=load_doctrine(incident_id) or DoctrineReport(),
         retriever=app_state.retriever,
         provider=app_state.llm_provider,
         chat_path=chat_path,
-        doctrine_path=doc_file,
+        doctrine_path=inc_dir / "doctrine.json",
     )
 
     user_msg = ChatMessage(role="user", text=question, focus=focus)

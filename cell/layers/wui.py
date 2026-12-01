@@ -192,7 +192,7 @@ def build_wui_cache(
         try:
             with open(manifest_path, encoding="utf-8") as f:
                 manifest_data = json.load(f)
-            if manifest_data.get("config_hash") == cfg_hash and "wui" in manifest_data:
+            if manifest_data.get("wui", {}).get("config_hash") == cfg_hash:
                 return wui_path
         except Exception:
             pass
@@ -233,9 +233,10 @@ def build_wui_cache(
         except Exception:
             manifest_data = {}
 
-    manifest_data["config_hash"] = cfg_hash
+    manifest_data.pop("config_hash", None)  # was shared by all layers: one rebuild hid the others
     manifest_data["updated_at"] = datetime.datetime.now(datetime.UTC).isoformat()
     manifest_data["wui"] = {
+        "config_hash": cfg_hash,
         "polygon_count": len(gdf_wui),
         "inner_count": int(sum(gdf_wui["zone_type"] == "inner")),
         "outer_count": int(sum(gdf_wui["zone_type"] == "outer")),

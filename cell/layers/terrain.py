@@ -303,7 +303,7 @@ def build_terrain_cache(
             dem_info = manifest_data.get("dem", {})
             if (
                 dem_info.get("source_sig") == source_sig
-                and manifest_data.get("config_hash") == cfg_hash
+                and dem_info.get("config_hash") == cfg_hash
                 and slope_path.exists()
                 and aspect_path.exists()
                 and thalwegs_path.exists()
@@ -378,9 +378,10 @@ def build_terrain_cache(
             manifest_data = {}
 
     manifest_data["department_code"] = str(dept_code)
-    manifest_data["config_hash"] = cfg_hash
+    manifest_data.pop("config_hash", None)  # was shared by all layers: one rebuild hid the others
     manifest_data["built_at"] = datetime.datetime.now(datetime.UTC).isoformat()
     manifest_data["dem"] = {
+        "config_hash": cfg_hash,
         "source": str(source_p),
         "source_sig": source_sig,
         "bounds_2154": list(bbox_2154) if bbox_2154 else None,

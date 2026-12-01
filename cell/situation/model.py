@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from pydantic import BaseModel, Field
+
+if TYPE_CHECKING:
+    from cell.config import SeverityThresholds
 
 Severity = Literal["critical", "high", "medium", "low"]
 
@@ -38,35 +41,30 @@ ROAD_CLASS_FR = {
 
 def determine_severity(
     eta_min: float | None,
+    thresholds: SeverityThresholds,
     evac_window_min: float | None = None,
-    critical_eta_min: float = 60.0,
-    high_eta_min: float = 180.0,
-    medium_eta_min: float = 360.0,
 ) -> Severity:
-    """Determine finding severity according to A-4 rules.
+    """Finding severity (A-4): evacuation window first, then ETA bands from `thresholds.severity`.
 
-    Rules:
-    - If evac_window_min <= 0: 'critical' (already too late to evacuate)
-    - If evac_window_min <= 30: 'high'
-    - eta_min <= 60 min -> 'critical'
-    - eta_min <= 180 min -> 'high'
-    - eta_min <= 360 min -> 'medium'
-    - otherwise -> 'low'
+    - evac_window_min <= 0 -> 'critical' (already too late to evacuate)
+    - evac_window_min <= evac_high_window_min -> 'high'
+    - eta_min <= critical / high / medium_eta_min -> 'critical' / 'high' / 'medium'
+    - otherwise (or no ETA) -> 'low'
     """
     if evac_window_min is not None:
         if evac_window_min <= 0.0:
             return "critical"
-        if evac_window_min <= 30.0:
+        if evac_window_min <= thresholds.evac_high_window_min:
             return "high"
 
     if eta_min is None:
         return "low"
 
-    if eta_min <= critical_eta_min:
+    if eta_min <= thresholds.critical_eta_min:
         return "critical"
-    if eta_min <= high_eta_min:
+    if eta_min <= thresholds.high_eta_min:
         return "high"
-    if eta_min <= medium_eta_min:
+    if eta_min <= thresholds.medium_eta_min:
         return "medium"
     return "low"
 

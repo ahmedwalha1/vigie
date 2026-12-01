@@ -11,17 +11,15 @@ from pathlib import Path
 from typing import Any
 
 import geopandas as gpd
-import pyproj
 import rasterio
 from shapely.geometry import box
 
+from cell.analyses import TO_4326, to_2154
 from cell.config import load_config
 from cell.incident.spread import SpreadMetrics
 from cell.incident.toa import ToAGrid
 from cell.layers.fuel import CODE_TO_FUEL_CLASS
 from cell.situation.model import Finding, FuelAnalysis, GeometryRef, determine_severity
-
-transformer_2154_to_4326 = pyproj.Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
 
 
 def analyze_fuel(
@@ -33,9 +31,7 @@ def analyze_fuel(
 ) -> FuelAnalysis:
     """Analyze fuel classes along head path and continuity breaks (FR-31)."""
     cfg = load_config()
-    crit_eta = cfg.thresholds.severity.critical_eta_min
-    high_eta = cfg.thresholds.severity.high_eta_min
-    med_eta = cfg.thresholds.severity.medium_eta_min
+    sev_cfg = cfg.thresholds.severity
 
     burned_bounds = toa_grid.bounds
     burned_box = box(*burned_bounds)
@@ -84,11 +80,7 @@ def analyze_fuel(
 
     # If explicit fuel break polygons or gaps provided:
     if fuel_breaks is not None and len(fuel_breaks) > 0:
-        fb_2154 = fuel_breaks
-        if fb_2154.crs is None:
-            fb_2154 = fb_2154.set_crs("EPSG:2154")
-        elif fb_2154.crs.to_string() != "EPSG:2154":
-            fb_2154 = fb_2154.to_crs("EPSG:2154")
+        fb_2154 = to_2154(fuel_breaks)
 
         candidate_fb = fb_2154[fb_2154.intersects(burned_box)]
 
@@ -104,16 +96,14 @@ def analyze_fuel(
             eta_min = round(float(arr_res.first_contact), 1)
             sev = determine_severity(
                 eta_min=eta_min,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
 
             fb_name = str(fb.get("name") or "Coupure de combustible")
             title = f"{fb_name} (barrière naturelle) atteinte à T+{int(eta_min)}min"
 
             pt_repr = geom.representative_point()
-            lon, lat = transformer_2154_to_4326.transform(pt_repr.x, pt_repr.y)
+            lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
 
             continuity_breaks_findings.append(Finding(
                 id=f"fuel:break:{fb.get('break_id') or idx + 1}",

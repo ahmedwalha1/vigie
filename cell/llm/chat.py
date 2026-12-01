@@ -5,7 +5,6 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import re
 import uuid
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
@@ -133,40 +132,6 @@ class ChatService:
         if self.doctrine_path is not None:
             self.doctrine_path.parent.mkdir(parents=True, exist_ok=True)
             self.doctrine_path.write_text(self.doctrine_report.model_dump_json(indent=2), encoding="utf-8")
-
-    def ask(
-        self,
-        question: str,
-        focus: dict[str, Any] | None = None,
-    ) -> tuple[ChatMessage, ChatMessage]:
-        """Ask question and generate assistant response synchronously."""
-        if self.provider is None:
-            raise RuntimeError("LLMProvider is required for chat")
-
-        messages, passages = self.prepare_chat_prompt(question, focus=focus)
-        answer_text = self.provider.generate(messages)
-
-        # Extract cited IDs
-        cited_cids = sorted({f"D{c}" for c in re.findall(r"\[D(\d+)\]", answer_text)})
-
-        user_msg = ChatMessage(
-            role="user",
-            text=question,
-            focus=focus,
-        )
-        assistant_msg = ChatMessage(
-            role="assistant",
-            text=answer_text,
-            focus=focus,
-            citations=cited_cids,
-        )
-
-        self.history.append(user_msg)
-        self.history.append(assistant_msg)
-        if self.chat_path:
-            save_chat_history(self.history, self.chat_path)
-
-        return user_msg, assistant_msg
 
     async def stream_answer_async(
         self,

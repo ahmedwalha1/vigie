@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from cell.config import SeverityThresholds
 from cell.situation.model import (
     Finding,
     GeometryRef,
@@ -41,8 +42,17 @@ def test_severity_determination_table(
     expected: str,
 ) -> None:
     """Verify severity table according to A-4 rules."""
-    sev = determine_severity(eta_min=eta_min, evac_window_min=evac_window_min)
+    sev = determine_severity(eta_min, SeverityThresholds(), evac_window_min=evac_window_min)
     assert sev == expected
+
+
+def test_severity_reads_thresholds_from_config() -> None:
+    """Bands and the evacuation window come from config, not code."""
+    t = SeverityThresholds(critical_eta_min=30.0, high_eta_min=90.0, medium_eta_min=120.0, evac_high_window_min=10.0)
+    assert determine_severity(45.0, t) == "high"
+    assert determine_severity(100.0, t) == "medium"
+    assert determine_severity(200.0, t, evac_window_min=20.0) == "low"
+    assert determine_severity(200.0, t, evac_window_min=10.0) == "high"
 
 
 def test_situation_model_and_findings_aggregation() -> None:

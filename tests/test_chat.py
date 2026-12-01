@@ -2,9 +2,11 @@
 
 from pathlib import Path
 
+import pytest
+
 from cell.doctrine.retriever import DoctrinePassage
 from cell.doctrine.triggers import DoctrineReport
-from cell.llm.chat import ChatService, load_chat_history
+from cell.llm.chat import ChatMessage, ChatService, load_chat_history, save_chat_history
 from cell.llm.provider import FakeLLMProvider
 from cell.situation.model import (
     AccessAnalysis,
@@ -81,7 +83,8 @@ def test_different_focus_yields_different_prompts():
     assert "Camping menacé dans la vallée nord" not in prompt_text_b
 
 
-def test_chat_ask_and_history_persistence(tmp_path: Path):
+@pytest.mark.anyio
+async def test_chat_stream_and_history_persistence(tmp_path: Path):
     sit = _make_situation_with_distant_findings()
     p1 = DoctrinePassage(
         citation_id="D1",
@@ -101,14 +104,14 @@ def test_chat_ask_and_history_persistence(tmp_path: Path):
         chat_path=chat_file,
     )
 
-    user_msg, asst_msg = service.ask("Quelle est la consigne ?")
+    answer = "".join([tok async for tok in service.stream_answer_async("Quelle est la consigne ?")])
+    assert answer == "Il convient d'engager un repli préventif [D1]."
+    assert "Doctrine talweg" in "".join(m["content"] for m in provider.calls[0])
 
-    assert user_msg.role == "user"
-    assert asst_msg.role == "assistant"
-    assert asst_msg.citations == ["D1"]
-    assert len(service.history) == 2
-
-    # Check file persistence
+    # The SSE route appends both messages and saves them
+    service.history.extend([ChatMessage(role="user", text="Quelle est la consigne ?"),
+                            ChatMessage(role="assistant", text=answer, citations=["D1"])])
+    save_chat_history(service.history, chat_file)
     assert chat_file.exists()
     loaded = load_chat_history(chat_file)
     assert len(loaded) == 2

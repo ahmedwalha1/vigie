@@ -98,10 +98,8 @@ def test_incident_lifecycle_and_situation(client: TestClient, tmp_path: Path):
     assert resp_list.status_code == 200
     assert any(i["id"] == inc_id for i in resp_list.json())
 
-    # 3. Write dummy situation.json and doctrine.json to cache
+    # 3. Write dummy situation.json and doctrine.json where the builder writes them
     inc_dir = app_state.store.get_incident_dir(inc_id)
-    cache_dir = inc_dir / "cache"
-    cache_dir.mkdir(parents=True, exist_ok=True)
 
     f1 = Finding(
         id="f1",
@@ -120,8 +118,8 @@ def test_incident_lifecycle_and_situation(client: TestClient, tmp_path: Path):
         fuel=FuelAnalysis(),
         water=WaterAnalysis(),
     )
-    (cache_dir / "situation.json").write_text(sit.model_dump_json(), encoding="utf-8")
-    (cache_dir / "doctrine.json").write_text(DoctrineReport().model_dump_json(), encoding="utf-8")
+    (inc_dir / "situation.json").write_text(sit.model_dump_json(), encoding="utf-8")
+    (inc_dir / "doctrine.json").write_text(DoctrineReport().model_dump_json(), encoding="utf-8")
 
     # 4. Get situation
     resp_sit = client.get(f"/incidents/{inc_id}/situation")

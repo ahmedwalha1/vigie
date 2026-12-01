@@ -409,7 +409,7 @@ def build_road_graph_cache(
                 manifest_data = json.load(f)
             graph_info = manifest_data.get("roadgraph", {})
             if (
-                manifest_data.get("config_hash") == cfg_hash
+                graph_info.get("config_hash") == cfg_hash
                 and roads_pkl_path.exists()
                 and dead_ends_path.exists()
                 and single_access_path.exists()
@@ -483,9 +483,10 @@ def build_road_graph_cache(
             manifest_data = {}
 
     manifest_data["department_code"] = str(dept_code)
-    manifest_data["config_hash"] = cfg_hash
+    manifest_data.pop("config_hash", None)  # was shared by all layers: one rebuild hid the others
     manifest_data["updated_at"] = datetime.datetime.now(datetime.UTC).isoformat()
     manifest_data["roadgraph"] = {
+        "config_hash": cfg_hash,
         "total_roads_in": len(gdf_roads),
         "truck_usable_roads": len(gdf_truck_usable),
         "excluded_roads": len(gdf_excluded),

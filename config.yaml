@@ -51,6 +51,7 @@ thresholds:
     critical_eta_min: 60.0
     high_eta_min: 180.0
     medium_eta_min: 360.0
+    evac_high_window_min: 30.0
 
   evacuation_times_min:
     school: 45.0

@@ -21,9 +21,7 @@ def analyze_weather_impact(
 ) -> list[Finding]:
     """Analyze weather events and detect sunset-before-key-exposure (FR-32)."""
     cfg = load_config()
-    crit_eta = cfg.thresholds.severity.critical_eta_min
-    high_eta = cfg.thresholds.severity.high_eta_min
-    med_eta = cfg.thresholds.severity.medium_eta_min
+    sev_cfg = cfg.thresholds.severity
 
     findings: list[Finding] = []
 
@@ -39,7 +37,7 @@ def analyze_weather_impact(
         from_deg = float(shift.get("from_deg", 0.0))
         to_deg = float(shift.get("to_deg", 0.0))
 
-        sev = "critical" if t_min <= crit_eta else "high"
+        sev = "critical" if t_min <= sev_cfg.critical_eta_min else "high"
         title = f"Bascule de vent {when_fr(t_min)} ({from_deg:.0f}° → {to_deg:.0f}°, rotation {delta:.0f}°)"
 
         findings.append(Finding(
@@ -68,9 +66,7 @@ def analyze_weather_impact(
 
         sev = determine_severity(
             eta_min=t_min,
-            critical_eta_min=crit_eta,
-            high_eta_min=high_eta,
-            medium_eta_min=med_eta,
+            thresholds=sev_cfg,
         )
 
         title = f"Rafales jusqu'à {gust_kmh:.0f} km/h {when_fr(t_min)}"

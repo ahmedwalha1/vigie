@@ -9,16 +9,13 @@ from __future__ import annotations
 from typing import Any
 
 import geopandas as gpd
-import pyproj
 from shapely import wkt
 from shapely.geometry import Point
 
+from cell.analyses import TO_2154, to_2154
 from cell.config import load_config
 from cell.incident.spread import SpreadMetrics
 from cell.situation.model import Finding, WaterAnalysis
-
-transformer_2154_to_4326 = pyproj.Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
-transformer_4326_to_2154 = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:2154", always_xy=True)
 
 
 def analyze_water(
@@ -31,11 +28,7 @@ def analyze_water(
     near_flank_dist = cfg.thresholds.water.near_flank_m
     uncovered_gap_dist = cfg.thresholds.water.uncovered_gap_m
 
-    wp_2154 = water_points
-    if wp_2154.crs is None:
-        wp_2154 = wp_2154.set_crs("EPSG:2154")
-    elif wp_2154.crs.to_string() != "EPSG:2154":
-        wp_2154 = wp_2154.to_crs("EPSG:2154")
+    wp_2154 = to_2154(water_points)
 
     # 1. Water points near active flanks per hour (<= 500m)
     near_flanks: list[dict[str, Any]] = []
@@ -79,7 +72,7 @@ def analyze_water(
                 continue
 
             lon, lat = ref.coordinates[0], ref.coordinates[1]
-            x_2154, y_2154 = transformer_4326_to_2154.transform(lon, lat)
+            x_2154, y_2154 = TO_2154.transform(lon, lat)
             exp_pt = Point(x_2154, y_2154)
 
             # Compute min distance to available water points (excluding private swimming pools if possible)

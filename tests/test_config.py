@@ -20,6 +20,7 @@ def test_default_config_thresholds():
     assert cfg.thresholds.severity.critical_eta_min == 60.0
     assert cfg.thresholds.severity.high_eta_min == 180.0
     assert cfg.thresholds.severity.medium_eta_min == 360.0
+    assert cfg.thresholds.severity.evac_high_window_min == 30.0
 
     # A-6 Evacuation times
     assert cfg.thresholds.evacuation_times_min.school == 45.0

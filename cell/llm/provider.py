@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator
 from typing import Any
 
 from cell.config import LLMConfig, load_config
@@ -15,11 +15,6 @@ class LLMProvider(ABC):
     @abstractmethod
     def generate(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
         """Generate full completion synchronously."""
-        ...
-
-    @abstractmethod
-    def stream(self, messages: list[dict[str, str]], **kwargs: Any) -> Iterator[str]:
-        """Stream completion tokens synchronously."""
         ...
 
     @abstractmethod
@@ -38,13 +33,6 @@ class FakeLLMProvider(LLMProvider):
     def generate(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
         self.calls.append(messages)
         return self.canned_response
-
-    def stream(self, messages: list[dict[str, str]], **kwargs: Any) -> Iterator[str]:
-        self.calls.append(messages)
-        # Yield word by word
-        words = self.canned_response.split(" ")
-        for i, w in enumerate(words):
-            yield w + (" " if i < len(words) - 1 else "")
 
     async def stream_async(self, messages: list[dict[str, str]], **kwargs: Any) -> AsyncIterator[str]:
         self.calls.append(messages)

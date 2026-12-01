@@ -161,3 +161,25 @@ def test_wui_cache_idempotence(tmp_path: Path) -> None:
     # Second run should skip
     wui_file_2 = build_wui_cache(dept_code="11", cache_dir=tmp_path)
     assert wui_file_2 == wui_file
+
+
+def test_wui_rebuilds_when_another_layer_already_has_the_new_hash(tmp_path: Path, monkeypatch) -> None:
+    """Each layer keeps its own config hash: after a threshold change, osm rebuilding first must not hide a stale WUI."""
+    import json
+
+    import cell.layers.wui as wui
+
+    test_wui_cache_idempotence(tmp_path)
+    manifest_path = tmp_path / "11" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["config_hash"] = "new"  # what the old shared hash looked like after osm rebuilt
+    manifest["osm"] = {"config_hash": "new"}
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    monkeypatch.setattr(wui, "compute_config_hash", lambda _cfg: "new")
+    build_wui_cache(dept_code="11", cache_dir=tmp_path)
+
+    rebuilt = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert rebuilt["wui"]["config_hash"] == "new"
+    assert rebuilt["osm"] == {"config_hash": "new"}  # other layers' entries are kept
+    assert "config_hash" not in rebuilt

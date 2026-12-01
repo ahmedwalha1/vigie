@@ -13,13 +13,13 @@ from fastapi import APIRouter, BackgroundTasks, Form, Query, UploadFile
 from shapely.geometry import Point, shape
 
 from cell.analyses.routes import compute_candidate_route
-from cell.api.dependencies import IncidentId, app_state, resolve_incident_file
+from cell.api.dependencies import IncidentId, app_state, load_situation
 from cell.errors import api_error
 from cell.incident.toa import ToAGrid
 from cell.incident.validate import ValidatedIncident, ValidationItem, validate_incident
 from cell.layers.roadgraph import load_road_network
 from cell.situation.builder import build_situation
-from cell.situation.model import Finding, SituationObject
+from cell.situation.model import Finding
 from cell.situation.render import render_for_llm
 
 router = APIRouter(prefix="/incidents", tags=["incidents"])
@@ -167,8 +167,7 @@ def start_build(incident_id: IncidentId, background_tasks: BackgroundTasks) -> d
 @router.get("/{incident_id}/status")
 def get_build_status(incident_id: IncidentId) -> dict[str, Any]:
     """Get current build status (BuildStatus) (05 §6)."""
-    inc_dir = app_state.store.get_incident_dir(incident_id)
-    status_file = resolve_incident_file(inc_dir, "status.json")
+    status_file = app_state.store.get_incident_dir(incident_id) / "status.json"
     if not status_file.exists():
         return {"state": "idle", "steps": []}
     with open(status_file, encoding="utf-8") as f:
@@ -178,12 +177,7 @@ def get_build_status(incident_id: IncidentId) -> dict[str, Any]:
 @router.get("/{incident_id}/situation")
 def get_situation(incident_id: IncidentId) -> dict[str, Any]:
     """Get Situation Object (05 §6)."""
-    inc_dir = app_state.store.get_incident_dir(incident_id)
-    sit_file = resolve_incident_file(inc_dir, "situation.json")
-    if not sit_file.exists():
-        raise api_error(404, "not_built", "Situation non construite")
-    with open(sit_file, encoding="utf-8") as f:
-        return json.load(f)
+    return load_situation(incident_id).model_dump(mode="json")
 
 
 @router.get("/{incident_id}/situation/render")
@@ -192,8 +186,7 @@ def get_situation_render(
     focus: str | None = Query(None),
 ) -> dict[str, Any]:
     """Get operational French prompt rendition of the Situation Object (FR-37)."""
-    sit_data = get_situation(incident_id)
-    sit = SituationObject.model_validate(sit_data)
+    sit = load_situation(incident_id)
     focus_dict = json.loads(focus) if focus else None
     rendered_text = render_for_llm(sit, focus=focus_dict)
     tokens_est = len(rendered_text) // 4
@@ -246,14 +239,13 @@ def curate_findings(findings: list[Finding], default_cap: int = 12) -> list[Find
 @router.get("/{incident_id}/findings")
 def get_findings(incident_id: IncidentId, all: bool = Query(False)) -> list[dict[str, Any]]:
     """Findings ranked by urgency, curated for the UI (`?all=true` returns every finding)."""
-    sit_data = get_situation(incident_id)
-    sit = SituationObject.model_validate(sit_data)
+    sit = load_situation(incident_id)
     findings = sorted(sit.all_findings(), key=_urgency) if all else curate_findings(sit.all_findings())
     return [f.model_dump() for f in findings]
 
 
 def _toa_grid(incident_id: str) -> ToAGrid:
-    toa_tif = resolve_incident_file(app_state.store.get_incident_dir(incident_id), "toa.tif")
+    toa_tif = app_state.store.get_incident_dir(incident_id) / "toa.tif"
     if not toa_tif.exists():
         raise api_error(404, "no_toa", "Surface ToA non construite")
     return ToAGrid.load(toa_tif)
@@ -316,9 +308,7 @@ def get_routes(incident_id: IncidentId, payload: dict[str, Any]) -> dict[str, An
     graph = load_road_network(app_state.store.cache_root(app_state.store.get(incident_id)))
 
     # Load roads cut
-    sit_data = get_situation(incident_id)
-    sit = SituationObject.model_validate(sit_data)
-    roads_cut = sit.access.roads_cut
+    roads_cut = load_situation(incident_id).access.roads_cut
 
     results = []
     for tgt in targets:

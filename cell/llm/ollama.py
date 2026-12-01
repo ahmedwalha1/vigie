@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator
 from typing import Any
 
 import httpx
@@ -47,24 +47,6 @@ class OllamaProvider(LLMProvider):
             resp.raise_for_status()
             data = resp.json()
             return data.get("message", {}).get("content", "")
-
-    def stream(self, messages: list[dict[str, str]], **kwargs: Any) -> Iterator[str]:
-        """Synchronous token streaming."""
-        url = f"{self.host}/api/chat"
-        payload = self._payload(messages, True, kwargs)
-        with httpx.Client(timeout=self.timeout) as client:
-            with client.stream("POST", url, json=payload) as resp:
-                resp.raise_for_status()
-                for line in resp.iter_lines():
-                    if not line:
-                        continue
-                    try:
-                        chunk = json.loads(line)
-                        content = chunk.get("message", {}).get("content", "")
-                        if content:
-                            yield content
-                    except json.JSONDecodeError:
-                        continue
 
     async def stream_async(self, messages: list[dict[str, str]], **kwargs: Any) -> AsyncIterator[str]:
         """Asynchronous token streaming for SSE endpoints."""

@@ -84,7 +84,7 @@
 | A-1 | New repo root is `D:\DATA\stage_dete`; docs in `docs/`. The prototype in `firefighter-rag/backend` is a source of reusable code only. |
 | A-2 | Each polygon is a cumulative fire state at a known time after t0. Time comes from an attribute (`time`, `t`, `minutes`, `hours`, `datetime`) else from file order with a user-supplied `step_minutes` and `first_polygon_min`. If neither is given, the total simulated duration is used (`duration_min`, default 720 = 12 h): the first polygon is the state at t0 (initial burned area, `first_polygon_min` = 0) and the last is at t0 + duration, evenly spaced (real 235-polygon file: ≈ 3.08 min per step). This default is an assumption, reported in `data_gaps`; all ROS values depend on it. |
 | A-3 | Brief format is SAOIECL (Situation, Anticipation, Objectifs, Idée de manœuvre, Exécution, Commandement, Logistique) until a cell template is supplied. |
-| A-4 | Severity by time: `critical` ETA ≤ 60 min or evacuation window ≤ 0; `high` ≤ 180; `medium` ≤ 360; `low` otherwise. All in config. |
+| A-4 | Severity by time: `critical` ETA ≤ 60 min or evacuation window ≤ 0; `high` ≤ 180 or evacuation window ≤ 30 min; `medium` ≤ 360; `low` otherwise. All in config (`thresholds.severity`). |
 | A-5 | Truck-usable roads by `fclass`: motorway…residential, unclassified, service, living_street, and `track_grade1`–`track_grade2`. The width rule (≥ 3.0 m) is not applicable because the OSM extract has no `width`; this is reported in `data_gaps`. Speeds per class in config. |
 | A-6 | Default evacuation times (min): school 45, care home 180, hospital 240, lodging (hotel/dormitory) 90, other ERP 60, residential cluster 60. To be validated by a practitioner. |
 | A-7 | WUI buffers 50 m and 100 m (building ↔ flammable fuel adjacency). |

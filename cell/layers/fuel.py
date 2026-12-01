@@ -193,7 +193,7 @@ def build_fuel_cache(
                 manifest_data = json.load(f)
             fuel_info = manifest_data.get("fuel", {})
             if (
-                manifest_data.get("config_hash") == cfg_hash
+                fuel_info.get("config_hash") == cfg_hash
                 and fuel_tif_path.exists()
                 and continuity_path.exists()
                 and "class_shares" in fuel_info
@@ -307,9 +307,10 @@ def build_fuel_cache(
             manifest_data = {}
 
     manifest_data["department_code"] = str(dept_code)
-    manifest_data["config_hash"] = cfg_hash
+    manifest_data.pop("config_hash", None)  # was shared by all layers: one rebuild hid the others
     manifest_data["updated_at"] = datetime.datetime.now(datetime.UTC).isoformat()
     manifest_data["fuel"] = {
+        "config_hash": cfg_hash,
         "fuel_file": "fuel/fuel.tif",
         "continuity_file": "fuel/continuity.gpkg",
         "class_shares": stats["class_shares"],

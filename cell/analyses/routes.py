@@ -6,13 +6,10 @@ import math
 from typing import Any
 
 import igraph as ig
-import pyproj
 from shapely.geometry import LineString, mapping
 
+from cell.analyses import TO_2154, TO_4326
 from cell.situation.model import Finding
-
-transformer_4326_to_2154 = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:2154", always_xy=True)
-transformer_2154_to_4326 = pyproj.Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
 
 
 def compute_candidate_route(
@@ -26,8 +23,8 @@ def compute_candidate_route(
     if graph.vcount() == 0:
         return {"status": "no_graph", "message": "Réseau routier non disponible"}
 
-    ox, oy = transformer_4326_to_2154.transform(origin_4326[0], origin_4326[1])
-    tx, ty = transformer_4326_to_2154.transform(target_4326[0], target_4326[1])
+    ox, oy = TO_2154.transform(origin_4326[0], origin_4326[1])
+    tx, ty = TO_2154.transform(target_4326[0], target_4326[1])
 
     xs = graph.vs["x"] if "x" in graph.vs.attributes() else [0.0] * graph.vcount()
     ys = graph.vs["y"] if "y" in graph.vs.attributes() else [0.0] * graph.vcount()
@@ -71,7 +68,7 @@ def compute_candidate_route(
     if not paths or not paths[0]:
         # Check if origin and target are the same vertex
         if v_orig == v_targ:
-            pt_4326 = transformer_2154_to_4326.transform(xs[v_orig], ys[v_orig])
+            pt_4326 = TO_4326.transform(xs[v_orig], ys[v_orig])
             return {
                 "status": "ok",
                 "message": "Destination immédiate",
@@ -106,7 +103,7 @@ def compute_candidate_route(
         curr_v = next_v
 
     path_coords_4326 = [
-        transformer_2154_to_4326.transform(x, y) for x, y in path_coords_2154
+        TO_4326.transform(x, y) for x, y in path_coords_2154
     ]
 
     total_dist_m = elapsed_time_min * truck_speed_m_min

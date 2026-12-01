@@ -57,10 +57,6 @@ export const api = {
   layers: (id: string) => get<LayerCatalog>(`/incidents/${id}/layers`),
   layer: (id: string, name: string, view?: { bbox: number[]; zoom: number }) =>
     get<FeatureCollection>(`/incidents/${id}/layers/${name}${view ? `?bbox=${view.bbox.map((v) => v.toFixed(5)).join(',')}&zoom=${view.zoom.toFixed(2)}` : ''}`),
-  rasterMeta: (id: string, name: string) =>
-    get<{ coordinates: [[number, number], [number, number], [number, number], [number, number]] }>(
-      `/incidents/${id}/rasters/${name}/meta`,
-    ),
   rasterUrl: (id: string, name: string, bbox: number[]) => `/incidents/${id}/rasters/${name}.png?bbox=${bbox.map((v) => v.toFixed(5)).join(',')}`,
   eta: (id: string, lon: number, lat: number) =>
     get<{ eta_min: number | null }>(`/incidents/${id}/eta?lon=${lon}&lat=${lat}`),
@@ -70,7 +66,6 @@ export const api = {
   saveBrief: (id: string, markdown: string) => send<Brief>(`/incidents/${id}/briefs`, 'PUT', { markdown }),
   chatHistory: (id: string) => get<ChatMessage[]>(`/incidents/${id}/chat`),
   clearChat: (id: string) => send<unknown>(`/incidents/${id}/chat`, 'DELETE'),
-  rebuild: (id: string) => send<unknown>(`/incidents/${id}/build`, 'POST'),
   rename: (id: string, name: string) => send<Incident>(`/incidents/${id}`, 'PATCH', { name }),
   remove: (id: string) => send<unknown>(`/incidents/${id}`, 'DELETE'),
   validate: (fd: FormData) => fetch('/incidents/validate', { method: 'POST', body: fd }).then((r) => json<ValidationReport>(r)),

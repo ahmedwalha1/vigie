@@ -7,14 +7,12 @@ for sensitive sites (evac_window_min = ETA - evac_time), and applies operational
 from __future__ import annotations
 
 import geopandas as gpd
-import pyproj
 from shapely.geometry import box
 
+from cell.analyses import TO_4326, to_2154
 from cell.config import load_config
 from cell.incident.toa import ToAGrid
 from cell.situation.model import SITE_KIND_FR, Finding, GeometryRef, determine_severity, when_fr
-
-transformer_2154_to_4326 = pyproj.Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
 
 
 def analyze_exposure(
@@ -26,9 +24,7 @@ def analyze_exposure(
     """Analyze exposure for sensitive sites, WUI zones, and buildings reached by fire front (FR-28)."""
     cfg = load_config()
     evac_times_cfg = cfg.thresholds.evacuation_times_min
-    crit_eta = cfg.thresholds.severity.critical_eta_min
-    high_eta = cfg.thresholds.severity.high_eta_min
-    med_eta = cfg.thresholds.severity.medium_eta_min
+    sev_cfg = cfg.thresholds.severity
 
     findings: list[Finding] = []
 
@@ -38,11 +34,7 @@ def analyze_exposure(
 
     # 1. Sensitive Sites (FR-28, A-6)
     if sensitive_sites is not None and len(sensitive_sites) > 0:
-        sites_2154 = sensitive_sites
-        if sites_2154.crs is None:
-            sites_2154 = sites_2154.set_crs("EPSG:2154")
-        elif sites_2154.crs.to_string() != "EPSG:2154":
-            sites_2154 = sites_2154.to_crs("EPSG:2154")
+        sites_2154 = to_2154(sensitive_sites)
 
         # Fast spatial filter
         candidate_sites = sites_2154[sites_2154.intersects(burned_box)]
@@ -72,9 +64,7 @@ def analyze_exposure(
             sev = determine_severity(
                 eta_min=eta_min,
                 evac_window_min=evac_window_min,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
 
             site_name = str(site.get("name") or f"Site {site_kind}")
@@ -85,7 +75,7 @@ def analyze_exposure(
 
             # Geometry reference in WGS84
             pt_2154 = geom.representative_point() if geom.geom_type != "Point" else geom
-            lon, lat = transformer_2154_to_4326.transform(pt_2154.x, pt_2154.y)
+            lon, lat = TO_4326.transform(pt_2154.x, pt_2154.y)
 
             geom_ref = GeometryRef(
                 type="point",
@@ -112,11 +102,7 @@ def analyze_exposure(
 
     # 2. WUI Zones (FR-28, A-7)
     if wui_zones is not None and len(wui_zones) > 0:
-        wui_2154 = wui_zones
-        if wui_2154.crs is None:
-            wui_2154 = wui_2154.set_crs("EPSG:2154")
-        elif wui_2154.crs.to_string() != "EPSG:2154":
-            wui_2154 = wui_2154.to_crs("EPSG:2154")
+        wui_2154 = to_2154(wui_zones)
 
         candidate_wui = wui_2154[wui_2154.intersects(burned_box)]
 
@@ -132,9 +118,7 @@ def analyze_exposure(
             eta_min = round(float(arr_res.first_contact), 1)
             sev = determine_severity(
                 eta_min=eta_min,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
 
             zone_type = str(wui.get("zone_type") or "interface")
@@ -143,7 +127,7 @@ def analyze_exposure(
             title = f"Quartier habité {zone_fr} — {bldg_cnt} bâtiment{'s' if bldg_cnt > 1 else ''}, atteint {when_fr(eta_min)}"
 
             pt_2154 = geom.representative_point()
-            lon, lat = transformer_2154_to_4326.transform(pt_2154.x, pt_2154.y)
+            lon, lat = TO_4326.transform(pt_2154.x, pt_2154.y)
 
             findings.append(Finding(
                 id=f"exp:wui:{wui.get('wui_id') or len(findings) + 1}",

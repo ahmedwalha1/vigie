@@ -10,18 +10,16 @@ from pathlib import Path
 from typing import Any
 
 import geopandas as gpd
-import pyproj
 import rasterio
 from shapely import wkt
 from shapely.geometry import box
 
+from cell.analyses import TO_4326, to_2154
 from cell.config import load_config
 from cell.incident.spread import SpreadMetrics
 from cell.incident.toa import ToAGrid
 from cell.layers.weather import angular_difference_deg
 from cell.situation.model import Finding, GeometryRef, TerrainAnalysis, determine_severity
-
-transformer_2154_to_4326 = pyproj.Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
 
 
 def analyze_terrain(
@@ -37,9 +35,7 @@ def analyze_terrain(
     cfg = load_config()
     chimney_slope_thresh = cfg.thresholds.terrain.chimney_slope_deg
     chimney_wind_align = cfg.thresholds.terrain.chimney_wind_alignment_deg
-    crit_eta = cfg.thresholds.severity.critical_eta_min
-    high_eta = cfg.thresholds.severity.high_eta_min
-    med_eta = cfg.thresholds.severity.medium_eta_min
+    sev_cfg = cfg.thresholds.severity
 
     burned_bounds = toa_grid.bounds
     burned_box = box(*burned_bounds)
@@ -98,11 +94,7 @@ def analyze_terrain(
     # 2. Thalweg Crossings & Chimney Candidates
     thalweg_findings: list[Finding] = []
     if thalwegs is not None and len(thalwegs) > 0:
-        th_2154 = thalwegs
-        if th_2154.crs is None:
-            th_2154 = th_2154.set_crs("EPSG:2154")
-        elif th_2154.crs.to_string() != "EPSG:2154":
-            th_2154 = th_2154.to_crs("EPSG:2154")
+        th_2154 = to_2154(thalwegs)
 
         candidate_th = th_2154[th_2154.intersects(burned_box)]
 
@@ -135,15 +127,13 @@ def analyze_terrain(
 
             sev = determine_severity(
                 eta_min=eta_min,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
 
             # Chimney candidates are high-risk tactical hazards
             if is_chimney and sev in ("medium", "low"):
                 sev = "high"
-            if is_chimney and eta_min <= crit_eta:
+            if is_chimney and eta_min <= sev_cfg.critical_eta_min:
                 sev = "critical"
 
             if is_chimney:
@@ -152,7 +142,7 @@ def analyze_terrain(
                 title = f"Franchissement de thalweg atteint à T+{int(eta_min)}min"
 
             pt_repr = geom.representative_point()
-            lon, lat = transformer_2154_to_4326.transform(pt_repr.x, pt_repr.y)
+            lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
 
             thalweg_findings.append(Finding(
                 id=f"terrain:thalweg:{th.get('thalweg_id') or idx + 1}",
@@ -178,11 +168,7 @@ def analyze_terrain(
     # 3. Ridge Crossings
     ridge_findings: list[Finding] = []
     if ridges is not None and len(ridges) > 0:
-        rd_2154 = ridges
-        if rd_2154.crs is None:
-            rd_2154 = rd_2154.set_crs("EPSG:2154")
-        elif rd_2154.crs.to_string() != "EPSG:2154":
-            rd_2154 = rd_2154.to_crs("EPSG:2154")
+        rd_2154 = to_2154(ridges)
 
         candidate_rd = rd_2154[rd_2154.intersects(burned_box)]
 
@@ -198,14 +184,12 @@ def analyze_terrain(
             eta_min = round(float(arr_res.first_contact), 1)
             sev = determine_severity(
                 eta_min=eta_min,
-                critical_eta_min=crit_eta,
-                high_eta_min=high_eta,
-                medium_eta_min=med_eta,
+                thresholds=sev_cfg,
             )
 
             title = f"Passage de crête atteint à T+{int(eta_min)}min"
             pt_repr = geom.representative_point()
-            lon, lat = transformer_2154_to_4326.transform(pt_repr.x, pt_repr.y)
+            lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
 
             ridge_findings.append(Finding(
                 id=f"terrain:ridge:{rd.get('ridge_id') or idx + 1}",

@@ -53,6 +53,7 @@ class SeverityThresholds(BaseModel):
     critical_eta_min: float = 60.0
     high_eta_min: float = 180.0
     medium_eta_min: float = 360.0
+    evac_high_window_min: float = 30.0  # evacuation window at or below this -> 'high'
 
 
 class EvacuationTimesConfig(BaseModel):

@@ -13,8 +13,8 @@ from typing import Any
 from fastapi import APIRouter, Query, Response
 from fastapi.responses import FileResponse, StreamingResponse
 
-from cell.api.dependencies import IncidentId, app_state, resolve_incident_file
-from cell.doctrine.retriever import DoctrinePassage, DoctrineUnavailable
+from cell.api.dependencies import IncidentId, app_state, load_doctrine, load_situation
+from cell.doctrine.retriever import DoctrineUnavailable
 from cell.doctrine.triggers import DoctrineReport, TriggerEngine
 from cell.errors import api_error
 from cell.export.docx import ReportContext, export_brief_docx
@@ -37,28 +37,19 @@ router = APIRouter(prefix="/incidents", tags=["briefs"])
 
 @router.get("/{incident_id}/doctrine")
 def get_doctrine_report(incident_id: IncidentId) -> dict[str, Any]:
-    """Get triggered queries and passages from doctrine.json (05 §6)."""
-    inc_dir = app_state.store.get_incident_dir(incident_id)
-    doc_file = resolve_incident_file(inc_dir, "doctrine.json")
-    if not doc_file.exists():
-        # Fallback to empty report
-        return DoctrineReport().model_dump()
-    with open(doc_file, encoding="utf-8") as f:
-        return json.load(f)
+    """Get triggered queries and passages from doctrine.json (05 §6); empty before the triggers have run."""
+    return (load_doctrine(incident_id) or DoctrineReport()).model_dump(mode="json")
 
 
 @router.get("/{incident_id}/cards")
 def get_applicable_cards(incident_id: IncidentId) -> dict[str, Any]:
     """Doctrine cards that apply to the situation, matched by code in the doctrine engine (no LLM)."""
-    inc_dir = app_state.store.get_incident_dir(incident_id)
-    sit_file = resolve_incident_file(inc_dir, "situation.json")
-    if not sit_file.exists():
-        raise api_error(404, "not_built", "Situation non construite")
-    cards = getattr(app_state.retriever, "cards", None)  # the legacy engine and the fake have no cards
+    sit = load_situation(incident_id)
+    cards = getattr(app_state.retriever, "cards", None)  # the disabled retriever and the test fake have no cards
     if cards is None:
         return {"cards": [], "markdown": ""}
     try:
-        return cards(json.loads(sit_file.read_text(encoding="utf-8")))
+        return cards(sit.model_dump(mode="json"))
     except DoctrineUnavailable as e:
         raise api_error(503, "doctrine_unavailable", f"Doctrine indisponible : {e}") from e
 
@@ -99,24 +90,18 @@ def update_brief_content(incident_id: IncidentId, payload: dict[str, str]) -> di
 @router.post("/{incident_id}/brief/generate")
 async def generate_brief_sse(incident_id: IncidentId) -> StreamingResponse:
     """Generate brief via SSE streaming (05 §6, FR-44)."""
+    sit = load_situation(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
-    sit_file = resolve_incident_file(inc_dir, "situation.json")
-    if not sit_file.exists():
-        raise api_error(404, "not_built", "Situation non construite")
-
-    sit = SituationObject.model_validate_json(sit_file.read_text(encoding="utf-8"))
 
     # Load or run doctrine triggers
     doctrine_error: str | None = None
-    doc_file = resolve_incident_file(inc_dir, "doctrine.json")
-    if doc_file.exists():
-        doc_report = DoctrineReport.model_validate_json(doc_file.read_text(encoding="utf-8"))
-    else:
+    doc_report = load_doctrine(incident_id)
+    if doc_report is None:
         engine = TriggerEngine(retriever=app_state.retriever, config=app_state.config)
         try:
             # blocking GPU retrieval: off the event loop
             doc_report = await asyncio.to_thread(engine.run, sit)
-            engine.save_report(doc_report, doc_file)
+            engine.save_report(doc_report, inc_dir / "doctrine.json")
         except DoctrineUnavailable as e:
             # no doctrine.json is written, so the next generation retries retrieval
             logging.getLogger(__name__).warning("doctrine unavailable: %s", e)
@@ -202,12 +187,8 @@ def export_brief(
 
     brief = Brief.model_validate_json(target.read_text(encoding="utf-8"))
 
-    # Passages
-    doc_file = resolve_incident_file(inc_dir, "doctrine.json")
-    passages: list[DoctrinePassage] = []
-    if doc_file.exists():
-        doc_report = DoctrineReport.model_validate_json(doc_file.read_text(encoding="utf-8"))
-        passages = doc_report.passages
+    doc_report = load_doctrine(incident_id)
+    passages = doc_report.passages if doc_report else []
 
     export_dir = inc_dir / "exports"
     export_dir.mkdir(parents=True, exist_ok=True)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import os
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator
 from typing import Any
 
 import httpx
@@ -48,33 +48,6 @@ class OpenAICompatProvider(LLMProvider):
             if choices:
                 return choices[0].get("message", {}).get("content", "")
             return ""
-
-    def stream(self, messages: list[dict[str, str]], **kwargs: Any) -> Iterator[str]:
-        url = f"{self.api_base}/chat/completions"
-        payload = {
-            "model": kwargs.get("model", self.model),
-            "messages": messages,
-            "stream": True,
-        }
-        with httpx.Client(timeout=self.timeout) as client:
-            with client.stream("POST", url, json=payload, headers=self._headers()) as resp:
-                resp.raise_for_status()
-                for line in resp.iter_lines():
-                    if not line or not line.startswith("data: "):
-                        continue
-                    data_str = line[6:].strip()
-                    if data_str == "[DONE]":
-                        break
-                    try:
-                        chunk = json.loads(data_str)
-                        choices = chunk.get("choices", [])
-                        if choices:
-                            delta = choices[0].get("delta", {})
-                            content = delta.get("content", "")
-                            if content:
-                                yield content
-                    except json.JSONDecodeError:
-                        continue
 
     async def stream_async(self, messages: list[dict[str, str]], **kwargs: Any) -> AsyncIterator[str]:
         url = f"{self.api_base}/chat/completions"

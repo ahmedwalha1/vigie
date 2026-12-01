@@ -173,7 +173,7 @@ def build_osm_cache(
                 manifest_data = json.load(f)
             osm_info = manifest_data.get("osm", {})
             if (
-                manifest_data.get("config_hash") == cfg_hash
+                osm_info.get("config_hash") == cfg_hash
                 and (out_osm_dir / "roads.gpkg").exists()
                 and (out_osm_dir / "buildings.gpkg").exists()
                 and (out_osm_dir / "sites.gpkg").exists()
@@ -332,9 +332,10 @@ def build_osm_cache(
             manifest_data = {}
 
     manifest_data["department_code"] = str(dept_code)
-    manifest_data["config_hash"] = cfg_hash
+    manifest_data.pop("config_hash", None)  # was shared by all layers: one rebuild hid the others
     manifest_data["updated_at"] = datetime.datetime.now(datetime.UTC).isoformat()
     manifest_data["osm"] = {
+        "config_hash": cfg_hash,
         "source_dir": str(source_dept_dir),
         "layer_counts": layer_counts,
         "data_gaps": data_gaps,
