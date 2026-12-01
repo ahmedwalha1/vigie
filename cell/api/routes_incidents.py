@@ -16,7 +16,7 @@ from cell.analyses.routes import compute_candidate_route
 from cell.api.dependencies import IncidentId, app_state, resolve_incident_file
 from cell.errors import api_error
 from cell.incident.toa import ToAGrid
-from cell.incident.validate import ValidatedIncident, validate_incident
+from cell.incident.validate import ValidatedIncident, ValidationItem, validate_incident
 from cell.layers.roadgraph import load_road_network
 from cell.situation.builder import build_situation
 from cell.situation.model import Finding, SituationObject
@@ -60,13 +60,19 @@ def _validate_upload(
     ignition_lat: float | None,
 ) -> ValidatedIncident:
     ignition = Point(ignition_lon, ignition_lat) if ignition_lon is not None and ignition_lat is not None else None
-    return validate_incident(
+    validated = validate_incident(
         path,
         t0=datetime.fromisoformat(t0) if t0 else None,
         step_minutes=step_minutes,
         ignition=ignition,
         **({"duration_min": duration_min} if duration_min else {}),
     )
+    if not t0:  # FR-6: a defaulted t0 silently gives another day's weather (docs/ribaute-test.md)
+        report = validated.report
+        report.warnings = [w for w in report.warnings if w.code != "t0_defaulted"]
+        report.errors.append(ValidationItem(code="t0_missing", message="Date et heure t0 obligatoires : elles déterminent la météo utilisée."))
+        report.is_valid = False
+    return validated
 
 
 @router.post("/validate")

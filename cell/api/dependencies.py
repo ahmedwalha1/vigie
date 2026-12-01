@@ -10,7 +10,7 @@ from fastapi import Depends
 
 from cell.config import AppConfig, load_config
 from cell.doctrine.cards_retriever import RagCardsRetriever, RagHttpRetriever
-from cell.doctrine.retriever import DoctrineRetriever, DoctrineRetrieverProtocol, FakeRetriever
+from cell.doctrine.retriever import DisabledRetriever, DoctrineRetriever, DoctrineRetrieverProtocol
 from cell.errors import api_error
 from cell.llm.provider import LLMProvider, get_llm_provider
 from cell.store import IncidentStore, InvalidIncidentIdError
@@ -47,8 +47,8 @@ def build_retriever(config: AppConfig) -> DoctrineRetrieverProtocol:
     if rag.enabled and rag.backend == "cards":
         return RagCardsRetriever(rerank=rag.rerank)
     if not rag.enabled or not Path(rag.repo_path).exists():
-        logging.getLogger(__name__).warning("RAG disabled or repo missing: using FakeRetriever (canned doctrine)")
-        return FakeRetriever()
+        logging.getLogger(__name__).warning("RAG disabled or repo missing: doctrine reported as unavailable")
+        return DisabledRetriever()
     return DoctrineRetriever(
         repo_path=rag.repo_path,
         python_path=rag.python,

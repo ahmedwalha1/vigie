@@ -123,7 +123,7 @@ def analyze_terrain(
             avg_slope = float(th.get("avg_slope_deg") or 0.0)
 
             # Also check wind alignment at this ETA if weather data provided
-            if weather_data and "hourly" in weather_data:
+            if weather_data and weather_data.get("hourly"):
                 hourly = weather_data["hourly"]
                 closest_w = min(hourly, key=lambda r: abs(float(r.get("t_min", 0.0)) - eta_min))
                 wind_dir = float(closest_w.get("wind_dir_deg", 0.0))

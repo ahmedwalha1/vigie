@@ -102,12 +102,17 @@ def render_for_llm(
     weather = situation.weather
     dryness = weather.get("dryness", {})
     lines.append("## 2. CONDITIONS MÉTÉOROLOGIQUES ET SÉCHERESSE")
-    lines.append(
-        f"- Indice de sécheresse : classe {str(dryness.get('class', 'inconnue')).upper()} "
-        f"({dryness.get('days_since_rain', 0)} jours sans pluie significative, "
-        f"Tmax 7j {dryness.get('tmax_7d_mean', 0.0)}°C, RH min {dryness.get('rh_min', 0.0)}%)"
-    )
-    lines.append(f"- Coucher du soleil local : {weather.get('sunset_local', 'Non renseigné')}")
+    if not weather.get("hourly"):
+        lines.append("- Météo INDISPONIBLE : aucune donnée de vent, température ni humidité pour cette période.")
+    if dryness:
+        lines.append(
+            f"- Indice de sécheresse : classe {str(dryness.get('class')).upper()} "
+            f"({dryness.get('days_since_rain')} jours sans pluie significative, "
+            f"Tmax 7j {dryness.get('tmax_7d_mean')}°C, RH min {dryness.get('rh_min')}%)"
+        )
+    else:
+        lines.append("- Indice de sécheresse : inconnu (historique météo indisponible)")
+    lines.append(f"- Coucher du soleil local : {weather.get('sunset_local') or 'Non renseigné'}")
 
     for shift in weather.get("wind_shifts", []):
         lines.append(

@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from cell.doctrine.retriever import DoctrinePassage, FakeRetriever
+from cell.doctrine.retriever import DoctrinePassage
 from cell.doctrine.triggers import DoctrineReport
 from cell.llm.chat import ChatService, load_chat_history
 from cell.llm.provider import FakeLLMProvider
@@ -15,6 +15,7 @@ from cell.situation.model import (
     TerrainAnalysis,
     WaterAnalysis,
 )
+from tests.fakes import FakeRetriever
 
 
 def _make_situation_with_distant_findings() -> SituationObject:

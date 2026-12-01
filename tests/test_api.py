@@ -10,7 +10,6 @@ from cell.analyses.routes import compute_candidate_route
 from cell.api.app import app
 from cell.api.dependencies import app_state
 from cell.auth import require_user
-from cell.doctrine.retriever import FakeRetriever
 from cell.doctrine.triggers import DoctrineReport
 from cell.incident.validate import ValidationReport
 from cell.llm.provider import FakeLLMProvider
@@ -24,6 +23,7 @@ from cell.situation.model import (
     WaterAnalysis,
 )
 from cell.store import IncidentStore
+from tests.fakes import FakeRetriever
 
 
 @pytest.fixture
@@ -242,9 +242,15 @@ def test_validate_endpoint_returns_report(client: TestClient):
         "crs": {"type": "name", "properties": {"name": "EPSG:2154"}},
         "features": [{"type": "Feature", "properties": {"t": i}, "geometry": square(100.0 * (i + 1))} for i in range(3)],
     }
-    res = client.post("/incidents/validate", files={"file": ("p.geojson", json.dumps(fc), "application/geo+json")})
+    upload = {"file": ("p.geojson", json.dumps(fc), "application/geo+json")}
+    res = client.post("/incidents/validate", files=upload, data={"t0": "2025-08-05T16:16:00+02:00"})
     assert res.status_code == 200, res.text
     assert res.json()["is_valid"] is True
+
+    # FR-6: no t0 blocks validation instead of silently using "now"
+    res = client.post("/incidents/validate", files=upload)
+    assert res.json()["is_valid"] is False
+    assert [e["code"] for e in res.json()["errors"]] == ["t0_missing"]
 
 
 def test_unknown_incident_is_404(client: TestClient):

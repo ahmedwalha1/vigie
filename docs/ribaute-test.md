@@ -79,7 +79,7 @@ Production search (fused + rerank), top 5 read by Claude.
 - **The largest risk found is silent wrong inputs.** A defaulted t0 changed every weather-based conclusion without any visible warning in the brief.
 
 ## Open items (not done)
-1. Put `t0_defaulted` in `data_gaps` and the brief, or require t0 for a build.
-2. Stop the `offline-fallback` from inventing dryness values (moderate, 5 days, 28 °C, 35%) and a sunrise of 2026-07-15. Mark weather as unknown instead.
+1. ~~Put `t0_defaulted` in `data_gaps` and the brief, or require t0 for a build.~~ Done 2026-11-30: t0 is required (`t0_missing`).
+2. Stop the `offline-fallback` from inventing dryness values (moderate, 5 days, 28 °C, 35%) and a sunrise of 2026-07-15. Mark weather as unknown instead. Done 2026-11-30: weather is marked unavailable.
 3. Add a campsite layer (OSM `tourism=camp_site`; new data, needs a download) and bring campsites back into sensitive sites (PRD A-21).
 4. Consider an intensity / safety-distance estimate and a dryness finding. These would be new analyses and need a design decision.

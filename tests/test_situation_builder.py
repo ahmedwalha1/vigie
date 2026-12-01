@@ -107,3 +107,32 @@ def test_situation_builder_determinism_and_status(tmp_path: Path) -> None:
 
     # NFR-4: Identical Situation JSON
     assert sit1_json == sit2_json
+
+
+def test_weather_failure_gives_unknown_not_invented(tmp_path: Path, monkeypatch) -> None:
+    """FR-23: no weather and no cache -> a data gap and no dryness or sun times, never made-up values."""
+    import cell.situation.builder as builder
+    from cell.incident.validate import validate_incident
+    from cell.situation.render import render_for_llm
+
+    def offline(**_kwargs):
+        raise RuntimeError("offline")
+
+    monkeypatch.setattr(builder, "build_weather_object", offline)
+    store = IncidentStore(base_dir=tmp_path / "incidents")
+    fix_paths = generate_circle_fires(tmp_path / "fixtures")
+    ign = project_geom_to_4326(Point(ORIGIN_X, ORIGIN_Y))
+    validated = validate_incident(
+        fix_paths["circle_12_cumulative"],
+        t0=datetime.datetime(2025, 8, 5, 16, 16, tzinfo=ZoneInfo("Europe/Paris")),
+        ignition={"lon": ign.x, "lat": ign.y},
+    )
+    inc = store.create(name="Offline", departement="11", validated=validated)
+
+    sit = build_situation(incident_id=inc.id, data_dir=tmp_path, force=True)
+
+    assert sit.weather["provenance"]["source"] == "unavailable"
+    assert "dryness" not in sit.weather and "sunset_local" not in sit.weather
+    assert any("Météo indisponible" in g for g in sit.data_gaps)
+    text = render_for_llm(sit)
+    assert "Météo INDISPONIBLE" in text and "sécheresse : inconnu" in text

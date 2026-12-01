@@ -220,18 +220,16 @@ def build_situation(
                 client=weather_client,
             )
         except Exception as e:
-            data_gaps.append(f"Météo temps réel indisponible: {e}")
+            data_gaps.append(f"Météo indisponible (aucune donnée ni cache) : {e}")
+            # FR-23: unknown, not invented. No dryness or sun times, so nothing downstream reasons on fake values.
             weather_obj = {
                 "point": ign,
                 "hourly": [],
                 "history_15d": {},
-                "provenance": {"source": "offline-fallback"},
-                "dryness": {"class": "moderate", "days_since_rain": 5, "tmax_7d_mean": 28.0, "rh_min": 35.0},
+                "provenance": {"source": "unavailable"},
                 "wind_shifts": [],
                 "gust_peaks": [],
                 "rh_minima": [],
-                "sunrise_local": "2026-07-15T06:15",
-                "sunset_local": "2026-07-15T21:25",
             }
 
     # Save weather.json

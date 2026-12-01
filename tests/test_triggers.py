@@ -3,7 +3,6 @@
 import json
 from pathlib import Path
 
-from cell.doctrine.retriever import FakeRetriever
 from cell.doctrine.triggers import TriggerEngine, load_rules
 from cell.situation.model import (
     AccessAnalysis,
@@ -14,6 +13,7 @@ from cell.situation.model import (
     TerrainAnalysis,
     WaterAnalysis,
 )
+from tests.fakes import FakeRetriever
 
 
 def test_load_rules():

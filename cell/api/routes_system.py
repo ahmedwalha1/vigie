@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends
 from cell.api.dependencies import app_state
 from cell.auth import require_user
 from cell.config import compute_config_hash
-from cell.doctrine.retriever import FakeRetriever
+from cell.doctrine.retriever import DisabledRetriever
 
 router = APIRouter(tags=["system"])
 
@@ -37,7 +37,7 @@ def health_check() -> dict[str, Any]:
 
     return {
         "status": "ok",
-        "rag_loaded": not isinstance(app_state.retriever, FakeRetriever),
+        "rag_loaded": not isinstance(app_state.retriever, DisabledRetriever),
         "rag_last_error": getattr(app_state.retriever, "last_error", None),
         "ollama_reachable": ollama_ok,
         "cached_departements": sorted(cached_depts),

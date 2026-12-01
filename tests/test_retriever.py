@@ -1,6 +1,7 @@
 """Tests for DoctrineRetriever and FakeRetriever (T-2, FR-39, FR-40)."""
 
-from cell.doctrine.retriever import CitationRegistry, FakeRetriever
+from cell.doctrine.retriever import CitationRegistry
+from tests.fakes import FakeRetriever
 
 
 def test_citation_registry():
@@ -68,3 +69,19 @@ def test_cards_retriever_reports_ollama_down(monkeypatch):
     with pytest.raises(DoctrineUnavailable):
         r.retrieve("q")
     assert "ConnectError" in (r.last_error or "")
+
+
+def test_disabled_rag_reports_unavailable_instead_of_canned_doctrine():
+    """rag.enabled false must never serve invented passages (CLAUDE.md: never invent doctrine)."""
+    import pytest
+
+    from cell.api.dependencies import build_retriever
+    from cell.config import load_config
+    from cell.doctrine.retriever import DisabledRetriever, DoctrineUnavailable
+
+    cfg = load_config()
+    cfg.rag.enabled = False
+    retriever = build_retriever(cfg)
+    assert isinstance(retriever, DisabledRetriever)
+    with pytest.raises(DoctrineUnavailable):
+        retriever.retrieve("évacuation des ERP")

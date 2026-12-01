@@ -24,25 +24,30 @@ export function IncidentModal({ incidents, health, activeId, onSelect, onChanged
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
-  const form = (f: File | null = file) => {
+  const form = (f: File | null = file, when: string = t0) => {
     const fd = new FormData()
     if (f) fd.append('file', f)
-    if (t0) fd.append('t0', new Date(t0).toISOString())
+    if (when) fd.append('t0', new Date(when).toISOString())
     if (hours) fd.append('duration_min', String(Number(hours) * 60))
     return fd
+  }
+
+  const revalidate = async (f: File | null, when: string) => {
+    if (!f) return
+    setReport(null)
+    setError('')
+    try {
+      setReport(await api.validate(form(f, when)))
+    } catch (e) {
+      setError((e as Error).message)
+    }
   }
 
   const pick = async (f: File | undefined) => {
     if (!f) return
     setFile(f)
-    setReport(null)
-    setError('')
     if (!name) setName(f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '))
-    try {
-      setReport(await api.validate(form(f)))
-    } catch (e) {
-      setError((e as Error).message)
-    }
+    await revalidate(f, t0)
   }
 
   const deptCode = parseDept(dept)
@@ -158,8 +163,17 @@ export function IncidentModal({ incidents, health, activeId, onSelect, onChanged
                 </div>
                 <div className="field full">
                   <label htmlFor="inc-t0">Date et heure du début de la simulation (t0)</label>
-                  <input id="inc-t0" type="datetime-local" value={t0} onChange={(e) => setT0(e.target.value)} />
-                  <small className="muted">Sert à récupérer la météo réelle. Sans t0, la météo d'aujourd'hui est utilisée.</small>
+                  <input
+                    id="inc-t0"
+                    type="datetime-local"
+                    required
+                    value={t0}
+                    onChange={(e) => {
+                      setT0(e.target.value)
+                      revalidate(file, e.target.value)
+                    }}
+                  />
+                  <small className="muted">Obligatoire : détermine la météo réelle utilisée pour toute l'analyse.</small>
                 </div>
               </div>
               {error && <div className="report err">{error}</div>}
@@ -175,7 +189,7 @@ export function IncidentModal({ incidents, health, activeId, onSelect, onChanged
                 </div>
               )}
               <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 16 }}>
-                <button className="btn primary" onClick={create} disabled={busy || !file || !name.trim() || !deptCode || (report !== null && !report.is_valid)}>
+                <button className="btn primary" onClick={create} disabled={busy || !file || !t0 || !name.trim() || !deptCode || (report !== null && !report.is_valid)}>
                   <FileUp size={16} /> {busy ? 'Création…' : 'Créer le sinistre'}
                 </button>
               </div>
