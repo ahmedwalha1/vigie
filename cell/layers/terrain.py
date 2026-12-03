@@ -422,18 +422,11 @@ def get_department_bbox_2154(
     if not osm_dir.exists():
         return None
 
-    dept_names = {
-        "11": "aude",
-        "83": "var",
-    }
-    target_name = dept_names.get(str(dept_code_or_name).lower(), str(dept_code_or_name).lower())
-    target_dir = osm_dir / target_name
-    if not target_dir.exists():
-        matching = [d for d in osm_dir.iterdir() if d.is_dir() and target_name in d.name.lower()]
-        if matching:
-            target_dir = matching[0]
-        else:
-            return None
+    from cell.incident.departement import find_osm_dept_dir
+
+    target_dir = find_osm_dept_dir(osm_dir, str(dept_code_or_name))
+    if target_dir is None:
+        return None
 
     road_files = list(target_dir.glob("display_roads*.geojson"))
     if not road_files:

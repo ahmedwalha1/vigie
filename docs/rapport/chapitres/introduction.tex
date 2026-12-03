@@ -1,0 +1,30 @@
+% Introduction générale — budget : 1,5 page
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{}
+
+Les feux de forêts et d'espaces naturels deviennent plus fréquents, plus étendus et plus intenses sous l'effet du
+changement climatique. En France, l'été 2025 l'a rappelé avec le feu de Ribaute, dans l'Aude : parti le 5 août à
+16~h~16, il a parcouru environ 16\,000~hectares en trois jours, menacé dix-sept communes et nécessité l'engagement de
+plus de deux mille sapeurs-pompiers \cite{retex-ribaute}. Sur un feu de cette ampleur, le commandant des opérations de
+secours (COS) s'appuie sur une cellule de planification, ou cellule anticipation, chargée de lui dire quelques heures à
+l'avance ce qui sera menacé, à quel moment, et ce que prévoit la doctrine. Ce travail se fait aujourd'hui en grande
+partie à la main, sous une forte pression de temps.
+
+C'est dans ce contexte que s'inscrit le stage réalisé au sein de \entreprise{}, éditeur de la solution de simulation de
+propagation SecuFire Action. L'objectif est de construire un assistant d'aide à la décision qui prend en entrée la série
+de contours successifs produite par une simulation de propagation et qui en déduit, par le calcul, une situation
+opérationnelle complète : délais d'arrivée du front sur les enjeux, fenêtres d'évacuation, routes coupées, relief,
+météo, points d'eau et lacunes de données. Chaque constat est ensuite relié à la doctrine française de lutte contre les
+feux de forêts, retrouvée dans une base de connaissances locale construite pendant le stage. Un modèle de langage
+exécuté sur le poste rédige enfin une note de situation au format SAOIECL et répond aux questions de l'analyste. Le
+principe directeur du projet est simple : \textbf{le modèle de langage ne calcule aucun chiffre} ; il reformule et cite
+des faits produits et vérifiés par le code.
+
+Ce rapport est structuré en cinq chapitres. Le premier présente l'organisme d'accueil, le cadre opérationnel du projet,
+la problématique et la méthodologie de travail. Le deuxième spécifie les besoins fonctionnels et non fonctionnels de
+l'assistant. Le troisième décrit la conception de l'application et de la situation opérationnelle calculée. Le
+quatrième est consacré à la base de connaissances doctrinale locale : son corpus, sa chaîne d'ingestion, sa recherche
+hybride, ses garde-fous et son évaluation. Le cinquième présente la réalisation, les tests et la validation de
+l'ensemble sur un feu réel, le feu de Ribaute. Une conclusion générale synthétise les apports du travail et en trace
+les perspectives.

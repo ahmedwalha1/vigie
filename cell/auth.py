@@ -17,7 +17,8 @@ import threading
 import time
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Request, Response, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from cell.errors import api_error
@@ -95,6 +96,17 @@ def user_add(username: str, password_hash: str, created_at: str) -> bool:
     users[username] = {"hash": password_hash, "created_at": created_at}
     _save_users(users)
     return True
+
+
+def user_set_hash(username: str, password_hash: str) -> None:
+    """Replace a user's password hash (the user exists: callers come through require_user)."""
+    if "DATABASE_URL" in os.environ:
+        with _db_connect() as conn:
+            conn.execute("UPDATE users SET hash = %s WHERE username = %s", (password_hash, username))
+        return
+    users = _load_users()
+    users[username]["hash"] = password_hash
+    _save_users(users)
 
 
 def _secret() -> bytes:
@@ -224,6 +236,84 @@ def logout(response: Response) -> dict[str, bool]:
     return {"ok": True}
 
 
+class PasswordChange(BaseModel):
+    current: str
+    new: str
+
+
+@router.post("/password")
+def change_password(body: PasswordChange, request: Request, user: str = Depends(require_user)) -> dict[str, bool]:
+    """Change the signed-in user's password; the current password is required and failures count toward the lockout."""
+    key = f"{_ip(request)}|{user}"
+    with _lock:
+        if len(_recent(_failures, key, LOCK_WINDOW_S)) >= LOCK_AFTER:
+            raise api_error(429, "locked", "Trop de tentatives : réessayez dans quelques minutes")
+        stored = user_get(user)
+        if not stored or not verify_password(body.current, stored["hash"]):
+            _failures[key].append(time.time())
+            # 403, not 401: the session is valid, and the UI treats any 401 as "signed out"
+            raise api_error(403, "bad_credentials", "Mot de passe actuel incorrect")
+        if len(body.new) < MIN_PASSWORD:
+            raise api_error(422, "weak_password", f"Mot de passe : {MIN_PASSWORD} caractères minimum")
+        user_set_hash(user, hash_password(body.new))
+    return {"ok": True}
+
+
+# ---------------------------------------------------------------- profile photo
+
+MAX_PHOTO_BYTES = 2 * 1024 * 1024
+# the type is read from the file's first bytes, never trusted from its name or the request header
+_PHOTO_MAGIC = ((b"\x89PNG\r\n\x1a\n", "png", "image/png"), (b"\xff\xd8\xff", "jpg", "image/jpeg"), (b"RIFF", "webp", "image/webp"))
+
+
+def _photo_kind(data: bytes) -> tuple[str, str] | None:
+    for magic, ext, mime in _PHOTO_MAGIC:
+        if data.startswith(magic) and (ext != "webp" or data[8:12] == b"WEBP"):
+            return ext, mime
+    return None
+
+
+def _photo_base(user: str) -> Path:
+    """File name from a hash of the username: usernames may hold characters unfit for file names."""
+    return _data_dir() / "avatars" / hashlib.sha256(user.encode()).hexdigest()[:32]
+
+
+def _photo_file(user: str) -> tuple[Path, str] | None:
+    base = _photo_base(user)
+    for _, ext, mime in _PHOTO_MAGIC:
+        p = base.with_suffix("." + ext)
+        if p.exists():
+            return p, mime
+    return None
+
+
+@router.post("/photo")
+async def upload_photo(file: UploadFile, user: str = Depends(require_user)) -> dict[str, bool]:
+    data = await file.read(MAX_PHOTO_BYTES + 1)
+    if len(data) > MAX_PHOTO_BYTES:
+        raise api_error(413, "photo_too_large", "Photo trop lourde : 2 Mo maximum")
+    kind = _photo_kind(data)
+    if kind is None:
+        raise api_error(422, "bad_photo", "Format non reconnu : PNG, JPEG ou WebP")
+    base = _photo_base(user)
+    base.parent.mkdir(parents=True, exist_ok=True)
+    for _, ext, _mime in _PHOTO_MAGIC:  # one photo per user, whatever its previous format
+        base.with_suffix("." + ext).unlink(missing_ok=True)
+    tmp = base.with_suffix(".tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, base.with_suffix("." + kind[0]))
+    return {"ok": True}
+
+
+@router.get("/photo")
+def get_photo(user: str = Depends(require_user)) -> FileResponse:
+    found = _photo_file(user)
+    if found is None:
+        raise api_error(404, "no_photo", "Pas de photo")
+    path, mime = found
+    return FileResponse(path, media_type=mime, headers={"Cache-Control": "no-store"})
+
+
 @router.get("/me")
-def me(user: str = Depends(require_user)) -> dict[str, str]:
-    return {"username": user}
+def me(user: str = Depends(require_user)) -> dict[str, str | bool]:
+    return {"username": user, "has_photo": _photo_file(user) is not None}

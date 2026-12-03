@@ -14,15 +14,27 @@ if TYPE_CHECKING:
 Severity = Literal["critical", "high", "medium", "low"]
 
 
+def hplus(eta_min: float) -> str:
+    """'H+0', 'H+44 min', 'H+2 h', 'H+2 h 15' for minutes since t0 (same format as the UI)."""
+    m = max(0, int(round(eta_min)))
+    h, r = divmod(m, 60)
+    if m == 0:
+        return "H+0"
+    return f"H+{r} min" if h == 0 else (f"H+{h} h" if r == 0 else f"H+{h} h {r:02d}")
+
+
 def when_fr(eta_min: float | None) -> str:
     """French phrase for an arrival time in minutes since t0 (used in finding titles)."""
     if eta_min is None:
         return "jamais dans la simulation"
     if eta_min <= 0:
         return "dès le début de la simulation"
-    m = int(round(eta_min))
-    h, r = divmod(m, 60)
-    return f"à H+{r} min" if h == 0 else (f"à H+{h} h" if r == 0 else f"à H+{h} h {r:02d}")
+    return f"à {hplus(eta_min)}"
+
+
+def plural(n: int, one: str, many: str) -> str:
+    """'1 bâtiment', '3 bâtiments' (French: 0 and 1 take the singular)."""
+    return f"{n} {one if n <= 1 else many}"
 
 
 SITE_KIND_FR = {

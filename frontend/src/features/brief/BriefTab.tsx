@@ -2,16 +2,19 @@ import { useEffect, useState } from 'react'
 import { Download, Save, Sparkles } from 'lucide-react'
 import { api, streamBrief } from '../../api/client'
 import type { Brief } from '../../api/types'
+import { Orb } from '../../components/Orb'
 import { download } from '../../lib/download'
-import { Markdown } from '../../lib/Markdown'
+import { fmtWindow, windowMismatch } from '../../lib/summary'
+import { NoteView } from './NoteView'
 
 interface Props {
   incidentId: string
+  horizon: number | null
   briefs: Brief[]
   onChanged: () => void
 }
 
-export function BriefTab({ incidentId, briefs, onChanged }: Props) {
+export function BriefTab({ incidentId, horizon, briefs, onChanged }: Props) {
   const latest = briefs.length ? briefs[briefs.length - 1] : null
   const [text, setText] = useState(latest?.markdown ?? '')
   const [dirty, setDirty] = useState(false)
@@ -48,7 +51,7 @@ export function BriefTab({ incidentId, briefs, onChanged }: Props) {
     setText('')
     setMode('preview')
     let acc = ''
-    await streamBrief(incidentId, {
+    await streamBrief(incidentId, horizon, {
       onToken: (t) => {
         acc += t
         setText(acc)
@@ -79,27 +82,39 @@ export function BriefTab({ incidentId, briefs, onChanged }: Props) {
     <div className="tab-body">
       <div className="toolbar">
         <button className="btn primary" onClick={generate} disabled={busy}>
-          <Sparkles size={16} /> {busy ? 'Rédaction…' : latest ? 'Régénérer' : 'Générer la note'}
+          {busy ? <Orb state="composing" label="Rédaction en cours" /> : <Sparkles size={16} aria-hidden />} {busy ? 'Rédaction…' : latest ? 'Régénérer' : 'Rédiger la note'}
         </button>
-        <button className="btn" onClick={save} disabled={!dirty || busy}>
-          <Save size={16} /> Enregistrer
-        </button>
+        {dirty && !busy && (
+          <button className="btn" onClick={save}>
+            <Save size={16} aria-hidden /> Enregistrer
+          </button>
+        )}
         {latest && (
-          <>
-            <button className="btn" onClick={() => save_as('docx')} disabled={exporting !== null} title="Rapport Word avec carte du feu, météo et logos">
-              <Download size={15} /> {exporting === 'docx' ? 'Préparation…' : 'Rapport Word'}
-            </button>
-            <button className="btn" onClick={() => save_as('md')} disabled={exporting !== null}>
-              <Download size={15} /> Markdown
-            </button>
-          </>
+          <details className="menu">
+            <summary className="btn">
+              <Download size={15} aria-hidden /> {exporting ? 'Préparation…' : 'Exporter'}
+            </summary>
+            <div className="menu-list">
+              <button onClick={() => save_as('docx')} disabled={exporting !== null}>
+                Rapport Word <small>carte, météo, logos</small>
+              </button>
+              <button onClick={() => save_as('md')} disabled={exporting !== null}>
+                Markdown
+              </button>
+            </div>
+          </details>
         )}
         <span style={{ flex: 1 }} />
-        <button className="chip" aria-pressed={mode === 'edit'} onClick={() => setMode(mode === 'edit' ? 'preview' : 'edit')}>
+        <button className="btn ghost" aria-pressed={mode === 'edit'} onClick={() => setMode(mode === 'edit' ? 'preview' : 'edit')} disabled={busy}>
           {mode === 'edit' ? 'Aperçu' : 'Modifier'}
         </button>
       </div>
       {latest?.outdated && <div className="notice" style={{ margin: 12 }}>Cette note est obsolète : la situation a changé depuis sa rédaction.</div>}
+      {latest && !busy && windowMismatch(latest, horizon) && (
+        <div className="notice" style={{ margin: 12 }}>
+          Note rédigée pour {fmtWindow(latest.horizon_min)} ; fenêtre choisie : {fmtWindow(horizon)}. Régénérez pour une note limitée à cette fenêtre.
+        </div>
+      )}
       {error && <div className="notice error" style={{ margin: 12 }}>{error}</div>}
       {warnings.length > 0 && (
         <div className="notice" style={{ margin: 12 }}>
@@ -119,19 +134,24 @@ export function BriefTab({ incidentId, briefs, onChanged }: Props) {
           aria-label="Texte de la note"
         />
       ) : (
-        <div className="scroll">
+        <div className="scroll note">
           {text ? (
-            <Markdown text={text} streaming={busy} />
+            <NoteView text={text} streaming={busy} />
+          ) : busy ? (
+            <div className="empty" role="status">
+              <Orb state="composing" size={64} label="Rédaction de la note" />
+              <p>Rédaction de la note à partir de la situation et de la doctrine…</p>
+            </div>
           ) : (
             <div className="empty">
               Aucune note pour le moment.
               <br />
-              <span className="muted">Générez une note SAOIECL à partir de la situation et de la doctrine.</span>
+              <span className="muted">La note SAOIECL est rédigée à partir de la situation et de la doctrine, pour aider le COS à décider.</span>
             </div>
           )}
           {latest && !busy && (
-            <p className="muted" style={{ fontSize: 11 }}>
-              Version {latest.version} · {latest.model} · aide à la décision, le commandant décide.
+            <p className="note-meta">
+              Version {latest.version} · {fmtWindow(latest.horizon_min)} · {latest.model} · aide à la décision : le COS décide.
             </p>
           )}
         </div>

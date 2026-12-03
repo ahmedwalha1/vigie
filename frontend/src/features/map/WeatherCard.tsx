@@ -14,6 +14,8 @@ interface Props {
   /** Refetch weather and rebuild the situation (FR-63); disabled while a build runs. */
   onRefresh: () => void
   refreshing: boolean
+  /** Shown inside the map's layer panel ("Météo"): always open, no floating chip. */
+  inline?: boolean
 }
 
 function RefreshButton({ onRefresh, refreshing }: Pick<Props, 'onRefresh' | 'refreshing'>) {
@@ -53,12 +55,14 @@ function Chart({ hours, now }: { hours: Weather['hourly']; now: number }) {
   )
 }
 
-export function WeatherCard({ weather, timeMin, onRefresh, refreshing }: Props) {
-  const [open, setOpen] = useState(false)
+export function WeatherCard({ weather, timeMin, onRefresh, refreshing, inline = false }: Props) {
+  const [toggled, setOpen] = useState(false)
+  const open = inline || toggled
+  const shell = inline ? 'weather-inline' : 'map-card weather-card'
   const hours = weather?.hourly ?? []
   if (!hours.length) {
     return (
-      <div className="map-card weather-card">
+      <div className={shell}>
         <div className="wx-main muted">
           <Wind size={16} /> Météo indisponible
         </div>
@@ -72,10 +76,10 @@ export function WeatherCard({ weather, timeMin, onRefresh, refreshing }: Props) 
   const dry = weather?.dryness
   const fetched = weather?.provenance?.fetched_at
   return (
-    <div className="map-card weather-card" aria-label="Météo">
-      <button className="wx-main" onClick={() => setOpen(!open)} aria-expanded={open}>
+    <div className={shell} aria-label="Météo">
+      <button className="wx-main" onClick={() => setOpen(!toggled)} aria-expanded={open} disabled={inline}>
         <span className="wind-dial" title={`Vent de ${cardinal(cur.wind_dir_deg)} (${Math.round(cur.wind_dir_deg)}°) : souffle vers ${cardinal(cur.wind_dir_deg + 180)}`}>
-          <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden>
+          <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden>
             <circle cx="20" cy="20" r="18" fill="none" stroke="var(--border)" strokeWidth="1.5" />
             <text x="20" y="8" fontSize="7" textAnchor="middle" fill="var(--text-muted)">
               N
@@ -88,16 +92,13 @@ export function WeatherCard({ weather, timeMin, onRefresh, refreshing }: Props) 
         </span>
         <span className="wx-text">
           <strong>
-            {Math.round(cur.wind_kmh)} km/h{' '}
-            <small>
-              de {cardinal(cur.wind_dir_deg)} ({Math.round(cur.wind_dir_deg)}°)
-            </small>
+            {Math.round(cur.wind_kmh)} km/h <small>de {cardinal(cur.wind_dir_deg)}</small>
           </strong>
           <span>
-            Rafales {Math.round(cur.gust_kmh)} km/h · <Thermometer size={12} /> {Math.round(cur.temp_c)} °C · <Droplets size={12} /> {Math.round(cur.rh_pct)} %
+            rafales {Math.round(cur.gust_kmh)} · <Thermometer size={12} /> {Math.round(cur.temp_c)} °C · <Droplets size={12} /> {Math.round(cur.rh_pct)} %
           </span>
         </span>
-        {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+        {!inline && (open ? <ChevronUp size={16} /> : <ChevronDown size={16} />)}
       </button>
       {open && (
         <div className="wx-detail">

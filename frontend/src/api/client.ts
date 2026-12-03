@@ -10,7 +10,7 @@ import type {
   Health,
   Incident,
   LayerCatalog,
-  SituationLite,
+  Situation,
   ValidationReport,
 } from './types'
 
@@ -32,16 +32,30 @@ async function json<T>(res: Response): Promise<T> {
   return res.json() as Promise<T>
 }
 
-const get = <T>(url: string) => fetch(url).then((r) => json<T>(r))
+/** fetch, with the browser's "Failed to fetch" (server down) turned into a message the user can act on. */
+const req = (url: string, init?: RequestInit) =>
+  fetch(url, init).catch(() => {
+    throw new Error("Serveur Vigie injoignable : vérifiez qu'il est démarré, puis réessayez.")
+  })
+
+const get = <T>(url: string) => req(url).then((r) => json<T>(r))
 const send = <T>(url: string, method: string, body?: unknown) =>
-  fetch(url, {
+  req(url, {
     method,
     headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   }).then((r) => json<T>(r))
 
 export const auth = {
-  me: () => fetch('/auth/me').then((r) => (r.ok ? (r.json() as Promise<{ username: string }>) : null)),
+  me: () => fetch('/auth/me').then((r) => (r.ok ? (r.json() as Promise<{ username: string; has_photo?: boolean }>) : null)),
+  changePassword: (current: string, next: string) => send<{ ok: boolean }>('/auth/password', 'POST', { current, new: next }),
+  uploadPhoto: (file: File) => {
+    const fd = new FormData()
+    fd.append('file', file)
+    return fetch('/auth/photo', { method: 'POST', body: fd }).then((r) => json<{ ok: boolean }>(r))
+  },
+  /** Photo URL; `v` busts the browser cache after an upload. */
+  photoUrl: (v: number) => `/auth/photo?v=${v}`,
   login: (username: string, password: string) => send<{ username: string }>('/auth/login', 'POST', { username, password }),
   register: (username: string, password: string) => send<{ username: string }>('/auth/register', 'POST', { username, password }),
   logout: () => send<unknown>('/auth/logout', 'POST'),
@@ -52,7 +66,7 @@ export const api = {
   incidents: () => get<Incident[]>('/incidents'),
   incident: (id: string) => get<Incident>(`/incidents/${id}`),
   status: (id: string) => get<BuildStatus>(`/incidents/${id}/status`),
-  situation: (id: string) => get<SituationLite>(`/incidents/${id}/situation`),
+  situation: (id: string) => get<Situation>(`/incidents/${id}/situation`),
   findings: (id: string) => get<Finding[]>(`/incidents/${id}/findings`),
   layers: (id: string) => get<LayerCatalog>(`/incidents/${id}/layers`),
   layer: (id: string, name: string, view?: { bbox: number[]; zoom: number }) =>
@@ -69,8 +83,8 @@ export const api = {
   refreshWeather: (id: string) => send<unknown>(`/incidents/${id}/weather/refresh`, 'POST'),
   rename: (id: string, name: string) => send<Incident>(`/incidents/${id}`, 'PATCH', { name }),
   remove: (id: string) => send<unknown>(`/incidents/${id}`, 'DELETE'),
-  validate: (fd: FormData) => fetch('/incidents/validate', { method: 'POST', body: fd }).then((r) => json<ValidationReport>(r)),
-  create: (fd: FormData) => fetch('/incidents', { method: 'POST', body: fd }).then((r) => json<Incident>(r)),
+  validate: (fd: FormData) => req('/incidents/validate', { method: 'POST', body: fd }).then((r) => json<ValidationReport>(r)),
+  create: (fd: FormData) => req('/incidents', { method: 'POST', body: fd }).then((r) => json<Incident>(r)),
 }
 
 interface SseHandlers {
@@ -142,6 +156,8 @@ async function stream(url: string, body: unknown, h: SseHandlers): Promise<void>
   if (!finished) h.onDone({})
 }
 
-export const streamBrief = (id: string, h: SseHandlers) => stream(`/incidents/${id}/brief/generate`, undefined, h)
-export const streamChat = (id: string, question: string, focus: Focus | null, h: SseHandlers) =>
-  stream(`/incidents/${id}/chat`, { question, focus }, h)
+/** `horizon` = analysis window in minutes since t0; null = the whole simulation. */
+export const streamBrief = (id: string, horizon: number | null, h: SseHandlers) =>
+  stream(`/incidents/${id}/brief/generate${horizon ? `?horizon_min=${horizon}` : ''}`, undefined, h)
+export const streamChat = (id: string, question: string, focus: Focus | null, horizon: number | null, h: SseHandlers) =>
+  stream(`/incidents/${id}/chat`, { question, focus, horizon_min: horizon }, h)

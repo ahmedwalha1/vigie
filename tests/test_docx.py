@@ -52,3 +52,12 @@ Risque d'accélération dans le talweg [D1].
     assert "[D1]" in full_text
     assert "GDO_FDF_2020.pdf" in full_text
     assert "Interdiction d'engager des moyens" in full_text
+
+
+def test_export_survives_control_characters_from_pdf_extraction(tmp_path: Path):
+    """PDF-extracted doctrine can carry form feeds and other control chars that Word's XML refuses."""
+    brief = Brief(version=1, markdown="## 1. SITUATION\nTexte [D1].\x0b")
+    p1 = DoctrinePassage(citation_id="D1", text="Fin de page\x0csuite\x02.", source_file="GDO.pdf", title="T\x01", section="S")
+    out = export_brief_docx(brief, [p1], tmp_path / "b.docx")
+    full_text = "\n".join(p.text for p in docx.Document(str(out)).paragraphs)
+    assert "Fin de page suite ." in full_text

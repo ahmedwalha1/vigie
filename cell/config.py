@@ -41,6 +41,7 @@ class PathsConfig(BaseModel):
     dem: str = "//nas70b642/data/terrain/dem/france/2015/terrain_dem_france_20260417_30m_epsg2154_cog.tif"
     canopy_height: str = "//nas70b642/data/vegetation/height/france/2026/vegetation_heightp95_france_20260427_10m_epsg2154_cog.tif"
     osm_dir: str = "D:/osm/sf-osm-data-engine/output_data/geojson/by_department"
+    departements: str | None = "D:/DATA/shpaefile_departement/DDD/france_dep/FRA_shp/gadm41_FRA_2.shp"  # GADM level 2: detects a fire's département
     vegetation: dict[str, VegetationLayerConfig] = Field(default_factory=dict)
     fire_stations: str | None = "//nas70b642/data/other/fireStation/Fire_Station_point.geojson"
     hazards_extra: str | None = "//nas70b642/data/other/pointSensible"
@@ -84,6 +85,12 @@ class TruckRoadsConfig(BaseModel):
             "living_street",
             "track_grade1",
             "track_grade2",
+        ]
+    )
+    # road cuts reported as findings and drawn on the map; the road graph (dead ends, single access) keeps `fclasses`
+    reported_fclasses: list[str] = Field(
+        default_factory=lambda: [
+            "motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link",
         ]
     )
     speeds_kmh: dict[str, float] = Field(

@@ -7,12 +7,13 @@ Prioritizes critical/high findings, orders by ETA, and filters by spatial focus 
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 import pyproj
 from shapely.geometry import Point, shape
 
-from cell.situation.model import Finding, SituationObject
+from cell.situation.model import Finding, SituationObject, hplus
 
 transformer_4326_to_2154 = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:2154", always_xy=True)
 
@@ -53,6 +54,7 @@ def render_for_llm(
     situation: SituationObject,
     focus: dict[str, Any] | None = None,
     max_tokens: int = 2000,
+    horizon_min: float | None = None,
 ) -> str:
     """Render Situation Object to structured operational French context string (FR-37).
 
@@ -61,8 +63,12 @@ def render_for_llm(
         focus: Optional spatial focus dict:
             {"type": "point", "coordinates": [lon, lat], "radius_m": 1000.0}
         max_tokens: Approximate token budget (default 2000 tokens ~ 7500 chars).
+        horizon_min: Analysis window chosen by the user (minutes since t0): only what happens up to then is rendered.
     """
     lines: list[str] = []
+
+    def within(t: float | None) -> bool:
+        return horizon_min is None or (t is not None and t <= horizon_min)
 
     inc = situation.incident
     inc_name = inc.get("name", "Incidence de feu")
@@ -73,13 +79,19 @@ def render_for_llm(
     # Header
     lines.append(f"# SITUATION OPÉRATIONNELLE — INCENDIE : {inc_name.upper()}")
     lines.append(f"Département : {dept} | t0 : {t0_str} | Horizon simulé : {dur_min:.0f} min ({dur_min / 60.0:.1f} h)")
+    if horizon_min is not None:
+        lines.append(f"Fenêtre d'analyse demandée : de H+0 à {hplus(horizon_min)} (rien de ce qui arrive après n'est pris en compte)")
     lines.append("")
 
-    # Cinétique & Propagation
+    # Cinétique & Propagation (per-hour series cut at the window)
     spread = situation.spread
     areas = spread.get("area_ha", [])
-    head_ros = spread.get("head_ros_m_min", [])
-    head_dir = spread.get("head_dir_deg", [])
+    times = spread.get("time_min", [])
+    if horizon_min is not None and len(times) == len(areas):
+        areas = [a for a, t in zip(areas, times, strict=True) if t <= horizon_min] or areas[:1]
+    hours = None if horizon_min is None else max(1, math.ceil(horizon_min / 60))
+    head_ros = spread.get("head_ros_m_min", [])[:hours]
+    head_dir = spread.get("head_dir_deg", [])[:hours]
     final_area = areas[-1] if areas else 0.0
     max_ros = max(head_ros) if head_ros else 0.0
     avg_ros = sum(head_ros) / len(head_ros) if head_ros else 0.0
@@ -90,9 +102,11 @@ def render_for_llm(
     lines.append(f"- Vitesse de tête (ROS) : moyenne {avg_ros:.1f} m/min | maximale {max_ros:.1f} m/min")
     lines.append(f"- Direction principale de propagation : cap {last_dir:.0f}°")
 
-    for ev in spread.get("events", []):
-        kind_fr = "Ralentissement marqué (-50%)" if ev.get("kind") == "stall" else "Accélération (+100%)"
-        lines.append(f"- Événement cinétique à H+{ev.get('hour')} : {kind_fr} (variation {ev.get('value')}%)")
+    for ev in (e for e in spread.get("events", []) if within(e.get("hour", 0) * 60)):
+        # value is the measured change in head speed (spread.py); the detection thresholds are not reported
+        v = ev.get("value")
+        kind_fr = f"ralentissement de la tête (−{v} %)" if ev.get("kind") == "stall" else f"accélération de la tête (+{v} %)"
+        lines.append(f"- Événement cinétique à H+{ev.get('hour')} : {kind_fr}")
 
     for note in spread.get("consistency_notes", []):
         lines.append(f"- Note cohérence propagation/vent : {note}")
@@ -114,13 +128,13 @@ def render_for_llm(
         lines.append("- Indice de sécheresse : inconnu (historique météo indisponible)")
     lines.append(f"- Coucher du soleil local : {weather.get('sunset_local') or 'Non renseigné'}")
 
-    for shift in weather.get("wind_shifts", []):
+    for shift in (s for s in weather.get("wind_shifts", []) if within(s.get("time_min", 0))):
         lines.append(
             f"- Alerte bascule de vent : rotation de {shift.get('delta_deg')}° "
-            f"({shift.get('from_deg')}° → {shift.get('to_deg')}°) à T+{int(shift.get('time_min', 0))}min"
+            f"({shift.get('from_deg')}° → {shift.get('to_deg')}°) à {hplus(shift.get('time_min', 0))}"
         )
-    for gust in weather.get("gust_peaks", []):
-        lines.append(f"- Pic de rafale : {gust.get('gust_kmh')} km/h à T+{int(gust.get('time_min', 0))}min")
+    for gust in (g for g in weather.get("gust_peaks", []) if within(g.get("time_min", 0))):
+        lines.append(f"- Pic de rafale : {gust.get('gust_kmh')} km/h à {hplus(gust.get('time_min', 0))}")
     lines.append("")
 
     # Collect and rank all findings
@@ -131,6 +145,8 @@ def render_for_llm(
     focus_radius = float(focus.get("radius_m", 1000.0)) if focus else 1000.0
 
     for f in all_findings:
+        if not within(f.eta_min):
+            continue
         if focus is not None:
             coords = f.geometry_ref.coordinates
             dist = _point_distance_to_focus_m(coords, focus)
@@ -159,11 +175,12 @@ def render_for_llm(
             lines.append(f"- Bilan habitat {label} du combustible : {len(zs)} quartier{'s' if len(zs) > 1 else ''}, {n_all} bâtiments au total, "
                          f"dont {n_t0} atteints dès le début de la simulation")
 
+    finding_lines: list[str] = []
     if not in_scope_findings:
         lines.append("- Aucun enjeu menacé ou constat critique identifié dans la zone.")
     else:
         for f in in_scope_findings:
-            eta_tag = f"T+{int(f.eta_min)}min" if f.eta_min is not None else "Échéance indéterminée"
+            eta_tag = hplus(f.eta_min) if f.eta_min is not None else "Échéance indéterminée"
             sev_tag = f.severity.upper()
 
             extra_info = ""
@@ -176,9 +193,10 @@ def render_for_llm(
             if "safety_note" in f.details:
                 extra_info += f" | Sécurité : {f.details['safety_note']}"
 
-            lines.append(f"- [{sev_tag} | {eta_tag}] {f.title}{extra_info}")
+            finding_lines.append(f"- [{sev_tag} | {eta_tag}] {f.title}{extra_info}")
 
-    lines.append("")
+    head = lines
+    lines = [""]
 
     # Logistique et Ressources en Eau
     water = situation.water
@@ -186,7 +204,7 @@ def render_for_llm(
     near_flanks = water.near_flanks
     if near_flanks:
         lines.append(f"- Points d'eau exploitables à proximité des flancs (< 500m) : {len(near_flanks)} recensés")
-        for wp in near_flanks[:5]:
+        for wp in sorted(near_flanks, key=lambda w: w.get("distance_m") or 0)[:5]:
             lines.append(f"  • {wp.get('name')} ({wp.get('source_type')}) à {wp.get('distance_m')}m du front actif")
     else:
         lines.append("- Aucun point d'eau à moins de 500m des flancs actifs identifié.")
@@ -203,10 +221,21 @@ def render_for_llm(
             lines.append(f"- {gap}")
         lines.append("")
 
-    full_text = "\n".join(lines)
-
-    # Budget truncation check (approx 3.8 chars per token in French)
+    # Budget (approx 3.8 chars per token in French): the ranked findings give way first, lowest priority last in the list,
+    # so water and data gaps always reach the LLM (the note said water points were "non spécifiés" when they were cut).
     max_chars = int(max_tokens * 3.8)
+    room = max_chars - len("\n".join(head + lines)) - 80
+    kept: list[str] = []
+    for line in finding_lines:
+        if len(line) + 1 > room:
+            break
+        kept.append(line)
+        room -= len(line) + 1
+    if len(kept) < len(finding_lines):
+        kept.append(f"- … {len(finding_lines) - len(kept)} constats moins prioritaires omis (budget de contexte)")
+    full_text = "\n".join(head + kept + lines)
+
+    # Last resort when even the fixed sections exceed the budget
     if len(full_text) > max_chars:
         full_text = full_text[:max_chars] + "\n\n... *(Fin du contexte tronquée pour respecter le budget de tokens)*"
 

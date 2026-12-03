@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr" data-theme="light"><script>if (location.hash === "#dark") document.documentElement.dataset.theme = "dark"</script>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vigie · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #eef0f3; --surface: #fff; --s2: #f6f7f9; --border: #e2e5ea; --text: #14171c; --muted: #5b6370;
+  --brand: #551530; --primary: #551530; --primary-h: #6d1c3e; --onp: #fff; --brand-soft: #f4e9ee;
+  --crit: #b0213b; --crit-bg: #fbeaed; --alert: #b0213b; --high: #a9500c; --high-bg: #fcf0e3; --med: #806400; --ok: #2f7d55;
+  --land: #dde3d6; --line: #c6cfbf; --road: #fff;
+  --shadow: 0 2px 10px rgba(16, 24, 40, .14);
+  --font: Inter, "Segoe UI", system-ui, sans-serif; --mono: var(--font);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116; --surface: #161a21; --s2: #1c212a; --border: #2a303b; --text: #e8ebf0; --muted: #9aa3b0;
+  --brand: #e3c893; --primary: #8f2a5a; --primary-h: #a6336a; --brand-soft: #2a1b23;
+  --crit: #f2788c; --crit-bg: #3a1820; --alert: #a3263c; --high: #f0a35a; --high-bg: #3a2614; --med: #e3c567; --ok: #6fcf97;
+  --land: #1e2722; --line: #2e3a33; --road: #3a463f; --shadow: 0 4px 18px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 14px/1.45 var(--font); }
+.mono { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.app { height: 100%; display: grid; grid-template-rows: 56px 1fr; }
+header { display: flex; align-items: center; gap: 14px; padding: 0 16px 0 20px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.logos { display: flex; gap: 10px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.vr { width: 1px; height: 22px; background: var(--border); }
+.product { font-size: 18px; font-weight: 600; color: var(--brand); letter-spacing: -.01em; }
+.ctl { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
+.ctl.filled { background: var(--s2); }
+.ctl b { font-weight: 600; }
+.spacer { flex: 1; }
+.status { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.icon-btn { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; color: var(--muted); }
+.avatar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: var(--onp); font-size: 12px; font-weight: 600; }
+
+.body { display: grid; grid-template-columns: 68px 1fr 460px; min-height: 0; }
+.rail { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 10px; background: var(--surface); border-right: 1px solid var(--border); }
+.rail button { width: 54px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0 7px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 500 12px var(--font); }
+.rail button.on { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+
+.map { position: relative; overflow: hidden; background: var(--land); }
+.map > svg.base { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map > svg.fire { position: absolute; left: 40px; right: 40px; top: 70px; bottom: 100px; width: calc(100% - 80px); height: calc(100% - 170px); }
+.card { position: absolute; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); }
+.wx { top: 16px; left: 16px; display: flex; align-items: center; gap: 10px; padding: 9px 12px; }
+.wx b { font-weight: 600; }
+.pill { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.pill.high { background: var(--high-bg); color: var(--high); }
+.zoom { top: 16px; right: 16px; display: flex; flex-direction: column; }
+.zoom button { width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: none; color: var(--text); }
+.legend { right: 16px; bottom: 92px; display: flex; align-items: center; gap: 6px; padding: 7px 12px 7px 10px; font-size: 12px; font-weight: 500; }
+.slider { left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 14px; padding: 10px 16px 10px 12px; border-radius: 12px; }
+.play { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--primary); color: var(--onp); }
+.track { flex: 1; }
+.bar { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #f2c14e, #e8893a 35%, #c4452f 70%, #7a2c18); margin: 4px 0 6px; }
+.bar::after { content: ""; position: absolute; right: -9px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--text); }
+.ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.now-time { text-align: right; line-height: 1.2; }
+.now-time .mono { color: var(--brand); font-weight: 500; font-size: 14px; }
+.now-time div + div { font-size: 12px; color: var(--muted); }
+
+aside { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-left: 1px solid var(--border); }
+.tabs { display: flex; padding-left: 8px; border-bottom: 1px solid var(--border); }
+.tabs button { white-space: nowrap; padding: 14px 8px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: 500 14px var(--font); }
+.tabs button.on { color: var(--text); font-weight: 600; border-bottom-color: var(--brand); }
+.badge { margin-left: 6px; padding: 0 6px; border-radius: 9px; background: var(--s2); font-size: 12px; }
+.content { overflow: auto; padding: 18px 24px 20px; display: flex; flex-direction: column; gap: 16px; }
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+.sec-h h2 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.reading { margin: 0 0 10px; font-size: 14px; line-height: 1.5; }
+.alert { display: flex; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--alert); color: var(--onp); margin-bottom: 10px; }
+.alert b { display: block; font-weight: 600; }
+.alert span { font-size: 12px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kpi { padding: 10px 14px; border-radius: 10px; background: var(--s2); }
+.kpi .l { font-size: 12px; font-weight: 500; color: var(--muted); }
+.kpi .v { font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.kpi .v small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 3px; }
+.kpi .s { font-size: 12px; color: var(--muted); }
+.row { display: flex; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.row:last-child { border-bottom: 0; }
+.row .t { width: 72px; flex: none; color: var(--brand); font-size: 14px; font-weight: 500; }
+.bucket .lab { font-weight: 500; }
+.bucket .hint { flex: 1; font-size: 12px; color: var(--muted); }
+.bucket .n { font-weight: 500; }
+.sym { width: 12px; height: 12px; flex: none; border-radius: 50%; }
+.sym.reached { background: var(--crit); }
+.sym.hour { background: var(--surface); box-shadow: inset 0 0 0 3px var(--high); }
+.sym.three { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--med); }
+.note { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: var(--s2); }
+.note div { flex: 1; }
+.note b { display: block; font-weight: 600; }
+.note span { font-size: 12px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; font: 600 14px var(--font); }
+.btn.primary { background: var(--primary); color: var(--onp); }
+
+.tabdot { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--high); vertical-align: 2px; }
+@media (max-width: 1360px) { .body { grid-template-columns: 60px 1fr 460px; } .rail button { width: 50px; } }
+@media (max-height: 820px) { .content { gap: 12px; padding-top: 14px; } .kpi { padding: 8px 12px; } .row { padding: 6px 0; } .reading { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 5.55a2 2 0 0 0 1.8 0l3.65-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.27a2 2 0 0 1-1.8 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.65 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9L8.1 3.45a2 2 0 0 1 1.8 0z"/><path d="M15 5.76v15M9 3.24v15"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z" fill="currentColor"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+</svg>
+<div class="app">
+  <header>
+    <div class="logos"><span style="letter-spacing:.04em">EDHEC</span><span>Climate Innov</span></div>
+    <span class="vr"></span>
+    <span class="product">Vigie</span>
+    <button class="ctl filled"><svg class="i" style="color:var(--brand);width:16px"><use href="#i-flame"/></svg><b>Feu de Ribaute (Aude)</b><span class="muted" style="font-size:12px">t0 05/08/2025 16:16</span><svg class="i muted" style="width:14px"><use href="#i-chev"/></svg></button>
+    <button class="ctl"><span class="muted" style="font-size:12px;font-weight:500">Analyser jusqu'à</span><span class="mono">H+12 · toute la simulation</span><svg class="i muted" style="width:14px"><use href="#i-chev"/></svg></button>
+    <span class="spacer"></span>
+    <span class="status"><span class="dot"></span>Opérationnel</span>
+    <button class="icon-btn" aria-label="Thème sombre" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'"><svg class="i"><use href="#i-moon"/></svg></button>
+    <span class="avatar">VT</span>
+  </header>
+  <div class="body">
+    <nav class="rail" aria-label="Couches">
+      <button><svg class="i"><use href="#i-map"/></svg>Fond</button>
+      <button class="on"><svg class="i"><use href="#i-flame"/></svg>Feu</button>
+      <button><svg class="i"><use href="#i-home"/></svg>Enjeux</button>
+      <button><svg class="i"><use href="#i-route"/></svg>Réseau</button>
+      <button><svg class="i"><use href="#i-zap"/></svg>Dangers</button>
+      <button><svg class="i"><use href="#i-mountain"/></svg>Relief</button>
+    </nav>
+    <main class="map" aria-label="Carte">
+      <svg class="base" viewBox="0 0 1000 1000" preserveAspectRatio="none" fill="none">
+        <g stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke">
+          <path d="M-20 80 C250 40 500 130 750 70 S1040 110 1040 80" vector-effect="non-scaling-stroke"/>
+          <path d="M-20 200 C250 169 500 243 750 190 S1040 230 1040 200" vector-effect="non-scaling-stroke"/>
+          <path d="M-20 330 C250 308 500 366 750 320 S1040 360 1040 330" vector-effect="non-scaling-stroke"/>
+          <path d="M-20 470 C250 457 500 499 750 460 S1040 500 1040 470" vector-effect="non-scaling-stroke"/>
+          <path d="M-20 620 C250 616 500 642 750 610 S1040 650 1040 620" vector-effect="non-scaling-stroke"/>
+          <path d="M-20 760 C250 765 500 775 750 750 S1040 790 1040 760" vector-effect="non-scaling-stroke"/>
+          <path d="M-20 900 C250 914 500 908 750 890 S1040 930 1040 900" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g stroke="var(--road)" stroke-width="3">
+          <path d="M0 360 C300 300 550 560 1000 500" vector-effect="non-scaling-stroke"/>
+          <path d="M630 0 C580 300 700 600 660 1000" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
+      <svg class="fire" viewBox="120 40 760 620" id="fire"></svg>
+      <div class="card wx"><svg class="i" style="width:16px"><use href="#i-wind"/></svg><b>15 km/h O · rafales 29</b><span class="muted">21 °C · HR 65 %</span><span class="pill high">Sécheresse extrême</span></div>
+      <div class="card zoom"><button aria-label="Zoomer"><svg class="i" style="width:16px"><use href="#i-plus"/></svg></button><button aria-label="Dézoomer"><svg class="i" style="width:16px"><use href="#i-minus"/></svg></button></div>
+      <div class="card slider">
+        <button class="play" aria-label="Lecture"><svg class="i" style="width:14px"><use href="#i-play"/></svg></button>
+        <div class="track" title="Les couleurs de la barre sont celles des fronts sur la carte"><div class="bar"></div><div class="ticks"><span>0 h</span><span>2 h</span><span>4 h</span><span>6 h</span><span>8 h</span><span>10 h</span><span>12 h</span></div></div>
+        <div class="now-time"><div class="mono">H+12</div><div>06/08 04:16</div></div>
+      </div>
+    </main>
+    <aside aria-label="Panneau d'analyse">
+      <div class="tabs" role="tablist">
+        <button class="on">Synthèse</button><button>Constats<span class="badge">71</span></button><button title="Note obsolète : la situation a changé">Note COS<span class="tabdot" aria-label="obsolète"></span></button><button>Doctrine</button><button>Questions</button>
+      </div>
+      <div class="content">
+        <section>
+          <div class="sec-h"><h2>Maintenant</h2><span>à H+12, fin de simulation</span></div>
+          <p class="reading">Le front avance vers l'est (cap 86°). Il accélère à H+2 sous des rafales à 60 km/h, puis ralentit à H+3.</p>
+          <div class="alert"><svg class="i"><use href="#i-alert"/></svg><div><b>1 ERP en retard d'évacuation</b><span>Église Saint-Laurent : atteinte dès H+0, fenêtre dépassée de 60 min</span></div></div>
+          <div class="kpis">
+            <div class="kpi"><div class="l">Surface brûlée</div><div class="v">19 960<small>ha</small></div><div class="s">fin de la simulation</div></div>
+            <div class="kpi"><div class="l">Vitesse du front</div><div class="v">23<small>m/min</small></div><div class="s">max 75 · cap 86°</div></div>
+            <div class="kpi"><div class="l">Bâtiments atteints</div><div class="v">1 654</div><div class="s">dont 228 dès H+0</div></div>
+            <div class="kpi"><div class="l">Routes coupées</div><div class="v">77</div><div class="s">dont 13 dès H+0</div></div>
+          </div>
+        </section>
+        <section>
+          <div class="sec-h"><h2>Prochaines échéances</h2><span>4 sur 9</span></div>
+          <div class="row"><span class="t mono">H+44 min</span>Pic de rafale 60,8 km/h</div>
+          <div class="row"><span class="t mono">H+1 h 44</span>Pic de rafale 60,5 km/h</div>
+          <div class="row"><span class="t mono">H+2</span>Accélération du front (+168 %)</div>
+          <div class="row"><span class="t mono">H+3</span>Ralentissement du front (−64 %)</div>
+        </section>
+        <section>
+          <div class="sec-h"><h2>Ce que le feu atteint</h2><span>mêmes symboles sur la carte</span></div>
+          <div class="row bucket"><span class="sym reached"></span><span class="lab">Déjà atteint</span><span class="hint">crêtes, talwegs, accès unique</span><span class="n mono">352</span></div>
+          <div class="row bucket"><span class="sym hour"></span><span class="lab">Dans l'heure</span><span class="hint">bâtiments en lisière, routes</span><span class="n mono">95</span></div>
+          <div class="row bucket"><span class="sym three"></span><span class="lab">De 1 à 3 h</span><span class="hint">bâtiments, sites sensibles</span><span class="n mono">879</span></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+</div>
+<script src="map.js"></script>
+</body>
+</html>

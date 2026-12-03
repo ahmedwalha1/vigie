@@ -1,0 +1,155 @@
+% Chapitre 4 — Base de connaissances doctrinale locale — budget : 8 pages
+\chapter{Base de connaissances doctrinale locale}
+
+\section*{Introduction}
+La note et les réponses n'ont de valeur que si la doctrine citée est la bonne. Le moteur doctrinal hérité d'un prototype
+antérieur ne permettait pas de le garantir : sa qualité n'avait jamais été mesurée, son corpus était incomplet, et il
+imposait un service séparé qui monopolisait sa base vectorielle. Une base de connaissances locale a donc été construite
+pendant le stage. Ce chapitre présente son corpus, sa chaîne d'ingestion, ses fiches-règles, sa recherche hybride, ses
+garde-fous et son évaluation.
+
+% ================================================================ 1 page
+\section{Le corpus doctrinal}
+Le corpus rassemble les documents qu'une cellule de planification mobilise sur un feu de forêts : les guides de
+doctrine et de techniques opérationnelles nationaux (dont le guide de doctrine opérationnelle « feux de forêts et
+d'espaces naturels » \cite{gdo-fdf}), les ordres d'opération départementaux de plusieurs services départementaux
+d'incendie et de secours (SDIS), les plans départementaux de protection des forêts contre l'incendie, des guides de
+formation et de méthode (dont une méthode d'anticipation et un mémento du chef de site), et des retours d'expérience.
+
+Chaque document est décrit dans un registre : titre, autorité (nationale, départementale), date, document qu'il
+remplace, et niveau. Le niveau 1 regroupe les documents capables de fonder une décision sur un feu réel ; ils produisent
+des fiches-règles. Le niveau 2 regroupe les retours d'expérience. Le niveau 3 regroupe les documents de soutien, utilisés
+uniquement pour la recherche en langage naturel. Le registre consigne aussi les documents écartés et la raison de leur
+exclusion : copies identiques, présentations réduites à des images, rapports de politique publique, téléchargements
+incomplets.
+
+Le corpus final compte 43 documents et 4\,614 passages indexés. Un document a été volontairement exclu : le retour
+d'expérience national du feu de Ribaute \cite{retex-ribaute}. Il sert de vérité terrain pour le test présenté au
+chapitre~5, et ne doit donc pas pouvoir apparaître dans les résultats de recherche.
+
+% ================================================================ 2 pages
+\section{Chaîne d'ingestion}
+La Figure~\ref{fig:ingestion} présente la transformation d'un document PDF en passages indexés. Elle s'exécute hors
+ligne et une seule fois par document.
+
+\figplaceholder[0.28\textheight]{ingestion}{Chaîne d'ingestion d'un document PDF}{fig:ingestion}
+
+\paragraph{Extraction avec la mise en page.} Chaque page est lue bloc par bloc avec sa taille de police et sa graisse.
+Les en-têtes et pieds de page, repérés parce qu'ils se répètent sur plus de la moitié des pages, sont retirés. Les
+tableaux sont détectés et convertis en tableaux structurés, ce qui préserve les seuils doctrinaux souvent présentés sous
+cette forme. Sur les pages à une colonne, les blocs sont remis dans l'ordre de lecture, car certains PDF stockent un
+encadré à la fin de la page.
+
+\paragraph{Filtrage des pages inutiles.} Avant tout découpage, les pages qui n'apportent pas de doctrine sont écartées :
+pages vides, couvertures, sommaires, pages « mode d'emploi », historiques de révision, pages de carte sans texte. Chaque
+décision est enregistrée avec sa raison, pour pouvoir être relue. Ces règles ont été corrigées plusieurs fois après
+vérification : un mot comme « préambule » signalait d'abord une page à écarter, alors que plusieurs ordres d'opération
+placent sous ce titre un contenu réel. Désormais, ces mots ne sont recherchés que dans les premières lignes courtes de la
+page, et des tests empêchent la régression.
+
+\paragraph{Arbre des sections et passages.} L'arbre des sections est reconstruit à partir de la table des matières du
+PDF lorsqu'elle existe, sinon à partir des tailles de police. Chaque section est découpée en passages, sans jamais couper
+une phrase ni un tableau. Chaque passage garde son chemin de titres (document, chapitre, section, page), son texte exact,
+vérifié par un test comme sous-chaîne de la page, et les étiquettes héritées du registre. Le passage sert à la
+recherche ; c'est la section parente, plus complète, qui est transmise au modèle de langage, dans la limite de
+2\,400~caractères.
+
+% ================================================================ 1,5 page
+\section{Fiches-règles et évaluation à trois valeurs}
+Une recherche en langage naturel répond bien à une question, mais elle ne dit pas d'elle-même quelles règles s'appliquent
+au feu en cours. Pour cela, les règles doctrinales des documents de niveau 1 sont extraites sous forme de fiches. Une
+fiche contient la citation exacte du document et sa page, un énoncé court, des conditions exprimées sur des termes d'un
+vocabulaire contrôlé (température de l'air, humidité relative, vitesse du vent, pente, etc.), une action et des
+étiquettes.
+
+L'extraction est faite par un modèle de langage local, contraint à produire un format structuré. Ses sorties sont
+ensuite vérifiées par le code : la citation doit figurer mot pour mot dans la page, chaque chiffre de la fiche doit se
+trouver dans la citation, et chaque terme doit appartenir au vocabulaire. Seul un fichier d'adaptation connaît la
+correspondance entre ces termes et les champs de l'objet situation : si les données de l'application changent, seul ce
+fichier change.
+
+L'évaluation d'une fiche sur un feu donne trois résultats possibles : la règle \textbf{s'applique} (toutes ses
+conditions sont vraies, et à la même heure lorsqu'elles portent sur la météo), elle est \textbf{inconnue} (une donnée
+nécessaire manque, ce qui est signalé à l'analyste comme « à vérifier »), ou elle \textbf{ne s'applique pas}. La
+condition de simultanéité évite un piège classique : une température élevée à 15~h et une humidité basse à 5~h ne
+réunissent pas les conditions d'un embrasement généralisé éclair.
+
+Au total, 828 fiches ont été extraites. Leur validation relève de la cellule de planification, seule légitime pour
+approuver une règle doctrinale ; elle a commencé, avec 21 fiches validées à ce jour. Les fiches non validées restent
+masquées par défaut dans l'application.
+
+% ================================================================ 1,5 page
+\section{Recherche hybride}
+La recherche combine deux méthodes complémentaires, puis réordonne leurs résultats.
+\begin{itemize}
+  \item \textbf{La recherche lexicale BM25} \cite{robertson2009bm25} retrouve les passages qui contiennent les mots de
+        la question. Elle est précise sur le vocabulaire technique et les sigles. Une troncature des mots à six lettres
+        sert de racinisation simple pour le français ; une liste de sigles extraite des glossaires du corpus permet de
+        rapprocher « COS » de « commandant des opérations de secours ».
+  \item \textbf{La recherche sémantique} compare des vecteurs produits par le modèle de plongement Qwen3-Embedding
+        0.6B. Elle retrouve un passage formulé autrement que la question. Les passages sont découpés en fragments de
+        200~caractères pour le calcul des vecteurs, taille retenue après comparaison de six tailles.
+  \item \textbf{La fusion par rangs réciproques} \cite{cormack2009rrf} combine les deux classements sans avoir à
+        comparer leurs scores, de nature différente.
+  \item \textbf{Le réordonnancement} confie les dix meilleurs passages au modèle de langage Qwen3.5 4B, qui les classe
+        selon leur pertinence pour la question. Cette étape ajoute environ deux secondes, mais améliore nettement la
+        présence de la réponse au premier rang.
+\end{itemize}
+
+Le choix des modèles est dicté par le matériel. Avec une carte graphique de 6~Go, le modèle de 4~milliards de paramètres
+occupe environ 3,3~Go et tourne entièrement sur la carte, à plus de 50~mots-unités (tokens) par seconde. Le modèle
+d'application de 7~milliards de paramètres, à l'inverse, déborde partiellement sur le processeur, ce qui le ralentit.
+Sans réordonnancement, la recherche hybride répond en environ 220~millisecondes par question.
+
+% ================================================================ 1 page
+\section{Garde-fous}
+L'assistant doctrinal entoure un unique appel au modèle de langage de trois contrôles écrits en code, sans second
+modèle :
+\begin{enumerate}
+  \item \textbf{Domaine.} La question est comparée à notre corpus et aux guides de doctrine opérationnelle d'autres
+        missions de sécurité civile. Si elle relève manifestement d'une autre mission, l'assistant le dit
+        sans interroger le modèle.
+  \item \textbf{Pertinence.} Si le meilleur passage retrouvé n'atteint pas un seuil de similarité, calibré sur des
+        questions du domaine et hors domaine, la question est reformulée une fois ; si le seuil n'est toujours pas
+        atteint, l'assistant répond « aucune doctrine trouvée » sans appeler le modèle.
+  \item \textbf{Support.} Après la réponse, chaque phrase doit citer au moins un passage, et chacun de ses chiffres doit
+        figurer dans un passage cité. Les phrases qui échouent sont signalées à l'analyste.
+\end{enumerate}
+Ces contrôles traduisent en code l'exigence centrale du projet : une affirmation non sourcée ou un chiffre absent des
+sources n'est jamais présenté comme sûr.
+
+% ================================================================ 1 page
+\section{Évaluation}
+La qualité de la recherche a été mesurée sur quatre jeux de questions. Le plus important est un jeu indépendant de
+53 questions rédigées pour l'ancien moteur, jamais utilisé pour régler le nouveau. Un juge automatique (le modèle
+Qwen3.5 4B) lit chacun des cinq premiers passages et répond par oui ou par non à la question : « ce passage contient-il
+l'information principale de la réponse attendue ? ». Avant toute mesure, le juge a été calibré : sur 20 passages tirés
+au hasard, il n'a répondu oui à aucun, ce qui montre qu'il n'est pas complaisant. Le Tableau~\ref{tab:eval-doctrine}
+présente les résultats finaux.
+
+\begin{table}[H]\centering\small
+\caption{Qualité de la recherche doctrinale (juge automatique, recherche finale avec réordonnancement)}\label{tab:eval-doctrine}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Jeu de questions & $n$ & Réponse au rang 1 & Dans les 5 premiers \\
+\midrule
+Indépendant (jamais utilisé pour le réglage) & 53 & 83~\% & 96~\% \\
+Scénarios de cellule de planification & 20 & 85~\% & 100~\% \\
+Phrases-règles tirées au hasard & 30 & 83~\% & 90~\% \\
+Questions de réglage & 30 & 90~\% & 100~\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ces chiffres doivent être lus avec prudence. Les jeux sont petits : sur 53 questions, une question représente presque
+deux points de pourcentage, et l'ajout de nouveaux documents a fait passer deux questions indépendantes du premier rang à
+un rang inférieur, au profit d'ordres d'opération départementaux qui traitent du même sujet. Le juge est lui-même un
+modèle et peut se tromper. Plusieurs pistes ont été essayées puis abandonnées parce que la mesure les contredisait :
+la génération d'une réponse hypothétique avant la recherche (rappel à cinq passages tombé de 90~\% à 63~\%), l'ajout
+de descriptions automatiques des schémas, et l'enrichissement des passages par une phrase de contexte.
+
+\section*{Conclusion}
+La base doctrinale locale retrouve, dans 96~\% des cas, un passage contenant la réponse parmi les cinq premiers sur un jeu
+de questions indépendant, sur un simple ordinateur portable et sans service externe. Les fiches-règles permettent en
+plus d'évaluer automatiquement, sur les données du feu, quelles règles s'appliquent. Le chapitre suivant présente
+l'application réalisée et sa validation sur un feu réel.

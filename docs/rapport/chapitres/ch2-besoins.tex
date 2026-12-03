@@ -1,0 +1,142 @@
+% Chapitre 2 — Analyse et spécification des besoins — budget : 6 pages
+\chapter{Analyse et spécification des besoins}
+
+\section*{Introduction}
+Ce chapitre précise ce que l'assistant doit faire et dans quelles conditions. Il identifie d'abord les acteurs, puis
+détaille les besoins fonctionnels et non fonctionnels, les parcours utilisateur et les données d'entrée disponibles,
+avec leurs lacunes connues.
+
+% ================================================================ 0,5 page
+\section{Identification des acteurs}
+L'assistant a un utilisateur principal et un lecteur indirect, et dialogue avec trois systèmes externes.
+\begin{itemize}
+  \item \textbf{L'analyste de la cellule de planification} est l'utilisateur principal. Il travaille sur un poste fixe
+        au poste de commandement, dispose d'une connexion correcte, et reçoit les contours simulés avant d'utiliser
+        l'outil. Il a besoin d'une image rapide et vérifiable de ce que le feu atteint et quand, d'un projet de note à
+        modifier, et de pouvoir poser une question sur une zone précise (« et ce vallon ? », « et cette école ? »).
+  \item \textbf{Le COS} est un lecteur indirect : il lit la note exportée. Il attend un document court, hiérarchisé,
+        sourcé, et clairement présenté comme une aide à la décision.
+  \item \textbf{Les systèmes externes} sont le simulateur de propagation, qui fournit les contours ; le service
+        Open-Meteo \cite{openmeteo}, qui fournit la météo horaire ; et le moteur de modèles de langage Ollama
+        \cite{ollama}, exécuté sur le poste.
+\end{itemize}
+
+% ================================================================ 2 pages
+\section{Besoins fonctionnels}
+Le cahier des charges définit onze fonctionnalités, dont dix indispensables (Tableau~\ref{tab:fonctions}).
+
+\begin{table}[H]\centering\small
+\caption{Fonctionnalités de l'assistant}\label{tab:fonctions}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Id & Fonctionnalité & Priorité \\
+\midrule
+F-1 & Chargement et validation de l'incident (série de contours datés) & Indispensable \\
+F-2 & Surface des temps d'arrivée et cinétique du feu & Indispensable \\
+F-3 & Couches statiques : relief, combustible, OpenStreetMap, graphe routier, interface habitat-forêt, points d'eau & Indispensable \\
+F-4 & Météo : bascules de vent, rafales, sécheresse, lever et coucher du soleil & Indispensable \\
+F-5 & Situation opérationnelle et analyses & Indispensable \\
+F-6 & Recherche doctrinale déclenchée par des règles & Indispensable \\
+F-7 & Note SAOIECL modifiable et exportable & Indispensable \\
+F-8 & Questions ciblées sur une zone de la carte & Indispensable \\
+F-9 & Carte interactive et curseur temporel & Indispensable \\
+F-10 & Gestion des incidents et configuration & Indispensable \\
+F-11 & Itinéraires candidats évitant les routes coupées & Souhaitable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Quatre fonctionnalités portent l'essentiel de la valeur et méritent d'être détaillées.
+
+\paragraph{Chargement de l'incident (F-1).} L'analyste dépose un fichier de contours (GeoJSON, GeoPackage ou shapefile
+compressé), saisit le nom de l'incident, l'heure de départ du feu avec son fuseau horaire et, si elle est connue, la
+position du point d'éclosion. L'outil reprojette les contours dans le système de référence de travail (Lambert-93),
+répare les géométries invalides, détecte si les contours sont cumulatifs ou représentent des fronts successifs, et
+produit un rapport de validation. Une erreur bloquante (heure dupliquée, ordre incohérent) est nommée précisément.
+
+\paragraph{Situation opérationnelle (F-5).} À partir de l'incident et des couches du département, l'outil calcule
+l'ensemble des constats : enjeux atteints et délais, fenêtres d'évacuation, routes coupées, impasses, zones à accès
+unique, crêtes et talwegs, combustible, événements météo, points d'eau, dangers. Chaque constat porte une sévérité, une
+échéance, une géométrie et une indication de qualité de la donnée. Les données manquantes sont déclarées dans une liste
+de lacunes au lieu d'être devinées.
+
+\paragraph{Note SAOIECL (F-7).} À partir de la situation et des passages de doctrine retrouvés, le modèle de langage
+rédige une note en français, structurée selon la grille SAOIECL. L'analyste la modifie dans un éditeur, enregistre des
+versions et l'exporte en Markdown ou en Word. Si la météo est actualisée, la note est marquée obsolète.
+
+\paragraph{Questions ciblées (F-8).} L'analyste clique sur un point de la carte ou dessine un secteur, puis pose une
+question. La réponse ne prend en compte que les constats de cette zone, tout en gardant les éléments généraux du feu, et
+cite les passages de doctrine utilisés. Les questions suivantes réutilisent l'historique de la conversation.
+
+% ================================================================ 1 page
+\section{Besoins non fonctionnels}
+Douze exigences non fonctionnelles ont été définies. Les plus structurantes pour la conception sont les suivantes.
+\begin{itemize}
+  \item \textbf{Aucun chiffre produit par le modèle de langage.} Tout délai, distance, surface ou pente est calculé par
+        le code. Après chaque génération, un contrôle signale les chiffres absents du contexte fourni au modèle et les
+        citations qui ne correspondent à aucun passage.
+  \item \textbf{Confidentialité et fonctionnement local.} Les données de l'incident ne quittent le poste que sous forme
+        de coordonnées et d'horaires envoyés au service météo. Le modèle de langage et la base doctrinale tournent sur le
+        poste ; le serveur n'écoute que l'adresse locale.
+  \item \textbf{Performances.} La situation doit être construite en moins de 60~secondes une fois les données du
+        département en cache ; la note doit être générée en moins de 90~secondes avec un modèle local de 7~milliards de
+        paramètres ; la première partie d'une réponse du chat doit arriver en moins de 10~secondes.
+  \item \textbf{Déterminisme et traçabilité.} Les mêmes entrées produisent la même situation. Chaque situation enregistre
+        l'empreinte de la configuration et la version du logiciel ; chaque fait externe porte sa source et sa date.
+  \item \textbf{Matériel limité.} Le tout doit fonctionner sur un ordinateur portable équipé d'une carte graphique de
+        6~Go, ce qui borne la taille des modèles de langage utilisables.
+  \item \textbf{Langue et accessibilité.} L'interface et les textes générés sont en français. La sévérité n'est jamais
+        signalée par la seule couleur, et le curseur temporel est utilisable au clavier.
+  \item \textbf{Testabilité.} Chaque analyse dispose d'un test unitaire sur une géométrie vérifiable à la main, et
+        l'ensemble des tests s'exécute sans carte graphique, sans réseau et sans modèle de langage.
+\end{itemize}
+
+% ================================================================ 1 page
+\section{Diagramme de cas d'utilisation}
+La Figure~\ref{fig:cas-utilisation} présente les cas d'utilisation de l'analyste : créer et ouvrir un incident,
+construire la situation, explorer la chronologie sur la carte, consulter les constats, générer, modifier et exporter la
+note, poser une question ciblée, actualiser la météo et consulter la doctrine applicable.
+
+\figplaceholder{cas-utilisation}{Diagramme de cas d'utilisation global}{fig:cas-utilisation}
+
+\section{Parcours utilisateur}
+Les parcours principaux s'enchaînent ainsi. L'analyste crée l'incident en déposant les contours ; la construction de la
+situation démarre aussitôt et un bandeau d'état affiche les étapes (temps d'arrivée, cinétique, couches statiques,
+météo, analyses, doctrine). Une fois la construction terminée, la carte affiche les contours et les enjeux colorés selon
+leur échéance, et l'onglet des constats les liste par urgence. Le curseur temporel permet de rejouer le feu heure par
+heure. L'onglet de la note lance la génération, puis l'analyste corrige le texte et l'exporte. L'onglet des questions
+permet de cibler une zone de la carte avant de poser une question.
+
+% ================================================================ 1 page
+\section{Données d'entrée}
+Le Tableau~\ref{tab:donnees} recense les données utilisées. Elles sont traitées par département et mises en cache une
+fois pour toutes, à l'exception de la météo, propre à chaque incident.
+
+\begin{table}[H]\centering\small
+\caption{Données d'entrée de l'assistant}\label{tab:donnees}
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{3.6cm}X@{}}
+\toprule
+Donnée & Source et résolution & Usage \\
+\midrule
+Contours simulés du feu & Simulateur, 235 contours sur 12~h (feu de test) & Temps d'arrivée, cinétique \\
+Modèle numérique de terrain & France, 30~m, Lambert-93 & Pentes, crêtes, talwegs \\
+Hauteur de végétation & France, 10~m & Combustible, continuité \\
+Végétation par type & 7 couches binaires & Classes de combustible \\
+OpenStreetMap \cite{osm} & Extraction par département & Routes, bâtiments, établissements recevant du public, points d'eau \\
+Infrastructures sensibles & Lignes électriques, réseau de gaz & Dangers \\
+Casernes & Couche nationale de points & Points de départ des itinéraires \\
+Météo & Open-Meteo, horaire (prévision ou archive) & Vent, rafales, humidité, sécheresse \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Plusieurs lacunes ont été identifiées dès l'inventaire des données et sont déclarées comme telles dans chaque
+situation : les poteaux incendie et les citernes de défense des forêts contre l'incendie (DFCI) sont absents de
+l'extraction OpenStreetMap ; la largeur et le revêtement des routes n'y figurent pas, ce qui empêche d'appliquer une
+règle de gabarit des engins ; les pylônes ne sont pas représentés, seulement les lignes ; enfin, les campings ne sont pas
+traités. Cette dernière lacune a pesé lors du test sur le feu de Ribaute, où trois campings ont dû être protégés.
+
+\section*{Conclusion}
+Les besoins se résument en une exigence centrale : produire une situation complète et vérifiable, et n'utiliser le
+modèle de langage que pour la mettre en forme et la relier à la doctrine. Le chapitre suivant décrit la conception qui
+en découle.

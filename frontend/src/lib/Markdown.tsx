@@ -19,7 +19,7 @@ function inline(text: string, key: string): ReactNode[] {
   return out
 }
 
-/** Small Markdown subset: headings, bullet/numbered lists, paragraphs. */
+/** Small Markdown subset: headings (# to ######, and a lone **bold** line), bullet/numbered lists, paragraphs. */
 export function Markdown({ text, streaming = false }: { text: string; streaming?: boolean }) {
   const blocks: ReactNode[] = []
   const lines = text.replace(/\r\n/g, '\n').split('\n')
@@ -32,13 +32,16 @@ export function Markdown({ text, streaming = false }: { text: string; streaming?
     list = null
   }
   lines.forEach((line, idx) => {
-    const h = /^(#{1,3})\s+(.*)$/.exec(line)
-    const ul = /^\s*[-*]\s+(.*)$/.exec(line)
+    // models write "#### Titre" or a bold line on its own as a sub-heading: both become real headings (h4 at most)
+    const hx = /^(#{1,6})\s+(.*?)\s*#*$/.exec(line)
+    const hb = /^\s*\*\*([^*]+?)\s*:?\s*\*\*\s*:?\s*$/.exec(line)
+    const h = hx ? { level: hx[1].length, text: hx[2] } : hb ? { level: 4, text: hb[1] } : null
+    const ul = /^\s*[-*•]\s+(.*)$/.exec(line)
     const ol = /^\s*\d+[.)]\s+(.*)$/.exec(line)
     if (h) {
       flush()
-      const Tag = (`h${h[1].length}`) as 'h1' | 'h2' | 'h3'
-      blocks.push(<Tag key={`h${idx}`}>{inline(h[2], `h${idx}`)}</Tag>)
+      const Tag = `h${Math.min(h.level, 4)}` as 'h1' | 'h2' | 'h3' | 'h4'
+      blocks.push(<Tag key={`h${idx}`}>{inline(h.text, `h${idx}`)}</Tag>)
     } else if (ul || ol) {
       const ordered = !!ol
       if (!list || list.ordered !== ordered) {

@@ -6,12 +6,26 @@ export function fmtElapsed(min: number): string {
   return h === 0 ? `H+${r} min` : r === 0 ? `H+${h} h` : `H+${h} h ${String(r).padStart(2, '0')}`
 }
 
-/** Wall-clock time (local) of t0 + minutes, e.g. "14h35". */
+/** t0 + minutes as a Date shifted to the incident's own UTC offset (read it with getUTC*), not the browser's. */
+function atIncidentClock(t0: string, min: number): Date | null {
+  const m = /([+-])(\d\d):(\d\d)$/.exec(t0)
+  const offsetMin = m ? (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) : 0
+  const d = new Date(new Date(t0).getTime() + (min + offsetMin) * 60_000)
+  return Number.isNaN(d.getTime()) ? null : d
+}
+
+const p2 = (n: number) => String(n).padStart(2, '0')
+
+/** Wall-clock time at the incident of t0 + minutes, e.g. "14h35". */
 export function fmtClock(t0: string | undefined, min: number): string {
-  if (!t0) return ''
-  const d = new Date(new Date(t0).getTime() + min * 60_000)
-  if (Number.isNaN(d.getTime())) return ''
-  return `${String(d.getHours()).padStart(2, '0')}h${String(d.getMinutes()).padStart(2, '0')}`
+  const d = t0 ? atIncidentClock(t0, min) : null
+  return d ? `${p2(d.getUTCHours())}h${p2(d.getUTCMinutes())}` : ''
+}
+
+/** t0 as "05/08/2025 16:16", in the incident's time zone. */
+export function fmtT0(t0: string): string {
+  const d = atIncidentClock(t0, 0)
+  return d ? `${p2(d.getUTCDate())}/${p2(d.getUTCMonth() + 1)}/${d.getUTCFullYear()} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}` : ''
 }
 
 export function fmtEta(min: number | null | undefined): string {

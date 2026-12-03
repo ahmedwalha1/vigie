@@ -60,6 +60,8 @@ Alimentation sur citerne DFCI.
     assert "SITUATION" in brief.markdown
     assert "[D1]" in brief.markdown
     assert brief.situation_hash != ""
+    assert brief.horizon_min is None  # whole simulation
+    assert build_brief(canned_brief, sit, doc_report, "rendu", load_config(), horizon_min=240).horizon_min == 240
 
     # Test saving
     briefs_dir = tmp_path / "briefs"
@@ -103,3 +105,12 @@ def test_render_and_export_markdown(tmp_path: Path):
     export_brief_markdown(brief, [p1], out_file)
     assert out_file.exists()
     assert out_file.read_text(encoding="utf-8") == rendered
+
+
+def test_brief_drops_empty_bullets():
+    """The model ended "7 Logistique" with a lone "*"; it showed as an empty bullet in the note and the Word export."""
+    from tests.test_situation_render import _make_dummy_situation
+
+    md = "## 7 Logistique\n* Points d'eau : 3\n*\n  - \n\nFin"
+    b = build_brief(md, _make_dummy_situation(), DoctrineReport(), "ctx", load_config())
+    assert b.markdown == "## 7 Logistique\n* Points d'eau : 3\n\nFin"

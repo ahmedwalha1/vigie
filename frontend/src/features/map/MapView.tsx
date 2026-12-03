@@ -17,7 +17,6 @@ interface Props {
   brightness: number
   focus: Focus | null
   selected: Finding | null
-  onFocus: (lonLat: [number, number]) => void
 }
 
 // the worker files are copied to /maplibre by scripts/copy-maplibre-worker.mjs
@@ -76,7 +75,7 @@ function row(label: string, value: string): HTMLElement {
   return d
 }
 
-export function MapView({ incidentId, t0, catalog, enabled, timeMin, basemap, brightness, focus, selected, onFocus }: Props) {
+export function MapView({ incidentId, t0, catalog, enabled, timeMin, basemap, brightness, focus, selected }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const [ready, setReady] = useState(false)
@@ -86,8 +85,8 @@ export function MapView({ incidentId, t0, catalog, enabled, timeMin, basemap, br
   const popup = useRef<maplibregl.Popup | null>(null)
 
   // latest props for event handlers registered once
-  const live = useRef({ incidentId, t0, timeMin, onFocus })
-  live.current = { incidentId, t0, timeMin, onFocus }
+  const live = useRef({ incidentId, t0, timeMin })
+  live.current = { incidentId, t0, timeMin }
   const timeRef = useRef(timeMin)
   timeRef.current = timeMin
 
@@ -110,7 +109,7 @@ export function MapView({ incidentId, t0, catalog, enabled, timeMin, basemap, br
       setReady(true)
     })
     map.on('click', (e: maplibregl.MapMouseEvent) => {
-      const { incidentId: id, t0: start, onFocus: pick } = live.current
+      const { incidentId: id, t0: start } = live.current
       const layers = INTERACTIVE.filter((l) => map.getLayer(l))
       const hit = layers.length ? map.queryRenderedFeatures(e.point, { layers })[0] : undefined
       if (hit && CLUSTER_LAYERS.includes(hit.layer.id)) {
@@ -125,15 +124,7 @@ export function MapView({ incidentId, t0, catalog, enabled, timeMin, basemap, br
       const title = document.createElement('div')
       title.className = 'pop-title'
       node.appendChild(title)
-      const askBtn = document.createElement('button')
-      askBtn.className = 'btn pop-btn'
-      askBtn.textContent = 'Poser une question ici'
-      askBtn.onclick = () => {
-        pick([lng, lat])
-        popup.current?.remove()
-      }
       const finish = () => {
-        node.appendChild(askBtn)
         popup.current?.remove()
         popup.current = new maplibregl.Popup({ maxWidth: '280px' }).setLngLat([lng, lat]).setDOMContent(node).addTo(map)
       }
@@ -172,7 +163,11 @@ export function MapView({ incidentId, t0, catalog, enabled, timeMin, basemap, br
       }
     })
     mapRef.current = map
+    // the map sits in a card whose size changes with the page (dashboard vs section): follow the container, not the window
+    const resize = new ResizeObserver(() => map.resize())
+    if (box.current) resize.observe(box.current)
     return () => {
+      resize.disconnect()
       map.remove()
       mapRef.current = null
       setReady(false)
@@ -192,7 +187,8 @@ export function MapView({ incidentId, t0, catalog, enabled, timeMin, basemap, br
     popup.current?.remove()
     if (catalog?.bbox) {
       const [w, s, e, n] = catalog.bbox
-      map.fitBounds([[w, s], [e, n]], { padding: { top: 70, bottom: 120, left: 340, right: 60 }, duration: 0 })
+      // leave room for the layer rail (left), the weather chip (top) and the time slider (bottom)
+      map.fitBounds([[w, s], [e, n]], { padding: { top: 70, bottom: 90, left: 96, right: 40 }, duration: 0 })
     }
   }, [incidentId, ready, catalog])
 

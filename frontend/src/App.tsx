@@ -1,15 +1,20 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api } from './api/client'
-import type { Brief, BuildStatus, Finding, Focus, Health, Incident, LayerCatalog, Weather } from './api/types'
-import { Header } from './components/Header'
-import { SidePanel } from './components/SidePanel'
+import { FileText } from 'lucide-react'
+import { api, auth } from './api/client'
+import type { Brief, BuildStatus, Finding, Focus, Health, Incident, LayerCatalog, Situation } from './api/types'
+import { Orb } from './components/Orb'
+import { SidePanel, type TabId } from './components/SidePanel'
+import { Sidebar, type Page } from './components/Sidebar'
 import { IncidentModal } from './features/incidents/IncidentModal'
 import type { BasemapId } from './features/map/basemaps'
-import { WeatherCard } from './features/map/WeatherCard'
-import { Legend } from './features/map/Legend'
 import { LayerPanel } from './features/map/LayerPanel'
+import { Legend } from './features/map/Legend'
 import { MapView } from './features/map/MapView'
 import { TimeSlider } from './features/map/TimeSlider'
+import { WeatherCard } from './features/map/WeatherCard'
+import { Profile, initials } from './features/profile/Profile'
+import { Dashboard } from './features/summary/Dashboard'
+import { fmtWindow, inWindow, windowMismatch } from './lib/summary'
 
 const store = {
   get: (k: string) => {
@@ -28,8 +33,16 @@ const store = {
   },
 }
 
+const TITLES: Record<TabId, string> = {
+  summary: 'Tableau de bord',
+  findings: 'Constats',
+  brief: 'Note pour le COS',
+  doctrine: 'Doctrine',
+  chat: 'Questions',
+}
+
 export default function App({ user, onLogout }: { user: string; onLogout: () => void }) {
-  const [theme, setTheme] = useState<'dark' | 'light'>(store.get('theme') === 'light' ? 'light' : 'dark')
+  const [theme, setTheme] = useState<'dark' | 'light'>(store.get('theme') === 'dark' ? 'dark' : 'light')
   const [health, setHealth] = useState<Health | null>(null)
   const [incidents, setIncidents] = useState<Incident[]>([])
   const [activeId, setActiveId] = useState<string | null>(store.get('incident'))
@@ -38,20 +51,34 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
   const [buildKick, setBuildKick] = useState(0) // bumped when a rebuild is requested, restarts the status loop
 
   const [findings, setFindings] = useState<Finding[]>([])
-  const [dataGaps, setDataGaps] = useState<string[]>([])
-  const [weather, setWeather] = useState<Weather | undefined>()
+  const [situation, setSituation] = useState<Situation | null>(null)
   const [briefs, setBriefs] = useState<Brief[]>([])
   const [catalog, setCatalog] = useState<LayerCatalog | null>(null)
   const [enabled, setEnabled] = useState<Record<string, boolean>>({})
 
   const [timeMin, setTimeMin] = useState(0)
+  const [horizon, setHorizon] = useState<number | null>(null) // analysis window; null = whole simulation
   const [basemap, setBasemap] = useState<BasemapId>('ign')
-  const [layersOpen, setLayersOpen] = useState(true)
-  const [brightness, setBrightness] = useState(100)
-  const [focus, setFocus] = useState<Focus | null>(null)
+  const [brightness, setBrightness] = useState(75) // a muted basemap keeps the fire and the threats readable
+  const [focus, setFocus] = useState<Focus | null>(null) // a question's spatial focus (set from findings)
   const [selected, setSelected] = useState<Finding | null>(null)
-  const [tab, setTab] = useState<'findings' | 'doctrine' | 'brief' | 'chat'>('findings')
+  const [page, setPage] = useState<Page>('summary')
+  const tab: TabId = page === 'profile' ? 'summary' : page
   const [modal, setModal] = useState(false)
+  const [hasPhoto, setHasPhoto] = useState(false)
+  const [photoV, setPhotoV] = useState(0) // bumped after an upload so the browser reloads the photo
+
+  useEffect(() => {
+    auth.me().then((m) => setHasPhoto(!!m?.has_photo)).catch(() => undefined)
+  }, [photoV])
+  const photo = hasPhoto ? auth.photoUrl(photoV) : null
+
+  /** The analysis hour is remembered per incident: chosen at creation or in the sidebar, kept across visits. */
+  const changeHorizon = (h: number | null) => {
+    setHorizon(h)
+    setTimeMin(h ?? incident?.duration_min ?? 0) // show the fire as it is at the end of the window
+    if (incident) store.set(`horizon:${incident.id}`, h === null ? '' : String(h))
+  }
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -78,8 +105,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
       api.layers(id).catch(() => null),
     ])
     setFindings(f)
-    setDataGaps(s?.data_gaps ?? [])
-    setWeather(s?.weather)
+    setSituation(s)
     setBriefs(b)
     setCatalog(c)
     if (c) setEnabled((cur) => (Object.keys(cur).length ? cur : Object.fromEntries(c.layers.map((l) => [l.id, l.default]))))
@@ -91,7 +117,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
       setIncident(null)
       setCatalog(null)
       setFindings([])
-      setWeather(undefined)
+      setSituation(null)
       return
     }
     store.set('incident', activeId)
@@ -104,7 +130,10 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
       .then((inc) => {
         if (cancelled) return
         setIncident(inc)
-        setTimeMin(inc.duration_min)
+        const saved = Number(store.get(`horizon:${inc.id}`)) || null
+        const h = saved !== null && saved < inc.duration_min ? saved : null
+        setHorizon(h)
+        setTimeMin(h ?? inc.duration_min)
       })
       .catch(() => {
         // the incident no longer exists (deleted): fall back to the empty state
@@ -152,87 +181,149 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
     api.briefs(activeId).then(setBriefs).catch(() => undefined) // shows the "obsolète" banner now
     setBuildKick((k) => k + 1)
   }
-  const step = status?.steps.find((s) => s.state === 'running')?.name
+  const runningStep = status?.steps.find((s) => s.state === 'running')?.name
+  const step = runningStep === 'dept_cache' ? 'préparation des données du département (une seule fois, quelques minutes)' : runningStep
+  const latest = briefs.at(-1)
+  const noteNeedsUpdate = !!latest && (latest.outdated || windowMismatch(latest, horizon))
+  const ok = health?.status === 'ok'
+  const llm = health ? health.ollama_reachable : false
 
   return (
-    <div className="app">
-      <Header
+    <div className="shell">
+      <Sidebar
+        page={page}
+        onPage={setPage}
+        findingsCount={inWindow(findings, horizon).length}
+        noteNeedsUpdate={noteNeedsUpdate}
         incident={incident}
-        health={health}
+        horizon={horizon}
+        onHorizon={changeHorizon}
+        onOpenIncidents={() => setModal(true)}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-        onOpenIncidents={() => setModal(true)}
-        user={user}
         onLogout={onLogout}
       />
-      <div className="main">
-        <div className="map-area">
-          <MapView
-            incidentId={activeId}
-            t0={incident?.t0}
-            catalog={catalog}
-            enabled={enabled}
-            timeMin={timeMin}
-            basemap={basemap}
-            brightness={brightness}
-            focus={focus}
-            selected={selected}
-            onFocus={(c) => {
-              setFocus({ type: 'point', coordinates: c, radius_m: 1000 })
-              setTab('chat')
+      <div className={`content${page === 'summary' ? ' fit' : ''}`}>
+        <div className="ph">
+          <div className="ph-text">
+            <h1>{page === 'profile' ? 'Profil' : TITLES[tab]}</h1>
+            <p>
+              {page === 'profile'
+                ? 'Votre compte et vos sinistres'
+                : incident
+                  ? `${incident.name.replace(/\s*-\s*t0.*$/i, '')} · analyse ${fmtWindow(horizon)}`
+                  : 'Aucun sinistre ouvert'}
+            </p>
+          </div>
+          <div className="ph-actions">
+            {page !== 'brief' && page !== 'profile' && incident && (
+              <button className="pill primary" onClick={() => setPage('brief')}>
+                <FileText size={16} aria-hidden /> Note COS
+              </button>
+            )}
+            <span className="tb-status" title={health ? `Modèle de langage ${llm ? 'disponible' : 'indisponible'} · doctrine ${health.rag_loaded ? 'chargée' : 'non chargée'}` : ''}>
+              <span className={`dot${ok && llm ? ' ok' : ok ? ' warn' : ''}`} />
+              {ok ? (llm ? 'Opérationnel' : 'Modèle indisponible') : 'Serveur déconnecté'}
+            </span>
+            <button className="tb-user" onClick={() => setPage('profile')} title="Profil">
+              <span className="avatar" aria-hidden>
+                {photo ? <img src={photo} alt="" /> : initials(user)}
+              </span>
+              <span>
+                <b>{user.split('@')[0]}</b>
+                <small>Voir le profil</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {page === 'profile' && (
+          <Profile
+            user={user}
+            photo={photo}
+            onPhotoChanged={() => setPhotoV((v) => v + 1)}
+            incidents={incidents}
+            onOpen={(id) => {
+              if (id !== activeId) {
+                setEnabled({})
+                setActiveId(id)
+              }
+              setPage('summary')
             }}
           />
-          {catalog && (
-            <LayerPanel
-              layers={catalog.layers}
+        )}
+
+        <div className={`board ${page === 'summary' ? 'is-dash' : page === 'profile' ? 'is-hidden' : 'is-section'}`}>
+          <div className="map-area card">
+            {catalog && (
+              <LayerPanel
+                layers={catalog.layers}
+                enabled={enabled}
+                onToggle={(id) => setEnabled((e) => ({ ...e, [id]: !e[id] }))}
+                basemap={basemap}
+                onBasemap={setBasemap}
+                brightness={brightness}
+                onBrightness={setBrightness}
+                weather={incident && <WeatherCard inline weather={situation?.weather} timeMin={timeMin} onRefresh={() => void refreshWeather()} refreshing={running} />}
+              />
+            )}
+            <MapView
+              incidentId={activeId}
+              t0={incident?.t0}
+              catalog={catalog}
               enabled={enabled}
-              onToggle={(id) => setEnabled((e) => ({ ...e, [id]: !e[id] }))}
+              timeMin={timeMin}
               basemap={basemap}
-              onBasemap={setBasemap}
-              open={layersOpen}
-              onOpen={setLayersOpen}
               brightness={brightness}
-              onBrightness={setBrightness}
+              focus={focus}
+              selected={selected}
+            />
+            <Legend enabled={enabled} durationH={(incident?.duration_min ?? 720) / 60} />
+            {incident && <TimeSlider durationMin={horizon ?? incident.duration_min} value={timeMin} t0={incident.t0} onChange={setTimeMin} />}
+            {running && (
+              <div className="map-card build-banner" role="status">
+                <Orb state="working" label="Analyse en cours" /> Analyse en cours{step ? ` · ${step}` : ''}…
+              </div>
+            )}
+            {!activeId && (
+              <div className="map-card build-banner">
+                <button className="btn primary" onClick={() => setModal(true)}>
+                  Ouvrir ou créer un sinistre
+                </button>
+              </div>
+            )}
+          </div>
+          {activeId && page === 'summary' && <Dashboard situation={situation} t0={incident?.t0} horizon={horizon} briefs={briefs} onGo={setPage} />}
+          {activeId && (
+            <SidePanel
+              incidentId={activeId}
+              situation={situation}
+              t0={incident?.t0}
+              horizon={horizon}
+              findings={findings}
+              dataGaps={situation?.data_gaps ?? []}
+              briefs={briefs}
+              selected={selected}
+              onSelect={(f) => {
+                setSelected(f)
+                setFocus(null)
+              }}
+              focus={focus}
+              onClearFocus={() => setFocus(null)}
+              onBriefsChanged={() => api.briefs(activeId).then(setBriefs).catch(() => undefined)}
+              tab={tab}
+              onTab={setPage}
             />
           )}
-          {incident && <WeatherCard weather={weather} timeMin={timeMin} onRefresh={() => void refreshWeather()} refreshing={running} />}
-          <Legend enabled={enabled} durationH={(incident?.duration_min ?? 720) / 60} />
-          {incident && <TimeSlider durationMin={incident.duration_min} value={timeMin} t0={incident.t0} onChange={setTimeMin} />}
-          {running && (
-            <div className="map-card build-banner">
-              <span className="spinner" /> Analyse en cours{step ? ` · ${step}` : ''}…
-            </div>
-          )}
-          {!activeId && (
-            <div className="map-card build-banner">
-              <button className="btn primary" onClick={() => setModal(true)}>
-                Ouvrir ou créer un sinistre
-              </button>
-            </div>
-          )}
         </div>
-        {activeId && (
-          <SidePanel
-            incidentId={activeId}
-            findings={findings}
-            dataGaps={dataGaps}
-            briefs={briefs}
-            selected={selected}
-            onSelect={setSelected}
-            focus={focus}
-            onClearFocus={() => setFocus(null)}
-            onBriefsChanged={() => api.briefs(activeId).then(setBriefs).catch(() => undefined)}
-            tab={tab}
-            onTab={setTab}
-          />
-        )}
       </div>
       {modal && (
         <IncidentModal
           incidents={incidents}
           health={health}
           activeId={activeId}
-          onSelect={(id) => {
+          onSelect={(id, horizonMin) => {
+            if (horizonMin !== undefined) store.set(`horizon:${id}`, horizonMin === null ? '' : String(horizonMin))
             if (id !== activeId) {
               setEnabled({})
               setActiveId(id)

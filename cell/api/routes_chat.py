@@ -50,6 +50,8 @@ async def chat_sse_endpoint(
         raise api_error(422, "invalid_payload", "Question requise")
 
     focus = payload.get("focus")
+    horizon = payload.get("horizon_min")  # analysis window chosen in the UI; None = whole simulation
+    horizon_min = float(horizon) if isinstance(horizon, int | float) and horizon > 0 else None
 
     sit = load_situation(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
@@ -68,7 +70,7 @@ async def chat_sse_endpoint(
     async def chat_sse_generator() -> AsyncIterator[str]:
         tokens: list[str] = []
         try:
-            async for tok in service.stream_answer_async(question, focus=focus):
+            async for tok in service.stream_answer_async(question, focus=focus, horizon_min=horizon_min):
                 tokens.append(tok)
                 data = json.dumps({"token": tok})
                 yield f"event: token\ndata: {data}\n\n"
@@ -97,7 +99,7 @@ async def chat_sse_endpoint(
             "citations": cited_cids,
             "warnings": check_output(
                 final_text,
-                render_for_llm(sit, focus=focus) + " ".join(p.text for p in passages),
+                render_for_llm(sit, focus=focus, horizon_min=horizon_min) + " ".join(p.text for p in passages),
                 {p.citation_id for p in passages},
             ),
         })

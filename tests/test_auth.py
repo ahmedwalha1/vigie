@@ -29,7 +29,7 @@ def test_api_requires_login(client: TestClient):
 def test_register_login_logout(client: TestClient):
     r = client.post("/auth/register", json={"username": "Alice", "password": "motdepasse1"})
     assert r.status_code == 200 and r.json() == {"username": "alice"}
-    assert client.get("/auth/me").json() == {"username": "alice"}  # register signs in
+    assert client.get("/auth/me").json() == {"username": "alice", "has_photo": False}  # register signs in
     assert client.get("/incidents").status_code == 200
     client.post("/auth/logout")
     assert client.get("/incidents").status_code == 401
@@ -37,6 +37,37 @@ def test_register_login_logout(client: TestClient):
     assert client.post("/auth/login", json={"username": "ALICE", "password": "motdepasse1"}).status_code == 200
     assert client.get("/incidents").status_code == 200
     assert "motdepasse1" not in (app_state.store.base_dir.parent / "users.json").read_text()
+
+
+def test_change_password(client: TestClient):
+    client.post("/auth/register", json={"username": "fanny", "password": "motdepasse1"})
+    bad = client.post("/auth/password", json={"current": "faux-mot-de-passe", "new": "nouveau-mdp-2"})
+    assert bad.status_code == 403
+    assert client.post("/auth/password", json={"current": "motdepasse1", "new": "court"}).status_code == 422
+    assert client.post("/auth/password", json={"current": "motdepasse1", "new": "nouveau-mdp-2"}).status_code == 200
+    client.post("/auth/logout")
+    assert client.post("/auth/login", json={"username": "fanny", "password": "motdepasse1"}).status_code == 401
+    assert client.post("/auth/login", json={"username": "fanny", "password": "nouveau-mdp-2"}).status_code == 200
+
+
+PNG_1PX = bytes.fromhex(
+    "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
+    "1f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082"
+)
+
+
+def test_profile_photo_upload_and_read(client: TestClient):
+    client.post("/auth/register", json={"username": "gael", "password": "motdepasse1"})
+    assert client.get("/auth/me").json()["has_photo"] is False
+    assert client.get("/auth/photo").status_code == 404
+    # the type is read from the bytes, not trusted from the file name or the header
+    fake = client.post("/auth/photo", files={"file": ("x.png", b"<script>alert(1)</script>", "image/png")})
+    assert fake.status_code == 422
+    ok = client.post("/auth/photo", files={"file": ("moi.png", PNG_1PX, "image/png")})
+    assert ok.status_code == 200
+    assert client.get("/auth/me").json()["has_photo"] is True
+    r = client.get("/auth/photo")
+    assert r.status_code == 200 and r.content == PNG_1PX and r.headers["content-type"] == "image/png"
 
 
 def test_register_validation_and_duplicates(client: TestClient):

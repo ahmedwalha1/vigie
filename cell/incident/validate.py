@@ -43,6 +43,7 @@ class ValidationReport(BaseModel):
     repairs: list[dict[str, Any]] = Field(default_factory=list)
     semantics: Literal["cumulative", "front"] = "cumulative"
     is_valid: bool = True
+    departement: str | None = None  # detected from the polygons (cell.incident.departement)
 
 
 @dataclass

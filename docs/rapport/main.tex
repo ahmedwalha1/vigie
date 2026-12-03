@@ -1,0 +1,89 @@
+% Rapport de stage de fin d'année — assistant de cellule de planification feux de forêts.
+% Compilation : Overleaf (importer le dossier, compilateur pdfLaTeX, biber automatique)
+%               ou en local : latexmk -pdf main.tex
+% Budget : 40 à 50 pages au total. Le budget de chaque partie est indiqué en commentaire dans son fichier.
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------------------------------------------------------------- informations à compléter
+\newcommand{\auteur}{Prénom NOM}
+\newcommand{\ecole}{Nom de l'école}
+\newcommand{\diplome}{Diplôme d'ingénieur en ...}
+\newcommand{\niveau}{... année}
+\newcommand{\entreprise}{Climate Innov Digital}
+\newcommand{\titrerapport}{Assistant d'aide à la décision pour la cellule de planification feux de forêts : situation opérationnelle calculée et base de connaissances doctrinale locale}
+\newcommand{\encadrantacademique}{M./Mme Prénom NOM}
+\newcommand{\encadrantindustriel}{M./Mme Prénom NOM}
+\newcommand{\periode}{du JJ/MM/2026 au JJ/MM/2026}
+\newcommand{\annee}{2025 -- 2026}
+
+% ---------------------------------------------------------------- paquets
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=15pt]{geometry}
+\usepackage{setspace}\onehalfspacing
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{booktabs,tabularx,longtable}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
+
+% Images : déposer le fichier dans figures/ sous le nom indiqué (png, jpg ou pdf) ; il remplace le cadre
+% automatiquement, sans modifier le .tex. Tant que le fichier manque, un cadre affiche le nom attendu.
+% \imagebox{largeur}{hauteur}{nom-sans-extension}
+\newcommand{\imagebox}[3]{%
+  \IfFileExists{figures/#3.png}{\includegraphics[width=#1,height=#2,keepaspectratio]{#3.png}}{%
+  \IfFileExists{figures/#3.jpg}{\includegraphics[width=#1,height=#2,keepaspectratio]{#3.jpg}}{%
+  \IfFileExists{figures/#3.pdf}{\includegraphics[width=#1,height=#2,keepaspectratio]{#3.pdf}}{%
+  \fbox{\parbox[c][#2][c]{\dimexpr#1-2\fboxsep-2\fboxrule\relax}{\centering\small\itshape
+    Image à insérer :\\ \texttt{figures/#3.png}}}}}}}
+% \figplaceholder[hauteur]{nom-sans-extension}{légende}{label} : une figure complète
+\newcommand{\figplaceholder}[4][0.35\textheight]{%
+  \begin{figure}[H]\centering\imagebox{0.9\textwidth}{#1}{#2}\caption{#3}\label{#4}\end{figure}}
+% Note de rédaction visible dans le PDF (à supprimer avant le rendu final)
+\newcommand{\note}[1]{\textcolor{orange}{\small[À compléter : #1]}}
+
+% ---------------------------------------------------------------- en-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \ecole}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\footnotesize Document confidentiel -- Diffusion et reproduction interdites sans autorisation}
+\fancyfoot[R]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize Document confidentiel -- Diffusion et reproduction interdites sans autorisation}\fancyfoot[R]{\small Page \thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- pages liminaires (numérotation romaine)
+\pagenumbering{roman}
+\input{pages/liminaires}
+
+% ---------------------------------------------------------------- corps du rapport
+\cleardoublepage
+\pagenumbering{arabic}
+\input{chapitres/introduction}
+\input{chapitres/ch1-contexte}
+\input{chapitres/ch2-besoins}
+\input{chapitres/ch3-conception}
+\input{chapitres/ch4-doctrine}
+\input{chapitres/ch5-realisation}
+\input{chapitres/conclusion}
+
+\nocite{*} % liste toutes les entrées de references.bib ; retirer pour n'afficher que les références citées
+\printbibliography[heading=bibintoc,title={Bibliographie}]
+
+\end{document}

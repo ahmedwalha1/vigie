@@ -72,6 +72,14 @@ def _no_borders(table: Any) -> None:
     tbl_pr.append(borders)
 
 
+_XML_ILLEGAL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def _xml_safe(text: str) -> str:
+    """Word's XML refuses control characters; PDF-extracted doctrine often has form feeds."""
+    return _XML_ILLEGAL.sub(" ", text)
+
+
 def _run(par: Any, text: str, *, bold: bool = False, size: float | None = None, color: RGBColor | None = None, italic: bool = False) -> Any:
     r = par.add_run(text)
     r.bold, r.italic = bold, italic
@@ -284,7 +292,7 @@ def export_brief_docx(
                 doc.add_paragraph(g, style="List Bullet")
         doc.add_page_break()
 
-    _body(doc, brief.markdown)
+    _body(doc, _xml_safe(brief.markdown))
 
     doc.add_page_break()
     doc.add_heading("ANNEXE : EXTRAITS DOCTRINAUX CITÉS", level=1)
@@ -294,14 +302,14 @@ def export_brief_docx(
     if not relevant:
         doc.add_paragraph("Aucune citation doctrinale explicite n'a été rattachée à cette note.")
     for p in relevant:
-        doc.add_heading(f"[{p.citation_id}] {p.title} — {p.section}", level=2)
+        doc.add_heading(_xml_safe(f"[{p.citation_id}] {p.title} — {p.section}"), level=2)
         sub = doc.add_paragraph()
         _run(sub, f"Document : {p.source_file}", bold=True, size=9.5)
         if p.rerank_score is not None:
             sub.add_run(f" | Score pertinence : {p.rerank_score:.2f}")
         quote = doc.add_paragraph()
         quote.paragraph_format.left_indent = Inches(0.3)
-        _run(quote, f"« {p.text.strip()} »", italic=True)
+        _run(quote, f"« {_xml_safe(p.text.strip())} »", italic=True)
 
     target = Path(output_path) if output_path else Path(f"brief_v{brief.version}.docx")
     target.parent.mkdir(parents=True, exist_ok=True)

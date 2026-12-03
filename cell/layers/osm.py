@@ -191,16 +191,11 @@ def build_osm_cache(
             pass
 
     # Find department folder
-    dept_names = {"11": "aude", "83": "var"}
-    target_name = dept_names.get(str(dept_code).lower(), str(dept_code).lower())
+    from cell.incident.departement import find_osm_dept_dir
 
-    source_dept_dir = osm_root / target_name
-    if not source_dept_dir.exists():
-        # Match case-insensitive or synthetic folder
-        matching = [d for d in osm_root.iterdir() if d.is_dir() and target_name in d.name.lower()]
-        if matching:
-            source_dept_dir = matching[0]
-        elif (osm_root / "osm").exists():
+    source_dept_dir = find_osm_dept_dir(osm_root, str(dept_code))
+    if source_dept_dir is None:
+        if (osm_root / "osm").exists():
             source_dept_dir = osm_root / "osm"
         elif any(osm_root.glob("display_*.geojson")):
             source_dept_dir = osm_root

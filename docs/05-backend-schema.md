@@ -40,7 +40,7 @@ data/
 | id | str | 32-hex, directory name |
 | scenario_id | str | default `"default"` (reserved, L-6) |
 | name | str | 1–120 chars |
-| departement | str | e.g. `"83"` |
+| departement | str | e.g. `"83"`; detected from the polygons (`paths.departements`, GADM level 2); never taken from the client (it becomes a cache path) |
 | t0 | datetime | timezone-aware |
 | ignition | {lon, lat} | WGS84; `ignition_defaulted: bool` |
 | polygons_semantics | `cumulative`\|`front` | detected (FR-5) |
@@ -50,6 +50,7 @@ data/
 | duration_min | float | derived from the last polygon time |
 | created_at / updated_at | datetime | |
 | config_hash | str | hash of effective config at last build |
+| created_by | str | username of the creator, set by `POST /incidents`; `""` for incidents created before it was recorded |
 
 ### ValidationReport
 `errors[]`, `warnings[]` (each: `code`, `message`, `step?`), `crs_in`, `crs_inferred: bool`, `times_min[]`, `repairs[]`, `semantics`.
@@ -82,7 +83,10 @@ JSON Schema exported to `docs/situation.schema.json` by `python -m cell.cli expo
 `citation_id` (`D<n>`), `text`, `source_file`, `title`, `section`, `cosine_score`, `rerank_score`, `query`, `rule_id`, `finding_ids[]`. File also stores `queries[] -> {rule_id, query, priority, passage_ids[]}` and `retrieved_at`.
 
 ### Brief (`briefs/<n>.json`)
-`version` (int), `created_at`, `source` (`generated`\|`edited`), `markdown`, `model`, `provider`, `situation_hash`, `doctrine_hash`, `outdated: bool`, `rendition_tokens`.
+`version` (int), `created_at`, `source` (`generated`\|`edited`), `markdown`, `model`, `provider`, `situation_hash`, `doctrine_hash`, `outdated: bool`, `rendition_tokens`, `horizon_min: float | null` (analysis window the note was written for, minutes since t0; null = whole simulation; an edit keeps it).
+
+### Accounts (profile)
+`POST /auth/password {current, new}` changes the signed-in user's password (403 when `current` is wrong, 422 when `new` < 8 characters; failures count toward the login lockout). `POST /auth/photo` (multipart `file`, ≤ 2 MB, PNG/JPEG/WebP recognised from the bytes) stores one photo per user under `data/avatars/`; `GET /auth/photo` returns it (404 if none). `GET /auth/me` → `{username, has_photo}`.
 
 ### ChatMessage (`chat.json`)
 `id`, `role` (`user`\|`assistant`), `text`, `created_at`, `focus?` ({type: point\|polygon, geojson, radius_m}), `citations[]`, `finding_ids[]`.
@@ -116,8 +120,8 @@ erDiagram
 | GET | `/health` | RAG loaded, Qdrant lock, Ollama reachable, caches per département | — |
 | GET | `/config` | Effective config + hash | — |
 | GET | `/incidents` | List | — |
-| POST | `/incidents/validate` | multipart polygons + t0 + ignition → ValidationReport (no save) | 400 |
-| POST | `/incidents` | multipart create; saves, starts build job | 400 validation, 413 size |
+| POST | `/incidents/validate` | multipart polygons + t0 + ignition → ValidationReport (no save), with `departement` detected from the polygons (error `departement_unknown` outside France) | 400 |
+| POST | `/incidents` | multipart create (`departement` always detected server-side, not accepted from the form); saves, starts build job, which first builds any missing département cache step (status step `dept_cache`) | 400 validation, 413 size |
 | GET | `/incidents/{id}` | Incident + status | 404 |
 | PATCH | `/incidents/{id}` | rename | 404, 422 |
 | DELETE | `/incidents/{id}` | delete | 404 |
@@ -131,13 +135,13 @@ erDiagram
 | GET | `/incidents/{id}/layers/{name}` | GeoJSON (4326): `polygons`, `exposure`, `roads_cut`, `water`, `hazards`, `wui`, `terrain_flags`, `context_roads` | 404 |
 | POST | `/incidents/{id}/weather/refresh` | refetch weather, rebuild dependent steps | 404, 502 |
 | POST | `/incidents/{id}/routes` | `{origin, targets[]}` → routes (F-11) | 404, 422 |
-| POST | `/incidents/{id}/brief/generate` | SSE: `progress`, `token`, `done {version}` | 404, 409, 503 LLM |
+| POST | `/incidents/{id}/brief/generate?horizon_min=` | SSE: `progress`, `token`, `done {version}`; optional `horizon_min` = analysis window (only what happens up to then is given to the model) | 404, 409, 503 LLM |
 | GET | `/incidents/{id}/briefs` | version list | 404 |
 | GET | `/incidents/{id}/briefs/{n}` | one version | 404 |
 | PUT | `/incidents/{id}/briefs` | `{markdown}` → new `edited` version | 404, 422 |
 | GET | `/incidents/{id}/briefs/{n}/export?format=md\|docx` | file download | 404, 422 |
 | GET | `/incidents/{id}/doctrine` | queries and passages | 404 |
-| POST | `/incidents/{id}/chat` | SSE answer; body `{question, focus?}` | 404, 409, 503 |
+| POST | `/incidents/{id}/chat` | SSE answer; body `{question, focus?, horizon_min?}` | 404, 409, 503 |
 | GET | `/incidents/{id}/chat` | history | 404 |
 | DELETE | `/incidents/{id}/chat` | clear | 404 |
 

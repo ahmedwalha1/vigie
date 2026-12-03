@@ -1,0 +1,171 @@
+% Chapitre 5 — Réalisation et validation — budget : 8 pages
+\chapter{Réalisation et validation}
+
+\section*{Introduction}
+Ce chapitre présente l'application réalisée. Il décrit l'environnement de travail, les principaux écrans, la stratégie
+de tests et le déploiement en conteneurs, puis la validation de l'ensemble sur un feu réel, le feu de Ribaute. Il se
+termine par les limites identifiées et par la méthode d'évaluation construite pour les lever.
+
+% ================================================================ 0,5 page
+\section{Environnement de travail}
+Le développement a été réalisé sur un ordinateur portable sous Windows~11, doté de 34~Go de mémoire vive et d'une carte
+graphique NVIDIA RTX~4050 de 6~Go. Le code Python s'exécute dans un environnement virtuel dédié ; l'interface est
+construite avec Node.js ; les modèles de langage et de plongement sont servis localement par Ollama. Les données
+géographiques volumineuses (modèle numérique de terrain, hauteur de végétation, couches de dangers) sont lues sur le
+serveur de fichiers de l'entreprise. Le code est versionné avec Git et hébergé sur GitHub ; la base doctrinale a été
+intégrée à l'application par une demande de fusion (\textit{pull request}). L'ensemble représente environ 15\,000 lignes de code Python et TypeScript.
+
+% ================================================================ 3 pages
+\section{Présentation de l'application}
+\paragraph{Gestion des incidents.} L'écran d'accueil liste les incidents enregistrés et affiche l'état des services
+(modèle de langage, base doctrinale, caches). La création d'un incident ouvre un formulaire de dépôt des contours, de
+saisie de l'heure de départ et du département, et affiche le rapport de validation avant l'enregistrement.
+
+\figplaceholder[0.3\textheight]{ecran-incidents}{Liste des incidents et création d'un nouvel incident}{fig:ecran-incidents}
+
+\paragraph{Poste de planification.} L'écran principal associe une carte et un panneau latéral à onglets
+(Figure~\ref{fig:ecran-carte}). La carte affiche les contours successifs, les enjeux colorés et étiquetés selon leur
+échéance, les routes coupées, les points d'eau et les couches de relief. Le curseur temporel rejoue le feu : à chaque
+heure, le contour correspondant s'affiche et les enjeux atteints changent d'état. Un clic sur un enjeu affiche son
+échéance, sa fenêtre d'évacuation et la source de la donnée.
+
+\figplaceholder[0.36\textheight]{ecran-carte}{Poste de planification : carte de l'incident, couches et curseur temporel}{fig:ecran-carte}
+
+\paragraph{Constats.} L'onglet des constats liste tous les constats triés par urgence, avec une étiquette de sévérité
+qui ne repose pas sur la seule couleur, l'échéance et la provenance de la donnée (Figure~\ref{fig:ecran-constats}). Les
+lacunes de données y sont affichées en tête, pour que l'analyste sache ce que l'outil ne voit pas.
+
+\figplaceholder[0.3\textheight]{ecran-constats}{Onglet des constats triés par urgence}{fig:ecran-constats}
+
+\paragraph{Note de situation.} L'onglet de la note lance la génération : déclenchement des règles, recherche
+doctrinale, puis rédaction affichée au fur et à mesure (Figure~\ref{fig:ecran-note}). Les citations renvoient aux
+passages de doctrine dans une liste latérale, et les avertissements du contrôle automatique (chiffre absent du
+contexte, citation inconnue) s'affichent sous le texte. L'analyste modifie la note, en enregistre des versions et
+l'exporte en Markdown ou en Word, avec une carte de la situation.
+
+\figplaceholder[0.32\textheight]{ecran-note}{Note SAOIECL enregistrée : rubriques Situation et Anticipation}{fig:ecran-note}
+
+\paragraph{Questions et doctrine.} L'onglet des questions permet de cliquer sur la carte ou de dessiner un secteur
+avant de poser une question ; une étiquette rappelle la zone ciblée (Figure~\ref{fig:ecran-chat}). L'onglet doctrine
+présente les fiches-règles évaluées sur le feu, regroupées en « s'applique », « à vérifier » et « ne s'applique pas »,
+chacune avec sa citation et sa page.
+
+\figplaceholder[0.3\textheight]{ecran-chat}{Question ciblée sur une zone de la carte (auberge proche du front)}{fig:ecran-chat}
+\figplaceholder[0.3\textheight]{ecran-doctrine}{Onglet doctrine : fiches-règles évaluées sur le feu}{fig:ecran-doctrine}
+
+% ================================================================ 1 page
+\section{Tests et qualité du code}
+La qualité repose sur des tests automatisés écrits en même temps que le code. L'application compte 142 tests et la base
+doctrinale 40. Ils s'exécutent sans carte graphique, sans réseau et sans modèle de langage, grâce à des implémentations
+factices du modèle et du moteur de recherche. Chaque analyse est testée sur une géométrie dont le résultat se vérifie à
+la main : un feu circulaire à vitesse constante pour les temps d'arrivée, une école placée à une distance connue pour
+la fenêtre d'évacuation, une rotation de vent de 60° en deux heures pour la détection des bascules. Les règles de
+filtrage du corpus doctrinal sont couvertes par des tests de non-régression, ajoutés à chaque fois qu'une page utile
+avait été écartée à tort. L'analyse statique du code (ruff) est exécutée avant chaque validation.
+
+Chaque correction de défaut a suivi le même schéma : reproduire le défaut par un test qui échoue, corriger, puis
+vérifier que le test et toute la suite passent. C'est ainsi qu'a été corrigée la lecture de la météo des feux passés,
+décrite plus bas.
+
+% ================================================================ 1 page
+\section{Déploiement en conteneurs}
+Pour faciliter l'installation sur d'autres postes, l'application a été découpée en conteneurs Docker : l'interface
+(servie par nginx), le serveur applicatif, le service doctrinal, qui détient seul l'index et les modèles de recherche,
+et une base PostgreSQL pour les comptes utilisateurs, auxquels s'ajoute Ollama pour les modèles de langage, avec accès à
+la carte graphique (Figure~\ref{fig:docker}). La configuration propre à chaque déploiement (adresses des services,
+chemins vers le serveur de fichiers) passe par des variables d'environnement, de sorte qu'une même image fonctionne
+partout. La construction des images, l'inscription d'un utilisateur, l'affichage de l'incident de Ribaute à travers
+toute la chaîne et l'exécution d'Ollama sur la carte graphique ont été vérifiés. Un guide de travaux pratiques en
+français documente pas à pas cette conteneurisation.
+
+\figplaceholder[0.26\textheight]{docker}{Architecture de déploiement en conteneurs}{fig:docker}
+
+% ================================================================ 2,5 pages
+\section{Validation sur un feu réel : le feu de Ribaute}
+Le feu de Ribaute (Aude) est parti le 5 août 2025 à 16~h~16 et a été déclaré éteint le 28 août. Il a parcouru
+16\,000~hectares, dont 11\,133 brûlés, menacé dix-sept communes et entraîné un décès. La cellule anticipation a été
+activée à 18~h~30. Le retour d'expérience national, présenté en juin 2026 \cite{retex-ribaute}, fournit une vérité
+terrain détaillée. Il a été volontairement exclu de la base doctrinale, pour qu'il ne puisse pas fausser le test.
+
+L'assistant a été lancé sur les 235 contours d'une simulation de ce feu couvrant douze heures. La construction a produit
+4\,209 constats : 1\,066 franchissements de crête, 897 talwegs, 822 coupures de routes, 660 enjeux exposés, 361 zones à
+accès unique, 318 impasses, 73 dangers, 9 zones sans point d'eau et 3 événements météo.
+
+\subsection{Un défaut révélé : la date de départ}
+Le premier essai avait été réalisé sans heure de départ. L'outil avait alors pris l'heure du chargement, en octobre 2026,
+et toute la météo décrivait donc une journée d'automne : 44~\% d'humidité, 16,7~°C et une sécheresse jugée faible. Avec
+la vraie date, la météo devient celle d'un jour de risque extrême : 21~\% d'humidité, 32,6~°C, un vent de 30~km/h avec
+des rafales à 61~km/h, et quatorze jours sans pluie significative.
+
+Ce test a mis en évidence deux défauts. D'abord, la météo horaire était toujours demandée au service de prévision, qui
+ne couvre pas les dates passées : la série horaire revenait vide et l'analyse du relief échouait. La correction consiste
+à interroger l'archive Open-Meteo dès que la fenêtre du feu est terminée depuis plus de cinq jours ; un test la couvre.
+Ensuite, l'avertissement « heure de départ par défaut » restait enregistré dans le rapport de validation sans jamais
+apparaître dans la note. C'est le risque le plus important identifié : une entrée fausse et silencieuse change toutes les
+conclusions météorologiques sans que l'analyste en soit averti.
+
+Avec la vraie date, le nombre de fiches doctrinales qui s'appliquent passe de 2 à 5 : humidité inférieure à 30~\%
+(éclosion et propagation fortement aggravées), température supérieure à 30~°C (contrainte physiologique pour les
+personnels), période de moisson, limite de vent pour les avions bombardiers d'eau, et humidité nocturne. Les fiches qui
+ne devaient pas s'appliquer, comme celle de l'embrasement généralisé éclair (température de 35~°C non atteinte), restent
+correctement écartées.
+
+\subsection{Comparaison avec la réalité}
+Le Tableau~\ref{tab:ribaute} compare la situation calculée au retour d'expérience.
+
+\begin{table}[H]\centering\small
+\caption{Feu de Ribaute : situation calculée et retour d'expérience}\label{tab:ribaute}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}XX@{}}
+\toprule
+Indicateur & Assistant & Retour d'expérience \\
+\midrule
+Surface & 19\,954~ha en 12~h (simulation) & 16\,000~ha parcourus en 3~jours \\
+Vitesse de la tête & 0,3 à 4,5~km/h & 3,2 à 8,2~km/h \\
+Bâtiments à moins de 50~m du front & 3\,363 (borne haute) & 1\,132 \\
+Campings & Non traités (absents des données) & 3 campings protégés \\
+Intensité du front & Non calculée & 2 à 9,5 fois le seuil de 10\,000~kW/m \\
+Conditions météo & Humidité 21~\%, 32,6~°C, sécheresse extrême & Conformes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les écarts de surface et de vitesse viennent de la simulation fournie, et non de l'assistant : elle surestime l'étendue
+d'environ 25~\% en comprimant le temps, avec une tête plus lente que la réalité et une croissance portée par les flancs.
+Elle reste plausible comme scénario défavorable. Le nombre de bâtiments, environ trois fois supérieur à la réalité,
+découle de ce périmètre plus large et du fait que douze villages ont été défendus : il constitue une borne haute
+utilisable. Les campings et l'intensité du front sont de vraies lacunes de l'outil.
+
+\subsection{La doctrine face au feu réel}
+Quatorze questions que la cellule aurait pu poser ce jour-là ont été soumises à la base doctrinale. Pour sept d'entre
+elles, la doctrine utile a été retrouvée : par exemple, une intensité supérieure à 10\,000~kW/m n'est pas maîtrisable
+depuis le sol, ou, pour les campings, le confinement est la règle et l'évacuation l'exception. Quatre réponses sont
+partielles, comme le moment d'activer une cellule anticipation, dont seule la composition est décrite. Trois sujets
+manquent dans le corpus : les distances de sécurité face au rayonnement, les transmissions lorsque les réseaux tombent,
+et la stratégie dans un massif escarpé pauvre en pistes. Le côté doctrinal tient donc : onze questions sur quatorze
+trouvent une doctrine pertinente. Les points faibles se situent en amont, dans les données d'entrée et dans des
+grandeurs qui ne sont pas encore calculées.
+
+% ================================================================ 1 page
+\section{Limites identifiées et évaluation des consignes du modèle}
+Trois limites restent ouvertes. La première concerne la mise en forme de la situation pour le modèle de langage : le
+texte est coupé à environ 7\,600~caractères. Sur le feu de Ribaute, avec 4\,209 constats, le modèle ne voit qu'une
+cinquantaine de constats presque identiques (des quartiers habités atteints dès le début), et ni la logistique
+hydraulique, ni les lacunes de données. La seconde est l'absence de température fixée pour le modèle : deux générations
+successives de la même note peuvent différer. La troisième concerne les grandeurs non calculées : intensité du front,
+distance de sécurité et sécheresse comme constat à part entière.
+
+Avant de modifier les consignes du modèle, une méthode d'évaluation a été construite pour mesurer l'effet de chaque
+changement. Les entrées sont figées une fois pour toutes (texte de la situation et passages de doctrine), afin que seule
+la consigne varie entre deux essais, et le modèle est exécuté avec une température nulle. Le jeu de test comprend quatre
+situations pour la note et 31 questions pour le chat, réparties par type : réponse présente dans la situation, lacune de
+données, question sans réponse, piège de calcul (convertir une vitesse, additionner des bâtiments), demande d'ordre,
+question doctrinale et question de suivi. Chaque réponse est contrôlée par le code : chiffres absents du contexte,
+citations inventées, refus attendu ou injustifié, formulations d'ordres, rubriques présentes et ordonnées, tri des
+échéances. Deux versions des consignes se comparent cas par cas, et non sur une simple moyenne. La mesure de référence
+sur les consignes actuelles reste à exécuter, de préférence après la correction de la mise en forme de la situation.
+
+\section*{Conclusion}
+L'application réalisée couvre la chaîne complète, du dépôt des contours à la note exportée, et le test sur le feu de
+Ribaute montre que la partie doctrinale répond à des questions réelles. Il montre aussi que la principale fragilité ne
+vient pas du modèle de langage, mais des données qui lui sont transmises : c'est sur elles que portent les prochaines
+améliorations.

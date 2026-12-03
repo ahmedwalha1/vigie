@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { AlertOctagon, AlertTriangle, Droplet, Home, Info, Landmark, Mountain, Route, Signpost, Split, TriangleAlert, Trees, Wind, Zap } from 'lucide-react'
+import { Droplet, Home, Info, Landmark, Mountain, Route, Signpost, Split, Trees, Wind, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { Finding, Severity } from '../../api/types'
 import { SEVERITY_LABEL, fmtEta } from '../../lib/format'
@@ -11,7 +11,6 @@ interface Props {
   onSelect: (f: Finding) => void
 }
 
-const ICON = { critical: AlertOctagon, high: TriangleAlert, medium: AlertTriangle, low: Info } as const
 /** What each finding is about, shown as an icon + a plain-language label. */
 function subject(f: Finding): { Icon: LucideIcon; label: string } {
   if (f.id.startsWith('exp:wui')) return { Icon: Home, label: 'Habitations' }
@@ -57,7 +56,7 @@ export function FindingsTab({ findings, selected, onSelect }: Props) {
       <div className="summary" role="group" aria-label="Filtrer par gravité">
         {ORDER.map((s) => (
           <button key={s} className="chip" aria-pressed={filter === s} onClick={() => setFilter(filter === s ? null : s)}>
-            {SEVERITY_LABEL[s]} · {counts[s]}
+            <span className={`dot ${s}`} aria-hidden /> {SEVERITY_LABEL[s]} · {counts[s]}
           </button>
         ))}
       </div>
@@ -65,38 +64,27 @@ export function FindingsTab({ findings, selected, onSelect }: Props) {
         <div className="empty">Aucun constat.</div>
       ) : (
         shown.map((f) => {
-          const Icon = ICON[f.severity]
           const { Icon: SubjectIcon, label } = subject(f)
           return (
-            <button key={f.id} className={`finding ${f.severity}`} aria-current={selected?.id === f.id} onClick={() => onSelect(f)}>
-              <div className="row">
-                <span className="subject-icon" aria-hidden>
-                  <SubjectIcon size={18} />
-                </span>
-                <span className="subject-label">{label}</span>
-                <span className={`sev ${f.severity}`}>
-                  <Icon size={13} /> {SEVERITY_LABEL[f.severity]}
-                </span>
-                <span className="mono" style={{ color: 'var(--accent)', fontWeight: 700 }}>
-                  {fmtEta(f.eta_min)}
-                </span>
-              </div>
-              <div className="title">{f.title}</div>
-              {f.evac_window_min !== null && (
-                <div className="muted" style={{ fontSize: 12 }}>
-                  Fenêtre d'évacuation : {Math.round(f.evac_window_min)} min
-                  {f.evac_window_min <= 0 ? ' (dépassée)' : ''}
-                </div>
-              )}
-              {f.doctrine.length > 0 && (
-                <div style={{ display: 'flex', gap: 4, marginTop: 6, flexWrap: 'wrap' }}>
+            <button key={f.id} className="finding" aria-current={selected?.id === f.id} onClick={() => onSelect(f)}>
+              <span className={`dot ${f.severity}`} title={SEVERITY_LABEL[f.severity]} aria-label={SEVERITY_LABEL[f.severity]} />
+              <span className="finding-main">
+                <span className="finding-title">{f.title}</span>
+                <span className="finding-meta">
+                  <SubjectIcon size={13} aria-hidden /> {label}
+                  {f.evac_window_min !== null && (
+                    <span className={f.evac_window_min <= 0 ? 'late' : undefined}>
+                      · évacuation {f.evac_window_min <= 0 ? `dépassée (${Math.round(f.evac_window_min)} min)` : `${Math.round(f.evac_window_min)} min`}
+                    </span>
+                  )}
                   {f.doctrine.map((c) => (
                     <span key={c} className="cite">
                       {c}
                     </span>
                   ))}
-                </div>
-              )}
+                </span>
+              </span>
+              <span className="mono finding-eta">{fmtEta(f.eta_min)}</span>
             </button>
           )
         })

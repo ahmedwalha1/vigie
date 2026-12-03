@@ -3,22 +3,27 @@
 from __future__ import annotations
 
 import json
+import logging
 import shutil
 import tempfile
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, Form, Query, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, Form, Query, UploadFile
 from shapely.geometry import Point, shape
 
 from cell.analyses.routes import compute_candidate_route
 from cell.api.dependencies import IncidentId, app_state, load_situation
+from cell.auth import require_user
 from cell.errors import api_error
+from cell.incident.departement import detect_departement
 from cell.incident.toa import ToAGrid
 from cell.incident.validate import ValidatedIncident, ValidationItem, validate_incident
+from cell.layers.cache import build_dept_cache, missing_steps
 from cell.layers.roadgraph import load_road_network
-from cell.situation.builder import build_situation
+from cell.situation.builder import StatusTracker, build_situation
 from cell.situation.model import Finding
 from cell.situation.render import render_for_llm
 
@@ -72,6 +77,12 @@ def _validate_upload(
         report.warnings = [w for w in report.warnings if w.code != "t0_defaulted"]
         report.errors.append(ValidationItem(code="t0_missing", message="Date et heure t0 obligatoires : elles déterminent la météo utilisée."))
         report.is_valid = False
+    report = validated.report
+    if not validated.gdf_cumulative.empty:  # independent of t0, so the form shows it as soon as the file is chosen
+        report.departement = detect_departement(validated.gdf_cumulative.to_crs("EPSG:2154"))
+        if report.departement is None:
+            report.errors.append(ValidationItem(code="departement_unknown", message="Département introuvable : les polygones sont hors de France métropolitaine, ou le fichier des départements (paths.departements) est absent."))
+            report.is_valid = False
     return validated
 
 
@@ -93,7 +104,20 @@ async def validate_incident_file(
 
 
 def _run_build_job(incident_id: str, force: bool = False) -> None:
-    """Synchronous worker function to run the full SituationBuilder pipeline."""
+    """Prepare the département's data on first use (minutes: DEM, fuel, OSM, roads, WUI), then build the situation."""
+    dept = str(app_state.store.get(incident_id).departement)
+    if missing_steps(dept, app_state.store.root / "cache"):
+        # ponytail: no lock, two first fires in one new département build its cache twice; add a per-département lock if that happens
+        tracker = StatusTracker(app_state.store.get_incident_dir(incident_id))
+        tracker.start_step("dept_cache")
+        t = time.perf_counter()
+        try:
+            build_dept_cache(dept, log=logging.getLogger(__name__).info)
+            msg = f"Données du département {dept} préparées"
+        except Exception as e:  # NAS or OSM source unreachable: the build goes on and reports the gap
+            logging.getLogger(__name__).exception("département %s cache failed", dept)
+            msg = f"Préparation des données du département {dept} échouée : {e}"
+        tracker.complete_step("dept_cache", time.perf_counter() - t, msg)
     build_situation(incident_id=incident_id, data_dir=app_state.store.root, force=force)
 
 
@@ -101,15 +125,15 @@ def _run_build_job(incident_id: str, force: bool = False) -> None:
 async def create_incident(
     background_tasks: BackgroundTasks,
     name: str = Form(...),
-    departement: str = Form(...),
     file: UploadFile = ...,
     t0: str | None = Form(None),
     step_minutes: float | None = Form(None),
     duration_min: float | None = Form(None),
     ignition_lon: float | None = Form(None),
     ignition_lat: float | None = Form(None),
+    user: str = Depends(require_user),
 ) -> dict[str, Any]:
-    """Create incident, store raw file, validate, and start background build (05 §6)."""
+    """Create incident, store raw file, validate, and start background build (05 §6); records who created it."""
     tmp_path = await _save_upload(file)
     try:
         validated = _validate_upload(tmp_path, t0, step_minutes, duration_min, ignition_lon, ignition_lat)
@@ -121,7 +145,7 @@ async def create_incident(
         tmp_path.unlink(missing_ok=True)
         raise
 
-    inc = app_state.store.create(name=name, departement=departement, validated=validated)
+    inc = app_state.store.create(name=name, departement=validated.report.departement or "", validated=validated, created_by=user)
 
     source_dir = app_state.store.get_incident_dir(inc.id) / "source"
     source_dir.mkdir(parents=True, exist_ok=True)

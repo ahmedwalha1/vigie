@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { fmtClock, fmtElapsed } from '../../lib/format'
+import { HOUR_STOPS } from './layers'
 
 interface Props {
   durationMin: number
@@ -32,6 +33,8 @@ export function TimeSlider({ durationMin, value, t0, onChange }: Props) {
 
   const hours = Math.max(1, Math.round(durationMin / 60))
   const clock = fmtClock(t0, value)
+  // the track shows the fire's hour colours over the slider's range: it is the legend of the fronts
+  const ramp = `linear-gradient(90deg, ${HOUR_STOPS.map(([h, c]) => `${c} ${((100 * h * 60) / durationMin).toFixed(1)}%`).join(', ')})`
   return (
     <div className="map-card slider-bar">
       <button
@@ -44,7 +47,7 @@ export function TimeSlider({ durationMin, value, t0, onChange }: Props) {
       >
         {playing ? <Pause size={18} /> : <Play size={18} />}
       </button>
-      <div className="slider-track">
+      <div className="slider-track" style={{ '--ramp': ramp } as CSSProperties} title="Les couleurs de la barre sont celles des fronts sur la carte">
         <input
           type="range"
           min={0}

@@ -183,8 +183,6 @@ def render_situation_map(inc_dir: Path, cache_root: Path, wind: tuple[float, flo
 
     for f in layers["roads"]["features"]:
         p = f["properties"]
-        if p.get("fclass") not in export.MAJOR_ROADS:
-            continue
         cut = p.get("eta_min") is not None
         for ln in _lines(f["geometry"]):
             xy = _to_merc(ln)

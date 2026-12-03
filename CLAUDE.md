@@ -18,6 +18,7 @@ LLM: provider interface, default Ollama (`gemma4:e4b`). Weather: Open-Meteo (cac
 - Test: `pytest` (no GPU/network/Ollama needed) ; lint: `ruff check .`
 - Cache: `python -m cell.cli build-cache --dept 11`
 - Run: `ollama serve` ; `cd frontend && npm run build` ; `python -m uvicorn cell.api.app:app --host 127.0.0.1 --port 8001` (serves API + UI on :8001) ; UI dev: `cd frontend && npm run dev`
+- Docker: `docker compose up -d --build` (one container, API + UI on 127.0.0.1:8001, restarts with Docker Desktop; uses the host's Ollama; mounts `data/`, `D:/osm`, the département shapefile)
 - Type-check UI: `cd frontend && npm run build`
 
 ## Conventions

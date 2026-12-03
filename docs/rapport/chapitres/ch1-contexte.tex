@@ -1,0 +1,165 @@
+% Chapitre 1 — Contexte général — budget : 7 pages
+\chapter{Contexte général}
+
+\section*{Introduction}
+Ce chapitre présente le contexte général du stage. Il débute par une présentation de l'organisme d'accueil et de son
+environnement d'activité, puis introduit le cadre opérationnel du projet : la planification de la lutte contre les feux
+de forêts. La problématique et les objectifs sont ensuite définis à partir d'une étude de l'existant. Enfin, la solution
+proposée et la méthodologie de travail sont présentées.
+
+% ================================================================ 1,5 page
+\section{Organisme d'accueil}
+\entreprise{} \cite{climateinnov} est une société à responsabilité limitée (SARL), fondée en 2024, spécialisée dans
+le développement de solutions logicielles intelligentes dédiées à l'analyse des risques environnementaux et à l'aide à
+la décision pour les acteurs de la sécurité civile.
+
+\figplaceholder[0.12\textheight]{logo-climate-innov}{Logo de \entreprise}{fig:logo}
+
+Grâce à des technologies avancées basées sur le Cloud, \entreprise{} propose des outils permettant d'évaluer, de
+prévoir et de gérer efficacement les catastrophes naturelles, notamment les feux de forêts. Son expertise repose sur
+l'exploitation de données hétérogènes, leur traitement et l'intégration d'algorithmes de modélisation et de prédiction.
+
+\subsection{Domaines d'activité}
+Les principaux domaines d'activité de \entreprise{} sont les suivants :
+\begin{itemize}
+  \item le développement de plateformes logicielles en mode \textit{Software as a Service} (SaaS), natives du cloud,
+        pour la gestion des risques environnementaux ;
+  \item la fusion et l'analyse de données météorologiques, environnementales et géospatiales ;
+  \item les systèmes d'aide à la décision pour la sécurité civile, axés sur la prévention et la lutte contre les
+        incendies de forêt ;
+  \item l'intégration d'outils de modélisation prédictive et de planification de la réponse aux crises ;
+  \item l'amélioration de la connaissance de la situation et de l'efficacité opérationnelle grâce à des applications
+        intelligentes fondées sur les données ;
+  \item l'expansion stratégique sur les marchés financiers, afin de créer un nouveau vecteur de croissance pour
+        l'entreprise dans ce secteur.
+\end{itemize}
+
+\subsection{Produits de l'organisation}
+Le catalogue de produits de \entreprise{} comprend :
+\begin{itemize}
+  \item \textbf{SecuFire Action} : un outil professionnel d'aide à la décision pour les autorités publiques et les
+        services d'urgence, qui simule la propagation du feu en quelques minutes grâce à des modèles physiques avancés et
+        des données de terrain ;
+  \item \textbf{Flood Action} : une plateforme de résilience numérique, dont le lancement est prévu en janvier 2027, qui
+        utilise l'intelligence artificielle et la modélisation hydrologique pour fournir aux collectivités et aux
+        entreprises des cartes de crues, des alertes précoces et des simulations d'impact ;
+  \item \textbf{Ensemble pour la Forêt} : un site public gratuit, réalisé par \entreprise{} et l'EDHEC Climate
+        Institute \cite{edhec}, qui fournit des alertes précises sur les risques liés aux espaces naturels sur toute la
+        France métropolitaine, jusqu'à une résolution de 3 kilomètres.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\imagebox{0.3\textwidth}{0.09\textheight}{logo-secufire-action}\hfill
+\imagebox{0.3\textwidth}{0.09\textheight}{logo-flood-action}\hfill
+\imagebox{0.3\textwidth}{0.09\textheight}{logo-ensemble-pour-la-foret}
+\caption{Logos des produits SecuFire Action, Flood Action et Ensemble pour la Forêt}\label{fig:logos-produits}
+\end{figure}
+
+% ================================================================ 1,5 page
+\section{Cadre général du projet}
+Sur un feu de forêts de grande ampleur, la conduite des opérations est confiée au commandant des opérations de secours
+(COS). Il s'appuie sur un poste de commandement (PC de site) organisé en cellules fonctionnelles : renseignements,
+moyens, logistique, transmissions et anticipation \cite{gdo-fdf}. La cellule anticipation, ou cellule de planification,
+ne dirige pas la lutte : elle travaille quelques heures en avance sur le front pour identifier les enjeux qui seront
+menacés, les échéances critiques et les options possibles, et elle en rend compte au COS sous la forme d'une note
+structurée. La doctrine française organise ce raisonnement selon la grille SAOIECL : Situation, Anticipation, Objectifs,
+Idée de manœuvre, Exécution, Commandement, Logistique.
+
+Les simulateurs de propagation, comme SecuFire Action, produisent l'information de base dont cette cellule a besoin :
+une série de contours du feu dans le temps. Le fichier de test réel utilisé pendant le stage, issu d'une simulation du
+feu de Ribaute, contient 235 contours successifs couvrant douze heures. Mais un contour n'est pas une décision. Il reste
+à en déduire quelles habitations, quels établissements recevant du public, quelles routes et quels points d'eau seront
+atteints, à quel moment, si une évacuation est encore possible, et ce que dit la doctrine dans chacun de ces cas.
+L'assistant développé pendant le stage s'insère précisément entre la simulation et la cellule de planification
+(Figure~\ref{fig:chaine}).
+
+\figplaceholder[0.22\textheight]{chaine-commandement}{Place de l'assistant entre la simulation de propagation, la cellule de planification et le COS}{fig:chaine}
+
+% ================================================================ 1 page
+\section{Problématique}
+Une cellule de planification reçoit une série de contours simulés du feu, mais doit déterminer à la main ce qu'ils
+signifient. Ce travail repose aujourd'hui sur des manipulations dans un système d'information géographique, des appels
+téléphoniques et l'expérience des officiers : il est lent, peu homogène d'une cellule à l'autre et difficile à tracer
+après coup.
+
+Un assistant conversationnel générique ne résout pas ce problème. Interrogé sur la doctrine sans connaître le feu, il
+donne des réponses de manuel, qui valent pour tous les feux et donc pour aucun en particulier. Laissé libre de calculer,
+un modèle de langage peut produire des chiffres plausibles mais faux (un délai, une distance, une surface), ce qui est
+inacceptable dans un contexte où une erreur de quelques minutes sur une fenêtre d'évacuation engage des vies. Enfin, les
+données d'un incident en cours sont sensibles et les postes de commandement ne disposent pas toujours d'une connexion
+fiable : l'outil doit fonctionner sur un poste local, sans envoyer l'incident à un service externe.
+
+La question directrice du stage est donc la suivante : \textbf{comment fournir à la cellule de planification une
+situation chiffrée, sourcée et reliée à la doctrine, rédigée en langage opérationnel, sans jamais laisser le modèle de
+langage produire un chiffre, et en restant entièrement sur le poste de l'analyste ?}
+
+% ================================================================ 1 page
+\section{Étude de l'existant}
+Plusieurs approches répondent en partie à ce besoin. Le Tableau~\ref{tab:existant} les compare.
+
+\begin{table}[H]\centering\small
+\caption{Comparaison des approches existantes}\label{tab:existant}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}XX@{}}
+\toprule
+Approche & Apport & Limite \\
+\midrule
+Travail SIG manuel & Maîtrise complète par l'analyste & Lent, non reproductible, dépend de la personne \\
+Simulateur de propagation (SecuFire Action) & Contours du feu dans le temps, en quelques minutes & Ne qualifie pas les enjeux, les délais d'évacuation ni la doctrine applicable \\
+Moteur RAG doctrinal (prototype interne antérieur) & Réponses citées sur la doctrine & Ignore le feu réel ; dépend d'un service lourd ; réponses non vérifiées \\
+Assistant LLM généraliste & Rédaction fluide en français & Chiffres non vérifiables, pas de sources, données envoyées hors du poste \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Aucune de ces approches ne relie le feu simulé à la doctrine. Le prototype interne antérieur, un moteur de génération
+augmentée par recherche (RAG) \cite{lewis2020rag} sur la doctrine, constituait le point de départ le plus proche : il
+répondait à des questions doctrinales en citant des passages, mais sans rien savoir de l'incident. Sa qualité de
+recherche n'avait pas été mesurée, son corpus ne couvrait qu'une partie de la doctrine utile, et son intégration
+imposait de faire tourner un service séparé qui monopolisait sa base vectorielle.
+
+% ================================================================ 1 page
+\section{Solution proposée et objectifs}
+La solution proposée est un assistant local en deux parties. La première est un moteur de calcul déterministe : à partir
+des contours simulés, des données géographiques du département et de la météo, il construit un \og objet situation \fg{}
+qui regroupe tous les constats opérationnels, chacun avec sa sévérité, son échéance en minutes depuis le départ du feu,
+sa géométrie et la qualité de la donnée qui le fonde. La seconde est une couche de langage : des règles transforment les
+constats en requêtes doctrinales, une base de connaissances locale retrouve les passages de doctrine correspondants, et
+un modèle de langage rédige une note SAOIECL et répond aux questions en citant ces passages.
+
+Les objectifs du stage, repris du cahier des charges rédigé au début du projet, sont les suivants :
+\begin{enumerate}
+  \item calculer tous les chiffres (délais, distances, pentes, fenêtres d'évacuation) dans le code, jamais dans le
+        modèle de langage ;
+  \item produire une représentation compacte et hiérarchisée de la situation, qui rende les réponses du modèle
+        spécifiques au feu ;
+  \item retrouver automatiquement la doctrine à partir des constats et la citer systématiquement ;
+  \item produire une note SAOIECL et des réponses en français, présentées comme une aide à la décision et non comme des
+        ordres ;
+  \item fonctionner par département, sans limites géographiques codées en dur, et entièrement sur le poste de
+        l'analyste.
+\end{enumerate}
+
+% ================================================================ 1 page
+\section{Méthodologie de travail}
+Le projet a suivi une démarche « documentation d'abord ». Avant la première ligne de code, sept documents de cadrage ont
+été rédigés : la fiche produit (besoin, utilisateurs, objectifs, indicateurs de réussite), les exigences fonctionnelles
+et non fonctionnelles, les parcours utilisateur, la charte graphique, le schéma des données, le plan d'implémentation et
+l'inventaire des données d'entrée réelles. Les hypothèses de travail y sont listées une à une (A-1 à A-21), pour pouvoir
+être revues avec l'entreprise.
+
+Le plan d'implémentation découpe le travail en 39 tâches (T-1 à T-39), exécutées dans l'ordre. Chaque tâche définit son
+critère de vérification, en général un test automatisé : une tâche n'est terminée que lorsque son test passe. Tout écart
+au plan est consigné dans un journal des décisions, avec sa date et sa justification. Cette discipline a été conservée
+pour la base de connaissances doctrinale, construite dans la seconde moitié du stage : chaque choix de modèle ou de
+paramètre a été accompagné d'une mesure avant et après.
+
+Le stage s'est déroulé en quatre phases (Figure~\ref{fig:gantt}) : cadrage et inspection des données ; construction du
+moteur de situation et de l'application ; construction et évaluation de la base doctrinale ; intégration, test sur le
+feu de Ribaute et préparation du déploiement en conteneurs.
+
+\figplaceholder[0.2\textheight]{gantt}{Diagramme de Gantt du stage}{fig:gantt}
+
+\section*{Conclusion}
+Ce chapitre a présenté \entreprise{}, le rôle de la cellule de planification sur un grand feu, et le manque qui motive le
+projet : rien ne relie aujourd'hui la simulation de propagation à la doctrine, de façon chiffrée et vérifiable. Le
+chapitre suivant précise les besoins auxquels l'assistant doit répondre.

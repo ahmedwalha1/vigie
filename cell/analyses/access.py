@@ -19,6 +19,7 @@ from cell.situation.model import (
     Finding,
     GeometryRef,
     determine_severity,
+    plural,
     when_fr,
 )
 
@@ -47,6 +48,8 @@ def analyze_access(
         candidate_roads = edges_2154[edges_2154.intersects(burned_box)]
         # footpaths, steps and rough tracks are not routes for fire trucks
         candidate_roads = candidate_roads[candidate_roads["fclass"].isin(cfg.thresholds.truck_roads.fclasses)]
+        # cut times are kept for every truck road (dead ends and single access use them); only major roads become findings
+        reported = set(cfg.thresholds.truck_roads.reported_fclasses)
 
         for _, road in candidate_roads.iterrows():
             geom = road.geometry
@@ -62,12 +65,15 @@ def analyze_access(
             if edge_id is not None:
                 cut_times_by_edge[int(edge_id)] = cut_time_min
 
+            fclass = str(road.get("fclass") or "unclassified")
+            if fclass not in reported:
+                continue
+
             sev = determine_severity(
                 eta_min=cut_time_min,
                 thresholds=sev_cfg,
             )
 
-            fclass = str(road.get("fclass") or "unclassified")
             road_name = str(road.get("name") or road.get("ref") or "")
             label = ROAD_CLASS_FR.get(fclass, "Route")
             title = f"{label}{f' {road_name}' if road_name else ''} coupée {when_fr(cut_time_min)}"
@@ -128,8 +134,8 @@ def analyze_access(
             if bldgs > 0 and sev in ("medium", "low"):
                 sev = "high"
 
-            de_name = str(de.get("name") or "Impasse sans nom")
-            title = f"Impasse {de_name} atteinte à T+{int(cut_time)}min ({bldgs} bâtiments piégés)"
+            de_name = str(de.get("name") or "sans nom")  # OSM names often already start with "Impasse"
+            title = f"Cul-de-sac {de_name} atteint {when_fr(cut_time)} ({plural(bldgs, 'bâtiment piégé', 'bâtiments piégés')})"
 
             lon, lat = TO_4326.transform(geom.x, geom.y)
 
@@ -182,10 +188,7 @@ def analyze_access(
                 sev = "critical" if cut_time <= sev_cfg.critical_eta_min else "high"
 
             bridge_name = str(saz.get("bridge_name") or "Pont / Goulet d'étranglement")
-            title = (
-                f"Zone d'accès unique ({bridge_name}) isolée à T+{int(cut_time)}min "
-                f"({bldgs} bâtiments)"
-            )
+            title = f"Zone d'accès unique ({bridge_name}) isolée {when_fr(cut_time)} ({plural(bldgs, 'bâtiment', 'bâtiments')})"
 
             pt_repr = saz.geometry.representative_point() if saz.geometry else None
             lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y) if pt_repr else (0.0, 0.0)

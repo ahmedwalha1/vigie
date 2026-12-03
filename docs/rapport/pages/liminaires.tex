@@ -1,0 +1,103 @@
+% Pages liminaires (non comptées dans le corps, environ 8 pages) :
+% garde, confidentialité, dédicaces, remerciements, table des matières, listes, abréviations.
+
+% ---------------------------------------------------------------- page de garde
+\begin{titlepage}
+\centering
+{\large République tunisienne\\ Ministère de l'Enseignement Supérieur et de la Recherche Scientifique\par}
+\vspace{0.6cm}
+{\large\bfseries \ecole\par}
+\vspace{0.4cm}
+\imagebox{0.35\textwidth}{2.2cm}{logo-ecole}\hfill\imagebox{0.35\textwidth}{2.2cm}{logo-climate-innov}\par
+\vspace{1.2cm}
+{\Large\bfseries RAPPORT DE STAGE DE FIN D'ANNÉE\par}
+\vspace{0.4cm}
+{\large \diplome{} -- \niveau\par}
+\vspace{1.2cm}
+\rule{\textwidth}{0.8pt}\par\vspace{0.3cm}
+{\LARGE\bfseries \titrerapport\par}
+\vspace{0.3cm}\rule{\textwidth}{0.8pt}\par
+\vspace{1.2cm}
+{\large Effectué à : \textbf{\entreprise}\par}
+\vspace{0.3cm}
+{\large Période : \periode\par}
+\vspace{1cm}
+{\large Préparé par : \textbf{\auteur}\par}
+\vspace{1cm}
+\begin{tabular}{ll}
+Encadrant académique : & \encadrantacademique \\
+Encadrant industriel : & \encadrantindustriel \\
+\end{tabular}
+\vfill
+{\large Année universitaire \annee\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------- confidentialité
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+{\Large\bfseries CONFIDENTIEL\\[0.3cm] INTERDICTION DE DIFFUSION\par}
+\vspace{0.8cm}
+Les données, codes et informations contenus dans ce rapport sont protégés et ne peuvent être utilisés,
+copiés ou communiqués sans l'accord préalable et écrit de \entreprise{} SARL.\par
+\vspace{0.4cm}
+Ce document est strictement confidentiel et destiné uniquement aux personnes autorisées.
+\end{center}
+\vspace*{\fill}
+\clearpage
+
+% ---------------------------------------------------------------- dédicaces (facultatif, 1 page)
+\chapter*{Dédicaces}
+\begin{flushright}\itshape
+À mes chers parents,\\
+pour leur amour, leur soutien et leurs sacrifices tout au long de mon parcours.\\[0.6cm]
+À ma famille et à mes amis,\\
+pour leur présence et leurs encouragements.\\[0.6cm]
+Je dédie ce travail.\\[0.4cm]
+\auteur
+\end{flushright}
+
+% ---------------------------------------------------------------- remerciements (1 page)
+\chapter*{Remerciements}
+Je tiens à exprimer ma profonde gratitude à toutes les personnes qui ont contribué au bon déroulement de ce stage.
+
+Je remercie en premier lieu mon encadrant académique, \encadrantacademique{}, pour son suivi, ses conseils et sa
+disponibilité tout au long de ce travail.
+
+J'adresse mes remerciements à l'ensemble de l'équipe de \entreprise{}, et en particulier à mon encadrant industriel,
+\encadrantindustriel{}, pour sa confiance, pour la qualité de son accompagnement et pour le temps
+consacré à me transmettre la connaissance du terrain et de la doctrine opérationnelle.
+
+J'exprime également ma reconnaissance aux membres du jury, qui me font l'honneur d'évaluer ce travail.
+
+Enfin, je remercie l'ensemble des enseignants et du personnel administratif de \ecole{} pour la qualité de la formation
+dispensée tout au long de mes années d'études.
+
+% ---------------------------------------------------------------- tables
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ---------------------------------------------------------------- abréviations (1 page)
+\chapter*{Liste des abréviations}
+\addcontentsline{toc}{chapter}{Liste des abréviations}
+\begin{longtable}{@{}lp{0.8\textwidth}@{}}
+API & Application Programming Interface \\
+BM25 & Best Matching 25 (classement lexical) \\
+COS & Commandant des Opérations de Secours \\
+CRS & Coordinate Reference System (système de coordonnées) \\
+DFCI & Défense des Forêts Contre l'Incendie \\
+ERP & Établissement Recevant du Public \\
+ETA & Estimated Time of Arrival (délai d'arrivée du front) \\
+GDO & Guide de Doctrine Opérationnelle \\
+GPU & Graphics Processing Unit \\
+LLM & Large Language Model (grand modèle de langage) \\
+OSM & OpenStreetMap \\
+PC & Poste de Commandement \\
+RAG & Retrieval-Augmented Generation \\
+RETEX & Retour d'expérience \\
+RRF & Reciprocal Rank Fusion \\
+SAOIECL & Situation, Anticipation, Objectifs, Idée de manœuvre, Exécution, Commandement, Logistique \\
+SaaS & Software as a Service \\
+SDIS & Service Départemental d'Incendie et de Secours \\
+\end{longtable}

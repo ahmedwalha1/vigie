@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Check, Eye, EyeOff, KeyRound, UserPlus } from 'lucide-react'
 import { UNAUTH_EVENT, auth } from '../../api/client'
+import { Landing } from './Landing'
 
 interface Props {
   children: (user: string, onLogout: () => void) => ReactNode
@@ -26,8 +27,13 @@ export function AuthGate({ children }: Props) {
     void auth.logout().finally(() => setUser(null))
   }, [])
 
-  if (checking) return <div className="auth-screen" aria-busy="true" />
-  if (!user) return <LoginScreen onSignedIn={setUser} />
+  if (checking) return <div className="lp" aria-busy="true" />
+  if (!user)
+    return (
+      <Landing>
+        <LoginCard onSignedIn={setUser} />
+      </Landing>
+    )
   return <>{children(user, logout)}</>
 }
 
@@ -56,7 +62,7 @@ function Rule({ ok, children }: { ok: boolean; children: string }) {
 
 const USERNAME_OK = /^[a-z0-9][a-z0-9._@+-]{2,63}$/
 
-function LoginScreen({ onSignedIn }: { onSignedIn: (u: string) => void }) {
+function LoginCard({ onSignedIn }: { onSignedIn: (u: string) => void }) {
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -98,15 +104,8 @@ function LoginScreen({ onSignedIn }: { onSignedIn: (u: string) => void }) {
   }
 
   return (
-    <main className="auth-screen">
-      <form className="auth-card" onSubmit={submit} noValidate>
-        <div className="auth-logos">
-          <img src="/brand/edhec-white.png" alt="EDHEC Business School" />
-          <span className="brand-sep" />
-          <img src="/brand/climateinnov-white.png" alt="Climate Innov" />
-        </div>
-        <h1>Vigie</h1>
-        <p className="auth-sub">Feux de forêt · aide à la décision</p>
+    <main>
+      <form className="auth-card" onSubmit={submit} noValidate aria-label="Connexion">
         <div className="auth-tabs" role="tablist">
           <button type="button" role="tab" aria-selected={mode === 'login'} onClick={() => { setMode('login'); setError('') }}>
             <KeyRound size={15} /> Connexion
@@ -117,7 +116,7 @@ function LoginScreen({ onSignedIn }: { onSignedIn: (u: string) => void }) {
         </div>
         <div className="auth-field">
           <label htmlFor="auth-user">{mode === 'login' ? 'Identifiant' : 'Choisissez un identifiant'}</label>
-          <input id="auth-user" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" spellCheck={false} autoFocus />
+          <input id="auth-user" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" spellCheck={false} />
           {mode === 'register' && <small>3 caractères minimum, sans espace ni accent. Votre adresse e-mail convient.</small>}
         </div>
         <PasswordField id="auth-pass" label={mode === 'login' ? 'Mot de passe' : 'Choisissez un mot de passe'} value={password} onChange={setPassword} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />

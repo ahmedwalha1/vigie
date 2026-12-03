@@ -28,10 +28,16 @@ export const INTERACTIVE = [...CLUSTER_LAYERS, 'sites:dots', 'buildings:icons', 
 const NEVER = 99999
 const MAJOR = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary']
 
-const ICON_COLORS: Record<string, string> = { red: '#e5262b', orange: '#f28a1a', yellow: '#e8b400' }
+/** Urgency on the map: reached = raspberry, within 1 h = amber, within 3 h = sand; red kept for what is hit. */
+export const URGENCY = { reached: '#a3214a', hour: '#cf7a2b', three: '#d9ad4b', later: '#9aa3b2', never: '#6b7280' }
+const ICON_COLORS: Record<string, string> = { red: URGENCY.reached, orange: URGENCY.hour, yellow: URGENCY.three }
+/** Ring width per urgency (0 = filled): the same coding as the panel's symbols. */
+const RING: Record<string, number> = { red: 0, orange: 7, yellow: 4, far: 0 }
 
-/** Draw a round badge with a white glyph; the glyph is an SVG path in a 24x24 box. */
-function badge(map: MlMap, name: string, color: string, glyph: string[]) {
+/** Draw a round badge; the glyph is an SVG path in a 24x24 box. Urgency is coded by shape as well as colour
+ *  (red-green colour blindness): `ring` = 0 is a filled disc with a white glyph (reached), otherwise a white disc
+ *  with a coloured ring of that width and a coloured glyph (within 1 h: thick, within 3 h: thin). */
+function badge(map: MlMap, name: string, color: string, glyph: string[], ring = 0) {
   if (map.hasImage(name)) return
   const size = 56
   const c = document.createElement('canvas')
@@ -39,15 +45,15 @@ function badge(map: MlMap, name: string, color: string, glyph: string[]) {
   const g = c.getContext('2d')
   if (!g) return
   g.beginPath()
-  g.arc(size / 2, size / 2, size / 2 - 3, 0, Math.PI * 2)
-  g.fillStyle = color
+  g.arc(size / 2, size / 2, size / 2 - 3 - ring / 2, 0, Math.PI * 2)
+  g.fillStyle = ring ? '#ffffff' : color
   g.fill()
-  g.lineWidth = 4
-  g.strokeStyle = '#ffffff'
+  g.lineWidth = ring || 4
+  g.strokeStyle = ring ? color : '#ffffff'
   g.stroke()
   g.translate(size / 2 - 15, size / 2 - 15)
   g.scale(30 / 24, 30 / 24)
-  g.strokeStyle = '#ffffff'
+  g.strokeStyle = ring ? color : '#ffffff'
   g.lineWidth = 2.2
   g.lineCap = 'round'
   g.lineJoin = 'round'
@@ -62,11 +68,14 @@ const ROAD = ['M7 21 10 3', 'M17 21 14 3', 'M12 5v3', 'M12 11v3', 'M12 17v3', 'M
 
 /** Register the map icons (houses and cut roads, by urgency). Safe to call repeatedly. */
 export function registerIcons(map: MlMap) {
-  for (const [k, col] of Object.entries({ ...ICON_COLORS, blue: '#4d8fd6' })) badge(map, `bld-${k}`, col, HOUSE)
-  for (const [k, col] of Object.entries({ ...ICON_COLORS, blue: '#4d8fd6' })) badge(map, `site-${k}`, col, LANDMARK)
-  badge(map, 'station', '#551530', FLAME)
+  // "far" = not reached within 3 h: neutral grey, so it does not compete with what is threatened
+  for (const [k, col] of Object.entries({ ...ICON_COLORS, far: '#6b7280' })) {
+    badge(map, `bld-${k}`, col, HOUSE, RING[k])
+    badge(map, `site-${k}`, col, LANDMARK, RING[k])
+  }
+  badge(map, 'station', '#0f5d63', FLAME)
   badge(map, 'road-red', ICON_COLORS.red, ROAD)
-  badge(map, 'road-orange', ICON_COLORS.orange, ROAD)
+  badge(map, 'road-orange', ICON_COLORS.orange, ROAD, RING.orange)
 }
 const eta: ExpressionSpecification = ['coalesce', ['get', 'eta_min'], NEVER]
 
@@ -74,32 +83,38 @@ const eta: ExpressionSpecification = ['coalesce', ['get', 'eta_min'], NEVER]
 export function etaColor(t: number): ExpressionSpecification {
   return [
     'case',
-    ['>=', eta, NEVER], '#8fb4e3',
-    ['<=', eta, t], '#ff3b30',
-    ['<=', eta, t + 60], '#ff9a3c',
-    ['<=', eta, t + 180], '#ffd23c',
-    '#9bd0ff',
+    ['>=', eta, NEVER], URGENCY.never,
+    ['<=', eta, t], URGENCY.reached,
+    ['<=', eta, t + 60], URGENCY.hour,
+    ['<=', eta, t + 180], URGENCY.three,
+    URGENCY.later,
   ]
 }
 
 const reachedOr = (t: number, hit: string, miss: string): ExpressionSpecification => ['case', ['<=', eta, t], hit, miss]
 
-const buildingIcon = (t: number): ExpressionSpecification => urgency(eta, t, ['bld-red', 'bld-orange', 'bld-yellow', 'bld-blue'])
+const buildingIcon = (t: number): ExpressionSpecification => urgency(eta, t, ['bld-red', 'bld-orange', 'bld-yellow', 'bld-far'])
 const single: FilterSpecification = ['!', ['has', 'point_count']]
 const buildingFilter = (t: number): FilterSpecification => ['all', single, ['<=', eta, t + 180]]
-const siteIcon = (t: number): ExpressionSpecification => ['case', ['<=', eta, t], 'site-red', ['<=', eta, t + 60], 'site-orange', ['<=', eta, t + 180], 'site-yellow', 'site-blue']
+const siteIcon = (t: number): ExpressionSpecification => urgency(eta, t, ['site-red', 'site-orange', 'site-yellow', 'site-far'])
 const urgency = (e: ExpressionSpecification, t: number, names: [string, string, string, string]): ExpressionSpecification => [
   'case', ['<=', e, t], names[0], ['<=', e, t + 60], names[1], ['<=', e, t + 180], names[2], names[3],
 ]
-const clusterIcon = (id: string, t: number): ExpressionSpecification =>
-  id === 'fire_stations' ? ['literal', 'station'] : urgency(clusterEta, t, id === 'sites' ? ['site-red', 'site-orange', 'site-yellow', 'site-blue'] : ['bld-red', 'bld-orange', 'bld-yellow', 'bld-blue'])
 const clusterEta: ExpressionSpecification = ['coalesce', ['get', 'minEta'], NEVER]
+const clusterIcon = (id: string, t: number): ExpressionSpecification =>
+  id === 'fire_stations' ? ['literal', 'station'] : urgency(clusterEta, t, id === 'sites' ? ['site-red', 'site-orange', 'site-yellow', 'site-far'] : ['bld-red', 'bld-orange', 'bld-yellow', 'bld-far'])
+/** Markers not reached within 3 h are drawn smaller. */
+const nearFactor = (e: ExpressionSpecification, t: number): ExpressionSpecification => ['case', ['<=', e, t + 180], 1, 0.6]
+const clusterSize = (t: number): ExpressionSpecification => ['*', ['step', ['get', 'point_count'], 1.1, 10, 1.3, 50, 1.55, 250, 1.8], nearFactor(clusterEta, t)]
+const siteSize = (t: number): ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], 8, ['*', 0.7, nearFactor(eta, t)], 15, ['*', 1, nearFactor(eta, t)]]
 const roadIcon = (t: number): ExpressionSpecification => ['case', ['<=', eta, t], 'road-red', 'road-orange']
 const roadFilter = (t: number): FilterSpecification => ['all', ['<=', eta, t + 60], ['in', ['get', 'fclass'], ['literal', MAJOR]]]
 
+/** Fire front colour by simulated hour; the time slider uses the same stops, so it is the hour legend. */
+export const HOUR_STOPS: [number, string][] = [[0, '#ffd166'], [3, '#ff9f43'], [6, '#f05a28'], [9, '#c2410c'], [12, '#7a2c18']]
 const HOUR_RAMP: ExpressionSpecification = [
   'interpolate', ['linear'], ['get', 'hour'],
-  0, '#ffe45e', 3, '#ff9a3c', 6, '#ff453a', 9, '#d6249f', 12, '#8f2a5a',
+  ...HOUR_STOPS.flat(),
 ]
 
 const ROAD_WIDTH: ExpressionSpecification = [
@@ -148,10 +163,9 @@ export function addVector(map: MlMap, id: string, data: FeatureCollection, t: nu
   })
   const b = before(map, id)
   if (clustered) {
-    const size: ExpressionSpecification = ['step', ['get', 'point_count'], 1.25, 10, 1.5, 50, 1.8, 250, 2.15]
     map.addLayer({
       id: `${id}:clusters`, type: 'symbol', source: id, filter: ['has', 'point_count'],
-      layout: { 'icon-image': clusterIcon(id, t), 'icon-size': size, 'icon-allow-overlap': true },
+      layout: { 'icon-image': clusterIcon(id, t), 'icon-size': clusterSize(t), 'icon-allow-overlap': true },
     }, b)
     map.addLayer({
       id: `${id}:count`, type: 'symbol', source: id, filter: ['has', 'point_count'],
@@ -160,7 +174,7 @@ export function addVector(map: MlMap, id: string, data: FeatureCollection, t: nu
         'text-anchor': 'top', 'text-offset': ['step', ['get', 'point_count'], ['literal', [0, 1.1]], 10, ['literal', [0, 1.3]], 50, ['literal', [0, 1.55]], 250, ['literal', [0, 1.8]]],
         'text-allow-overlap': true,
       },
-      paint: { 'text-color': '#ffffff', 'text-halo-color': '#551530', 'text-halo-width': 2.2 },
+      paint: { 'text-color': '#ffffff', 'text-halo-color': '#1f2329', 'text-halo-width': 2 },
     }, b)
   }
   const add = (spec: Parameters<MlMap['addLayer']>[0]) => map.addLayer(spec, b)
@@ -188,7 +202,7 @@ export function addVector(map: MlMap, id: string, data: FeatureCollection, t: nu
     case 'sites':
       add({
         id: 'sites:dots', type: 'symbol', source: id, filter: single,
-        layout: { 'icon-image': siteIcon(t), 'icon-size': ['interpolate', ['linear'], ['zoom'], 8, 0.7, 15, 1], 'icon-allow-overlap': true },
+        layout: { 'icon-image': siteIcon(t), 'icon-size': siteSize(t), 'icon-allow-overlap': true },
       })
       break
     case 'fire_stations':
@@ -201,7 +215,7 @@ export function addVector(map: MlMap, id: string, data: FeatureCollection, t: nu
       add({
         id: 'roads:line', type: 'line', source: id, minzoom: 9,
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': reachedOr(t, '#ff3b30', '#f4f1e8'), 'line-width': ROAD_WIDTH, 'line-opacity': 0.9 },
+        paint: { 'line-color': reachedOr(t, URGENCY.reached, '#f4f1e8'), 'line-width': ROAD_WIDTH, 'line-opacity': 0.9 },
       })
       add({
         id: 'roads:icons', type: 'symbol', source: id, minzoom: 11, filter: roadFilter(t),
@@ -213,10 +227,10 @@ export function addVector(map: MlMap, id: string, data: FeatureCollection, t: nu
       add({ id: 'water:line', type: 'line', source: id, filter: isLine, paint: { 'line-color': '#4aa3ff', 'line-width': 1.6 } })
       break
     case 'power':
-      add({ id: 'power:line', type: 'line', source: id, paint: { 'line-color': reachedOr(t, '#ff3b30', '#ffd000'), 'line-width': 2, 'line-dasharray': [3, 2] } })
+      add({ id: 'power:line', type: 'line', source: id, paint: { 'line-color': reachedOr(t, URGENCY.reached, '#ffd000'), 'line-width': 2, 'line-dasharray': [3, 2] } })
       break
     case 'gas':
-      add({ id: 'gas:line', type: 'line', source: id, paint: { 'line-color': reachedOr(t, '#ff3b30', '#c084fc'), 'line-width': 2.4, 'line-dasharray': [3, 2] } })
+      add({ id: 'gas:line', type: 'line', source: id, paint: { 'line-color': reachedOr(t, URGENCY.reached, '#c084fc'), 'line-width': 2.4, 'line-dasharray': [3, 2] } })
       break
     case 'wui':
       add({ id: 'wui:fill', type: 'fill', source: id, paint: { 'fill-color': '#e11d8a', 'fill-opacity': 0.22 } })
@@ -251,14 +265,20 @@ export function applyTime(map: MlMap, t: number, polyTimes: number[]) {
     map.setFilter('roads:icons', roadFilter(t))
     map.setLayoutProperty('roads:icons', 'icon-image', roadIcon(t))
   }
-  if (map.getLayer('sites:dots')) map.setLayoutProperty('sites:dots', 'icon-image', siteIcon(t))
+  if (map.getLayer('sites:dots')) {
+    map.setLayoutProperty('sites:dots', 'icon-image', siteIcon(t))
+    map.setLayoutProperty('sites:dots', 'icon-size', siteSize(t))
+  }
   for (const id of ['buildings', 'sites']) {
-    if (map.getLayer(`${id}:clusters`)) map.setLayoutProperty(`${id}:clusters`, 'icon-image', clusterIcon(id, t))
+    if (map.getLayer(`${id}:clusters`)) {
+      map.setLayoutProperty(`${id}:clusters`, 'icon-image', clusterIcon(id, t))
+      map.setLayoutProperty(`${id}:clusters`, 'icon-size', clusterSize(t))
+    }
   }
   paint('buildings:dots', 'circle-color', etaColor(t))
-  paint('roads:line', 'line-color', reachedOr(t, '#ff3b30', '#f4f1e8'))
-  paint('power:line', 'line-color', reachedOr(t, '#ff3b30', '#ffd000'))
-  paint('gas:line', 'line-color', reachedOr(t, '#ff3b30', '#c084fc'))
+  paint('roads:line', 'line-color', reachedOr(t, URGENCY.reached, '#f4f1e8'))
+  paint('power:line', 'line-color', reachedOr(t, URGENCY.reached, '#ffd000'))
+  paint('gas:line', 'line-color', reachedOr(t, URGENCY.reached, '#c084fc'))
   if (map.getLayer('polygons:fill')) {
     const cur = currentPolygonTime(polyTimes, t)
     const upTo: FilterSpecification = ['<=', ['get', 'time_min'], cur + 1e-6]

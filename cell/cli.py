@@ -10,7 +10,7 @@ import json
 import click
 import yaml
 
-from cell.config import compute_config_hash, dept_cache_path, load_config
+from cell.config import compute_config_hash, load_config
 
 
 @click.group()
@@ -42,115 +42,9 @@ def show_config(config_file: str | None, as_json: bool) -> None:
 @click.option("--force", is_flag=True, help="Force rebuilding even if cache is up-to-date.")
 def build_cache(dept: str, step: str, force: bool) -> None:
     """Build local static layers cache for a département (FR-20)."""
-    cfg = load_config()
-    step_lower = step.lower()
+    from cell.layers.cache import build_dept_cache
 
-    if step_lower in ("dem", "all"):
-        click.echo(f"Building DEM cache for département {dept}...")
-        from cell.layers.terrain import build_terrain_cache, get_department_bbox_2154
-
-        dem_source = cfg.paths.dem
-        bbox = get_department_bbox_2154(dept, cfg.paths.osm_dir)
-        res = build_terrain_cache(
-            dept_code=dept,
-            dem_source_path=dem_source,
-            bbox_2154=bbox,
-            force=force,
-            config=cfg,
-        )
-        if res.get("skipped"):
-            click.echo(f"[DEM] Cache hit for département {dept} (skipped).")
-        else:
-            click.echo(f"[DEM] Cache built successfully for département {dept}.")
-
-    if step_lower in ("fuel", "all"):
-        click.echo(f"Building Fuel cache for département {dept}...")
-        from cell.layers.fuel import build_fuel_cache
-        from cell.layers.terrain import get_department_bbox_2154
-
-        veg_sources = {k: v.raster for k, v in cfg.paths.vegetation.items()}
-        bbox = get_department_bbox_2154(dept, cfg.paths.osm_dir)
-        res_fuel = build_fuel_cache(
-            dept_code=dept,
-            vegetation_sources=veg_sources,
-            canopy_height_source=cfg.paths.canopy_height,
-            bbox_2154=bbox,
-            force=force,
-        )
-        if res_fuel.get("skipped"):
-            click.echo(f"[Fuel] Cache hit for département {dept} (skipped).")
-        else:
-            click.echo(f"[Fuel] Cache built for département {dept}.")
-            click.echo(f"  Class shares: {res_fuel['class_shares']}")
-            click.echo(f"  Overlaps: {res_fuel['overlap_pct']}%")
-
-    if step_lower in ("osm", "all"):
-        click.echo(f"Building OSM cache for département {dept}...")
-        from cell.layers.osm import build_osm_cache
-
-        res_osm = build_osm_cache(
-            dept_code=dept,
-            osm_dir=cfg.paths.osm_dir,
-            force=force,
-        )
-        if res_osm.get("skipped"):
-            click.echo(f"[OSM] Cache hit for département {dept} (skipped).")
-        else:
-            click.echo(f"[OSM] Cache built for département {dept}.")
-            for layer_name, cnt in res_osm.get("counts", {}).items():
-                click.echo(f"  {layer_name}: {cnt} features")
-
-    if step_lower in ("graph", "all"):
-        click.echo(f"Building road graph cache for département {dept}...")
-        from cell.layers.roadgraph import build_road_graph_cache
-
-        roads_file = dept_cache_path(dept) / "osm" / "roads.gpkg"
-        bldg_file = dept_cache_path(dept) / "osm" / "buildings.gpkg"
-
-        if not roads_file.exists():
-            click.echo("  roads.gpkg missing, building OSM cache first...")
-            from cell.layers.osm import build_osm_cache
-            build_osm_cache(dept, osm_dir=cfg.paths.osm_dir)
-
-        res_graph = build_road_graph_cache(
-            dept_code=dept,
-            roads_source=roads_file,
-            buildings_source=bldg_file if bldg_file.exists() else None,
-            force=force,
-        )
-        if res_graph.get("skipped"):
-            click.echo(f"[Graph] Cache hit for département {dept} (skipped).")
-        else:
-            click.echo(f"[Graph] Road graph built for département {dept}.")
-            stats = res_graph.get("stats", {})
-            click.echo(f"  Truck usable edges: {stats.get('truck_usable_roads')}")
-            click.echo(f"  Dead ends: {stats.get('dead_ends_count')}")
-            click.echo(f"  Single access zones: {stats.get('single_access_count')}")
-
-    if step_lower in ("wui", "all"):
-        click.echo(f"Building WUI cache for département {dept}...")
-        from cell.layers.wui import build_wui_cache
-
-        bldg_file = dept_cache_path(dept) / "osm" / "buildings.gpkg"
-        fuel_file = dept_cache_path(dept) / "fuel" / "continuity.gpkg"
-
-        if not bldg_file.exists():
-            click.echo("  buildings.gpkg missing, building OSM cache first...")
-            from cell.layers.osm import build_osm_cache
-            build_osm_cache(dept, osm_dir=cfg.paths.osm_dir)
-
-        if not fuel_file.exists():
-            click.echo("  continuity.gpkg missing, cannot build WUI without fuel layer.")
-        else:
-            wui_out = build_wui_cache(dept_code=dept, force=force)
-            click.echo(f"[WUI] WUI cache built: {wui_out}")
-
-    if step_lower not in ("dem", "fuel", "osm", "graph", "wui", "all"):
-        raise NotImplementedError(f"Cache step '{step}' is not yet implemented.")
-
-
-
-
+    build_dept_cache(dept, step, force, log=click.echo)
 
 
 @cli.command("demo-eta")

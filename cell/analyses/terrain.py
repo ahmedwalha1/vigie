@@ -19,7 +19,7 @@ from cell.config import load_config
 from cell.incident.spread import SpreadMetrics
 from cell.incident.toa import ToAGrid
 from cell.layers.weather import angular_difference_deg
-from cell.situation.model import Finding, GeometryRef, TerrainAnalysis, determine_severity
+from cell.situation.model import Finding, GeometryRef, TerrainAnalysis, determine_severity, when_fr
 
 
 def analyze_terrain(
@@ -137,9 +137,9 @@ def analyze_terrain(
                 sev = "critical"
 
             if is_chimney:
-                title = f"Thalweg avec effet cheminée potentiel atteint à T+{int(eta_min)}min (pente {avg_slope:.0f}°)"
+                title = f"Thalweg avec effet cheminée potentiel atteint {when_fr(eta_min)} (pente {avg_slope:.0f}°)"
             else:
-                title = f"Franchissement de thalweg atteint à T+{int(eta_min)}min"
+                title = f"Franchissement de thalweg atteint {when_fr(eta_min)}"
 
             pt_repr = geom.representative_point()
             lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
@@ -187,7 +187,7 @@ def analyze_terrain(
                 thresholds=sev_cfg,
             )
 
-            title = f"Passage de crête atteint à T+{int(eta_min)}min"
+            title = f"Passage de crête atteint {when_fr(eta_min)}"
             pt_repr = geom.representative_point()
             lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
 

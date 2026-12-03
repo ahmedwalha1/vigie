@@ -77,6 +77,13 @@ RÈGLES STRICTES :
 - Si une information demandée n'est pas couverte par la situation ou la doctrine, énoncez-le explicitement.
 - Utilisez les citations [D#] lorsque vous appliquez des principes de doctrine. N'inventez aucun identifiant de citation.
 - Tous les chiffres doivent être strictement exacts et fidèles aux données fournies.
+
+FORME DE LA RÉPONSE :
+- Commencez par une ou deux phrases qui répondent directement à la question, sans titre.
+- Si l'information n'est pas dans la situation ni dans la doctrine, dites-le en une phrase et arrêtez-vous.
+- Une réponse courte reste courte : pas de titre ni de puces si trois phrases suffisent.
+- Seulement si la réponse est longue : ajoutez 2 ou 3 parties, chacune avec un titre court « ### Titre », écrites surtout en phrases ; au plus 3 puces par partie, pour énumérer.
+- N'utilisez jamais « #### », ni une ligne en gras seule comme titre.
 """
 
 

@@ -56,6 +56,7 @@ class Incident(BaseModel):
     created_at: datetime.datetime
     updated_at: datetime.datetime
     config_hash: str = ""
+    created_by: str = ""  # username of the creator ("" for incidents created before accounts were tracked)
 
     @field_validator("id")
     @classmethod
@@ -135,6 +136,7 @@ class IncidentStore:
         incident_id: str | None = None,
         source_path: Path | str | None = None,
         config_hash: str = "",
+        created_by: str = "",
     ) -> Incident:
         """Create a new incident with atomic writes (FR-59)."""
         new_id = incident_id if incident_id is not None else uuid.uuid4().hex
@@ -170,6 +172,7 @@ class IncidentStore:
             created_at=now,
             updated_at=now,
             config_hash=config_hash,
+            created_by=created_by,
         )
 
         # 1. Write incident.json

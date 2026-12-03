@@ -109,7 +109,7 @@ def analyze_weather_impact(
 
         for exp in key_exposures:
             title = (
-                f"Coucher du soleil à T+{int(sunset_min)}min avant atteinte de {exp.title} "
+                f"Coucher du soleil {when_fr(sunset_min)} avant atteinte de {exp.title} "
                 f"(fin des largages aériens, transition en opérations nocturnes)"
             )
 

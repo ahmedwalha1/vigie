@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { BookOpen, CircleHelp, ScrollText } from 'lucide-react'
 import { api } from '../../api/client'
 import type { Brief, DoctrineCard, DoctrineReport } from '../../api/types'
 
@@ -7,7 +8,9 @@ interface Props {
   briefs: Brief[]
 }
 
-/** What the doctrine says about this situation: rule cards matched by code, then the passages retrieved for the brief. */
+const docName = (file: string) => file.replace(/\.(pdf|docx?)$/i, '').replace(/[-_]+/g, ' ')
+
+/** What the doctrine says about this situation: rule cards matched by code, then the passages cited in the note. */
 export function DoctrineTab({ incidentId, briefs }: Props) {
   const [cards, setCards] = useState<DoctrineCard[] | null>(null)
   const [report, setReport] = useState<DoctrineReport | null>(null)
@@ -27,55 +30,83 @@ export function DoctrineTab({ incidentId, briefs }: Props) {
   const applying = shown.filter((c) => c.applies)
   const unknown = shown.filter((c) => !c.applies)
   return (
-    <div className="scroll">
+    <div className="scroll doctrine">
       {error && <div className="notice error">{error}</div>}
-      <div className="summary">
-        <button className="chip" aria-pressed={onlyReviewed} onClick={() => setOnlyReviewed(!onlyReviewed)}>
-          Fiches relues seulement
-        </button>
-      </div>
-      <h3 className="dtitle">Règles qui s'appliquent · {applying.length}</h3>
+      <p className="doc-intro">
+        Règles de doctrine qui correspondent à la situation, reconnues par le code (sans IA), puis les extraits cités dans la note.
+      </p>
+      <button className="chip" aria-pressed={onlyReviewed} onClick={() => setOnlyReviewed(!onlyReviewed)}>
+        Fiches relues seulement
+      </button>
+
+      <h2 className="eyebrow">
+        <BookOpen size={13} aria-hidden /> Règles qui s'appliquent · {applying.length}
+      </h2>
       {cards && applying.length === 0 && <div className="empty">Aucune règle déclenchée par les données disponibles.</div>}
       {applying.map((c) => (
-        <div key={c.id} className="finding dcard">
-          <div>
-            <span className="cite">{c.citation_id}</span> <strong>{c.statement}</strong>
-          </div>
-          {c.why && <div className="dmeta">Déclenché par : {c.why}</div>}
-          <blockquote className="dquote">« {c.quote} »</blockquote>
-          {c.action && <div className="dmeta">Piste d'action (relue) : {c.action}</div>}
-          <div className="dmeta">
-            {c.doc} p.{c.page} {!c.reviewed && <span className="chip">fiche non relue</span>}
-          </div>
-        </div>
+        <article key={c.id} className="doc-card">
+          <header>
+            <span className="cite">{c.citation_id}</span>
+            {!c.reviewed && <span className="doc-flag">fiche non relue</span>}
+          </header>
+          <h3>{c.statement}</h3>
+          {c.why && (
+            <p className="doc-why">
+              <b>Pourquoi ici</b> {c.why}
+            </p>
+          )}
+          <blockquote>« {c.quote} »</blockquote>
+          {c.action && (
+            <p className="doc-action">
+              <b>Piste d'action</b> {c.action}
+            </p>
+          )}
+          <footer>
+            {docName(c.doc)} · p. {c.page}
+          </footer>
+        </article>
       ))}
+
       {unknown.length > 0 && (
         <>
-          <h3 className="dtitle">À vérifier sur le terrain · {unknown.length}</h3>
+          <h2 className="eyebrow">
+            <CircleHelp size={13} aria-hidden /> À vérifier sur le terrain · {unknown.length}
+          </h2>
           {unknown.map((c) => (
-            <div key={c.id} className="finding dcard">
-              <div>
-                <span className="cite">{c.citation_id}</span> {c.statement}
-              </div>
-              <div className="dmeta">Données manquantes : {c.missing.join(', ') || 'à préciser'}</div>
-              <div className="dmeta">
-                {c.doc} p.{c.page} {!c.reviewed && <span className="chip">fiche non relue</span>}
-              </div>
-            </div>
+            <article key={c.id} className="doc-card muted-card">
+              <header>
+                <span className="cite">{c.citation_id}</span>
+              </header>
+              <h3>{c.statement}</h3>
+              <p className="doc-why">
+                <b>Il manque</b> {c.missing.join(', ') || 'à préciser'}
+              </p>
+              <footer>
+                {docName(c.doc)} · p. {c.page}
+              </footer>
+            </article>
           ))}
         </>
       )}
-      <h3 className="dtitle">Extraits cités dans la note · {report?.passages.length ?? 0}</h3>
-      {!report?.passages.length && <div className="empty">Générez la note SAOIECL pour récupérer les extraits de doctrine.</div>}
+
+      <h2 className="eyebrow">
+        <ScrollText size={13} aria-hidden /> Extraits cités dans la note · {report?.passages.length ?? 0}
+      </h2>
+      {!report?.passages.length && <div className="empty">Les extraits apparaissent une fois la note pour le COS rédigée.</div>}
       {report?.passages.map((p) => (
-        <div key={p.citation_id} className="finding dcard">
-          <div>
-            <span className="cite">{p.citation_id}</span> <strong>{p.title}</strong>
-          </div>
-          <div className="dmeta">{p.section}</div>
-          <blockquote className="dquote">{p.text}</blockquote>
-          <div className="dmeta">Requête : {p.query}</div>
-        </div>
+        <article key={p.citation_id} className="doc-card">
+          <header>
+            <span className="cite">{p.citation_id}</span>
+            <span className="doc-section">{p.section}</span>
+          </header>
+          <h3>{p.title}</h3>
+          <details>
+            <summary>
+              <blockquote>{p.text}</blockquote>
+            </summary>
+          </details>
+          <footer>{docName(p.source_file)}</footer>
+        </article>
       ))}
     </div>
   )

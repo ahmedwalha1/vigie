@@ -1,75 +1,117 @@
-/* Design tokens. Brand colour comes from the EDHEC / Climate Innov banner (#551530). */
+/* Design tokens, dashboard redesign (copy, branch ui-dashboard): the EDHEC / Climate Innov banner maroon as brand, a petrol
+   teal as secondary (--accent: time, links, informational accents), warm neutral greys; urgency in orange-red and amber so it
+   never reads as the brand or the secondary. */
 :root {
   --brand: #551530;
-  --brand-hover: #6d1c3e;
+  --brand-dark: #3a0d20;
+  --brand-mid: #8f2a5a;
+  --brand-light: #c98aa8;
+  --brand-soft: #f4e9ee;
   --on-brand: #ffffff;
+  --brand-gradient: linear-gradient(135deg, #7a2148 0%, #551530 55%, #3a0d20 100%);
+  /* supporting tints from the same family, for large areas: maroon stays for small accents */
+  --rose-bg: #f8eef2;
+  --sand: #7d5a1c;
+  --sand-bg: #f5ecdc;
 
-  --bg: #f6f1f3;
-  --surface: #ffffff;
-  --surface-2: #f0e7eb;
-  --surface-3: #e6d9df;
-  --border: #dccbd3;
-  --text: #2a1520;
-  --text-muted: #6c5560;
-  --link: #8a1f4f;
+  --page: #ebe8e9; /* behind the app shell */
+  --shell: #ffffff; /* the frame holding sidebar and content */
+  --bg: #f5f3f4; /* sidebar and content panels */
+  --surface: #ffffff; /* cards, menus, inputs */
+  --surface-2: #f5f3f4;
+  --surface-3: #ece7ea;
+  --border: #e6e1e4;
+  --border-strong: #cfc6cb;
+  --text: #1d1418;
+  --text-muted: #6f6369;
+  --link: #0b6f6b;
 
   --primary: #551530;
   --primary-hover: #6d1c3e;
   --on-primary: #ffffff;
-  --accent: #c2410c; /* fire */
-  --focus: #1d5fb8;
+  --accent: #0b6f6b; /* secondary: petrol teal, the complement of the maroon */
+  --accent-soft: #e1f1ef;
+  --on-accent: #ffffff;
+  --focus: #0b6f6b;
 
-  --critical: #b42318;
-  --high: #c2410c;
-  --medium: #8a5a00;
-  --low: #1d5fb8;
-  --ok: #12795a;
-  --critical-bg: #fdeceb;
-  --high-bg: #fdeee3;
-  --medium-bg: #fbf1d9;
-  --low-bg: #e6eefa;
+  --critical: #c8322b;
+  --alert: #c8322b;
+  --high: #b25a0e;
+  --medium: #8a6d00;
+  --low: #8b8189;
+  --ok: #2f7d55;
+  --critical-bg: #fdecea;
+  --high-bg: #fcf0e3;
+  --medium-bg: #faf4de;
+  --low-bg: rgba(29, 20, 24, 0.05);
 
-  --map-chip-bg: rgba(255, 255, 255, 0.94);
-  --shadow: 0 4px 18px rgba(42, 21, 32, 0.18);
+  --map-chip-bg: var(--surface);
+  --shadow: 0 2px 10px rgba(40, 16, 28, 0.12);
+  --card-shadow: 0 1px 2px rgba(40, 16, 28, 0.04);
+  --logo-filter: brightness(0) opacity(0.72); /* the logo files are white */
 
-  --font-ui: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --font-ui: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-ui);
+  --display-weight: 600;
+  --font-mono: var(--font-ui);
 
-  --r-sm: 4px;
-  --r-md: 8px;
-  --r-lg: 12px;
-  --header-h: 60px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --gap: 12px;
+  --header-h: 56px;
+  --rail-w: 60px;
   --panel-w: 460px;
+  --sidebar-w: 264px;
   color-scheme: light;
 }
 
+/* Dark: neutral graphite layers (no purple cast) with clear steps page < panel < card; maroon lifted to a raspberry that
+   reads on dark; teal lifted for contrast. */
 :root[data-theme="dark"] {
-  --bg: #120a0f;
-  --surface: #1c1118;
-  --surface-2: #27171f;
-  --surface-3: #33202b;
-  --border: #46303b;
-  --text: #f6eef1;
-  --text-muted: #b9a3ac;
-  --link: #f08cb4;
+  --brand: #e2789f;
+  --brand-dark: #8f2a5a;
+  --brand-mid: #d0648c;
+  --brand-light: #e2789f;
+  --brand-soft: #34202a;
+  --brand-gradient: linear-gradient(135deg, #7a2148 0%, #551530 100%);
+  --rose-bg: #2a1d23;
+  --sand: #e3c893;
+  --sand-bg: #2f2617;
 
-  --primary: #8f2a5a;
-  --primary-hover: #a6336a;
-  --on-primary: #ffffff;
-  --accent: #ff8a3d;
-  --focus: #6cb0ff;
+  --page: #0b0c0e;
+  --shell: #101114; /* darker than the panels: elevation goes up toward the cards */
+  --bg: #141518;
+  --surface: #1c1e22;
+  --surface-2: #24272c;
+  --surface-3: #2d3036;
+  --border: #2c2f35;
+  --border-strong: #41454d;
+  --text: #eeeff1;
+  --text-muted: #a2a6ae;
+  --link: #5fcfc4;
 
-  --critical: #ff6b64;
-  --high: #ff8a3d;
-  --medium: #f5b93e;
-  --low: #6cb0ff;
-  --ok: #3fb68b;
-  --critical-bg: rgba(255, 107, 100, 0.14);
-  --high-bg: rgba(255, 138, 61, 0.14);
-  --medium-bg: rgba(245, 185, 62, 0.14);
-  --low-bg: rgba(108, 176, 255, 0.14);
+  --primary: #9c2a5c;
+  --primary-hover: #b0346a;
+  --accent: #5fcfc4;
+  --accent-soft: #163634;
+  --on-accent: #0b1f1d;
+  --focus: #5fcfc4;
 
-  --map-chip-bg: rgba(28, 17, 24, 0.92);
-  --shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+  --critical: #ff8a7a;
+  --alert: #b3261e;
+  --high: #f0a35a;
+  --medium: #e3c567;
+  --low: #8f939b;
+  --ok: #6fcf97;
+  --critical-bg: #3a1714;
+  --high-bg: #3a2614;
+  --medium-bg: #352e15;
+  --low-bg: rgba(255, 255, 255, 0.05);
+
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  --card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --logo-filter: none;
   color-scheme: dark;
 }

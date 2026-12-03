@@ -26,10 +26,11 @@ from rasterio.warp import Resampling, calculate_default_transform, reproject
 from rasterio.windows import Window, from_bounds
 from rasterio.windows import bounds as window_bounds
 
+from cell.config import load_config
+
 INTERVAL_MIN = 30.0  # spacing of the perimeters served to the map
 MARGIN_M = 2000.0  # clip margin around the fire
 POLY_SIMPLIFY_M = 20.0
-NON_VEHICLE_ROADS = {"footway", "path", "steps", "cycleway", "pedestrian", "bridleway"}
 
 # id -> (label, group, kind, default_on, geometry)
 CATALOG: dict[str, dict[str, Any]] = {
@@ -178,7 +179,11 @@ def _with_eta_lines(gdf: gpd.GeoDataFrame, toa: ToaSampler | None) -> gpd.GeoDat
     return gdf
 
 
-MAJOR_ROADS = {"motorway", "trunk", "primary", "secondary", "tertiary", "motorway_link", "trunk_link", "primary_link", "secondary_link"}
+def reported_roads() -> set[str]:
+    """Road classes shown on the map and the report map: the same major roads that give road-cut findings."""
+    return set(load_config().thresholds.truck_roads.reported_fclasses)
+
+
 # minimum map zoom at which a layer is worth loading for an arbitrary viewport
 VIEWPORT_MIN_ZOOM = {"wui": 11.0, "water": 10.0}
 BUILDINGS_ALL_ZOOM = 12.0  # below this zoom only buildings the fire reaches are served (the map clusters them)
@@ -195,7 +200,7 @@ def _toa(inc_dir: Path) -> ToaSampler | None:
     return _toa_cached(str(p), p.stat().st_mtime) if p.exists() else None
 
 
-def _prepare(name: str, gdf: gpd.GeoDataFrame, toa: ToaSampler | None, major_only: bool = False) -> gpd.GeoDataFrame:
+def _prepare(name: str, gdf: gpd.GeoDataFrame, toa: ToaSampler | None) -> gpd.GeoDataFrame:
     """Attribute selection, simplification and ETA sampling for one vector layer."""
     if name == "buildings":
         return _with_eta_points(gdf, toa)[["type", "eta_min", "geometry"]]
@@ -204,9 +209,7 @@ def _prepare(name: str, gdf: gpd.GeoDataFrame, toa: ToaSampler | None, major_onl
         gdf["evac_window_min"] = (pd.to_numeric(gdf["eta_min"]) - gdf["evac_time_min"].astype(float)).round(1)
         return gdf
     if name == "roads":
-        gdf = gdf[~gdf["fclass"].isin(NON_VEHICLE_ROADS)]
-        if major_only:
-            gdf = gdf[gdf["fclass"].isin(MAJOR_ROADS)]
+        gdf = gdf[gdf["fclass"].isin(reported_roads())]
         gdf = gdf.assign(geometry=gdf.geometry.simplify(3.0, preserve_topology=False))
         return _with_eta_lines(gdf, toa)[["fclass", "name", "eta_min", "geometry"]]
     if name in ("power", "gas"):
@@ -251,7 +254,7 @@ def vector_viewport(name: str, inc_dir: Path, cache_root: Path, bbox_4326: tuple
     gdf = _clip(src, (x0, y0, x1, y1))
     if len(gdf) > VIEWPORT_MAX_FEATURES * 4 and not (name == "buildings" and zoom < BUILDINGS_ALL_ZOOM):
         return json.dumps(empty)
-    out = _prepare(name, gdf, _toa(inc_dir), major_only=(name == "roads" and zoom < 11))
+    out = _prepare(name, gdf, _toa(inc_dir))
     if name == "buildings" and zoom < BUILDINGS_ALL_ZOOM:
         out = out[out["eta_min"].notna()]
     if len(out) > VIEWPORT_MAX_FEATURES:

@@ -54,6 +54,6 @@ def test_sunset_before_eta_key_exposure() -> None:
     # 3. Sunset before ETA finding (FR-32)
     sunset_f = next(f for f in findings if f.details.get("event_type") == "sunset_before_eta")
     assert sunset_f.eta_min == 150.0
-    assert "Coucher du soleil à T+150min avant atteinte de École Les Pins" in sunset_f.title
+    assert "Coucher du soleil à H+2 h 30 avant atteinte de École Les Pins" in sunset_f.title
     assert "fin des largages aériens" in sunset_f.title
     assert sunset_f.severity == "high"

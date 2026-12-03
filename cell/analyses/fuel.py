@@ -19,7 +19,7 @@ from cell.config import load_config
 from cell.incident.spread import SpreadMetrics
 from cell.incident.toa import ToAGrid
 from cell.layers.fuel import CODE_TO_FUEL_CLASS
-from cell.situation.model import Finding, FuelAnalysis, GeometryRef, determine_severity
+from cell.situation.model import Finding, FuelAnalysis, GeometryRef, determine_severity, when_fr
 
 
 def analyze_fuel(
@@ -100,7 +100,7 @@ def analyze_fuel(
             )
 
             fb_name = str(fb.get("name") or "Coupure de combustible")
-            title = f"{fb_name} (barrière naturelle) atteinte à T+{int(eta_min)}min"
+            title = f"{fb_name} (barrière naturelle) atteinte {when_fr(eta_min)}"
 
             pt_repr = geom.representative_point()
             lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)

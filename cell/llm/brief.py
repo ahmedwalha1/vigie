@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
@@ -28,6 +29,7 @@ class Brief(BaseModel):
     doctrine_hash: str = ""
     outdated: bool = False
     rendition_tokens: int = 0
+    horizon_min: float | None = None  # analysis window the note was written for (minutes since t0); None = whole simulation
 
 
 def hash_string(text: str) -> str:
@@ -50,18 +52,20 @@ def build_brief(
     doctrine_report: DoctrineReport,
     rendered: str,
     config: AppConfig,
+    horizon_min: float | None = None,
 ) -> Brief:
-    """A freshly generated brief (version 1) for a rendered situation and its doctrine."""
+    """A freshly generated brief (version 1) for a rendered situation and its doctrine, within `horizon_min`."""
     return Brief(
         version=1,
         source="generated",
-        markdown=markdown,
+        markdown=re.sub(r"(?m)^[ \t]*[-*•][ \t]*$\n?", "", markdown),  # the model sometimes ends a section with an empty bullet
         model=config.llm.model,
         provider=config.llm.provider,
         situation_hash=compute_situation_hash(situation),
         doctrine_hash=compute_doctrine_hash(doctrine_report),
         outdated=False,
         rendition_tokens=len(rendered) // 4,
+        horizon_min=horizon_min,
     )
 
 
@@ -125,6 +129,7 @@ def create_edited_brief(briefs_dir: Path | str, markdown: str) -> Brief:
         doctrine_hash=latest.doctrine_hash if latest else "",
         outdated=False,
         rendition_tokens=latest.rendition_tokens if latest else 0,
+        horizon_min=latest.horizon_min if latest else None,  # an edit keeps the window of the note it edits
     )
     save_brief(edited, target_dir)
     return edited

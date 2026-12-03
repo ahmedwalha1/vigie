@@ -18,6 +18,7 @@ paths:
   dem: "//nas70b642/data/terrain/dem/france/2015/terrain_dem_france_20260417_30m_epsg2154_cog.tif"
   canopy_height: "//nas70b642/data/vegetation/height/france/2026/vegetation_heightp95_france_20260427_10m_epsg2154_cog.tif"
   osm_dir: "D:/osm/sf-osm-data-engine/output_data/geojson/by_department"   # + /<departement_name>: var, aude (checked)
+  departements: "D:/DATA/shpaefile_departement/DDD/france_dep/FRA_shp/gadm41_FRA_2.shp"  # GADM level 2 (CC_2 code, NAME_2): fire département detected from its polygons
   vegetation:
     pin:
       raster: "//nas70b642/data/vegetation/pin/france/2022/vegetation_pin_france_20260417_10m_epsg2154_cog.tif"
@@ -79,6 +80,16 @@ thresholds:
       - "living_street"
       - "track_grade1"
       - "track_grade2"
+    # road cuts reported as findings and drawn on the map (major roads only); dead ends and single access use fclasses
+    reported_fclasses:
+      - "motorway"
+      - "motorway_link"
+      - "trunk"
+      - "trunk_link"
+      - "primary"
+      - "primary_link"
+      - "secondary"
+      - "secondary_link"
     speeds_kmh:
       motorway: 80.0
       trunk: 70.0

@@ -97,14 +97,36 @@ def test_render_for_llm_full():
     assert "classe SEVERE" in rendered
     assert "Alerte bascule de vent" in rendered
     assert "## 3. CONSTATS OPÉRATIONNELS ET MENACES QUALIFIÉES" in rendered
-    assert "[CRITICAL | T+45min] Camping menacé dans le vallon" in rendered
+    assert "[CRITICAL | H+45 min] Camping menacé dans le vallon" in rendered
     assert "Fenêtre évacuation : 15min" in rendered
-    assert "[HIGH | T+30min] Voie D123 coupée" in rendered
-    assert "[LOW | T+120min] Poste électrique éloigné" in rendered
+    assert "[HIGH | H+30 min] Voie D123 coupée" in rendered
+    assert "[LOW | H+2 h] Poste électrique éloigné" in rendered
     assert "## 4. LOGISTIQUE HYDRAULIQUE ET ACCÈS" in rendered
     assert "Citerne C1" in rendered
     assert "## 5. LIMITES DU MODÈLE ET LACUNES DE DONNÉES (DATA GAPS)" in rendered
     assert "Pas de cadastre haute résolution" in rendered
+
+
+def test_render_keeps_only_what_happens_within_the_analysis_window():
+    """User analyses H+0 to H+40 min: later findings and events are left out, earlier ones kept."""
+    sit = _make_dummy_situation()  # findings at 30, 45 and 120 min; accel at H+2; wind shift at 60; gust at 90
+    rendered = render_for_llm(sit, horizon_min=40)
+    assert "Fenêtre d'analyse demandée : de H+0 à H+40 min" in rendered
+    assert "Voie D123 coupée" in rendered
+    assert "Camping menacé" not in rendered and "Poste électrique" not in rendered
+    assert "Alerte bascule de vent" not in rendered and "Pic de rafale" not in rendered
+    assert "accélération" not in rendered
+    assert "Fenêtre d'analyse" not in render_for_llm(sit)
+
+
+def test_render_reports_the_measured_spread_change_not_the_threshold():
+    """The brief copied "+100%" (the detection threshold) when the head sped up by 168 %."""
+    sit = _make_dummy_situation()
+    sit.spread["events"] = [{"kind": "acceleration", "hour": 2, "value": 168.2}, {"kind": "stall", "hour": 3, "value": 64.2}]
+    rendered = render_for_llm(sit)
+    assert "H+2 : accélération de la tête (+168.2 %)" in rendered
+    assert "H+3 : ralentissement de la tête (−64.2 %)" in rendered
+    assert "+100%" not in rendered and "-50%" not in rendered
 
 
 def test_render_gives_building_totals_so_the_llm_does_not_add():
@@ -145,3 +167,19 @@ def test_render_for_llm_token_budget_truncation():
     rendered = render_for_llm(sit, max_tokens=50)
     assert len(rendered) <= int(50 * 3.8) + 100
     assert "tronquée pour respecter le budget de tokens" in rendered
+
+
+def test_budget_drops_low_priority_findings_not_water_or_data_gaps():
+    """Ribaute: 70+ findings filled the budget and cut sections 4-5, so the note said water points were "non spécifiés"."""
+    sit = _make_dummy_situation()
+    sit.hazards += [
+        Finding(id=f"h{i}", kind="hazard", severity="low", title=f"Poste électrique secondaire numéro {i} en lisière",
+                eta_min=150.0, geometry_ref=GeometryRef(type="point", coordinates=[2.5, 43.1]))
+        for i in range(300)
+    ]
+    rendered = render_for_llm(sit)
+    assert "tronquée" not in rendered
+    assert "Camping menacé dans le vallon" in rendered  # critical findings come first and stay
+    assert "## 4. LOGISTIQUE HYDRAULIQUE ET ACCÈS" in rendered and "Citerne C1" in rendered
+    assert "Pas de cadastre haute résolution" in rendered
+    assert "constats moins prioritaires omis" in rendered

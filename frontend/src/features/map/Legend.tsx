@@ -1,4 +1,5 @@
 import { Info } from 'lucide-react'
+import { URGENCY } from './layers'
 
 interface Props {
   enabled: Record<string, boolean>
@@ -42,7 +43,7 @@ export function Legend({ enabled, durationH }: Props) {
   const on = (id: string) => !!enabled[id]
   const dh = Math.round(durationH)
   return (
-    <details className="map-card legend" open>
+    <details className="map-card legend">
       <summary>
         <Info size={16} /> Légende
       </summary>
@@ -50,7 +51,7 @@ export function Legend({ enabled, durationH }: Props) {
         {on('polygons') && (
           <>
             <h5>Périmètre du feu</h5>
-            <div className="ramp" style={{ background: 'linear-gradient(90deg,#ffe45e,#ff9a3c,#ff453a,#d6249f,#8f2a5a)' }} />
+            <div className="ramp" style={{ background: 'linear-gradient(90deg,#ffd166,#ff9f43,#f05a28,#c2410c,#7a2c18)' }} />
             <div className="ramp-labels">
               <span>H+0</span>
               <span>H+{dh} h</span>
@@ -62,26 +63,27 @@ export function Legend({ enabled, durationH }: Props) {
             <h5>Bâtiments, sites, réseaux</h5>
             {on('buildings') && (
               <>
-                <div><HouseIcon color="#e5262b" />Bâtiment atteint (zoom ≥ 15)</div>
-                <div><HouseIcon color="#f28a1a" />Bâtiment atteint dans l'heure</div>
-                <div><HouseIcon color="#e8b400" />Bâtiment atteint dans les 3 h</div>
+                <div><HouseIcon color={URGENCY.reached} />Bâtiment atteint (zoom ≥ 15)</div>
+                <div><HouseIcon color={URGENCY.hour} />Bâtiment atteint dans l'heure</div>
+                <div><HouseIcon color={URGENCY.three} />Bâtiment atteint dans les 3 h</div>
               </>
             )}
-            {on('sites') && <div><SiteIcon color="#e5262b" />Site sensible (rouge : atteint)</div>}
-            <div><Sw color="#ff3b30" round />Atteint à l'heure affichée</div>
-            <div><Sw color="#ff9a3c" round />Atteint dans l'heure</div>
-            <div><Sw color="#ffd23c" round />Atteint dans les 3 h</div>
-            <div><Sw color="#9bd0ff" round />Atteint plus tard</div>
-            <div><Sw color="#8fb4e3" round />Jamais atteint</div>
+            {on('sites') && <div><SiteIcon color={URGENCY.reached} />Site sensible atteint</div>}
+            {on('sites') && <div><SiteIcon color="#6b7280" />Site sensible non atteint dans les 3 h</div>}
+            <div><Sw color={URGENCY.reached} round />Atteint à l'heure affichée</div>
+            <div><Sw color={URGENCY.hour} round />Atteint dans l'heure</div>
+            <div><Sw color={URGENCY.three} round />Atteint dans les 3 h</div>
+            <div><Sw color={URGENCY.later} round />Atteint plus tard</div>
+            <div><Sw color={URGENCY.never} round />Jamais atteint</div>
           </>
         )}
         {on('roads') && (
           <>
             <h5>Routes</h5>
             <div><Sw color="#f4f1e8" />Praticable</div>
-            <div><Sw color="#ff3b30" />Coupée par le feu</div>
-            <div><RoadIcon color="#e5262b" />Axe principal coupé</div>
-            <div><RoadIcon color="#f28a1a" />Axe principal coupé dans l'heure</div>
+            <div><Sw color={URGENCY.reached} />Coupée par le feu</div>
+            <div><RoadIcon color={URGENCY.reached} />Axe principal coupé</div>
+            <div><RoadIcon color={URGENCY.hour} />Axe principal coupé dans l'heure</div>
           </>
         )}
         {on('toa') && (

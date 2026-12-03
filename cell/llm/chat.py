@@ -85,10 +85,11 @@ class ChatService:
         self,
         question: str,
         focus: dict[str, Any] | None = None,
+        horizon_min: float | None = None,
     ) -> tuple[list[dict[str, str]], list[DoctrinePassage]]:
         """Construct prompt messages incorporating focused rendition and pertinent doctrine."""
-        # 1. Focused situation rendition
-        rendered = render_for_llm(self.situation, focus=focus)
+        # 1. Focused situation rendition, cut at the analysis window
+        rendered = render_for_llm(self.situation, focus=focus, horizon_min=horizon_min)
 
         # 2. Gather doctrine passages:
         # First, include passages retrieved for the specific question
@@ -137,12 +138,13 @@ class ChatService:
         self,
         question: str,
         focus: dict[str, Any] | None = None,
+        horizon_min: float | None = None,
     ) -> AsyncIterator[str]:
         """Stream answer tokens asynchronously for SSE."""
         if self.provider is None:
             raise RuntimeError("LLMProvider is required for chat streaming")
 
         # retrieval is blocking (GPU worker): keep it off the event loop
-        messages, _ = await asyncio.to_thread(self.prepare_chat_prompt, question, focus)
+        messages, _ = await asyncio.to_thread(self.prepare_chat_prompt, question, focus, horizon_min)
         async for token in self.provider.stream_async(messages):
             yield token

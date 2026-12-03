@@ -1,0 +1,168 @@
+% Chapitre 3 — Conception — budget : 7 pages
+\chapter{Conception de la solution}
+
+\section*{Introduction}
+Ce chapitre décrit la conception de l'assistant. Il présente d'abord l'architecture générale et le principe qui
+l'organise, puis l'objet situation, les analyses qui l'alimentent, le passage des constats à la doctrine, la couche de
+langage et enfin les choix technologiques.
+
+% ================================================================ 1,5 page
+\section{Architecture générale}
+L'architecture repose sur une séparation stricte entre deux mondes. D'un côté, le \textbf{calcul} : un code déterministe,
+testé, qui transforme les contours du feu et les données géographiques en constats chiffrés. De l'autre, la
+\textbf{rédaction} : un modèle de langage qui ne reçoit que des faits déjà calculés et des passages de doctrine, et dont
+le seul rôle est de les mettre en forme et de les citer. Cette séparation est la réponse directe à la problématique : un
+chiffre faux ne peut venir que du code, où il est testable, et jamais du modèle.
+
+La Figure~\ref{fig:architecture} présente la chaîne de traitement. L'incident chargé est d'abord transformé en surface
+des temps d'arrivée. Les couches statiques du département (relief, combustible, OpenStreetMap, graphe routier) sont
+lues depuis un cache construit une fois pour toutes, et la météo est récupérée pour la fenêtre du feu. Les analyses
+produisent les constats, rassemblés dans l'objet situation. Des règles transforment les constats en requêtes
+doctrinales, la base de connaissances retrouve les passages, et le modèle de langage rédige la note ou répond aux
+questions. L'interface cartographique affiche le tout, et les exports produisent des documents Markdown ou Word.
+
+\figplaceholder[0.32\textheight]{architecture}{Architecture générale de l'assistant}{fig:architecture}
+
+L'application ne comporte pas de base de données. Chaque incident est un dossier contenant des fichiers lisibles :
+description de l'incident, contours, raster des temps d'arrivée, cinétique, météo, situation, doctrine retrouvée,
+versions de la note et historique du chat. Chaque fichier est écrit de façon atomique (écriture dans un fichier
+temporaire puis renommage), ce qui évite tout fichier à moitié écrit en cas d'interruption, et les identifiants
+d'incident sont validés avant tout accès au disque.
+
+% ================================================================ 2 pages
+\section{L'objet situation}
+L'objet situation est le c\oe ur du projet. C'est un modèle de données versionné (version 1.0 du schéma), validé à la
+construction, qui regroupe toute la connaissance calculée sur l'incident :
+\begin{itemize}
+  \item l'incident lui-même et la provenance de chaque source (date de récupération, version) ;
+  \item la cinétique : surface, vitesse de la tête, direction, accélérations et ralentissements, cohérence entre la
+        propagation et le vent ;
+  \item la météo : séries horaires, bascules de vent, pics de rafales, indice de sécheresse, lever et coucher du soleil ;
+  \item les constats, regroupés par thème : exposition, accès, relief, combustible, eau, dangers, sécurité ;
+  \item la liste des lacunes de données ;
+  \item l'empreinte de la configuration et la version du logiciel.
+\end{itemize}
+
+Chaque constat suit le même format (Listing~\ref{lst:constat}) : un type, une sévérité, une échéance en minutes depuis
+le départ du feu, une fenêtre d'évacuation éventuelle, une référence géométrique pour l'afficher sur la carte, et une
+qualité de donnée. Ce format commun permet de trier tous les constats par urgence, quelle que soit l'analyse qui les a
+produits.
+
+\begin{lstlisting}[caption={Exemple de constat extrait de la situation du feu de Ribaute},label=lst:constat]
+{ "kind": "exposure", "severity": "critical", "eta_min": 0.0,
+  "title": "Eglise Saint-Laurent (etablissement recevant du public)",
+  "evac_window_min": -60.0,
+  "geometry_ref": {"type": "point", "coordinates": [2.699116, 43.084345]} }
+\end{lstlisting}
+
+La sévérité est déterminée par des règles explicites. Un enjeu dont la fenêtre d'évacuation est nulle ou négative est
+critique : il est déjà trop tard pour évacuer. Une fenêtre de moins de 30~minutes donne une sévérité haute. Sinon, la
+sévérité dépend de l'échéance : moins de 60~minutes, critique ; moins de 180~minutes, haute ; moins de 360~minutes,
+moyenne. La fenêtre d'évacuation est la différence entre le délai d'arrivée du front et le temps d'évacuation propre au
+type d'enjeu (45~minutes pour une école, 180~minutes pour une maison de retraite, 240~minutes pour un hôpital).
+
+Pour être transmise au modèle de langage, la situation est convertie en un texte français compact : en-tête de
+l'incident, cinétique, météo, constats triés par sévérité puis par échéance, logistique hydraulique et lacunes de
+données. Une variante ciblée ne garde que les constats situés dans un rayon donné autour d'un point choisi sur la carte,
+tout en conservant les éléments généraux du feu.
+
+% ================================================================ 2 pages
+\section{Les analyses}
+Les analyses sont des fonctions pures : elles reçoivent l'incident et les couches, et renvoient une section de la
+situation, sans accès au réseau ni appel au modèle de langage. Chacune est testée sur une géométrie dont le résultat se
+vérifie à la main.
+
+Toutes reposent sur la \textbf{surface des temps d'arrivée}. Les contours cumulatifs sont projetés sur une grille
+régulière de 25~m en Lambert-93, et l'heure d'arrivée de chaque cellule située entre deux contours successifs est
+interpolée linéairement selon sa distance à chacun d'eux. On peut alors demander l'heure d'arrivée du feu sur n'importe
+quelle géométrie : un point (une école), une ligne (une route) ou un polygone (un quartier). Le test de référence est un
+feu circulaire de rayon $r(t) = 100\,\text{m/min} \times t$ : un point situé à 3~km doit être atteint à 30~minutes, à
+une cellule de grille près.
+
+Le Tableau~\ref{tab:analyses} résume les analyses et un exemple de leurs seuils. Tous les seuils sont réunis dans un
+seul fichier de configuration : aucun nombre n'est écrit en dur dans le code.
+
+\begin{table}[H]\centering\small
+\caption{Analyses de la situation opérationnelle}\label{tab:analyses}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Analyse & Question traitée & Exemple de seuil configurable \\
+\midrule
+Exposition & Quels enjeux sont atteints, quand, et l'évacuation est-elle encore possible ? & Évacuation d'une école : 45~min ; quartiers habités à moins de 50 puis 100~m du combustible \\
+Accès & Quelles routes sont coupées, quelles impasses et zones à accès unique sont menacées ? & Horizon des accès uniques : 120~min \\
+Relief & Où le feu passe-t-il une crête ou remonte-t-il un talweg aligné avec le vent ? & Pente de 25° et alignement de 30° pour l'effet cheminée \\
+Combustible & Quel type de végétation et quelle continuité sur le trajet du feu ? & Correspondance des classes dans un fichier dédié \\
+Météo & Quand le vent tourne-t-il, quand les rafales culminent-elles ? & Bascule de 45° en 3~h ; rafale de 50~km/h \\
+Eau & Quels points d'eau sont proches des flancs, quelles zones en manquent ? & Proche : 500~m ; déficit au-delà de 1\,000~m \\
+Dangers & Quelles lignes électriques et infrastructures de gaz sont atteintes ? & Échéance de la surface des temps d'arrivée \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+L'analyse des accès s'appuie sur un graphe routier construit avec la bibliothèque igraph à partir des routes
+OpenStreetMap praticables par les engins, avec une vitesse par catégorie de route. Une route est coupée dès que le front
+atteint l'un de ses tronçons ; une impasse ou une zone desservie par un seul accès est signalée lorsque cet accès est
+menacé dans l'horizon configuré, car l'évacuation ou le repli des engins y dépend d'une seule route. Le même graphe sert à proposer des itinéraires entre une caserne et une zone menacée, en
+excluant les routes coupées avant l'heure de passage.
+
+% ================================================================ 1 page
+\section{Du constat à la doctrine : les règles de déclenchement}
+Interroger la doctrine avec la question de l'analyste ne suffit pas : il faut aussi que la doctrine applicable remonte
+d'elle-même, à partir de ce que le feu menace. C'est le rôle de dix règles écrites dans un fichier de configuration.
+Chaque règle associe une condition sur les constats à une requête doctrinale en français, comme le montre le
+Listing~\ref{lst:regle}.
+
+\begin{lstlisting}[caption={Règle de déclenchement pour l'évacuation des établissements recevant du public},label=lst:regle]
+- id: "erp_evacuation"
+  priority: 1
+  when: {kind: "exposure", min_severity: "high", has_evac_window: true}
+  query: "Evacuation d'urgence et confinement des ERP et ecoles menaces par feu de foret"
+\end{lstlisting}
+
+Les règles couvrent l'évacuation des établissements recevant du public, la défense de l'interface habitat-forêt, les
+coupures de routes, les impasses, les zones à accès unique, les bascules de vent, l'effet cheminée dans les talwegs, le
+passage des crêtes, les lignes électriques et les manques d'eau. Au plus huit requêtes sont lancées par incident, et
+trois passages sont retenus pour chacune. Chaque passage reçoit un identifiant de citation (D1, D2, etc.) attribué une
+fois pour toutes : le même identifiant désigne le même passage dans la note, dans le chat et dans l'interface, ce qui
+permet à l'analyste de vérifier chaque affirmation doctrinale d'un clic.
+
+% ================================================================ 0,5 page
+\section{La couche de langage}
+Le modèle de langage est accessible derrière une interface unique, qui expose une génération complète et une génération
+en flux (les mots s'affichent au fur et à mesure). Deux implémentations existent : Ollama pour un modèle local, par
+défaut Qwen2.5 7B Instruct, et un client compatible avec les interfaces de programmation de type OpenAI, utilisable si
+l'entreprise choisit un modèle hébergé. Une implémentation factice, qui renvoie un texte fixe, permet d'exécuter tous les
+tests sans modèle.
+
+Les consignes envoyées au modèle imposent la grille SAOIECL, la langue française, l'interdiction d'inventer un chiffre et
+l'obligation de citer les passages par leur identifiant. Ces consignes ne suffisent pas à elles seules : après chaque
+génération, un contrôle automatique compare les chiffres du texte produit à ceux du contexte et vérifie que chaque
+citation correspond à un passage fourni. Les écarts sont affichés à l'analyste sous forme d'avertissements ; le texte
+n'est jamais modifié en silence.
+
+% ================================================================ 0,5 page
+\section{Choix technologiques}
+Le Tableau~\ref{tab:techno} résume les technologies retenues et la raison de chaque choix.
+
+\begin{table}[H]\centering\small
+\caption{Choix technologiques}\label{tab:techno}
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}X@{}}
+\toprule
+Technologie & Justification \\
+\midrule
+Python 3.11, FastAPI, Pydantic v2 & Écosystème géospatial et scientifique ; validation stricte des données ; API rapide \\
+GeoPandas, Shapely 2, rasterio, pyproj & Traitement des vecteurs, des rasters et des projections \\
+igraph, NumPy, SciPy & Graphe routier performant ; calcul de la surface des temps d'arrivée \\
+React, TypeScript, Vite, MapLibre GL & Interface typée ; carte vectorielle libre, sans clé d'accès \\
+Ollama, Qwen2.5 7B Instruct & Modèle de langage local, compatible avec une carte graphique de 6~Go \\
+Open-Meteo & Météo horaire gratuite, sans clé, avec archive historique \\
+pytest, ruff & Tests automatisés et analyse statique du code \\
+Docker & Déploiement reproductible de l'ensemble \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Conclusion}
+La conception isole tout calcul dans des analyses pures et testées, et confine le modèle de langage à la rédaction,
+sous contrôle. Il reste un maillon essentiel : la doctrine elle-même, qui doit être retrouvée de façon fiable et sur le
+poste. Le chapitre suivant présente la base de connaissances construite à cet effet.

@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Send, Target, Trash2, X } from 'lucide-react'
 import { api, streamChat } from '../../api/client'
 import type { ChatMessage, Focus } from '../../api/types'
+import { Orb } from '../../components/Orb'
 import { Markdown } from '../../lib/Markdown'
 
 interface Props {
   incidentId: string
   focus: Focus | null
+  horizon: number | null
   onClearFocus: () => void
 }
 
@@ -16,7 +18,7 @@ const SUGGESTIONS = [
   'Quelles consignes de sécurité pour les personnels engagés ?',
 ]
 
-export function ChatTab({ incidentId, focus, onClearFocus }: Props) {
+export function ChatTab({ incidentId, focus, horizon, onClearFocus }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
@@ -47,7 +49,7 @@ export function ChatTab({ incidentId, focus, onClearFocus }: Props) {
     setLive('')
     setMessages((m) => [...m, { id: `tmp-${Date.now()}`, role: 'user', text: question, created_at: new Date().toISOString(), citations: [] }])
     let acc = ''
-    await streamChat(incidentId, question, focus, {
+    await streamChat(incidentId, question, focus, horizon, {
       onToken: (t) => {
         acc += t
         setLive(acc)
@@ -112,7 +114,7 @@ export function ChatTab({ incidentId, focus, onClearFocus }: Props) {
         ))}
         {busy && (
           <div className="msg assistant">
-            <div className="bubble">{live ? <Markdown text={live} streaming /> : <span className="thinking" role="status"><span className="thinking-orb" /><span className="thinking-text">Vigie analyse la situation</span><span className="thinking-dots"><i /><i /><i /></span></span>}</div>
+            <div className="bubble">{live ? <Markdown text={live} streaming /> : <span className="thinking" role="status"><Orb state="searching" label="Recherche dans la situation et la doctrine" /><span className="muted">Vigie cherche dans la situation et la doctrine…</span></span>}</div>
           </div>
         )}
         {error && <div className="notice error">{error}</div>}

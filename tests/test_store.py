@@ -57,8 +57,11 @@ def test_incident_store_crud(tmp_path: Path, circle_12_validated):
         departement="11",
         validated=circle_12_validated,
         source_path=src_file,
+        created_by="alice",
     )
 
+    assert inc.created_by == "alice"
+    assert store.get(inc.id).created_by == "alice"  # persisted for the profile's "my fires"
     assert inc.id is not None
     assert len(inc.id) == 32
     assert inc.name == "Test Fire Rebaute"

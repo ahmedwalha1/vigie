@@ -88,8 +88,8 @@ def update_brief_content(incident_id: IncidentId, payload: dict[str, str]) -> di
 
 
 @router.post("/{incident_id}/brief/generate")
-async def generate_brief_sse(incident_id: IncidentId) -> StreamingResponse:
-    """Generate brief via SSE streaming (05 §6, FR-44)."""
+async def generate_brief_sse(incident_id: IncidentId, horizon_min: float | None = Query(None, gt=0)) -> StreamingResponse:
+    """Generate brief via SSE streaming (05 §6, FR-44); `horizon_min` limits it to the analysis window chosen in the UI."""
     sit = load_situation(incident_id)
     inc_dir = app_state.store.get_incident_dir(incident_id)
 
@@ -108,7 +108,7 @@ async def generate_brief_sse(incident_id: IncidentId) -> StreamingResponse:
             doc_report = DoctrineReport()
             doctrine_error = f"Doctrine indisponible, note générée sans extraits : {e}"
 
-    rendered = render_for_llm(sit)
+    rendered = render_for_llm(sit, horizon_min=horizon_min)
     messages = build_brief_messages(rendered, doc_report.passages)
 
     briefs_dir = inc_dir / "briefs"
@@ -131,7 +131,7 @@ async def generate_brief_sse(incident_id: IncidentId) -> StreamingResponse:
             return
 
         final_text = "".join(full_content)
-        saved = save_new_version(briefs_dir, build_brief(final_text, sit, doc_report, rendered, app_state.config))
+        saved = save_new_version(briefs_dir, build_brief(final_text, sit, doc_report, rendered, app_state.config, horizon_min=horizon_min))
 
         warnings = check_output(
             final_text,

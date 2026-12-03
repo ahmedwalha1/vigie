@@ -8,6 +8,8 @@ export interface Incident {
   duration_min: number
   polygons_semantics: string
   created_at: string
+  /** Username of the creator; "" for incidents created before this was recorded. */
+  created_by?: string
 }
 
 export type Severity = 'critical' | 'high' | 'medium' | 'low'
@@ -22,6 +24,7 @@ export interface Finding {
   doctrine: string[]
   data_quality: string
   geometry_ref: { type: string; coordinates?: unknown; osm_id?: string }
+  details?: Record<string, unknown>
 }
 
 export interface Brief {
@@ -31,6 +34,8 @@ export interface Brief {
   markdown: string
   model: string
   outdated: boolean
+  /** Analysis window the note was written for (minutes since t0); null = whole simulation. */
+  horizon_min?: number | null
 }
 
 export interface ChatMessage {
@@ -77,6 +82,8 @@ export interface ValidationReport {
   is_valid: boolean
   errors: { code: string; message: string }[]
   warnings: { code: string; message: string }[]
+  /** Département code detected from the polygons. */
+  departement?: string | null
   [key: string]: unknown
 }
 
@@ -96,14 +103,25 @@ export interface Weather {
   provenance?: { source: string; model?: string; fetched_at: string }
   dryness?: { class: string; days_since_rain: number; tmax_7d_mean: number; rh_min: number }
   wind_shifts?: { time_min: number; from_deg: number; to_deg: number }[]
+  gust_peaks?: { time_min: number; gust_kmh: number }[]
   sunrise_local?: string
   sunset_local?: string
   history_15d?: { precip_sum_mm: number }
 }
 
-export interface SituationLite {
+/** The parts of situation.json the UI reads (05 §3). */
+export interface Situation {
   data_gaps: string[]
   weather?: Weather
+  spread?: { time_min?: number[]; area_ha?: number[]; head_ros_m_min?: number[]; head_dir_deg?: number[]; events?: { hour: number; kind: string; value: number }[] }
+  exposure?: Finding[]
+  weather_events?: Finding[]
+  hazards?: Finding[]
+  safety?: Finding[]
+  access?: { roads_cut?: Finding[]; dead_ends_affected?: Finding[]; single_access_zones?: Finding[] }
+  terrain?: { thalweg_crossings?: Finding[]; ridge_crossings?: Finding[] }
+  fuel?: { continuity_breaks?: Finding[] }
+  water?: { uncovered_exposed_zones?: Finding[] }
 }
 
 export interface DoctrineCard {

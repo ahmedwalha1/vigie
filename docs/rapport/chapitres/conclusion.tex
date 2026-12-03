@@ -1,0 +1,40 @@
+% Conclusion générale — budget : 1,5 page
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+\markboth{Conclusion générale et perspectives}{}
+
+Ce stage, réalisé au sein de \entreprise{}, avait pour objectif de construire un assistant d'aide à la décision pour la
+cellule de planification d'un grand feu de forêts : transformer une série de contours simulés en une situation
+opérationnelle chiffrée, la relier à la doctrine et la restituer en français, sans jamais laisser un modèle de langage
+produire un chiffre, et en restant entièrement sur le poste de l'analyste.
+
+La solution réalisée répond à cet objectif par une séparation stricte entre le calcul et la rédaction. Le calcul est
+confié à des analyses pures et testées, qui produisent un objet situation où chaque constat porte sa sévérité, son
+échéance, sa géométrie et la qualité de sa donnée. La rédaction est confiée à un modèle de langage local, encadré par
+des consignes et par des contrôles automatiques qui signalent tout chiffre absent du contexte et toute citation
+inventée. Entre les deux, une base de connaissances doctrinale locale, construite pendant le stage à partir de
+43 documents, retrouve parmi ses cinq premiers résultats un passage contenant la réponse pour 96~\% des questions d'un
+jeu indépendant, et évalue automatiquement sur les données du feu quelles règles doctrinales s'appliquent.
+L'application couvre la chaîne complète, du dépôt des contours à la note exportée, avec 182 tests automatisés et un
+déploiement en conteneurs.
+
+Le test sur le feu réel de Ribaute a été l'enseignement le plus important du stage. Il confirme que la partie
+doctrinale répond à des questions réelles : onze questions sur quatorze trouvent une doctrine pertinente. Il montre
+surtout que la principale fragilité se situe en amont du modèle de langage : une heure de départ manquante, remplacée en
+silence, avait suffi à fausser toute la météo. Ces constats dessinent les perspectives du projet :
+\begin{itemize}
+  \item mettre en forme la situation par priorité et par regroupement, au lieu de la couper en fin de texte, afin que le
+        modèle voie aussi la logistique hydraulique et les lacunes de données ;
+  \item faire remonter dans la note toute entrée remplacée par défaut, en commençant par l'heure de départ ;
+  \item ajouter une couche des campings et les constats manquants : intensité du front, distance de sécurité et
+        sécheresse ;
+  \item exécuter la mesure de référence des consignes du modèle, puis les améliorer en mesurant chaque changement ;
+  \item poursuivre la validation des fiches-règles avec la cellule de planification, seule légitime pour approuver une
+        règle doctrinale ;
+  \item étendre l'outil à d'autres départements et le tester sur d'autres feux historiques.
+\end{itemize}
+
+Sur le plan personnel, ce stage m'a permis de travailler sur un problème réel, au croisement du traitement de données
+géospatiales, de la recherche d'information et des modèles de langage. J'y ai appris à cadrer un projet par écrit avant
+de le coder, à vérifier chaque résultat par un test ou une mesure, à choisir des modèles adaptés à un matériel limité,
+et surtout à confronter un outil à la réalité d'un feu, ce qui révèle des défauts qu'aucun test synthétique ne montre.

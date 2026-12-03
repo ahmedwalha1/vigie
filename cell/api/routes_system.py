@@ -32,7 +32,7 @@ def health_check() -> dict[str, Any]:
     cached_depts = []
     if cache_root.exists():
         for d in cache_root.iterdir():
-            if d.is_dir() and d.name.isdigit():
+            if (d / "manifest.json").exists():  # prepared départements, Corsica (2A, 2B) included
                 cached_depts.append(d.name)
 
     return {

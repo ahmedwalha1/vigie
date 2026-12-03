@@ -1,0 +1,23 @@
+{
+  // LaTeX Workshop: build with MiKTeX (pdflatex + biber), output in build/
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "pdflatex",
+      "command": "C:/Users/lenovo/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.exe",
+      "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-output-directory=%OUTDIR%", "%DOC%"]
+    },
+    {
+      "name": "biber",
+      "command": "C:/Users/lenovo/AppData/Local/Programs/MiKTeX/miktex/bin/x64/biber.exe",
+      "args": ["--input-directory", "%OUTDIR%", "--output-directory", "%OUTDIR%", "%DOCFILE%"]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    { "name": "pdflatex ➞ biber ➞ pdflatex ×2", "tools": ["pdflatex", "biber", "pdflatex", "pdflatex"] },
+    { "name": "pdflatex (rapide)", "tools": ["pdflatex"] }
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab"
+}

@@ -71,3 +71,35 @@ Text contrast ≥ 4.5:1 (large text ≥ 3:1) in both themes; non-text UI ≥ 3:1
 - Surfaces are warm, maroon-tinted neutrals (dark default `#120a0f` / `#1c1118`, light `#f6f1f3` / `#ffffff`); fire accent orange `#ff8a3d` (dark) / `#c2410c` (light) for active tab, times and the slider.
 - Map: satellite imagery (IGN) by default; fire perimeters use a yellow → orange → red → magenta → maroon ramp over simulated time; buildings, sites, roads and lines turn red when reached at the slider time.
 - The authoritative values are the CSS variables in `frontend/src/styles/tokens.css`.
+
+## 13. Update 2026-12-01 (later): style "Aube" (supersedes §12 for colour, type and layout)
+Chosen from three glass mockups (Aube, Nuit, Ardoise) that use the logo maroon and keep red for urgency.
+- **Theme:** light by default; dark = "Nuit" (plum-black glass, champagne accent `#e3c893`). The header follows the theme; the white logo files are darkened with a CSS filter in light mode.
+- **Colour:** brand and accent = maroon `#551530` (times, active tab, slider, primary button). Map urgency: raspberry `#a3214a` reached, amber `#cf7a2b` within 1 h, sand `#d9ad4b` within 3 h, greys later or never (`URGENCY` in `layers.ts`).
+- **Type:** Manrope (UI), Instrument Serif (product name, headings, key figures), JetBrains Mono (times).
+- **Layout:** the map fills the window; header, layer rail, side panel, weather chip, legend and time slider float over it as frosted glass (`--glass`, `backdrop-filter`). The map frames the fire in the space the panels leave free.
+- **Templates:** the COS note is shown as its seven SAOIECL sections (numbered, with an icon); doctrine rules as cards (rule, why here, quote, action, source and page); chat answers start with a direct sentence, use `###` titles only when long, never `####` (prompt rule + renderer).
+- **Product page:** before sign-in, a page presents the assistant (what it does, how, its principles) with the sign-in card in the hero; animated background and the real isochrones drawing themselves; still under reduced motion. Product name in `lib/brand.ts` (rename pending).
+
+## 14. Update 2026-12-01 (evening): docked panels, style lab (supersedes §13 for layout, surfaces and type)
+The glass was judged wrong for an operational tool, the serif disliked, and the sign-in page too long.
+- **Layout:** header on top (logos, product, incident, **analysis window**, status, theme, account); below it the layer rail, the map and the analysis panel side by side, all solid and docked. Only small cards (weather, legend, slider, flyouts) float over the map.
+- **Style lab (temporary):** a "Style" button bottom-left switches, live on the real app, between three palettes (`data-skin`: neutre, papier, ardoise; each light and dark) and four sans fonts (`data-font`: Inter, Geist, Public Sans, Source Sans 3). Once one pair is chosen it is hard-coded in `tokens.css` and `StyleLab.tsx` is deleted.
+- **Sign-in page:** one screen, no scrolling: the promise, four features, the fire fronts drawing themselves, the sign-in card, and the principles in one footer line.
+
+## 15. Update 2026-12-02: round 13 built into the app (supersedes §13 and §14)
+Chosen after 13 tested rounds and the product owner's answers (`docs/design/ux-iterations.md`).
+- **Tokens:** neutral solid surfaces; accent teal `#0F5D63` (dark `#5CC4C4`), used sparingly (product name, active tab, times, slider, primary button); red only for the late-ERP alert and reached items; amber for within the hour. Font Geist (400/500/600), times in tabular figures. The temporary style lab is removed.
+- **Layout:** header (incident, analysis window) → **figures band** (late-ERP alert, area, head speed, WUI buildings reached, roads cut, dryness) → layer rail | map | panel (430 px).
+- **Synthèse:** one sentence computed from the situation, all deadlines, what the fire reaches (expandable), with the map's symbols. The note status is a dot on the "Note COS" tab.
+- **Map:** urgency coded by shape and colour (filled = reached, thick ring = within 1 h, thin ring = within 3 h); the slider track uses the fire's hour colours. Satellite stays the default basemap (a muted basemap needs a new tile service: not added).
+- **Note COS:** section chips, numbered sections, ≤ 62 characters per line. **Sign-in:** one screen, fronts left, promise + form + principles right.
+
+## 12. Update 2026-12-01: direction A "console calme" (supersedes §2, §3 and §11 where they differ)
+Chosen from three mockups (calm console, map first, briefing first) after the UI was judged too dense and the light theme muddy.
+- **Colour:** neutral greys instead of maroon-tinted surfaces; one accent, fire orange (`#ff8a3d` dark / `#c2410c` light), for times, the slider, the active tab and the primary button. Colour otherwise only marks urgency. Maroon `#551530` is kept for the account badge; the header stays dark in both themes so the white logos stay readable.
+- **Type:** IBM Plex Sans (UI) and IBM Plex Mono (figures, times, citation ids), loaded from Google Fonts with a system fallback when offline (§3 said bundled locally; see `decisions.md`).
+- **Layout:** slim header (small logos, incident switcher, status); layers in an icon rail left of the map, one small panel per group; weather as a compact chip; legend collapsed by default; time slider full width under the map.
+- **Map:** fire ramp yellow → orange → red → dark red (no magenta). Sites and buildings not reached within 3 h are small grey markers; red/orange/yellow mark what is threatened. Basemap brightness defaults to 75 %.
+- **Side panel:** tabs Synthèse · Constats · Note COS · Doctrine · Questions. Synthèse (default) = six key figures, the next deadlines, all findings grouped by when the fire reaches them (déjà atteint, < 1 h, 1–3 h, plus tard), and the note's status; computed in the browser from `situation.json`, no LLM. Constats = one-line rows with a severity dot.
+- **AI at work:** `thinking-orbs` (MIT) replaces spinners where the model works: "composing" while the note is written, "searching" while a question is answered, "working" while the situation builds; still under reduced motion.

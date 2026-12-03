@@ -12,7 +12,7 @@ from shapely.geometry import box
 from cell.analyses import TO_4326, to_2154
 from cell.config import load_config
 from cell.incident.toa import ToAGrid
-from cell.situation.model import Finding, GeometryRef, determine_severity
+from cell.situation.model import Finding, GeometryRef, determine_severity, when_fr
 
 
 def analyze_hazards(
@@ -53,7 +53,7 @@ def analyze_hazards(
 
             voltage = str(row.get("voltage") or "haute tension")
             name = str(row.get("name") or f"Ligne électrique ({voltage})")
-            title = f"{name} atteinte à T+{int(eta_min)}min"
+            title = f"{name} atteinte {when_fr(eta_min)}"
 
             pt_repr = geom.representative_point()
             lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
@@ -105,7 +105,7 @@ def analyze_hazards(
             )
 
             name = str(row.get("name") or "Canalisation de gaz")
-            title = f"{name} menacée à T+{int(eta_min)}min"
+            title = f"{name} menacée {when_fr(eta_min)}"
 
             pt_repr = geom.representative_point()
             lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
@@ -156,7 +156,7 @@ def analyze_hazards(
             )
 
             name = str(row.get("name") or "Station-service carburant")
-            title = f"{name} menacée à T+{int(eta_min)}min"
+            title = f"{name} menacée {when_fr(eta_min)}"
 
             pt_repr = geom.representative_point() if geom.geom_type != "Point" else geom
             lon, lat = TO_4326.transform(pt_repr.x, pt_repr.y)
