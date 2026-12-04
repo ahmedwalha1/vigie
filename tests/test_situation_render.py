@@ -110,13 +110,22 @@ def test_render_for_llm_full():
 def test_render_keeps_only_what_happens_within_the_analysis_window():
     """User analyses H+0 to H+40 min: later findings and events are left out, earlier ones kept."""
     sit = _make_dummy_situation()  # findings at 30, 45 and 120 min; accel at H+2; wind shift at 60; gust at 90
+    sit.incident["duration_min"] = 720
+    sit.spread["consistency_notes"] = ["Hour 2: fire head spread direction (200.0°) deviates by 80.0° ..."]
+    sit.water.near_flanks = [{"hour": 1, "name": "Bassin tôt", "source_type": "pond", "distance_m": 10},
+                             {"hour": 5, "name": "Bassin tard", "source_type": "pond", "distance_m": 5}]
     rendered = render_for_llm(sit, horizon_min=40)
-    assert "Fenêtre d'analyse demandée : de H+0 à H+40 min" in rendered
+    assert "Fenêtre d'analyse : de H+0 à H+40 min" in rendered
     assert "Voie D123 coupée" in rendered
     assert "Camping menacé" not in rendered and "Poste électrique" not in rendered
     assert "Alerte bascule de vent" not in rendered and "Pic de rafale" not in rendered
     assert "accélération" not in rendered
-    assert "Fenêtre d'analyse" not in render_for_llm(sit)
+    # nothing tells the model the simulation goes on after the window
+    assert "720" not in rendered and "Hour 2" not in rendered
+    at_2h = render_for_llm(sit, horizon_min=120)
+    assert "Bassin tôt" in at_2h and "Bassin tard" not in at_2h
+    full = render_for_llm(sit)
+    assert "Fenêtre d'analyse" not in full and "Horizon simulé : 720 min" in full and "Hour 2" in full
 
 
 def test_render_reports_the_measured_spread_change_not_the_threshold():

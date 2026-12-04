@@ -1,4 +1,4 @@
-import { BookOpen, ChevronsUpDown, Clock, FileText, Flame, FolderOpen, LayoutDashboard, List, LogOut, MessageSquare, Moon, Sun, UserRound } from 'lucide-react'
+import { BookOpen, ChevronsUpDown, Clock, FileText, Flame, LayoutDashboard, List } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { Incident } from '../api/types'
 import { Logo } from './Logo'
@@ -6,14 +6,13 @@ import { PRODUCT } from '../lib/brand'
 import { fmtT0 } from '../lib/format'
 import type { TabId } from './SidePanel'
 
-export type Page = TabId | 'profile'
+export type Page = TabId
 
 const MENU: [TabId, string, LucideIcon][] = [
   ['summary', 'Tableau de bord', LayoutDashboard],
   ['findings', 'Constats', List],
   ['brief', 'Note COS', FileText],
   ['doctrine', 'Doctrine', BookOpen],
-  ['chat', 'Questions', MessageSquare],
 ]
 
 interface Props {
@@ -26,9 +25,6 @@ interface Props {
   horizon: number | null
   onHorizon: (min: number | null) => void
   onOpenIncidents: () => void
-  theme: 'dark' | 'light'
-  onToggleTheme: () => void
-  onLogout: () => void
 }
 
 /** Left navigation: sections, general actions, then the open fire (switcher) with its analysis hour under the menu. */
@@ -53,27 +49,7 @@ export function Sidebar(p: Props) {
         ))}
       </nav>
 
-      <p className="sb-label">Général</p>
-      <nav className="sb-nav">
-        <button className="sb-item" onClick={p.onOpenIncidents}>
-          <FolderOpen size={18} aria-hidden />
-          <span>Sinistres</span>
-        </button>
-        <button className="sb-item" aria-current={p.page === 'profile' ? 'page' : undefined} onClick={() => p.onPage('profile')}>
-          <UserRound size={18} aria-hidden />
-          <span>Profil</span>
-        </button>
-        <button className="sb-item" onClick={p.onToggleTheme}>
-          {p.theme === 'dark' ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
-          <span>{p.theme === 'dark' ? 'Thème clair' : 'Thème sombre'}</span>
-        </button>
-        <button className="sb-item" onClick={p.onLogout}>
-          <LogOut size={18} aria-hidden />
-          <span>Déconnexion</span>
-        </button>
-      </nav>
-
-      <p className="sb-label">Sinistre ouvert</p>
+      <p className="sb-label">Sinistre</p>
       <div className="sb-ctx">
         <button className="sb-fire" onClick={p.onOpenIncidents} title={p.incident ? 'Changer de sinistre' : 'Ouvrir ou créer un sinistre'}>
           <span className="sb-fire-ic" aria-hidden>

@@ -8,6 +8,7 @@ Prioritizes critical/high findings, orders by ETA, and filters by spatial focus 
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 import pyproj
@@ -78,9 +79,13 @@ def render_for_llm(
 
     # Header
     lines.append(f"# SITUATION OPÉRATIONNELLE — INCENDIE : {inc_name.upper()}")
-    lines.append(f"Département : {dept} | t0 : {t0_str} | Horizon simulé : {dur_min:.0f} min ({dur_min / 60.0:.1f} h)")
-    if horizon_min is not None:
-        lines.append(f"Fenêtre d'analyse demandée : de H+0 à {hplus(horizon_min)} (rien de ce qui arrive après n'est pris en compte)")
+    if horizon_min is None:
+        lines.append(f"Département : {dept} | t0 : {t0_str} | Horizon simulé : {dur_min:.0f} min ({dur_min / 60.0:.1f} h)")
+    else:
+        # the simulated duration is hidden: the LLM must not know (or talk about) anything past the window
+        lines.append(f"Département : {dept} | t0 : {t0_str}")
+        lines.append(f"Fenêtre d'analyse : de H+0 à {hplus(horizon_min)}. La situation ci-dessous s'arrête à {hplus(horizon_min)} ; "
+                     "il n'existe aucune donnée au-delà.")
     lines.append("")
 
     # Cinétique & Propagation (per-hour series cut at the window)
@@ -109,6 +114,9 @@ def render_for_llm(
         lines.append(f"- Événement cinétique à H+{ev.get('hour')} : {kind_fr}")
 
     for note in spread.get("consistency_notes", []):
+        hour = re.match(r"Hour (\d+):", note)  # notes are written as "Hour N: ..." by spread.check_wind_consistency
+        if hour and not within(int(hour.group(1)) * 60):
+            continue
         lines.append(f"- Note cohérence propagation/vent : {note}")
     lines.append("")
 
@@ -155,11 +163,17 @@ def render_for_llm(
                 continue
         in_scope_findings.append(f)
 
-    # Sort: critical first, then high, then medium, then low; within severity by eta_min
+    # Sort: critical first, then high, then medium, then low; within severity by eta_min.
+    # Inhabited-quarter findings come after the others of the same severity, biggest first: the habitat totals
+    # below cover them, and hundreds of 1-building quarters used to push roads, sites and terrain out of the budget.
     sev_rank = {"critical": 0, "high": 1, "medium": 2, "low": 3}
-    in_scope_findings.sort(
-        key=lambda f: (sev_rank.get(f.severity, 4), f.eta_min if f.eta_min is not None else 99999)
-    )
+
+    def rank(f: Finding) -> tuple[int, int, float]:
+        if f.id.startswith("exp:wui"):
+            return (sev_rank.get(f.severity, 4), 1, -float(f.details.get("building_count", 0)))
+        return (sev_rank.get(f.severity, 4), 0, f.eta_min if f.eta_min is not None else 99999)
+
+    in_scope_findings.sort(key=rank)
 
     lines.append("## 3. CONSTATS OPÉRATIONNELS ET MENACES QUALIFIÉES")
     if focus is not None:
@@ -201,7 +215,8 @@ def render_for_llm(
     # Logistique et Ressources en Eau
     water = situation.water
     lines.append("## 4. LOGISTIQUE HYDRAULIQUE ET ACCÈS")
-    near_flanks = water.near_flanks
+    near_flanks = [w for w in water.near_flanks if within(w.get("hour", 0) * 60)]
+    uncovered = [f for f in water.uncovered_exposed_zones if within(f.eta_min)]
     if near_flanks:
         lines.append(f"- Points d'eau exploitables à proximité des flancs (< 500m) : {len(near_flanks)} recensés")
         for wp in sorted(near_flanks, key=lambda w: w.get("distance_m") or 0)[:5]:
@@ -209,8 +224,8 @@ def render_for_llm(
     else:
         lines.append("- Aucun point d'eau à moins de 500m des flancs actifs identifié.")
 
-    if water.uncovered_exposed_zones:
-        lines.append(f"- Zones avec déficit d'alimentation en eau (> 1000m) : {len(water.uncovered_exposed_zones)}")
+    if uncovered:
+        lines.append(f"- Zones avec déficit d'alimentation en eau (> 1000m) : {len(uncovered)}")
 
     lines.append("")
 

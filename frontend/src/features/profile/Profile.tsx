@@ -1,8 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Camera, Flame, KeyRound } from 'lucide-react'
+import { Camera, KeyRound, LogOut, Moon, Sun } from 'lucide-react'
 import { auth } from '../../api/client'
 import type { Incident } from '../../api/types'
-import { fmtT0 } from '../../lib/format'
 
 interface Props {
   user: string
@@ -10,7 +9,9 @@ interface Props {
   photo: string | null
   onPhotoChanged: () => void
   incidents: Incident[]
-  onOpen: (id: string) => void
+  theme: 'dark' | 'light'
+  onToggleTheme: () => void
+  onLogout: () => void
 }
 
 export const initials = (user: string) =>
@@ -22,15 +23,14 @@ export const initials = (user: string) =>
     .map((p) => p[0].toUpperCase())
     .join('') || '?'
 
-/** The signed-in user's page: photo, password change, and the fires they created. */
-export function Profile({ user, photo, onPhotoChanged, incidents, onOpen }: Props) {
+/** Body of the profile modal: photo, password change, then theme and logout. */
+export function Profile({ user, photo, onPhotoChanged, incidents, theme, onToggleTheme, onLogout }: Props) {
   const fileRef = useRef<HTMLInputElement>(null)
   const [photoMsg, setPhotoMsg] = useState('')
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' })
   const [pwMsg, setPwMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [busy, setBusy] = useState(false)
   const mine = incidents.filter((i) => i.created_by === user)
-  const unowned = incidents.filter((i) => !i.created_by).length
 
   const upload = async (f: File | undefined) => {
     if (!f) return
@@ -105,36 +105,15 @@ export function Profile({ user, photo, onPhotoChanged, incidents, onOpen }: Prop
         </form>
       </section>
 
-      <section className="card pf-fires">
-        <header className="card-h">
-          <h3>Mes sinistres</h3>
-        </header>
-        {mine.length ? (
-          <ul className="pf-list">
-            {mine.map((i) => (
-              <li key={i.id}>
-                <Flame size={18} aria-hidden />
-                <span>
-                  <b>{i.name}</b>
-                  <small>
-                    Département {i.departement} · {Math.round(i.duration_min / 60)} h simulées · créé le {fmtT0(i.created_at)}
-                  </small>
-                </span>
-                <button className="pill sm" onClick={() => onOpen(i.id)}>
-                  Ouvrir
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="muted">Vous n'avez pas encore créé de sinistre.</p>
-        )}
-        {unowned > 0 && (
-          <p className="pf-hint">
-            {unowned} sinistre{unowned > 1 ? 's' : ''} créé{unowned > 1 ? 's' : ''} avant le suivi des comptes, visible{unowned > 1 ? 's' : ''} dans « Sinistres ».
-          </p>
-        )}
-      </section>
+      <div className="pf-actions">
+        <button className="pill" onClick={onToggleTheme}>
+          {theme === 'dark' ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
+          {theme === 'dark' ? 'Thème clair' : 'Thème sombre'}
+        </button>
+        <button className="pill" onClick={onLogout}>
+          <LogOut size={16} aria-hidden /> Déconnexion
+        </button>
+      </div>
     </div>
   )
 }

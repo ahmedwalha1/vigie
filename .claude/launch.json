@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cell",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "cell.api.app:app", "--host", "127.0.0.1", "--port", "8001"],
+      "port": 8001
+    },
+    {
+      "name": "cell-ui-copy",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-c", "import os, sys; os.chdir(r'D:/DATA/stage_dete_ui'); sys.path.insert(0, os.getcwd()); import cell, uvicorn; print('serving from', cell.__file__, flush=True); uvicorn.run('cell.api.app:app', host='127.0.0.1', port=8002)"],
+      "port": 8002
+    }
+  ]
+}

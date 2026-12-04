@@ -134,3 +134,16 @@ def test_question_passages_reuse_saved_citation_ids(tmp_path):
     new = next(p for p in passages if p.section == "Évacuation des ERP")
     assert new.citation_id == "D8"
     assert "D8" in doc_path.read_text(encoding="utf-8")
+
+
+def test_chat_context_holds_only_question_doctrine_and_ends_with_the_fire():
+    """The chat answered from 17 saved passages instead of the fire: only the question's passages go in,
+    and the fire's situation comes last, right before the question."""
+    saved = [DoctrinePassage(citation_id=f"D{i}", text=f"règle {i}", source_file="a.pdf", title="t", section=f"s{i}")
+             for i in range(1, 18)]
+    service = ChatService(situation=_make_situation_with_distant_findings(), doctrine_report=DoctrineReport(passages=saved),
+                          retriever=FakeRetriever(), provider=FakeLLMProvider())
+    messages, passages = service.prepare_chat_prompt("bascule de vent ?")
+    assert 0 < len(passages) <= 5 and "règle 17" not in messages[1]["content"]
+    ctx = messages[1]["content"]
+    assert ctx.index("DOCTRINE") < ctx.index("SITUATION DE CE FEU")

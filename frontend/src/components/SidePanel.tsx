@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
-import type { Brief, Finding, Focus, Situation } from '../api/types'
+import type { Brief, Finding, Situation } from '../api/types'
 import { BriefTab } from '../features/brief/BriefTab'
-import { ChatTab } from '../features/chat/ChatTab'
 import { DoctrineTab } from '../features/doctrine/DoctrineTab'
 import { FindingsTab } from '../features/findings/FindingsTab'
 import { SummaryTab } from '../features/summary/SummaryTab'
 import { inWindow } from '../lib/summary'
 
-export type TabId = 'summary' | 'findings' | 'brief' | 'doctrine' | 'chat'
+export type TabId = 'summary' | 'findings' | 'brief' | 'doctrine'
 
 interface Props {
   incidentId: string
@@ -20,8 +19,6 @@ interface Props {
   briefs: Brief[]
   selected: Finding | null
   onSelect: (f: Finding) => void
-  focus: Focus | null
-  onClearFocus: () => void
   onBriefsChanged: () => void
   tab: TabId
   onTab: (t: TabId) => void
@@ -32,7 +29,6 @@ const TABS: [TabId, string][] = [
   ['findings', 'Constats'],
   ['brief', 'Note COS'],
   ['doctrine', 'Doctrine'],
-  ['chat', 'Questions'],
 ]
 
 export function SidePanel(p: Props) {
@@ -74,11 +70,6 @@ export function SidePanel(p: Props) {
       {on('doctrine') && (
         <div style={show('doctrine')}>
           <DoctrineTab incidentId={p.incidentId} briefs={p.briefs} />
-        </div>
-      )}
-      {on('chat') && (
-        <div style={show('chat')}>
-          <ChatTab incidentId={p.incidentId} focus={p.focus} horizon={p.horizon} onClearFocus={p.onClearFocus} />
         </div>
       )}
     </aside>

@@ -20,6 +20,8 @@ from cell.llm.provider import LLMProvider
 from cell.situation.model import SituationObject
 from cell.situation.render import render_for_llm
 
+CHAT_PASSAGES = 5  # doctrine passages given to the chat per question
+
 
 class ChatMessage(BaseModel):
     """Chat message schema stored in chat.json (05 §3, FR-52)."""
@@ -91,12 +93,12 @@ class ChatService:
         # 1. Focused situation rendition, cut at the analysis window
         rendered = render_for_llm(self.situation, focus=focus, horizon_min=horizon_min)
 
-        # 2. Gather doctrine passages:
-        # First, include passages retrieved for the specific question
+        # 2. Doctrine: only the passages that match the question. The whole doctrine.json (17 passages on Ribaute)
+        # was 70% of the context and the model answered from it instead of from the fire.
         relevant_passages: dict[str, DoctrinePassage] = {}
         if self.retriever is not None:
             try:
-                question_passages = self.retriever.retrieve(query=question, k=3)
+                question_passages = self.retriever.retrieve(query=question, k=CHAT_PASSAGES)
             except Exception:  # noqa: BLE001 - chat still works from the saved doctrine
                 logging.getLogger(__name__).warning("question retrieval failed", exc_info=True)
                 question_passages = []
@@ -109,10 +111,9 @@ class ChatService:
                     known.add(p.citation_id)
                     self._save_doctrine()
 
-        # Second, include passages attached to the situation doctrine report
-        for p in self.doctrine_report.passages:
-            if p.citation_id not in relevant_passages:
-                relevant_passages[p.citation_id] = p
+        # Retrieval down or empty: fall back to the first passages of the saved doctrine
+        if not relevant_passages:
+            relevant_passages = {p.citation_id: p for p in self.doctrine_report.passages[:CHAT_PASSAGES]}
 
         passages_list = list(relevant_passages.values())
 

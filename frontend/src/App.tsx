@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
-import { FileText } from 'lucide-react'
+import { FileText, X } from 'lucide-react'
 import { api, auth } from './api/client'
 import type { Brief, BuildStatus, Finding, Focus, Health, Incident, LayerCatalog, Situation } from './api/types'
 import { Orb } from './components/Orb'
 import { SidePanel, type TabId } from './components/SidePanel'
 import { Sidebar, type Page } from './components/Sidebar'
+import { ChatWidget } from './features/chat/ChatWidget'
 import { IncidentModal } from './features/incidents/IncidentModal'
 import type { BasemapId } from './features/map/basemaps'
 import { LayerPanel } from './features/map/LayerPanel'
@@ -38,7 +39,6 @@ const TITLES: Record<TabId, string> = {
   findings: 'Constats',
   brief: 'Note pour le COS',
   doctrine: 'Doctrine',
-  chat: 'Questions',
 }
 
 export default function App({ user, onLogout }: { user: string; onLogout: () => void }) {
@@ -63,8 +63,9 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
   const [focus, setFocus] = useState<Focus | null>(null) // a question's spatial focus (set from findings)
   const [selected, setSelected] = useState<Finding | null>(null)
   const [page, setPage] = useState<Page>('summary')
-  const tab: TabId = page === 'profile' ? 'summary' : page
+  const tab: TabId = page
   const [modal, setModal] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
   const [hasPhoto, setHasPhoto] = useState(false)
   const [photoV, setPhotoV] = useState(0) // bumped after an upload so the browser reloads the photo
 
@@ -199,24 +200,17 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
         horizon={horizon}
         onHorizon={changeHorizon}
         onOpenIncidents={() => setModal(true)}
-        theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-        onLogout={onLogout}
       />
       <div className={`content${page === 'summary' ? ' fit' : ''}`}>
         <div className="ph">
           <div className="ph-text">
-            <h1>{page === 'profile' ? 'Profil' : TITLES[tab]}</h1>
+            <h1>{TITLES[tab]}</h1>
             <p>
-              {page === 'profile'
-                ? 'Votre compte et vos sinistres'
-                : incident
-                  ? `${incident.name.replace(/\s*-\s*t0.*$/i, '')} · analyse ${fmtWindow(horizon)}`
-                  : 'Aucun sinistre ouvert'}
+              {incident ? `${incident.name.replace(/\s*-\s*t0.*$/i, '')} · analyse ${fmtWindow(horizon)}` : 'Aucun sinistre ouvert'}
             </p>
           </div>
           <div className="ph-actions">
-            {page !== 'brief' && page !== 'profile' && incident && (
+            {page !== 'brief' && incident && (
               <button className="pill primary" onClick={() => setPage('brief')}>
                 <FileText size={16} aria-hidden /> Note COS
               </button>
@@ -225,7 +219,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
               <span className={`dot${ok && llm ? ' ok' : ok ? ' warn' : ''}`} />
               {ok ? (llm ? 'Opérationnel' : 'Modèle indisponible') : 'Serveur déconnecté'}
             </span>
-            <button className="tb-user" onClick={() => setPage('profile')} title="Profil">
+            <button className="tb-user" onClick={() => setProfileOpen(true)} title="Profil">
               <span className="avatar" aria-hidden>
                 {photo ? <img src={photo} alt="" /> : initials(user)}
               </span>
@@ -237,23 +231,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
           </div>
         </div>
 
-        {page === 'profile' && (
-          <Profile
-            user={user}
-            photo={photo}
-            onPhotoChanged={() => setPhotoV((v) => v + 1)}
-            incidents={incidents}
-            onOpen={(id) => {
-              if (id !== activeId) {
-                setEnabled({})
-                setActiveId(id)
-              }
-              setPage('summary')
-            }}
-          />
-        )}
-
-        <div className={`board ${page === 'summary' ? 'is-dash' : page === 'profile' ? 'is-hidden' : 'is-section'}`}>
+        <div className={`board ${page === 'summary' ? 'is-dash' : 'is-section'}`}>
           <div className="map-area card">
             {catalog && (
               <LayerPanel
@@ -308,8 +286,6 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
                 setSelected(f)
                 setFocus(null)
               }}
-              focus={focus}
-              onClearFocus={() => setFocus(null)}
               onBriefsChanged={() => api.briefs(activeId).then(setBriefs).catch(() => undefined)}
               tab={tab}
               onTab={setPage}
@@ -317,6 +293,30 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
           )}
         </div>
       </div>
+      {activeId && <ChatWidget incidentId={activeId} focus={focus} horizon={horizon} onClearFocus={() => setFocus(null)} />}
+      {profileOpen && (
+        <div className="overlay" onClick={() => setProfileOpen(false)}>
+          <div className="modal profile-modal" role="dialog" aria-label="Profil" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h2>Profil</h2>
+              <button className="icon-btn" onClick={() => setProfileOpen(false)} aria-label="Fermer">
+                <X size={18} />
+              </button>
+            </div>
+            <div className="modal-body">
+              <Profile
+                user={user}
+                photo={photo}
+                onPhotoChanged={() => setPhotoV((v) => v + 1)}
+                incidents={incidents}
+                theme={theme}
+                onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+                onLogout={onLogout}
+              />
+            </div>
+          </div>
+        </div>
+      )}
       {modal && (
         <IncidentModal
           incidents={incidents}
