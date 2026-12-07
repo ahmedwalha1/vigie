@@ -24,3 +24,4 @@ tags:
 warnings:
 - 'condition dropped: threshold wind_speed_kmh >= 0 not in the quote'
 - 'condition dropped: fire_spread_direction == montante not supported by the quote'
+status: reviewed

@@ -13,6 +13,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
+from cell.doctrine.cards_retriever import card_passages
 from cell.doctrine.retriever import CitationRegistry, DoctrinePassage, DoctrineRetrieverProtocol
 from cell.doctrine.triggers import DoctrineReport
 from cell.llm.prompts import build_chat_messages
@@ -21,6 +22,7 @@ from cell.situation.model import SituationObject
 from cell.situation.render import render_for_llm
 
 CHAT_PASSAGES = 5  # doctrine passages given to the chat per question
+CHAT_CARDS = 3  # rules the data triggers, added to them
 
 
 class ChatMessage(BaseModel):
@@ -96,6 +98,13 @@ class ChatService:
         # 2. Doctrine: only the passages that match the question. The whole doctrine.json (17 passages on Ribaute)
         # was 70% of the context and the model answered from it instead of from the fire.
         relevant_passages: dict[str, DoctrinePassage] = {}
+        # Rules this fire's data triggers (matched by code, cut at the window) come first, then what the question retrieves
+        saved = {p.citation_id for p in self.doctrine_report.passages}
+        for p in card_passages(self.retriever, self.situation.model_dump(mode="json"), self._registry, horizon_min, cap=CHAT_CARDS):
+            relevant_passages[p.citation_id] = p
+            if p.citation_id not in saved:
+                self.doctrine_report.passages.append(p)
+                self._save_doctrine()
         if self.retriever is not None:
             try:
                 question_passages = self.retriever.retrieve(query=question, k=CHAT_PASSAGES)

@@ -31,3 +31,4 @@ warnings:
 - 'condition dropped: threshold air_temperature_c >= 30 not in the quote'
 - 'condition dropped: threshold relative_humidity_pct <= 25 not in the quote'
 - 'condition dropped: value extrême not allowed for fire_danger_level'
+status: reviewed

@@ -12,10 +12,12 @@ interface Props {
   onSelect: (id: string, horizonMin?: number | null) => void
   onChanged: () => void
   onClose: () => void
+  /** Open on the creation form even when fires exist. */
+  startNew?: boolean
 }
 
-export function IncidentModal({ incidents, health, activeId, onSelect, onChanged, onClose }: Props) {
-  const [tab, setTab] = useState<'list' | 'new'>(incidents.length ? 'list' : 'new')
+export function IncidentModal({ incidents, health, activeId, onSelect, onChanged, onClose, startNew }: Props) {
+  const [tab, setTab] = useState<'list' | 'new'>(incidents.length && !startNew ? 'list' : 'new')
   const [name, setName] = useState('')
   const [t0, setT0] = useState('')
   const [hours, setHours] = useState('12')
@@ -73,21 +75,40 @@ export function IncidentModal({ incidents, health, activeId, onSelect, onChanged
     }
   }
 
-  const rename = async (inc: Incident) => {
-    const next = window.prompt('Nouveau nom du sinistre', inc.name)?.trim()
-    if (!next || next === inc.name) return
-    try {
-      await api.rename(inc.id, next)
-      onChanged()
-    } catch (e) {
-      window.alert((e as Error).message)
-    }
+  const [edit, setEdit] = useState<Incident | null>(null) // the fire being edited in its own modal
+  const [editName, setEditName] = useState('')
+  const [confirmDel, setConfirmDel] = useState(false)
+
+  const openEdit = (inc: Incident) => {
+    setEdit(inc)
+    setEditName(inc.name)
+    setConfirmDel(false)
+    setError('')
   }
 
-  const remove = async (inc: Incident) => {
-    if (!window.confirm(`Supprimer « ${inc.name} » ?`)) return
-    await api.remove(inc.id)
-    onChanged()
+  const save = async () => {
+    const next = editName.trim()
+    if (!edit || !next) return
+    if (next !== edit.name) {
+      try {
+        await api.rename(edit.id, next)
+        onChanged()
+      } catch (e) {
+        return setError((e as Error).message)
+      }
+    }
+    setEdit(null)
+  }
+
+  const remove = async () => {
+    if (!edit) return
+    try {
+      await api.remove(edit.id)
+      onChanged()
+      setEdit(null)
+    } catch (e) {
+      setError((e as Error).message)
+    }
   }
 
   return (
@@ -131,11 +152,8 @@ export function IncidentModal({ incidents, health, activeId, onSelect, onChanged
                     </span>
                     <Flame size={18} color="var(--accent)" />
                   </button>
-                  <button className="icon-btn" style={{ color: 'var(--text-muted)', marginBottom: 8 }} onClick={() => rename(i)} aria-label={`Renommer ${i.name}`}>
+                  <button className="icon-btn" style={{ color: 'var(--text-muted)', marginBottom: 8 }} onClick={() => openEdit(i)} aria-label={`Modifier ${i.name}`}>
                     <Pencil size={16} />
-                  </button>
-                  <button className="icon-btn" style={{ color: 'var(--text-muted)', marginBottom: 8 }} onClick={() => remove(i)} aria-label={`Supprimer ${i.name}`}>
-                    <Trash2 size={16} />
                   </button>
                 </div>
               ))
@@ -209,6 +227,52 @@ export function IncidentModal({ incidents, health, activeId, onSelect, onChanged
           )}
         </div>
       </div>
+      {edit && (
+        <div className="overlay" role="dialog" aria-modal="true" aria-label="Modifier le sinistre" onClick={(e) => { e.stopPropagation(); setEdit(null) }}>
+          <div className="modal edit-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h2>Modifier le sinistre</h2>
+              <button className="icon-btn" onClick={() => setEdit(null)} aria-label="Fermer">
+                <X size={18} />
+              </button>
+            </div>
+            <form
+              className="modal-body"
+              onSubmit={(e) => {
+                e.preventDefault()
+                void save()
+              }}
+            >
+              <div className="field">
+                <label htmlFor="edit-name">Nom</label>
+                <input id="edit-name" value={editName} onChange={(e) => setEditName(e.target.value)} autoFocus />
+                <small className="muted">
+                  Département {edit.departement} · {edit.n_steps} polygones · {Math.round(edit.duration_min / 60)} h. Le fichier de polygones et t0 ne se modifient pas : créez un nouveau sinistre pour les changer.
+                </small>
+              </div>
+              {error && <div className="report err">{error}</div>}
+              <div className="edit-actions">
+                {confirmDel ? (
+                  <button type="button" className="btn danger" onClick={() => void remove()}>
+                    <Trash2 size={16} /> Confirmer la suppression
+                  </button>
+                ) : (
+                  <button type="button" className="btn ghost-danger" onClick={() => setConfirmDel(true)}>
+                    <Trash2 size={16} /> Supprimer
+                  </button>
+                )}
+                <span style={{ flex: 1 }} />
+                <button type="button" className="btn" onClick={() => setEdit(null)}>
+                  Annuler
+                </button>
+                <button className="btn primary" disabled={!editName.trim()}>
+                  Enregistrer
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

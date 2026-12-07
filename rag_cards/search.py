@@ -1,5 +1,7 @@
 """Hybrid search over chunks: tag prefilter, BM25 + dense (qwen3-embedding via Ollama), reciprocal rank fusion."""
+import importlib.util
 import json
+import logging
 import math
 import os
 import re
@@ -213,7 +215,43 @@ def search(query: str, k: int = 5, filters: dict | None = None) -> list[dict]:
 RERANK_SCHEMA = {"type": "object", "required": ["order"], "properties": {"order": {"type": "array", "items": {"type": "integer"}}}}
 
 
+# "bge" (cross-encoder, `rerank` extra) when torch + transformers are installed, else "llm" (Ollama); RAG_RERANKER forces one.
+RERANKER = os.environ.get("RAG_RERANKER") or ("bge" if all(importlib.util.find_spec(m) for m in ("torch", "transformers")) else "llm")
+BGE_MODEL = "BAAI/bge-reranker-v2-m3"
+
+
+@lru_cache(maxsize=1)
+def _bge():
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    model = AutoModelForSequenceClassification.from_pretrained(BGE_MODEL, dtype=torch.float16 if dev == "cuda" else torch.float32)
+    return AutoTokenizer.from_pretrained(BGE_MODEL), model.to(dev).eval(), torch  # fp16 on GPU: ~1.1 GB next to Ollama
+
+
+def rerank_bge(query: str, hits: list[dict]) -> list[dict]:
+    """Cross-encoder scores each (query, header + text) pair, highest first. ponytail: one batch of <=30 pairs."""
+    tok, model, torch = _bge()
+    pairs = [(query, f"{h['header']} {h['text']}") for h in hits]
+    with torch.no_grad():
+        enc = tok(pairs, padding=True, truncation=True, max_length=512, return_tensors="pt").to(model.device)
+        scores = model(**enc).logits.view(-1).tolist()
+    return [h for _, h in sorted(zip(scores, hits), key=lambda x: -x[0])]
+
+
 def rerank(query: str, hits: list[dict], model: str = "qwen3.5:4b") -> list[dict]:
+    global RERANKER
+    if RERANKER == "bge":
+        try:
+            return rerank_bge(query, hits)
+        except Exception:  # noqa: BLE001 - no model download, GPU out of memory...: switch to the LLM reranker for this process
+            logging.getLogger(__name__).warning("bge reranker failed, using the LLM reranker", exc_info=True)
+            RERANKER = "llm"
+    return rerank_llm(query, hits, model)
+
+
+def rerank_llm(query: str, hits: list[dict], model: str = "qwen3.5:4b") -> list[dict]:
     """The local LLM orders the hits in one call (no new dependency), +2 s per question. A failed call keeps the fused order.
     Eval 2026-11-05, answer judge (passage contains the expected answer), answer@1 fused -> reranked: independent set 60% -> 70%,
     held-out 73% -> 77%, tuned 67% -> 83%; answer@5 equal or +2. (The strict exact-sentence metric had shown a loss.)"""

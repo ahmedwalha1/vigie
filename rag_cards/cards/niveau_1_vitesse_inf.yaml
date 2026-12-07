@@ -26,3 +26,4 @@ warnings:
 - 'condition dropped: wind_speed_kmh 400 outside 0..200: another quantity'
 - 'condition dropped: fire_danger_level: the quote does not mention it'
 - 'spec-sheet line (short quote without a verb): low review priority'
+status: reviewed

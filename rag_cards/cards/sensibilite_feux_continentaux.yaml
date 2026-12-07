@@ -32,3 +32,4 @@ tags:
 warnings:
 - 'condition dropped: threshold air_temperature_c >= 30 not in the quote'
 - 'condition dropped: threshold relative_humidity_pct < 40 not in the quote'
+status: reviewed

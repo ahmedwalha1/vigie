@@ -24,3 +24,4 @@ tags:
   - pistes_dfci
 warnings:
 - 'condition dropped: vegetation_type == cultures not supported by the quote'
+status: reviewed

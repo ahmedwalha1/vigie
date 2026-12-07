@@ -1,4 +1,4 @@
-import { BookOpen, ChevronsUpDown, Clock, FileText, Flame, LayoutDashboard, List } from 'lucide-react'
+import { BookOpen, ChevronsUpDown, Clock, FileText, Flame, LayoutDashboard, List, PanelLeftClose, PanelLeftOpen, Plus } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { Incident } from '../api/types'
 import { Logo } from './Logo'
@@ -25,22 +25,28 @@ interface Props {
   horizon: number | null
   onHorizon: (min: number | null) => void
   onOpenIncidents: () => void
+  onNewIncident: () => void
+  collapsed: boolean
+  onToggleCollapsed: () => void
 }
 
 /** Left navigation: sections, general actions, then the open fire (switcher) with its analysis hour under the menu. */
 export function Sidebar(p: Props) {
   const hours = p.incident ? Math.max(1, Math.ceil(p.incident.duration_min / 60)) : 0
   return (
-    <aside className="sb" aria-label="Navigation">
+    <aside className={`sb${p.collapsed ? ' collapsed' : ''}`} aria-label="Navigation">
       <div className="sb-brand">
         <Logo size={40} />
-        {PRODUCT}
+        <span className="sb-name">{PRODUCT}</span>
+        <button className="icon-btn sb-fold" onClick={p.onToggleCollapsed} aria-label={p.collapsed ? 'Déplier le menu' : 'Replier le menu'} title={p.collapsed ? 'Déplier le menu' : 'Replier le menu'}>
+          {p.collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+        </button>
       </div>
 
       <p className="sb-label">Menu</p>
       <nav className="sb-nav">
         {MENU.map(([id, label, Icon]) => (
-          <button key={id} className="sb-item" aria-current={p.page === id ? 'page' : undefined} onClick={() => p.onPage(id)} disabled={!p.incident}>
+          <button key={id} className="sb-item" aria-current={p.page === id ? 'page' : undefined} onClick={() => p.onPage(id)} disabled={!p.incident} title={label}>
             <Icon size={18} aria-hidden />
             <span>{label}</span>
             {id === 'findings' && p.findingsCount > 0 && <b className="sb-badge">{p.findingsCount > 99 ? '99+' : p.findingsCount}</b>}
@@ -50,6 +56,10 @@ export function Sidebar(p: Props) {
       </nav>
 
       <p className="sb-label">Sinistre</p>
+      <button className="sb-new" onClick={p.onNewIncident} title="Ajouter un nouveau sinistre">
+        <Plus size={18} aria-hidden />
+        <span>Ajouter un sinistre</span>
+      </button>
       <div className="sb-ctx">
         <button className="sb-fire" onClick={p.onOpenIncidents} title={p.incident ? 'Changer de sinistre' : 'Ouvrir ou créer un sinistre'}>
           <span className="sb-fire-ic" aria-hidden>
@@ -57,7 +67,7 @@ export function Sidebar(p: Props) {
           </span>
           <span className="sb-fire-txt">
             <b>{p.incident ? p.incident.name.replace(/\s*-\s*t0.*$/i, '') : 'Aucun sinistre'}</b>
-            <small>{p.incident ? `Dép. ${p.incident.departement} · t0 ${fmtT0(p.incident.t0)}` : 'Ouvrir ou créer'}</small>
+            <small>{p.incident ? (<><span className="sb-chip">Dép. {p.incident.departement}</span>t0 {fmtT0(p.incident.t0)}</>) : 'Ouvrir ou créer'}</small>
           </span>
           <ChevronsUpDown size={16} aria-hidden />
         </button>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { FileText, X } from 'lucide-react'
+import { PanelRightClose, PanelRightOpen, X } from 'lucide-react'
 import { api, auth } from './api/client'
 import type { Brief, BuildStatus, Finding, Focus, Health, Incident, LayerCatalog, Situation } from './api/types'
 import { Orb } from './components/Orb'
@@ -65,7 +65,15 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
   const [page, setPage] = useState<Page>('summary')
   const tab: TabId = page
   const [modal, setModal] = useState(false)
+  const [newFire, setNewFire] = useState(false) // the incident modal opens on its creation form
   const [profileOpen, setProfileOpen] = useState(false)
+  const [chatOpen, setChatOpen] = useState(false)
+  const [sbOff, setSbOff] = useState(store.get('sb-off') === '1')
+  const [panelOff, setPanelOff] = useState(store.get('panel-off') === '1')
+  const fold = (get: boolean, set: (v: boolean) => void, key: string) => {
+    set(!get)
+    store.set(key, get ? '' : '1')
+  }
   const [hasPhoto, setHasPhoto] = useState(false)
   const [photoV, setPhotoV] = useState(0) // bumped after an upload so the browser reloads the photo
 
@@ -186,11 +194,9 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
   const step = runningStep === 'dept_cache' ? 'préparation des données du département (une seule fois, quelques minutes)' : runningStep
   const latest = briefs.at(-1)
   const noteNeedsUpdate = !!latest && (latest.outdated || windowMismatch(latest, horizon))
-  const ok = health?.status === 'ok'
-  const llm = health ? health.ollama_reachable : false
 
   return (
-    <div className="shell">
+    <div className={`shell${sbOff ? ' sb-off' : ''}`}>
       <Sidebar
         page={page}
         onPage={setPage}
@@ -199,7 +205,16 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
         incident={incident}
         horizon={horizon}
         onHorizon={changeHorizon}
-        onOpenIncidents={() => setModal(true)}
+        onOpenIncidents={() => {
+          setNewFire(false)
+          setModal(true)
+        }}
+        onNewIncident={() => {
+          setNewFire(true)
+          setModal(true)
+        }}
+        collapsed={sbOff}
+        onToggleCollapsed={() => fold(sbOff, setSbOff, 'sb-off')}
       />
       <div className={`content${page === 'summary' ? ' fit' : ''}`}>
         <div className="ph">
@@ -210,15 +225,11 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
             </p>
           </div>
           <div className="ph-actions">
-            {page !== 'brief' && incident && (
-              <button className="pill primary" onClick={() => setPage('brief')}>
-                <FileText size={16} aria-hidden /> Note COS
+            {page !== 'summary' && (
+              <button className="icon-btn" onClick={() => fold(panelOff, setPanelOff, 'panel-off')} aria-label={panelOff ? 'Afficher le panneau' : 'Masquer le panneau'} title={panelOff ? 'Afficher le panneau' : 'Masquer le panneau'}>
+                {panelOff ? <PanelRightOpen size={18} /> : <PanelRightClose size={18} />}
               </button>
             )}
-            <span className="tb-status" title={health ? `Modèle de langage ${llm ? 'disponible' : 'indisponible'} · doctrine ${health.rag_loaded ? 'chargée' : 'non chargée'}` : ''}>
-              <span className={`dot${ok && llm ? ' ok' : ok ? ' warn' : ''}`} />
-              {ok ? (llm ? 'Opérationnel' : 'Modèle indisponible') : 'Serveur déconnecté'}
-            </span>
             <button className="tb-user" onClick={() => setProfileOpen(true)} title="Profil">
               <span className="avatar" aria-hidden>
                 {photo ? <img src={photo} alt="" /> : initials(user)}
@@ -231,7 +242,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
           </div>
         </div>
 
-        <div className={`board ${page === 'summary' ? 'is-dash' : 'is-section'}`}>
+        <div className={`board ${page === 'summary' ? 'is-dash' : 'is-section'}${panelOff ? ' side-off' : ''}${chatOpen ? ' chat-on' : ''}`}>
           <div className="map-area card">
             {catalog && (
               <LayerPanel
@@ -272,6 +283,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
             )}
           </div>
           {activeId && page === 'summary' && <Dashboard situation={situation} t0={incident?.t0} horizon={horizon} briefs={briefs} onGo={setPage} />}
+          {activeId && <ChatWidget incidentId={activeId} focus={focus} horizon={horizon} onClearFocus={() => setFocus(null)} open={chatOpen} onToggle={() => setChatOpen((o) => !o)} />}
           {activeId && (
             <SidePanel
               incidentId={activeId}
@@ -293,7 +305,6 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
           )}
         </div>
       </div>
-      {activeId && <ChatWidget incidentId={activeId} focus={focus} horizon={horizon} onClearFocus={() => setFocus(null)} />}
       {profileOpen && (
         <div className="overlay" onClick={() => setProfileOpen(false)}>
           <div className="modal profile-modal" role="dialog" aria-label="Profil" onClick={(e) => e.stopPropagation()}>
@@ -319,6 +330,7 @@ export default function App({ user, onLogout }: { user: string; onLogout: () => 
       )}
       {modal && (
         <IncidentModal
+          startNew={newFire}
           incidents={incidents}
           health={health}
           activeId={activeId}

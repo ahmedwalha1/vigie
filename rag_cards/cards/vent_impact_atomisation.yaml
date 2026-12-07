@@ -30,3 +30,4 @@ tags:
   - commandement
 warnings:
 - 'condition dropped: threshold wind_speed_kmh >= 0 not in the quote'
+status: reviewed

@@ -27,3 +27,4 @@ warnings:
 - 'condition dropped: power_line_in_fire_path: the quote is about something else (zone
   de poser)'
 - 'kind threshold without a number: set to rule'
+status: reviewed

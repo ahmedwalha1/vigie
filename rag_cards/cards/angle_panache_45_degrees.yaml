@@ -29,3 +29,4 @@ tags:
 warnings:
 - 'condition dropped: wind_speed_kmh == 54: a measurement takes <, >, <= or >='
 - 'condition dropped: wind_gust_kmh == 72: a measurement takes <, >, <= or >='
+status: reviewed

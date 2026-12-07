@@ -28,3 +28,4 @@ tags:
 warnings:
 - 'condition dropped: wind_speed_kmh == 21: a measurement takes <, >, <= or >='
 - 'spec-sheet line (short quote without a verb): low review priority'
+status: reviewed

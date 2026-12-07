@@ -1,4 +1,4 @@
-"""python -m rag_cards.eval.run [--rerank] [--heldout] -> recall@1/5, MRR@10, latency of search().
+"""python -m rag_cards.eval.run [--rerank] [--pool N] [--heldout] -> recall@1/5, MRR@10, latency of search().
 Default set: eval/questions.yaml (drafted, used for tuning). --heldout: eval/heldout.yaml (random sentences, never tuned on)."""
 import statistics
 import sys
@@ -16,12 +16,13 @@ def main() -> None:
     qs = yaml.safe_load((Path(__file__).parent / name).read_text(encoding="utf-8"))
     search.load()
     search.search("échauffement")  # warm the embedding model
+    pool = int(sys.argv[sys.argv.index("--pool") + 1]) if "--pool" in sys.argv else 10  # candidates given to the reranker
     ranks, ms = [], []
     for q in qs:
         t = time.perf_counter()
-        hits = search.search(q["q"], k=10)
+        hits = search.search(q["q"], k=pool)
         if "--rerank" in sys.argv:
-            hits = search.rerank(q["q"], hits)
+            hits = search.rerank(q["q"], hits)[:10]
         ms.append((time.perf_counter() - t) * 1000)
         rank = next((i + 1 for i, h in enumerate(hits) if h["doc"] == q["doc"] and norm(q["gold"]) in norm(h["text"])), None)
         ranks.append(rank)

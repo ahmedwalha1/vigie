@@ -638,12 +638,8 @@ body {
 @media (max-width: 1200px) {
   .board.is-dash {
     grid-template-areas:
-      "alert alert alert alert"
       "kpis kpis kpis kpis"
       "map map side side";
-  }
-  .d-kpi-v {
-    font-size: 28px;
   }
 }
 
@@ -1197,15 +1193,93 @@ body {
   box-shadow: none;
   background: none;
 }
-.pf-actions {
-  display: flex;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+.pf-theme {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
 }
-.pf-actions .pill {
-  flex: 1;
+.pf-theme button {
+  display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 7px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.pf-theme button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--card-shadow);
+}
+.profile-modal .pf-id {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 0 14px;
+  text-align: center;
+}
+.profile-modal .pf-photo {
+  width: 88px;
+  height: 88px;
+  margin: 0 0 8px;
+}
+.profile-modal .pf-photo > span {
+  font-size: 28px;
+}
+.profile-modal .pf-id h2 {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.profile-modal .pf-stat {
+  margin-top: 8px !important;
+  padding: 3px 12px;
+  font-size: 12px;
+}
+.profile-modal .pf-msg,
+.profile-modal .pf-hint {
+  text-align: center;
+}
+.profile-modal .pf-pw {
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+.profile-modal .pf-pw form {
+  gap: 10px;
+}
+.profile-modal .pf-pw input {
+  height: 38px;
+}
+.profile-modal .pf-pw .pill {
+  align-self: stretch;
+  justify-content: center;
+}
+.pf-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  margin-top: 4px;
+  border: 1px solid color-mix(in srgb, var(--critical) 35%, transparent);
+  border-radius: var(--r-pill);
+  background: var(--critical-bg);
+  color: var(--critical);
+  font-weight: 600;
+}
+.pf-logout:hover {
+  filter: brightness(0.96);
 }
 
 .chat-fab {
@@ -1227,32 +1301,395 @@ body {
 .chat-fab:hover {
   filter: brightness(1.1);
 }
-.chat-pop {
-  position: fixed;
-  right: 22px;
-  bottom: 86px;
-  z-index: 60;
+
+/* chat: a column in the board, replaces the right panel while open */
+.chat-col {
   display: flex;
   flex-direction: column;
-  width: 400px;
-  height: min(560px, calc(100vh - 120px));
+  min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  padding: 0;
+  border: 0;
 }
-.chat-pop[hidden] {
+.chat-col[hidden] {
   display: none;
 }
-.chat-pop > header {
+.board.is-section .chat-col {
+  grid-area: panel;
+}
+.board.is-dash .chat-col {
+  grid-area: side;
+}
+.chat-col > header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
 }
-.chat-pop .tab-body {
+.chat-col .tab-body {
   flex: 1;
   min-height: 0;
+}
+.board.chat-on .side,
+.board.chat-on .d-side {
+  display: none;
+}
+
+/* folding: sidebar to an icon rail, right panel hidden (the map takes the room) */
+.shell.sb-off {
+  --sidebar-w: 68px;
+}
+.sb.collapsed {
+  align-items: center;
+  padding-inline: 8px;
+}
+.sb.collapsed .sb-name,
+.sb.collapsed .sb-item span,
+.sb.collapsed .sb-badge,
+.sb.collapsed .sb-label,
+.sb.collapsed .sb-fire-txt,
+.sb.collapsed .sb-fire > svg:last-child,
+.sb.collapsed .sb-window,
+.sb.collapsed .sb-foot {
+  display: none;
+}
+.sb.collapsed .sb-brand {
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 0 10px;
+}
+.sb.collapsed .sb-nav {
+  align-items: center;
+}
+.sb.collapsed .sb-item {
+  width: 44px;
+  justify-content: center;
+  padding: 0;
+}
+.sb.collapsed .sb-ctx {
+  width: 44px;
+  margin-top: 10px;
+}
+.sb.collapsed .sb-fire {
+  justify-content: center;
+  padding: 6px;
+}
+.sb-fold {
+  margin-left: auto;
+}
+.sb.collapsed .sb-fold {
+  margin-left: 0;
+}
+.board.is-section.side-off:not(.chat-on) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "map";
+}
+.board.is-section.side-off:not(.chat-on) .side {
+  display: none;
+}
+
+/* whole interface at 75% (like browser zoom, but the map keeps its own scale) */
+html {
+  overflow: hidden;
+}
+body {
+  --ui-zoom: 0.75;
+  zoom: var(--ui-zoom);
+  height: calc(100vh / var(--ui-zoom));
+  width: calc(100vw / var(--ui-zoom));
+}
+
+/* round 7: key figures as a thin strip (one line each), the map takes the room */
+.board.is-dash {
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "kpis kpis kpis kpis"
+    "map map map side";
+}
+.d-kpis {
+  gap: 6px;
+}
+.d-kpi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.d-kpi header {
+  flex: none;
+  gap: 6px;
+}
+.d-kpi h3 {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.d-kpi-ic {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+.d-kpi-ic svg {
+  width: 11px;
+  height: 11px;
+}
+.d-kpi .round {
+  display: none;
+}
+.d-kpi-row {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.d-kpi-v {
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.d-kpi-v small {
+  font-size: 10.5px;
+}
+.d-kpi-s {
+  overflow: hidden;
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* round 8: key figures live in the page header; profile content vertically centred */
+.board.is-dash {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "map map map side";
+}
+.ph .d-kpis {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+.ph .d-kpi {
+  flex: 0 1 auto;
+  padding: 4px 12px;
+}
+.ph .d-kpi-row {
+  flex: none;
+}
+.profile-modal .modal-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 480px;
+}
+.profile-modal .profile {
+  justify-content: center;
+}
+@media (max-width: 1200px) {
+  .board.is-dash {
+    grid-template-areas: "map map side side";
+  }
+}
+
+/* round 9: profile centred (base .profile had align-items:start), KPIs in the right column, sidebar incident card */
+.profile-modal .profile {
+  align-items: stretch;
+}
+.d-side .d-kpis {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.d-side .d-kpi {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+.d-side .d-kpi h3 {
+  font-size: 12px;
+}
+.d-side .d-kpi-row {
+  width: 100%;
+  justify-content: flex-start;
+}
+.d-side .d-kpi-v {
+  font-size: 20px;
+  font-weight: 650;
+}
+.d-side .d-kpi-s {
+  display: none;
+}
+
+.sb-new {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  margin: 2px 0 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+.sb-new:hover {
+  filter: brightness(1.12);
+}
+.sb.collapsed .sb-new {
+  width: 44px;
+}
+.sb.collapsed .sb-new span {
+  display: none;
+}
+.sb-ctx {
+  overflow: hidden;
+  border-left: 4px solid var(--brand);
+}
+.sb-fire-ic {
+  background: var(--brand);
+  color: #fff;
+}
+.sb-fire-txt b {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-transform: capitalize;
+}
+.sb-fire-txt small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 3px;
+}
+.sb-chip {
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* round 10: the analysis hour is the key control of the sidebar card, so it gets its own accent block */
+.sb-window {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sb-window select {
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 18px var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* round 11: edit-incident modal; dark theme drops the bright pink (text neutral, fills a deep bordeaux) */
+.edit-modal {
+  width: 460px;
+}
+.edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.btn.danger,
+.btn.ghost-danger {
+  color: var(--critical);
+  border-color: color-mix(in srgb, var(--critical) 40%, transparent);
+  background: var(--critical-bg);
+}
+.btn.danger {
+  background: var(--critical);
+  color: #fff;
+}
+:root[data-theme="dark"] {
+  --brand: #e9e4e7;
+  --brand-mid: #b9b0b5;
+  --brand-light: #cfc7cc;
+  --brand-soft: #2b2d33;
+  --rose-bg: #22252a;
+  --primary: #7a2148;
+  --primary-hover: #8f2a5a;
+}
+:root[data-theme="dark"] .sb-new,
+:root[data-theme="dark"] .chat-fab,
+:root[data-theme="dark"] .sb-fire-ic {
+  background: var(--primary);
+  color: #fff;
+}
+:root[data-theme="dark"] .sb-ctx {
+  border-left-color: var(--primary);
+}
+
+/* round 12: analysis hour, smaller and in the bordeaux family (no teal), chevron right next to the value */
+.sb-window {
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--brand-soft);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.sb-window svg {
+  color: var(--primary);
+}
+.sb-window select {
+  width: auto;
+  height: 30px;
+  margin-left: auto;
+  padding: 0 28px 0 12px;
+  border-radius: var(--r-pill);
+  appearance: none;
+  background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;
+  color: #fff;
+  font: 700 14px var(--font-ui);
+  box-shadow: none;
+}
+
+/* round 13: fixed width (it used to size to the longest option and overflowed the card) */
+.sb-window {
+  justify-content: space-between;
+  padding: 9px 12px;
+}
+.sb-window > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-window select {
+  flex: none;
+  width: 78px;
+  min-width: 0;
+  margin-left: 0;
+  padding: 0 22px 0 12px;
+  background-position: right 8px center;
+  text-overflow: clip;
 }

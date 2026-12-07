@@ -23,6 +23,7 @@ RÈGLES OPÉRATIONNELLES STRICTES (FR-45) :
 - TOUS LES CHIFFRES (délais ETA, distances en mètres, surfaces en hectares, angles) DOIVENT provenir STRICTEMENT du contexte opérationnel fourni. N'INVENTEZ AUCUN CHIFFRE.
 - Ne calculez rien : n'additionnez pas, n'arrondissez pas (« plus de 300 bâtiments »), reprenez chaque chiffre tel qu'il est écrit. Pour un total de bâtiments, reprenez les lignes « Bilan habitat ».
 - Soyez sélectif : par rubrique, citez au plus les 5 éléments les plus urgents (plus petits ETA) ; ne recopiez pas toute la liste.
+- Les extraits « Règle applicable à ce feu » sont des règles que le code a reconnues applicables à CE feu, avec les valeurs mesurées : reprenez-les en priorité, avec leur [D#], dans l'anticipation puis dans l'idée de manœuvre. Ne recopiez pas cette expression.
 - Les affirmations relatives à la tactique et à la doctrine DOIVENT être appuyées par les identifiants de citations fournis sous la forme [D1], [D2], etc.
 - N'utilisez AUCUN identifiant de citation [D#] absent de la liste des extraits doctrinaux fournis.
 - Les premières lignes de l'anticipation et de la manœuvre doivent impérativement traiter les plus courtes échéances temporelles (plus petits ETA).
@@ -38,6 +39,8 @@ def format_doctrine_context(passages: list[DoctrinePassage]) -> str:
     for p in passages:
         score_info = f" (pertinence {p.rerank_score:.2f})" if p.rerank_score is not None else ""
         lines.append(f"[{p.citation_id}] Source : {p.source_file} — {p.title} / {p.section}{score_info}")
+        if (p.rule_id or "").startswith("card:"):  # matched by code from this fire's data
+            lines.append(f"Règle applicable à ce feu (valeurs mesurées, calculées par le code) : {p.query}")
         lines.append(f"Texte : « {p.text.strip()} »")
         lines.append("")
     return "\n".join(lines)
@@ -49,6 +52,15 @@ def build_brief_messages(
 ) -> list[dict[str, str]]:
     """Build chat messages payload for SAOIECL brief generation."""
     doctrine_text = format_doctrine_context(passages)
+    rules = [p for p in passages if (p.rule_id or "").startswith("card:")]
+    to_use = ""
+    if rules:  # last thing the model reads: a small model skips a rule that sits only in the system prompt
+        to_use = ("\n---\n\nRÈGLES RECONNUES APPLICABLES À CE FEU (le code les a déclenchées) :\n"
+                  + "\n".join(f"- [{p.citation_id}] {p.query}" for p in rules)
+                  + "\n\nDans IDÉE DE MANŒUVRE, chacune de ces règles doit apparaître dans ANTICIPATION (valeur mesurée entre parenthèses, puis [D#]) "
+                    "et fonder au moins une option : une option propose une action au COS, justifiée par la règle et sa valeur mesurée, "
+                    "sans répéter la règle. Regroupez les règles qui portent sur le même sujet. "
+                    "Elles s'ajoutent aux échéances les plus urgentes (ERP, coupures d'axes, zones piégées dès H+0), elles ne les remplacent pas.\n")
     user_prompt = f"""Voici la situation opérationnelle courante déterminée par les algorithmes :
 
 {situation_rendered}
@@ -56,7 +68,7 @@ def build_brief_messages(
 ---
 
 {doctrine_text}
-
+{to_use}
 ---
 
 Rédigez la note de situation opérationnelle complète au format SAOIECL en respectant strictement l'ensemble des règles opérationnelles.

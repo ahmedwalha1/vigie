@@ -23,3 +23,4 @@ tags:
   - pistes_dfci
 warnings:
 - 'condition dropped: terrain_form == plateau not supported by the quote'
+status: reviewed

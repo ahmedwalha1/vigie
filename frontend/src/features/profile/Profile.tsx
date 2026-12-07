@@ -62,6 +62,15 @@ export function Profile({ user, photo, onPhotoChanged, incidents, theme, onToggl
 
   return (
     <div className="profile">
+      <div className="pf-theme" role="group" aria-label="Thème">
+        {(['light', 'dark'] as const).map((t) => (
+          <button key={t} aria-pressed={theme === t} onClick={() => theme !== t && onToggleTheme()}>
+            {t === 'light' ? <Sun size={15} aria-hidden /> : <Moon size={15} aria-hidden />}
+            {t === 'light' ? 'Clair' : 'Sombre'}
+          </button>
+        ))}
+      </div>
+
       <section className="card pf-id">
         <div className="pf-photo">
           {photo ? <img src={photo} alt="Photo de profil" /> : <span aria-hidden>{initials(user)}</span>}
@@ -105,15 +114,9 @@ export function Profile({ user, photo, onPhotoChanged, incidents, theme, onToggl
         </form>
       </section>
 
-      <div className="pf-actions">
-        <button className="pill" onClick={onToggleTheme}>
-          {theme === 'dark' ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
-          {theme === 'dark' ? 'Thème clair' : 'Thème sombre'}
-        </button>
-        <button className="pill" onClick={onLogout}>
-          <LogOut size={16} aria-hidden /> Déconnexion
-        </button>
-      </div>
+      <button className="pf-logout" onClick={onLogout}>
+        <LogOut size={16} aria-hidden /> Déconnexion
+      </button>
     </div>
   )
 }

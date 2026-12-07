@@ -28,3 +28,4 @@ warnings:
 - 'condition dropped: threshold wind_speed_kmh <= 10 not in the quote'
 - 'condition dropped: threshold wind_gust_kmh <= 20 not in the quote'
 - 'spec-sheet line (short quote without a verb): low review priority'
+status: reviewed

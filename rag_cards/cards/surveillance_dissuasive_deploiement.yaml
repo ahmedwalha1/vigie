@@ -25,3 +25,4 @@ tags:
   - meteo
 warnings:
 - 'condition dropped: fire_danger_level == léger not supported by the quote'
+status: reviewed

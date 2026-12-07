@@ -30,3 +30,4 @@ warnings:
   the doctrine needs it)'
 - 'condition dropped: unknown term conditions météo sur site (add it to vocabulary.yaml
   if the doctrine needs it)'
+status: reviewed

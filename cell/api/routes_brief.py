@@ -14,7 +14,8 @@ from fastapi import APIRouter, Query, Response
 from fastapi.responses import FileResponse, StreamingResponse
 
 from cell.api.dependencies import IncidentId, app_state, load_doctrine, load_situation
-from cell.doctrine.retriever import DoctrineUnavailable
+from cell.doctrine.cards_retriever import CARD_RULE, card_passages
+from cell.doctrine.retriever import CitationRegistry, DoctrineUnavailable
 from cell.doctrine.triggers import DoctrineReport, TriggerEngine
 from cell.errors import api_error
 from cell.export.docx import ReportContext, export_brief_docx
@@ -108,8 +109,19 @@ async def generate_brief_sse(incident_id: IncidentId, horizon_min: float | None 
             doc_report = DoctrineReport()
             doctrine_error = f"Doctrine indisponible, note générée sans extraits : {e}"
 
+    # Cards the data triggers, cut at the analysis window: new [D#] ids, saved with the doctrine so exports can resolve them
+    registry = CitationRegistry()
+    registry.seed(doc_report.passages)
+    cards = await asyncio.to_thread(card_passages, app_state.retriever, sit.model_dump(mode="json"), registry, horizon_min)
+    searched = [p for p in doc_report.passages if not (p.rule_id or "").startswith(CARD_RULE)]  # cards of an earlier window stay out
+    known = {p.citation_id for p in doc_report.passages}
+    doc_report.passages += [p for p in cards if p.citation_id not in known]
+    if cards and doctrine_error is None:
+        (inc_dir / "doctrine.json").write_text(doc_report.model_dump_json(indent=2), encoding="utf-8")
+    prompt_passages = searched + cards
+
     rendered = render_for_llm(sit, horizon_min=horizon_min)
-    messages = build_brief_messages(rendered, doc_report.passages)
+    messages = build_brief_messages(rendered, prompt_passages)
 
     briefs_dir = inc_dir / "briefs"
     provider = app_state.llm_provider
@@ -135,7 +147,7 @@ async def generate_brief_sse(incident_id: IncidentId, horizon_min: float | None 
 
         warnings = check_output(
             final_text,
-            rendered + " ".join(p.text for p in doc_report.passages),
+            rendered + " ".join(p.text + " " + (p.query if p.rule_id and p.rule_id.startswith(CARD_RULE) else "") for p in prompt_passages),
             {p.citation_id for p in doc_report.passages},
         )
         if doctrine_error:

@@ -18,3 +18,9 @@ def test_french_number_format_and_bold_headings_are_not_flagged():
     text = "**6. COMMANDEMENT**\nSurface brûlée : 19 959,5 ha.\nH+45\n120 bâtiments"
     assert check_output(text, "area_ha: 19959.5, eta 45, buildings 120", set()) == []
     assert check_output("45\n120", "45120", set())  # a line break never joins two numbers
+
+
+def test_grouped_citations_are_read_one_by_one():
+    ctx = "Surface 19959 ha."
+    assert check_output("Surface 19959 ha [D15, D16, D17].", ctx, {"D15", "D16", "D17"}) == []  # 15, 16, 17 are not numbers
+    assert "D18" in check_output("Voir [D15, D18].", ctx, {"D15"})[0]

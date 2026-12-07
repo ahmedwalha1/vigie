@@ -24,3 +24,4 @@ tags:
 warnings:
 - 'condition dropped: wind_speed_kmh 800 outside 0..200: another quantity'
 - 'spec-sheet line (short quote without a verb): low review priority'
+status: reviewed

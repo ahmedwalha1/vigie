@@ -20,6 +20,7 @@ class SearchRequest(BaseModel):
 
 class CardsRequest(BaseModel):
     situation: dict
+    horizon_min: float | None = None
 
 
 @app.get("/health")
@@ -44,4 +45,4 @@ def do_search(req: SearchRequest) -> dict:
 
 @app.post("/cards")
 def do_cards(req: CardsRequest) -> dict:
-    return applicable(req.situation)
+    return applicable(req.situation, req.horizon_min)

@@ -28,3 +28,4 @@ tags:
   - meteo
 warnings:
 - 'condition dropped: wind_speed_kmh == 3: a measurement takes <, >, <= or >='
+status: reviewed

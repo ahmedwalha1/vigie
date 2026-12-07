@@ -27,3 +27,4 @@ tags:
 warnings:
 - 'condition dropped: water_point_distance_m: the quote does not mention it'
 - 'spec-sheet line (short quote without a verb): low review priority'
+status: reviewed

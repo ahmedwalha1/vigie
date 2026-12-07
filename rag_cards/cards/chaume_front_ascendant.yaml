@@ -26,3 +26,4 @@ tags:
 warnings:
 - 'condition dropped: fire_spread_direction == montante not supported by the quote'
 - 'condition dropped: terrain_form == crête not supported by the quote'
+status: reviewed

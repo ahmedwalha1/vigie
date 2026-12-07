@@ -35,6 +35,10 @@ dependencies = [
 db = [
     "psycopg[binary]>=3.1",  # accounts in PostgreSQL (containers); optional, local dev uses data/users.json
 ]
+rerank = [
+    "torch>=2.2",
+    "transformers>=4.40",  # BAAI/bge-reranker-v2-m3 cross-encoder (RAG_RERANKER=bge); rag service only
+]
 dev = [
     "pytest>=8.0.0",
     "ruff>=0.3.0",

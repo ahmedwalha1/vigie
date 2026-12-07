@@ -28,3 +28,4 @@ tags:
 warnings:
 - 'spec-sheet line (short quote without a verb): low review priority'
 - 'kind threshold without a number: set to rule'
+status: reviewed
